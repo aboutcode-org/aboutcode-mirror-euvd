@@ -3,11 +3,11 @@
   "enisaUuid": "3b11b90f-4ad4-39dd-aa99-5eff9e3769b7",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nfbdev: clear fb_info->mode before deleting a videomode\n\nfb_set_var() can delete a mode from info->modelist when userspace\npasses FB_ACTIVATE_INV_MODE through FBIOPUT_VSCREENINFO. The code\nchecks that the mode being deleted is not the current info->var and\nthat fbcon is not using it, but it does not check fb_info->mode.\n\nfb_info->mode may still point into the modelist entry being deleted.\nIf the entry is freed, later mode sysfs reads through show_mode() can\ndereference a stale pointer.\n\nClear fb_info->mode before calling fb_delete_videomode() when it\nmatches the mode being removed.",
   "datePublished": "Aug 26, 2026, 2:37:37 PM",
-  "dateUpdated": "Oct 16, 2026, 7:26:28 PM",
+  "dateUpdated": "Nov 30, 2026, 12:08:32 PM",
   "baseScore": 7.8,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-  "references": "https://git.kernel.org/stable/c/ce7fef961c63229b22dec415fb988899f479d61f\nhttps://git.kernel.org/stable/c/95e647d2a5304a8fd11f1ba3c8502de700650131\n",
+  "references": "https://git.kernel.org/stable/c/383c62676ddedb45075dfca9cf00effa953668f6\nhttps://git.kernel.org/stable/c/ce7fef961c63229b22dec415fb988899f479d61f\nhttps://git.kernel.org/stable/c/95e647d2a5304a8fd11f1ba3c8502de700650131\n",
   "aliases": "GHSA-ppqm-p5h9-4x92\nCVE-2026-80579\n",
   "assigner": "Linux",
   "epss": 0.17,
@@ -21,6 +21,16 @@
         }
       },
       "product_version": "patch: 7.2"
+    },
+    {
+      "id": "1a1a9ac6-c7c5-31e6-8ff4-b0d55b745088",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.18.66"
     },
     {
       "id": "217135a9-21b8-3510-9d0f-35a846673f37",
@@ -41,6 +51,16 @@
         }
       },
       "product_version": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 <ce7fef961c63229b22dec415fb988899f479d61f"
+    },
+    {
+      "id": "6001c330-0990-3609-b25d-eb9fcf6d80a9",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 <383c62676ddedb45075dfca9cf00effa953668f6"
     },
     {
       "id": "bdccb1f8-ccff-3d79-aa38-6cda9c790f41",

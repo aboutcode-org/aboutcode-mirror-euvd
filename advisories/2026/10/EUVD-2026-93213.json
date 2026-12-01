@@ -3,13 +3,23 @@
   "enisaUuid": "c418793a-7b1a-3e67-8f6b-d4bc723c543d",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: bridge: vlan: fix bugs caused by switchdev deletion errors\n\nAllowing switchdev to prevent vlan deletion and error out in __vlan_del\ncould cause multiple different issues - inconsistent state, memory leaks\nwhen flushing, NULL pointer dereference on bridge error when flushing.\nIt doesn't make sense to allow it to stop __vlan_del, so log the error\nand continue with software vlan deletion. This is also consistent with\n8021q behaviour.",
   "datePublished": "Oct 6, 2026, 8:45:46 AM",
-  "dateUpdated": "Oct 19, 2026, 9:16:56 AM",
+  "dateUpdated": "Nov 30, 2026, 12:08:37 PM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/ed3ea86db736a30bebf49b947c42730e8451bcd2\nhttps://git.kernel.org/stable/c/2842ce397dd09882530b42f7fdb0c855767eb24e\n",
+  "references": "https://git.kernel.org/stable/c/eed532b874790f5555e56a461477f33dac4c514f\nhttps://git.kernel.org/stable/c/ed3ea86db736a30bebf49b947c42730e8451bcd2\nhttps://git.kernel.org/stable/c/2842ce397dd09882530b42f7fdb0c855767eb24e\n",
   "aliases": "GHSA-9v49-jvp7-mg86\nCVE-2026-98285\n",
   "assigner": "Linux",
-  "epss": 0.16,
+  "epss": 0.2,
   "enisaIdProduct": [
+    {
+      "id": "6131fba3-d803-399a-a270-c13272fb2694",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "bf361ad38165939049a2649b1a0078f3268d4bd1 <eed532b874790f5555e56a461477f33dac4c514f"
+    },
     {
       "id": "78271240-9d75-3d35-8611-6b2f945a01b3",
       "product": {
@@ -19,6 +29,16 @@
         }
       },
       "product_version": "patch: 7.2.8"
+    },
+    {
+      "id": "78668945-08f5-371d-8abb-2cc450f0b057",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.18.66"
     },
     {
       "id": "8d9ff26b-204e-394e-9bdc-bf71a38e1daf",

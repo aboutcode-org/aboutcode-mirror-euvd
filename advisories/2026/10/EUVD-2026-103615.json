@@ -3,12 +3,12 @@
   "enisaUuid": "9a56ad24-d0b7-30ad-be11-9b41d1920c6b",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: ipv6: keep room for the mac header in dst_dev_overhead()\n\nThe seg6, ioam6 and rpl lwtunnels size their skb_cow_head() request as\nthe length they are about to push plus dst_dev_overhead(), then push the\nnew headers and rebuild the mac header below them with\nskb_mac_header_rebuild().  That rebuild needs skb->mac_len of headroom,\nbut dst_dev_overhead() leaves LL_RESERVED_SPACE() of the egress device,\n16 bytes for plain Ethernet.\n\nWhere the mac header is longer than that, as it is on ingress through a\nVLAN device with reorder_hdr off, the rebuild runs out of room:\nskb_set_mac_header(skb, -skb->mac_len) computes a negative offset,\nstores it unchecked in the u16 skb->mac_header, and the memmove that\nfollows writes skb->mac_len bytes about 64 KB past skb->head.\nForwarding plain ping6 traffic through such a device reproduces it on\nall five seg6 encapsulation modes and on the rpl and ioam6 inline paths;\nskb->mac_header comes back as 65534 on a 704-byte head.\n\nReturn the larger of the two.  The helper already returns skb->mac_len\nwhen it has no dst, so this only makes the other branch agree, and it\ncovers every caller rather than each call site in turn.",
   "datePublished": "Oct 18, 2026, 3:18:36 PM",
-  "dateUpdated": "Oct 19, 2026, 9:21:55 AM",
+  "dateUpdated": "Nov 30, 2026, 12:08:39 PM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/36c07127924f11fc5741a780abcaaf808fe9ef13\nhttps://git.kernel.org/stable/c/87cd6b717e4069dca34e0866e57eaeb44d3b173e\n",
+  "references": "https://git.kernel.org/stable/c/494d9ebed3edf8842776ab98e96969155c280f2b\nhttps://git.kernel.org/stable/c/36c07127924f11fc5741a780abcaaf808fe9ef13\nhttps://git.kernel.org/stable/c/87cd6b717e4069dca34e0866e57eaeb44d3b173e\n",
   "aliases": "CVE-2026-98570\nGHSA-4prh-wfp5-28j7\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "056eaf5e-1ecc-3a3e-8471-8cf62054130d",
@@ -29,6 +29,16 @@
         }
       },
       "product_version": "4a855c5aec41bf84922224ab7a74e088776e3ac4"
+    },
+    {
+      "id": "2907cbbb-c830-3004-8482-2817a082b14e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.18.66"
     },
     {
       "id": "329f6ce2-efb1-390b-8356-6745a0acfd1d",
@@ -209,6 +219,16 @@
         }
       },
       "product_version": "8471e228448a818e4c27cab4b681b2e758e46cf5"
+    },
+    {
+      "id": "f20f53c3-5435-360c-a5f4-8bd10e544a91",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "dce525185bc92864e5a318040285ee070563fe34 <494d9ebed3edf8842776ab98e96969155c280f2b"
     },
     {
       "id": "f4e2a3ef-3d15-3f7e-a054-22cdc88dab69",

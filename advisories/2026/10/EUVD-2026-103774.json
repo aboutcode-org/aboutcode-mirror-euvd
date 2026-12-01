@@ -3,12 +3,12 @@
   "enisaUuid": "14bef1ae-4c9d-3f07-a40a-836eb354821e",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmtd: core: avoid double-free of OTP NVMEM device\n\nIf factory OTP setup fails after the user OTP NVMEM device has been\nregistered, mtd_otp_nvmem_add() unregisters the user device but leaves\nmtd->otp_user_nvmem set. On an error, the caller unregisters it again.\nFor -EOPNOTSUPP, registration continues and normal teardown unregisters\nit again.\n\nClear mtd->otp_user_nvmem after unregistering it.",
   "datePublished": "Oct 18, 2026, 3:49:46 PM",
-  "dateUpdated": "Oct 19, 2026, 9:26:26 AM",
+  "dateUpdated": "Nov 30, 2026, 12:08:41 PM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/cecf007418b93a2cbc94269e07fe2fb28f54d8fb\nhttps://git.kernel.org/stable/c/26300879cd8e4612dce66bb8f6ff7cd35fcf3e59\n",
+  "references": "https://git.kernel.org/stable/c/4b87d9a89934402b4d29aac77d4e41fb7aaf237a\nhttps://git.kernel.org/stable/c/cecf007418b93a2cbc94269e07fe2fb28f54d8fb\nhttps://git.kernel.org/stable/c/26300879cd8e4612dce66bb8f6ff7cd35fcf3e59\n",
   "aliases": "CVE-2026-98834\nGHSA-cqw6-frjh-g7f6\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "08dc40ad-2b90-33e5-b404-01c0f189b04f",
@@ -149,6 +149,26 @@
         }
       },
       "product_version": "f1b4affca1e13706ca2eb075bf6775421236d7d1"
+    },
+    {
+      "id": "d47d429a-ba8c-36e9-8d24-271591391fe7",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.18.66"
+    },
+    {
+      "id": "e4e06fae-0d03-3bae-857b-6d829ccff6b6",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "e0489f6e221f5ddee6cb3bd51b992b790c5fa4b9 <4b87d9a89934402b4d29aac77d4e41fb7aaf237a"
     }
   ],
   "enisaIdVendor": [

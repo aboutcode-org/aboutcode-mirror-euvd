@@ -3,13 +3,23 @@
   "enisaUuid": "d2e50293-6b1d-3227-a3c4-1632eaaa42e3",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nNFSD: Destroy a recalled delegation the client does not hold\n\nA client that answers CB_RECALL with NFS4ERR_BADHANDLE or\nNFS4ERR_BAD_STATEID has no record of the delegation, so the\nFREE_STATEID that clears it from cl_revoked never arrives. Every later\nSEQUENCE reply carries SEQ4_STATUS_RECALLABLE_STATE_REVOKED, and the\nclient loops issuing TEST_STATEID.\n\nDestroy such a delegation when it is reaped rather than revoking it\nonto cl_revoked. RFC 8881 Section 20.2.4 completes the recall at the\nreply when its status is neither NFS4_OK nor NFS4ERR_DELAY, so a\nrejected recall leaves nothing to revoke. An administrative revoke\nkeeps that path, since NFS4ERR_ADMIN_REVOKED reports it. A destroyed\nstateid returns NFS4ERR_BAD_STATEID instead of NFS4ERR_DELEG_REVOKED. A\nclient that rejects the recall but still holds the delegation gets no\nnotice that its state was revoked.\n\nCB_RECALL can outrun the reply that granted the delegation, so honor\na rejection only once the client has seen that grant. Per RFC 8881\nSection 2.10.6.3, retirement of the slot that carried the grant is that\nproof; retry until then, and revoke when the retries lapse.",
   "datePublished": "Nov 19, 2026, 2:23:01 PM",
-  "dateUpdated": "Nov 19, 2026, 2:37:55 PM",
+  "dateUpdated": "Nov 30, 2026, 12:08:46 PM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/d568594503a09ed2761fada2117e4fbaa31972e0\nhttps://git.kernel.org/stable/c/bbfa823f624d41e85ebca929ac77dc2182cadfed\n",
+  "references": "https://git.kernel.org/stable/c/66a20853f304d7ead726eb1cf1d95bd8463bd612\nhttps://git.kernel.org/stable/c/d568594503a09ed2761fada2117e4fbaa31972e0\nhttps://git.kernel.org/stable/c/bbfa823f624d41e85ebca929ac77dc2182cadfed\n",
   "aliases": "CVE-2026-99369\nGHSA-c9h4-ggmr-rm8j\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
+    {
+      "id": "25bff704-7e87-3bb2-9794-cec9e20c494e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.18.66"
+    },
     {
       "id": "34a9f87f-b309-343b-a78f-63a48410fdea",
       "product": {
@@ -59,6 +69,16 @@
         }
       },
       "product_version": "3bd64a5ba1719c2bb6cba4493dfd3e23a7653e54 <d568594503a09ed2761fada2117e4fbaa31972e0"
+    },
+    {
+      "id": "c108f963-7e17-3368-a802-89c08aa6f8a3",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "3bd64a5ba1719c2bb6cba4493dfd3e23a7653e54 <66a20853f304d7ead726eb1cf1d95bd8463bd612"
     },
     {
       "id": "c1cfba27-ed04-355e-803f-482ee3696c63",

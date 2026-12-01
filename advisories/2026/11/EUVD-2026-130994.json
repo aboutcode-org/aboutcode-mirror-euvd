@@ -3,12 +3,12 @@
   "enisaUuid": "755c57d3-6439-3b49-b6a0-78d9b74854d4",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/ksm: fix userfaultfd protection during merge and unmerge\n\nKSM loses userfaultfd protection when replace_page() builds a new PTE from\nvma->vm_page_prot.  Dropping its uffd bit lets a subsequent write go\nthrough ordinary COW instead of userfaultfd write protection handling. \nFor RWP, a merged page also becomes readable without faulting.\n\nKeeping the uffd bit and restoring PAGE_NONE fixes merging, but we also\nhave to handle unmerging.  An existing KSM page can be protected with RWP\nbefore MADV_UNMERGEABLE, so unmerging already needs fixing independently\nof preserving RWP during merging.\n\nUnsharing replaces a shared page with a private one and should leave\nuserfaultfd protection in place, as do_wp_page() already does for write\nprotection.  Currently, an unshare fault reaches do_uffd_rwp() before it\ncan proceed to do_wp_page().\n\n- With synchronous RWP, handle_userfault() returns VM_FAULT_SIGBUS.\n  break_ksm() then reports success with a KSM page still merged.\n\n- With asynchronous RWP, protection is cleared before unsharing.\n\nPreserve the uffd bit when merging, and restore PAGE_NONE for RWP.  Let\nFAULT_FLAG_UNSHARE skip RWP fault handling and keep PAGE_NONE on each\nprivate copy as well.  Unsharing can then complete with RWP still armed\nfor a subsequent access.",
   "datePublished": "Nov 20, 2026, 5:50:43 AM",
-  "dateUpdated": "Nov 20, 2026, 5:50:43 AM",
+  "dateUpdated": "Nov 30, 2026, 12:08:53 PM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/5cf7267b79f276c27825a2ebb95deda788a29e77\nhttps://git.kernel.org/stable/c/990d6c2194a938a19a8cf94c6cfd75171345089b\n",
+  "references": "https://git.kernel.org/stable/c/c511c0af3653e753e1b7f00a1fb0c7c7a204a20a\nhttps://git.kernel.org/stable/c/4712cc65a41d0e69117fbf5b977a4f3e3e7bed05\nhttps://git.kernel.org/stable/c/5cf7267b79f276c27825a2ebb95deda788a29e77\nhttps://git.kernel.org/stable/c/990d6c2194a938a19a8cf94c6cfd75171345089b\n",
   "aliases": "CVE-2026-99701\nGHSA-rg9v-572c-3q97\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "2afb1c56-4c92-3b1e-b598-b2498520ca94",
@@ -21,6 +21,36 @@
       "product_version": "5.7"
     },
     {
+      "id": "2d150a98-89fe-3947-9b77-cf43efab0a53",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "63b2d4174c4ad1f40b48d7138e71bcb564c1fe03 <4712cc65a41d0e69117fbf5b977a4f3e3e7bed05"
+    },
+    {
+      "id": "479706eb-6164-3aa2-9c22-28f8ad17d151",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.120"
+    },
+    {
+      "id": "8b0f2c54-5670-3d87-a9c4-b5d9dae3f164",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.18.66"
+    },
+    {
       "id": "956b9130-eeed-3826-b588-9a7e4b699cca",
       "product": {
         "name": "Linux",
@@ -29,6 +59,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "a1e8905d-bdbf-388b-bf7d-f131b3c4a245",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "63b2d4174c4ad1f40b48d7138e71bcb564c1fe03 <c511c0af3653e753e1b7f00a1fb0c7c7a204a20a"
     },
     {
       "id": "c85af89c-3dfd-367b-8ac4-1b193cdac927",

@@ -3,13 +3,23 @@
   "enisaUuid": "e946247b-4365-37d2-ba24-1c95fc251493",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nACPI: platform: Use acpi_bus_get_primary_device()\n\nThe acpi_get_first_physical_node() usage in acpi_platform_fill_resource()\nand acpi_create_platform_device() is generally unsafe because in theory\nthe device returned by it may be freed at any time [1].\n\nIt is also inefficient because acpi_get_first_physical_node() is called\nmultiple times for the same argument which can be avoided.\n\nAddress these issues by using acpi_bus_get_primary_device() instead of\nacpi_get_first_physical_node() and adjusting the code to call it just\nonce at the beginning of and acpi_create_platform_device() and drop\nthe device reference acquired by it upon the return from that function.",
   "datePublished": "Sep 25, 2026, 1:06:45 PM",
-  "dateUpdated": "Oct 21, 2026, 12:38:45 PM",
+  "dateUpdated": "Nov 30, 2026, 12:08:28 PM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/a75e5de593ef158feb17989bff7730c5a3d82503\nhttps://git.kernel.org/stable/c/527a497fb2ef77a95170eefe2007e2c4c957bd2c\nhttps://git.kernel.org/stable/c/c9d202d3b6c28e8c779cd2f2b10d2f7ab665ca71\nhttps://git.kernel.org/stable/c/a9ba4dd2f18bf3f439d9ef0d8f375f90360ba1bd\n",
+  "references": "https://git.kernel.org/stable/c/a75e5de593ef158feb17989bff7730c5a3d82503\nhttps://git.kernel.org/stable/c/527a497fb2ef77a95170eefe2007e2c4c957bd2c\nhttps://git.kernel.org/stable/c/73e34e371e6b05ffd9453c2062b2aa9e8fa770c0\nhttps://git.kernel.org/stable/c/c9d202d3b6c28e8c779cd2f2b10d2f7ab665ca71\nhttps://git.kernel.org/stable/c/a9ba4dd2f18bf3f439d9ef0d8f375f90360ba1bd\n",
   "aliases": "CVE-2026-100072\nGHSA-g9pc-522f-qjj8\n",
   "assigner": "Linux",
-  "epss": 0.15,
+  "epss": 0.18,
   "enisaIdProduct": [
+    {
+      "id": "21f79b21-70b8-3a9d-92a8-0b59bfb56850",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "3b95bd160547f56a68aeb972c33ae9511e7a8380 <73e34e371e6b05ffd9453c2062b2aa9e8fa770c0"
+    },
     {
       "id": "2dd11c24-465f-3e9a-8460-f56e8079cf48",
       "product": {
@@ -79,6 +89,16 @@
         }
       },
       "product_version": "4.6"
+    },
+    {
+      "id": "e5861ef6-b381-3e75-a9dd-6abef4671402",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.18.66"
     },
     {
       "id": "e656945a-276d-345c-9413-b12c5291166b",

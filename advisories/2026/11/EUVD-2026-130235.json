@@ -3,12 +3,12 @@
   "enisaUuid": "1487e454-fec9-39c2-97ac-f5ac6b21e1df",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nKVM: TDX: Enable Bus Lock VM exit\n\nEnable Bus Lock VM exit functionality for TDX guests.\n\nBus Lock VM exit is an existing feature supported by KVM.  Userspace can\nenable Bus Lock VM exit through KVM_BUS_LOCK_DETECTION_EXIT when it's\nreported as supported.  However, KVM reports the support of this CAP\njust based on the hardware capability but doesn't differentiate between\nVMX and TDX.  This leads to the issue that userspace can enable this cap\nfor TDX guests without getting an error, but the feature is not actually\nenabled because KVM doesn't call the TDX module API to program the\nrelevant TD VMCS fields.\n\nEnable Bus Lock VM exit for TDX guests by programming the\nBUS_LOCK_DETECTION control in the TD VMCS and by adding the exit handler.\n\nNote, there is no enumeration bit for this feature by TDX module because\nall TDX modules support it and allow to set the TD VMCS as long as the\nhardware supports the feature.",
   "datePublished": "Nov 19, 2026, 2:21:45 PM",
-  "dateUpdated": "Nov 19, 2026, 2:34:42 PM",
+  "dateUpdated": "Nov 30, 2026, 12:08:44 PM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/0f5a9b6e7b222595a3146320875203621bb22d7d\nhttps://git.kernel.org/stable/c/63d196e2e20429de5ba501f1b6059d9b93140007\n",
+  "references": "https://git.kernel.org/stable/c/824ba7071b8a96aaa2bdcbff213349cbe24c277b\nhttps://git.kernel.org/stable/c/0f5a9b6e7b222595a3146320875203621bb22d7d\nhttps://git.kernel.org/stable/c/63d196e2e20429de5ba501f1b6059d9b93140007\n",
   "aliases": "CVE-2026-99337\nGHSA-f9h5-wpxf-58ww\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "087c2521-516d-3626-9c4d-cd71d0e2db01",
@@ -41,6 +41,16 @@
       "product_version": "161d34609f9b319d0706eaf7d2cb7a2731251b25 <63d196e2e20429de5ba501f1b6059d9b93140007"
     },
     {
+      "id": "70559804-12e9-38e3-8419-31a36327aff8",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.18.66"
+    },
+    {
       "id": "7bf64acd-5aeb-358d-b198-7ae8fc8fdfac",
       "product": {
         "name": "Linux",
@@ -49,6 +59,16 @@
         }
       },
       "product_version": "161d34609f9b319d0706eaf7d2cb7a2731251b25 <0f5a9b6e7b222595a3146320875203621bb22d7d"
+    },
+    {
+      "id": "a7fe01c8-c5a3-3c03-9ba4-d68fe89530d6",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "161d34609f9b319d0706eaf7d2cb7a2731251b25 <824ba7071b8a96aaa2bdcbff213349cbe24c277b"
     },
     {
       "id": "b62f30e0-a4a1-3694-947c-b7da186bb122",

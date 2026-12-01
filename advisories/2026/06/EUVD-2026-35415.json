@@ -3,14 +3,14 @@
   "enisaUuid": "e27cb7b8-ca83-3e98-97ec-b04274cdad8b",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\n9p: fix access mode flags being ORed instead of replaced\n\nSince commit 1f3e4142c0eb (\"9p: convert to the new mount API\"),\nv9fs_apply_options() applies parsed mount flags with |= onto flags\nalready set by v9fs_session_init(). For 9P2000.L, session_init sets\nV9FS_ACCESS_CLIENT as the default, so when the user mounts with\n\"access=user\", both bits end up set. Access mode checks compare\nagainst exact values, so having both bits set matches neither mode.\n\nThis causes v9fs_fid_lookup() to fall through to the default switch\ncase, using INVALID_UID (nobody/65534) instead of current_fsuid()\nfor all fid lookups. Root is then unable to chown or perform other\nprivileged operations.\n\nFix by clearing the access mask before applying the user's choice.",
   "datePublished": "Jun 9, 2026, 12:36:03 PM",
-  "dateUpdated": "Aug 5, 2026, 12:31:29 PM",
+  "dateUpdated": "Nov 30, 2026, 12:08:29 PM",
   "baseScore": 7.7,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
-  "references": "https://git.kernel.org/stable/c/b8f037e87a083291190204b959cda417aaf01058\nhttps://git.kernel.org/stable/c/da2346a48a5a1fed86c3fe3d73c0b60e7b3027c9\n",
+  "references": "https://git.kernel.org/stable/c/31a19f4592933a511ba8434835e25040926b9e70\nhttps://git.kernel.org/stable/c/eeadf0fd1997ccad959c84f7bacdd62352ba8497\nhttps://git.kernel.org/stable/c/b8f037e87a083291190204b959cda417aaf01058\nhttps://git.kernel.org/stable/c/da2346a48a5a1fed86c3fe3d73c0b60e7b3027c9\n",
   "aliases": "CVE-2026-52906\nGHSA-4vm9-m655-vqf4\n",
   "assigner": "Linux",
-  "epss": 0.12,
+  "epss": 0.18,
   "enisaIdProduct": [
     {
       "id": "00050370-8303-3a9f-8d4c-9d6e8284350d",
@@ -53,6 +53,16 @@
       "product_version": "patch: 0"
     },
     {
+      "id": "5fd6dadd-3102-3146-a7da-3f86450b3da9",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "cd4cd3c40997929745abb96f92276e45463db9d9 <31a19f4592933a511ba8434835e25040926b9e70"
+    },
+    {
       "id": "c9b6e6ec-6c35-398b-a3d3-ae1f8fda2ae9",
       "product": {
         "name": "Linux",
@@ -61,6 +71,16 @@
         }
       },
       "product_version": "1f3e4142c0eb178089ea0cbc97506a061470ad27 <b8f037e87a083291190204b959cda417aaf01058"
+    },
+    {
+      "id": "cb4c3f0f-d268-3836-b46a-1f0653426b53",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "54f1f99df0bd0b78425507b293683915894a8c39 <eeadf0fd1997ccad959c84f7bacdd62352ba8497"
     },
     {
       "id": "d34e0fa9-bbeb-3b1c-b19a-bfbb401c25c5",
