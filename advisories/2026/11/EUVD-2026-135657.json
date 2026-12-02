@@ -3,12 +3,14 @@
   "enisaUuid": "86e5a5d8-08a1-371c-9fc4-ed4ee63179c4",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: limit priority VLAN untag depth\n\nThe priority VLAN receive path can repeatedly remove VID 0 tags and retry\npacket processing. Unlike the read-only VLAN protocol parser, this path has\nno limit on the number of nested tags it consumes.\n\nEach skb_vlan_untag() advances skb->data and resets header offsets. The\noffsets are stored in 16-bit fields. With enough nested tags, the network\nor transport offset can wrap. A later protocol handler can then derive a\nlarge pull length from the wrapped offsets and access memory outside the\nskb allocation.\n\nApply the existing VLAN_MAX_DEPTH limit to the exceptional VID 0 retry.\nCount the tag already stored in skb VLAN metadata as the first level, then\nstop before untagging a ninth level. Keep the accounting inside this\nuncommon branch so the regular VLAN receive path is unaffected.\n\nA single VID 0 priority tag before a real VLAN tag is valid. No normal\ndeployment was found that intentionally emits multiple consecutive VID 0\ntags; permitting eight levels is therefore conservative.\n\nThe issue was found while researching the Linux network receive path for\nGoogle kvmCTF, with OpenAI Codex (gpt-5.6-sol) assisting the analysis. The\naffected path, reproducer and fix were manually reviewed and tested.",
   "datePublished": "Nov 25, 2026, 6:26:08 PM",
-  "dateUpdated": "Nov 25, 2026, 6:26:08 PM",
-  "baseScore": 0.0,
+  "dateUpdated": "Dec 1, 2026, 5:43:32 AM",
+  "baseScore": 8.4,
+  "baseScoreVersion": "3.1",
+  "baseScoreVector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:H",
   "references": "https://git.kernel.org/stable/c/e80d07f6f08883c922d1e029a0a75ff3fd81e658\nhttps://git.kernel.org/stable/c/376aa7635f7b2ded1012b6dbdef6ead4d072962e\nhttps://git.kernel.org/stable/c/834b0ab00c64886f1de280530c21a40374a6a75a\nhttps://git.kernel.org/stable/c/052a62de6e467646a2a5f8baced4ea319319ae75\nhttps://git.kernel.org/stable/c/dedb3f9aa54a3fcff41373ed948078d35c0cc50e\nhttps://git.kernel.org/stable/c/3646b7c04717004d0abfc71dd35d25a646c34f45\nhttps://git.kernel.org/stable/c/e9e219cc9f542041ab1eb7ac10bf6f01a9d7ed01\nhttps://git.kernel.org/stable/c/d3ff07f5acc573e5f72bf1c581bae5d05191ba61\n",
   "aliases": "CVE-2026-99805\nGHSA-49w3-7rc2-p896\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
     {
       "id": "1f1932a9-7c9e-3ce0-99f3-9dc53e5b4e3b",

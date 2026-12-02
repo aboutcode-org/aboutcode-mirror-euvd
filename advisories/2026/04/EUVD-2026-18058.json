@@ -1,30 +1,46 @@
 {
   "id": "EUVD-2026-18058",
   "enisaUuid": "6e7ef49c-510c-334c-9f25-ed39b08d3441",
-  "description": "OpenEXR: Heap information disclosure in PXR24 decompression via unchecked decompressed size (undo_pxr24_impl)",
-  "datePublished": "Apr 3, 2026, 9:50:14 PM",
-  "dateUpdated": "Apr 3, 2026, 9:50:15 PM",
+  "description": "OpenEXR provides the specification and reference implementation of the EXR file format, an image storage format for the motion picture industry. From version 3.2.0 to before 3.2.7, 3.3.9, and 3.4.8, sensitive information from heap memory may be leaked through the decoded pixel data (information disclosure). This occurs under default settings; simply reading a malicious EXR file is sufficient to trigger the issue, without any user interaction. This issue has been patched in versions 3.2.7, 3.3.9, and 3.4.8.",
+  "datePublished": "Apr 1, 2026, 8:56:18 PM",
+  "dateUpdated": "Dec 1, 2026, 3:23:21 PM",
   "baseScore": 8.7,
   "baseScoreVersion": "4.0",
   "baseScoreVector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
-  "references": "https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-vc68-257w-m432\nhttps://github.com/AcademySoftwareFoundation/openexr/commit/5f6d0aaa9e43802917af7db90f181e88e083d3b8\nhttps://github.com/AcademySoftwareFoundation/openexr/releases/tag/v3.4.8\nhttps://nvd.nist.gov/vuln/detail/CVE-2026-34543\n",
-  "aliases": "CVE-2026-34543\nGHSA-vc68-257w-m432\n",
+  "references": "https://github.com/AcademySoftwareFoundation/openexr/security/advisories/GHSA-vc68-257w-m432\nhttps://github.com/AcademySoftwareFoundation/openexr/commit/5f6d0aaa9e43802917af7db90f181e88e083d3b8\nhttps://github.com/AcademySoftwareFoundation/openexr/releases/tag/v3.2.7\nhttps://github.com/AcademySoftwareFoundation/openexr/releases/tag/v3.3.9\nhttps://github.com/AcademySoftwareFoundation/openexr/releases/tag/v3.4.8\n",
+  "aliases": "CVE-2026-34543\nGHSA-vc68-257w-m432\nPYSEC-2026-2850\n",
   "assigner": "GitHub_M",
-  "epss": 0.04,
+  "epss": 0.6,
   "enisaIdProduct": [
     {
       "id": "509628fb-940a-3f8e-8649-1b6b37a56003",
       "product": {
-        "name": "OpenEXR"
+        "name": "OpenEXR",
+        "vendor": {
+          "name": "AcademySoftwareFoundation"
+        }
       },
       "product_version": "3.4.0, < 3.4.8"
     },
     {
-      "id": "d9d97f5e-4882-3969-8327-cabef71f391c",
+      "id": "d6f33e53-fded-3317-8287-925ee1d6ed14",
       "product": {
-        "name": "OpenEXR"
+        "name": "OpenEXR",
+        "vendor": {
+          "name": "AcademySoftwareFoundation"
+        }
       },
-      "product_version": "3.4.0, < 3.4.8"
+      "product_version": "3.3.0, < 3.3.9"
+    },
+    {
+      "id": "f923925f-a204-3d5a-be07-a330a95c8bf8",
+      "product": {
+        "name": "OpenEXR",
+        "vendor": {
+          "name": "AcademySoftwareFoundation"
+        }
+      },
+      "product_version": "3.2.0, < 3.2.7"
     }
   ],
   "enisaIdVendor": [
