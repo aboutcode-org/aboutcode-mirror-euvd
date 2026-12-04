@@ -1,0 +1,16 @@
+{
+  "id": "EUVD-2026-137889",
+  "enisaUuid": "03ee7ae7-cab9-338c-a656-4d2decb45072",
+  "description": "Net::Server::Proto::SSL versions through 2.018 for Perl allow clients to hold server processes indefinitely via a TLS handshake that has no timeout and runs before allow/deny checks.\n\nThe handshake runs in post_accept, before the client address is read and the allow/deny rules are applied. The listening socket is created without a timeout, so the handshake blocks until the client speaks. A failed handshake dies, and nothing in the server loop catches it without re-throwing it.\n\nA remote client, including one the allow/deny rules reject, can hold a server process with an idle connection, so enough idle connections stop the server from answering. A client that sends plaintext ends a PreFork child process, or stops a Single server.",
+  "datePublished": "Nov 29, 2026, 11:28:33 PM",
+  "dateUpdated": "Dec 3, 2026, 9:36:58 PM",
+  "baseScore": 4.3,
+  "baseScoreVersion": "3.1",
+  "baseScoreVector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:L",
+  "references": "https://metacpan.org/release/BBB/Net-Server-2.018/source/lib/Net/Server/Proto/SSL.pm\nhttps://metacpan.org/release/BBB/Net-Server-2.018/source/lib/Net/Server.pm\nhttps://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124291-r1.patch\n",
+  "aliases": "GHSA-c3rp-c52x-9r55\nCVE-2026-124291\n",
+  "assigner": "CPANSec",
+  "epss": 0.24,
+  "enisaIdProduct": [],
+  "enisaIdVendor": []
+}

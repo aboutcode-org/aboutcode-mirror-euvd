@@ -3,14 +3,222 @@
   "enisaUuid": "cdc33979-349e-3d3b-b29e-cfc6167e2652",
   "description": "A flaw was found in 389-ds-base. An unauthenticated remote attacker can send a complete LDAP operation followed by the first bytes of an incomplete LDAPMessage on the same connection, causing the server to hand that connection to a second worker thread before the first worker's result is flushed. The second worker blocks until nsslapd-ioblocktimeout while holding the connection mutex, preventing delivery of the completed operation's result. Repeating this across a small number of connections proportional to the configured worker-thread pool size exhausts the entire pool under default configuration, denying service to all clients (anonymous and authenticated, plaintext and TLS) for as long as the attacker maintains the connections.",
   "datePublished": "Oct 1, 2026, 9:29:55 PM",
-  "dateUpdated": "Nov 23, 2026, 3:42:50 PM",
+  "dateUpdated": "Dec 3, 2026, 10:05:36 PM",
   "baseScore": 7.5,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-  "references": "https://access.redhat.com/security/cve/CVE-2026-86344\nhttps://bugzilla.redhat.com/show_bug.cgi?id=2529329\n",
+  "references": "https://access.redhat.com/errata/RHSA-2026:105331\nhttps://access.redhat.com/errata/RHSA-2026:105332\nhttps://access.redhat.com/errata/RHSA-2026:105333\nhttps://access.redhat.com/errata/RHSA-2026:105334\nhttps://access.redhat.com/errata/RHSA-2026:105335\nhttps://access.redhat.com/errata/RHSA-2026:105336\nhttps://access.redhat.com/errata/RHSA-2026:105337\nhttps://access.redhat.com/errata/RHSA-2026:105338\nhttps://access.redhat.com/errata/RHSA-2026:105339\nhttps://access.redhat.com/errata/RHSA-2026:105340\nhttps://access.redhat.com/errata/RHSA-2026:105341\nhttps://access.redhat.com/errata/RHSA-2026:105343\nhttps://access.redhat.com/errata/RHSA-2026:105344\nhttps://access.redhat.com/errata/RHSA-2026:105345\nhttps://access.redhat.com/errata/RHSA-2026:105346\nhttps://access.redhat.com/errata/RHSA-2026:105697\nhttps://access.redhat.com/errata/RHSA-2026:105698\nhttps://access.redhat.com/security/cve/CVE-2026-86344\nhttps://bugzilla.redhat.com/show_bug.cgi?id=2529329\n",
   "aliases": "CVE-2026-86344\nGHSA-62jf-8m49-534w\n",
   "assigner": "redhat",
-  "epss": 0.35,
-  "enisaIdProduct": [],
-  "enisaIdVendor": []
+  "epss": 0.46,
+  "enisaIdProduct": [
+    {
+      "id": "1228fcef-98d8-378f-9028-8025cfff62da",
+      "product": {
+        "name": "Red Hat Enterprise Linux 9.6 Extended Update Support",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 0:2.6.1-26.el9_6"
+    },
+    {
+      "id": "125af031-7176-3dbb-aaee-7ac6a4e8eed3",
+      "product": {
+        "name": "Red Hat Enterprise Linux 8.6 Advanced Mission Critical Update Support",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 8060020261117211124.824efc52"
+    },
+    {
+      "id": "31cdeba6-75a7-32b1-b1ad-72d5cfd98142",
+      "product": {
+        "name": "Red Hat Enterprise Linux 10.0 Extended Update Support",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 0:3.0.6-22.el10_0"
+    },
+    {
+      "id": "4735e9e4-091d-3f71-bfcd-05c4831ce301",
+      "product": {
+        "name": "Red Hat Directory Server 11.7 E4S for RHEL 8",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 8080020261118130715.f969626e"
+    },
+    {
+      "id": "53e9f837-d460-3a66-a1d8-df2004c71d41",
+      "product": {
+        "name": "Red Hat Enterprise Linux 8.4 Extended Update Support Long-Life Add-On",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 8040020261117212328.96015a92"
+    },
+    {
+      "id": "7a450ae1-ee9f-3e57-a6ad-0ac012c71191",
+      "product": {
+        "name": "Red Hat Enterprise Linux 8",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 8100020261119155533.25e700aa"
+    },
+    {
+      "id": "7a985b81-5795-3eb2-9838-e8e287ec0b46",
+      "product": {
+        "name": "Red Hat Enterprise Linux 10",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 0:3.3.0-6.el10_3"
+    },
+    {
+      "id": "845a00a7-1ad0-3d74-b9f2-9a372153406a",
+      "product": {
+        "name": "Red Hat Enterprise Linux 8.6 Extended Update Support Long-Life Add-On",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 8060020261117211124.824efc52"
+    },
+    {
+      "id": "9265753a-59d6-32f4-a938-fb164b43ce07",
+      "product": {
+        "name": "Red Hat Enterprise Linux 9.4 Update Services for SAP Solutions",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 0:2.4.5-31.el9_4"
+    },
+    {
+      "id": "98fb71fd-3153-3af4-a921-b0bfd43608c2",
+      "product": {
+        "name": "Red Hat Enterprise Linux 8.8 Telecommunications Update Service",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 8080020261116162654.6dbb3803"
+    },
+    {
+      "id": "a2d01318-39a5-39c8-a78f-11214e6c0e8d",
+      "product": {
+        "name": "Red Hat Enterprise Linux 9.8 Extended Update Support",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 0:2.8.0-13.el9_8"
+    },
+    {
+      "id": "aff63896-e6b6-358e-bb53-b716a3f7952d",
+      "product": {
+        "name": "Red Hat Directory Server 11.9 for RHEL 8",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 8100020261118130216.37ed7c03"
+    },
+    {
+      "id": "b11eb27a-b520-38a6-b0a5-fa02dbf5f5bb",
+      "product": {
+        "name": "Red Hat Directory Server 12.4 E4S for RHEL 9",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 9040020261120105417.1674d574"
+    },
+    {
+      "id": "ba3b0f16-d4f4-3833-8446-1bc21cc7b545",
+      "product": {
+        "name": "Red Hat Enterprise Linux 8.4 Advanced Mission Critical Update Support",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 8040020261117212328.96015a92"
+    },
+    {
+      "id": "c0c1a441-0e25-35d9-8ed2-a7e42cccc9ae",
+      "product": {
+        "name": "Red Hat Enterprise Linux 10.2 Extended Update Support",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 0:3.2.0-14.el10_2"
+    },
+    {
+      "id": "cd102609-2a58-3b8f-9cc4-146abaa796d9",
+      "product": {
+        "name": "Red Hat Directory Server 11.5 E4S for RHEL 8",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 8060020261125134921.0ca98e7e"
+    },
+    {
+      "id": "d168f355-5670-3e59-9337-f3b3da9ca271",
+      "product": {
+        "name": "Red Hat Enterprise Linux 8.8 Update Services for SAP Solutions",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 8080020261116162654.6dbb3803"
+    },
+    {
+      "id": "fb7ca19b-4665-3591-a507-82c7bc33b33b",
+      "product": {
+        "name": "Red Hat Enterprise Linux 9",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 0:2.9.0-6.el9_9"
+    },
+    {
+      "id": "fe1526a4-e30f-3d86-96bf-9a9a673125a6",
+      "product": {
+        "name": "Red Hat Directory Server 12.2 E4S for RHEL 9",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 9020020261118060505.1674d574"
+    },
+    {
+      "id": "fe5c7a9c-7b31-3fe2-bff9-5afaceed4410",
+      "product": {
+        "name": "Red Hat Enterprise Linux 9.2 Update Services for SAP Solutions",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 0:2.2.4-23.el9_2"
+    }
+  ],
+  "enisaIdVendor": [
+    {
+      "id": "9e841d2f-5ee9-3210-b543-efeb84216386",
+      "vendor": {
+        "name": "Red Hat"
+      }
+    }
+  ]
 }

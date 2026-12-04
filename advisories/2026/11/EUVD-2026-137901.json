@@ -1,0 +1,16 @@
+{
+  "id": "EUVD-2026-137901",
+  "enisaUuid": "e9d51212-941d-3b3a-bba7-2fedf213f388",
+  "description": "Net::Server::Proto::SSLEAY versions through 2.018 for Perl free the TLS session twice when a client socket is closed a second time, as a PSGI streaming response does.\n\nclose frees the session handle stored on the client socket but leaves the stale pointer in place, so a second close shuts down and frees it again. Net::Server::PSGI hands the client socket to the application as the streaming writer. Closing the writer, as the PSGI specification asks, is the first close, and the server closes the client again after the request.\n\nA remote client that requests a streaming endpoint of a PSGI server on proto ssleay corrupts the heap of the server process, which then crashes. A Single server stops.",
+  "datePublished": "Nov 29, 2026, 11:33:34 PM",
+  "dateUpdated": "Dec 3, 2026, 9:20:54 PM",
+  "baseScore": 6.5,
+  "baseScoreVersion": "3.1",
+  "baseScoreVector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+  "references": "https://metacpan.org/release/BBB/Net-Server-2.018/source/lib/Net/Server/Proto/SSLEAY.pm\nhttps://metacpan.org/release/BBB/Net-Server-2.018/source/lib/Net/Server/PSGI.pm\nhttps://security.metacpan.org/patches/N/Net-Server/2.018/CVE-2026-124302-r1.patch\n",
+  "aliases": "CVE-2026-124302\nGHSA-779j-xxgf-pvv5\n",
+  "assigner": "CPANSec",
+  "epss": 0.29,
+  "enisaIdProduct": [],
+  "enisaIdVendor": []
+}
