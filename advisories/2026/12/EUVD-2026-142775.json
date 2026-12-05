@@ -3,12 +3,14 @@
   "enisaUuid": "4608eb23-7fd7-346d-b494-c1438efbf32a",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: bridge: use one headroom snapshot for ND replies\n\nbr_nd_send() calls LL_RESERVED_SPACE(dev) once to size the reply skb and\nagain to reserve its headroom. When a port requiring more headroom is\nadded to the bridge, br_add_if() can increase dev->needed_headroom\nbetween the two calls. The reserved headroom can then exceed the space\naccounted for by alloc_skb().\n\nTake one headroom snapshot and use it for both the allocation size and\nskb_reserve().",
   "datePublished": "Dec 3, 2026, 9:19:58 AM",
-  "dateUpdated": "Dec 3, 2026, 9:19:58 AM",
-  "baseScore": 0.0,
+  "dateUpdated": "Dec 4, 2026, 3:30:11 AM",
+  "baseScore": 7.1,
+  "baseScoreVersion": "3.1",
+  "baseScoreVector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:H",
   "references": "https://git.kernel.org/stable/c/5d009f53785557ef48bbb5a7523de044a6fdebac\nhttps://git.kernel.org/stable/c/8ab6a1eededfa9a6b0999a8e59f73693415184b7\nhttps://git.kernel.org/stable/c/5f4417f795aacf62c04418ca4622edc8c2b91ca0\nhttps://git.kernel.org/stable/c/b90dae083ffe9795893008ef071154a5fdec0a2d\nhttps://git.kernel.org/stable/c/17a2022d2d1425ef4d6620bcff0acbad2a7522f2\nhttps://git.kernel.org/stable/c/e573df093ef849bb7c763aed591cb6556b110671\n",
   "aliases": "CVE-2026-143158\nGHSA-p7mf-pq7q-6hqj\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "0274cba9-c0e8-38ed-9404-8f6ce151369c",

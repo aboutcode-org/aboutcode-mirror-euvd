@@ -1,9 +1,9 @@
 {
   "id": "EUVD-2026-63587",
   "enisaUuid": "a6bf5350-f7df-392e-89d2-5751124f433c",
-  "description": "NoSleep 1.5.1 exposes a privileged XPC Mach service and accepts raw dictionary messages containing attacker-controlled command\u00a0and NSBundlePath\u00a0values.This issue affects NoSleep: 1.5.1.",
+  "description": "NoSleep 1.5.1 exposes a root XPC Mach service that accepts attacker-controlled command and NSBundlePath values without authorizing the client. For the load command, the helper follows a symbolic link during recursive FTS_LOGICAL traversal and changes the linked root-owned target tree to root:wheel and mode 0755 before attempting a kext load. A local unprivileged user can thereby read files that were initially accessible only by root.",
   "datePublished": "Aug 20, 2026, 8:26:12 PM",
-  "dateUpdated": "Aug 25, 2026, 7:11:30 PM",
+  "dateUpdated": "Dec 4, 2026, 10:29:34 PM",
   "baseScore": 6.9,
   "baseScoreVersion": "4.0",
   "baseScoreVector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N",
