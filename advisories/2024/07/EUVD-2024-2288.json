@@ -1,21 +1,26 @@
 {
   "id": "EUVD-2024-2288",
   "enisaUuid": "63f753c2-389c-3fcf-b195-1f6fa16c1797",
-  "description": "Apache Linkis DataSource's JDBC Datasource Module with DB2 has JNDI Injection vulnerability",
-  "datePublished": "Jul 15, 2024, 9:36:23 AM",
-  "dateUpdated": "Mar 27, 2025, 11:32:14 PM",
-  "baseScore": -1.0,
-  "references": "https://nvd.nist.gov/vuln/detail/CVE-2023-49566\nhttps://github.com/apache/linkis\nhttps://linkis.apache.org/download/release-notes-1.6.0\nhttps://lists.apache.org/thread/t68yy52lmv7pxgrxnq6rw7rwvk9tb1xj\nhttp://www.openwall.com/lists/oss-security/2024/07/13/5\n",
+  "description": "In Apache Linkis <=1.5.0, due to the lack of effective filtering\nof parameters, an attacker configuring malicious \n\ndb2\n\n parameters in the DataSource Manager Module will result\u00a0in jndi injection. Therefore, the parameters in the DB2 URL should be blacklisted.\u00a0\n\nThis attack requires the attacker to obtain an authorized account from Linkis before it can be carried out.\n\n Versions of Apache Linkis \n\n<=1.5.0\n\n will be affected.\nWe recommend users upgrade the version of Linkis to version 1.6.0.",
+  "datePublished": "Jul 15, 2024, 7:56:51 AM",
+  "dateUpdated": "Dec 5, 2026, 7:34:37 AM",
+  "baseScore": 8.8,
+  "baseScoreVersion": "3.1",
+  "baseScoreVector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+  "references": "https://lists.apache.org/thread/t68yy52lmv7pxgrxnq6rw7rwvk9tb1xj\n",
   "aliases": "CVE-2023-49566\nGHSA-7qpc-4xx9-x5qw\n",
   "assigner": "apache",
-  "epss": 0.53,
+  "epss": 0.85,
   "enisaIdProduct": [
     {
-      "id": "beb4a85c-6f65-3bbb-8f47-e62c5878b646",
+      "id": "36580c88-b7b3-3697-90dd-bbde9bc42aa3",
       "product": {
-        "name": "Apache Linkis DataSource"
+        "name": "Apache Linkis DataSource",
+        "vendor": {
+          "name": "Apache Software Foundation"
+        }
       },
-      "product_version": "* <1.6.0"
+      "product_version": "0 <1.6.0"
     }
   ],
   "enisaIdVendor": [
