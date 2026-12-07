@@ -3,12 +3,12 @@
   "enisaUuid": "2fc889e8-fe37-35cf-b100-50f068321e4c",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\niio: frequency: admv1013: fix NULL pointer dereference on str\n\nWhen device_property_read_string() fails, str is left uninitialized\nbut the code falls through to strcmp(str, ...), dereferencing a garbage\npointer. Replace manual read/strcmp with\ndevice_property_match_property_string() and consolidate the SE mode\nenums into a single sequential enum, mapping to hardware register\nvalues via a switch consistent with other bitfields in the driver.\n\nSeveral cleanup patches have been applied to this driver recently so\nthis will need a manual backport.",
   "datePublished": "Jun 8, 2026, 3:41:25 PM",
-  "dateUpdated": "Oct 21, 2026, 12:41:34 PM",
+  "dateUpdated": "Dec 6, 2026, 12:42:26 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/ef8b71a0fc692f8cb7f124a8143b540446b1fe9d\nhttps://git.kernel.org/stable/c/3a9d8ec2051c2d80158ed7bded5e158c42870037\nhttps://git.kernel.org/stable/c/5e9f1bad26df3d3afb3cbbfa408b6d6e809708ac\nhttps://git.kernel.org/stable/c/2dc8d26690bf4e7226409563221c37bc095c94ff\nhttps://git.kernel.org/stable/c/aac0a51b16700b403a55b67ba495de021db78763\n",
+  "references": "https://git.kernel.org/stable/c/3d43fa6ea30c607ae84c9f5a22acd0e49c4b6a3e\nhttps://git.kernel.org/stable/c/ef8b71a0fc692f8cb7f124a8143b540446b1fe9d\nhttps://git.kernel.org/stable/c/3a9d8ec2051c2d80158ed7bded5e158c42870037\nhttps://git.kernel.org/stable/c/5e9f1bad26df3d3afb3cbbfa408b6d6e809708ac\nhttps://git.kernel.org/stable/c/2dc8d26690bf4e7226409563221c37bc095c94ff\nhttps://git.kernel.org/stable/c/aac0a51b16700b403a55b67ba495de021db78763\n",
   "aliases": "CVE-2026-46282\nGHSA-qrv5-4j39-f7c6\n",
   "assigner": "Linux",
-  "epss": 0.16,
+  "epss": 0.12,
   "enisaIdProduct": [
     {
       "id": "00c85e32-7c4f-374e-8cd0-9125b1555745",
@@ -39,6 +39,26 @@
         }
       },
       "product_version": "patch: 7.1"
+    },
+    {
+      "id": "29f00c9c-1404-32e9-8332-a62daf8c9498",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
+    },
+    {
+      "id": "54b219e3-474b-3dc1-a4ac-c0d280c136ae",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "da35a7b526d9b258a2cb8b7816f736a41b32176b <3d43fa6ea30c607ae84c9f5a22acd0e49c4b6a3e"
     },
     {
       "id": "555a5a40-ebed-3678-a94e-53c2b8410e37",

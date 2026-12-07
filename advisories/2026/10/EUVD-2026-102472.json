@@ -1,9 +1,9 @@
 {
   "id": "EUVD-2026-102472",
   "enisaUuid": "bffee782-2ee5-3870-acb6-a92b5338595d",
-  "description": "Jooan JA-A12 IP cameras with firmware 009_20171107 and 05.02.31.105 contain a remote code execution vulnerability that allows unauthenticated attackers to run root commands via hard-coded credentials. Attackers send singleCMD=SetDiagMode to /goform/SingleHandlebyCommand with an attacker-chosen authserverip and authcode, making the jooandiag daemon execute their commands through /bin/sh, giving full device control.",
+  "description": "Jooan JA-A12 IP cameras (firmware 009_20171107, 05.02.31.105 and 05.02.31.40) and JA-A5B IP cameras (firmware 05.02.31.40) contain an unauthenticated remote code execution vulnerability in /goform/SingleHandlebyCommand. Attackers can send singleCMD=SetDiagMode with a chosen authserverip and authcode, causing the jooandiag daemon to accept hard-coded credentials and run commands through /bin/sh as root.",
   "datePublished": "Oct 15, 2026, 9:43:25 PM",
-  "dateUpdated": "Oct 21, 2026, 1:40:14 AM",
+  "dateUpdated": "Dec 6, 2026, 6:25:00 PM",
   "baseScore": 9.3,
   "baseScoreVersion": "4.0",
   "baseScoreVector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
@@ -12,6 +12,26 @@
   "assigner": "VulnCheck",
   "epss": 0.56,
   "enisaIdProduct": [
+    {
+      "id": "183af948-d369-3b76-a844-cc42c7443e45",
+      "product": {
+        "name": "JA-A12",
+        "vendor": {
+          "name": "Jooan"
+        }
+      },
+      "product_version": "05.02.31.40"
+    },
+    {
+      "id": "75db9f51-d2e5-37af-a062-f7a195f270c9",
+      "product": {
+        "name": "JA-A5B",
+        "vendor": {
+          "name": "Jooan"
+        }
+      },
+      "product_version": "05.02.31.40"
+    },
     {
       "id": "ab32f127-16fd-3a24-94d6-2f94d5152cc9",
       "product": {

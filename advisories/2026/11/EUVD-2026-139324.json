@@ -3,12 +3,12 @@
   "enisaUuid": "6a096772-f294-3d59-8ed8-27809456499a",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Fix uninit read for helper mem args on partially spilled slots\n\ncheck_stack_range_initialized() takes the spilled register path when\nbpf_is_spilled_reg(ss) holds, which, however, only looks at the last\nbyte of the slot. Hence, a partially spilled scalar (on the lower part)\nbypasses the check and the following loads:\n\n0: (b7) r1 = 1                        ; R1=1\n1: (63) *(u32 *)(r10 -8) = r1         ; R1=1 R10=fp0 fp-8=????1\n2: (18) r1 = 0x0                      ; R1=map_ptr(map=rb,ks=0,vs=0)\n4: (bf) r2 = r10                      ; R2=fp0 R10=fp0\n5: (07) r2 += -8                      ; R2=fp-8\n6: (b7) r3 = 8                        ; R3=8\n7: (b7) r4 = 0                        ; R4=0\n8: (85) call bpf_ringbuf_output#130\n...\n\nWhen executed, it dumps the uninit four bytes:\n\tRINGBUF: 01 00 00 00 ff ff ff ff\n\nThis is the same root cause as the non-fetch atomic case fixed in\ncommit 5a84b4424db8 (\"bpf: Fix uninit read for non-fetch atomics on\npartially spilled slots\").\n\nFix by only taking the spilled register path for the bytes marked\nSTACK_SPILL, so the rest of the slot goes through the usual checks.",
   "datePublished": "Nov 30, 2026, 1:36:25 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:25 PM",
+  "dateUpdated": "Dec 6, 2026, 12:32:18 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/169884f932924796d6947fc6adcabd5fc2d92575\nhttps://git.kernel.org/stable/c/e81530cbce0b751936d962cabe43a8436aaae109\nhttps://git.kernel.org/stable/c/f3bd942493c912fd84a5c3fe57b7ea31083988b6\nhttps://git.kernel.org/stable/c/b3861495d2b2f7459cddf49e63fa0758ba430583\n",
+  "references": "https://git.kernel.org/stable/c/7b57ef008c3ce614cc6834409144d792867b723d\nhttps://git.kernel.org/stable/c/9fcabd8290fce204e64eaee33ccc99858433e82b\nhttps://git.kernel.org/stable/c/169884f932924796d6947fc6adcabd5fc2d92575\nhttps://git.kernel.org/stable/c/e81530cbce0b751936d962cabe43a8436aaae109\nhttps://git.kernel.org/stable/c/f3bd942493c912fd84a5c3fe57b7ea31083988b6\nhttps://git.kernel.org/stable/c/b3861495d2b2f7459cddf49e63fa0758ba430583\n",
   "aliases": "CVE-2026-139618\nGHSA-gq6w-wcjm-v7g6\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "1445ae71-5396-3144-b66f-76a0fd122dc5",
@@ -61,6 +61,26 @@
       "product_version": "354e8f1970f821d4952458f77b1ab6c3eb24d530 <b3861495d2b2f7459cddf49e63fa0758ba430583"
     },
     {
+      "id": "560e0e57-028e-3830-9c36-96659d4f1834",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
+    },
+    {
+      "id": "6590c272-4b62-3f1d-8cfd-c524fdc5bd34",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "354e8f1970f821d4952458f77b1ab6c3eb24d530 <9fcabd8290fce204e64eaee33ccc99858433e82b"
+    },
+    {
       "id": "6bc1489b-4487-36c4-8fa7-0ce258a804da",
       "product": {
         "name": "Linux",
@@ -89,6 +109,16 @@
         }
       },
       "product_version": "354e8f1970f821d4952458f77b1ab6c3eb24d530 <f3bd942493c912fd84a5c3fe57b7ea31083988b6"
+    },
+    {
+      "id": "8c87e538-a253-3a88-89e9-2b01d2d8a75e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "354e8f1970f821d4952458f77b1ab6c3eb24d530 <7b57ef008c3ce614cc6834409144d792867b723d"
     },
     {
       "id": "a72fc88b-6355-32e8-890f-b5d36d8fbd5d",
@@ -149,6 +179,16 @@
         }
       },
       "product_version": "5.15.93 <5.16"
+    },
+    {
+      "id": "eec0eeb0-b140-3b58-b0d0-a70e3e400bb6",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
     }
   ],
   "enisaIdVendor": [

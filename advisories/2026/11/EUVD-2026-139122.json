@@ -3,12 +3,12 @@
   "enisaUuid": "70867388-1504-3640-97d4-fb8e80e6b7dd",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nplatform/x86/amd/pmc: clear devm-managed pointers on remove to prevent stale reuse\n\nThe driver stores its state in a single file-scope static struct\namd_pmc_dev, which is reused on every bind. Its regbase, smu_virt_addr,\nstb_virt_addr and fch_virt_addr members are MMIO mappings created with\ndevm_ioremap().\n\nOn unbind the driver core unmaps these mappings, but it does not clear\nthe pointers in the static struct. Since the struct is not freed, the\nmembers keep pointing at the now-unmapped addresses.\n\nOn the next bind, the probe path re-maps a region only when its pointer\nis still NULL, so the stale pointer is reused and the following\nmemcpy_fromio()/ioread32() touches freed MMIO, causing use-after-unmap\ncrash. Clear these pointers in amd_pmc_remove() so the next probe re-maps\nthem instead of reusing stale ones.",
   "datePublished": "Nov 30, 2026, 1:34:33 PM",
-  "dateUpdated": "Nov 30, 2026, 1:34:33 PM",
+  "dateUpdated": "Dec 6, 2026, 12:31:21 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/5c165afce641c5f5621ea61f46d5f72b8a81cdd0\nhttps://git.kernel.org/stable/c/3933c18b616acfb790e4dd3157c6aee6fe4d83ec\nhttps://git.kernel.org/stable/c/d7d78fc750c15b23864848c0f06b038e825c5584\nhttps://git.kernel.org/stable/c/c9ba86f5411730ebd333d94b9e1aa8f652dc743f\n",
+  "references": "https://git.kernel.org/stable/c/aaf068a2c7b47158e3bfa791b27b708a0c4543b1\nhttps://git.kernel.org/stable/c/3adce69cc57ee7657767043ca9f0a142b6d326f0\nhttps://git.kernel.org/stable/c/5c165afce641c5f5621ea61f46d5f72b8a81cdd0\nhttps://git.kernel.org/stable/c/3933c18b616acfb790e4dd3157c6aee6fe4d83ec\nhttps://git.kernel.org/stable/c/d7d78fc750c15b23864848c0f06b038e825c5584\nhttps://git.kernel.org/stable/c/c9ba86f5411730ebd333d94b9e1aa8f652dc743f\n",
   "aliases": "CVE-2026-139417\nGHSA-8hj7-xh8w-w6mf\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "212bdb8c-9527-37b2-9b9d-30c22994218b",
@@ -61,6 +61,26 @@
       "product_version": "156ec4731cb22b06c08e27debc1ef9f16f4bbb5e <d7d78fc750c15b23864848c0f06b038e825c5584"
     },
     {
+      "id": "72120653-43ed-389c-b7fe-815d96833b6f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
+    },
+    {
+      "id": "748ec704-5267-38e4-9358-f0e577e74957",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "156ec4731cb22b06c08e27debc1ef9f16f4bbb5e <aaf068a2c7b47158e3bfa791b27b708a0c4543b1"
+    },
+    {
       "id": "9f504d04-9605-357c-9b80-e4cdf8416fd0",
       "product": {
         "name": "Linux",
@@ -91,6 +111,16 @@
       "product_version": "156ec4731cb22b06c08e27debc1ef9f16f4bbb5e <3933c18b616acfb790e4dd3157c6aee6fe4d83ec"
     },
     {
+      "id": "bf7adb7d-8527-3a13-b682-77593b19a99a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "156ec4731cb22b06c08e27debc1ef9f16f4bbb5e <3adce69cc57ee7657767043ca9f0a142b6d326f0"
+    },
+    {
       "id": "ce63143f-8182-3d11-a00f-132b333f1d58",
       "product": {
         "name": "Linux",
@@ -99,6 +129,16 @@
         }
       },
       "product_version": "patch: 6.18.65"
+    },
+    {
+      "id": "d22a4e59-60f9-3765-aeac-750741da88d1",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
     },
     {
       "id": "f225a4ad-7bc6-3bda-8c10-54a370fa9935",

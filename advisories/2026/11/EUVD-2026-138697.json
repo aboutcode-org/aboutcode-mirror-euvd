@@ -3,12 +3,12 @@
   "enisaUuid": "2d67af56-212a-3125-adab-0394d2ad2fae",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nblock: don't enter reclaim under rq_qos_mutex\n\nioc_qos_write() and the wbt_lat_usec writers take rq_qos_mutex with the\nqueue frozen, blkcg_deactivate_policy() does the same with blkcg_mutex,\nso nothing holding either may wait for IO. blkg_conf_prep() got\nGFP_NOIO for the blkg in commit 5d726c4dbeed, but the\nradix_tree_preload() right after it, the policy init functions and the\nGFP_KERNEL fallback in blkcg_activate_policy() can still enter reclaim\nthere. lockdep reports the cycle on the first write to io.max.\n\nUse GFP_NOIO for all of them.",
   "datePublished": "Nov 30, 2026, 1:31:58 PM",
-  "dateUpdated": "Nov 30, 2026, 1:31:58 PM",
+  "dateUpdated": "Dec 6, 2026, 12:30:00 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/af1420828dd88ea79c982f262821cfd30377a88b\nhttps://git.kernel.org/stable/c/bf274719847ecdf1c19a0af3aed087b693033f25\nhttps://git.kernel.org/stable/c/d8d1acc226f1f4b7efd32391f703b2d43521b3cd\nhttps://git.kernel.org/stable/c/045cbfc369f5929ed473f7c200dc2e8146569ce5\n",
+  "references": "https://git.kernel.org/stable/c/7ab5db4fa630e1a23ca52101d3c64a1239598c8e\nhttps://git.kernel.org/stable/c/af1420828dd88ea79c982f262821cfd30377a88b\nhttps://git.kernel.org/stable/c/bf274719847ecdf1c19a0af3aed087b693033f25\nhttps://git.kernel.org/stable/c/d8d1acc226f1f4b7efd32391f703b2d43521b3cd\nhttps://git.kernel.org/stable/c/045cbfc369f5929ed473f7c200dc2e8146569ce5\n",
   "aliases": "GHSA-rg4q-j7x4-c38j\nCVE-2026-139143\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "08799bfe-efce-34ad-8ddc-80d8eb7334fc",
@@ -61,24 +61,24 @@
       "product_version": "patch: 0"
     },
     {
-      "id": "74e48a94-6577-33c1-a8f7-ec875d969c8b",
+      "id": "6749083d-e59d-3b99-8693-fbc3a24690f8",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "e1729523759cda2c0afb76b1c88e0d2f2ef5b7cb"
+      "product_version": "6.6.117 <6.6.164"
     },
     {
-      "id": "8d86a0ed-594c-351c-b2fd-ef909e5534b2",
+      "id": "73c63231-15a0-39ec-8902-78abcb21319c",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "6.6.117 <6.7"
+      "product_version": "e1729523759cda2c0afb76b1c88e0d2f2ef5b7cb <7ab5db4fa630e1a23ca52101d3c64a1239598c8e"
     },
     {
       "id": "b586d51a-b670-3b77-93c5-f552037d33d4",
@@ -109,6 +109,16 @@
         }
       },
       "product_version": "9730763f4756e32520cb86778331465e8d063a8f <bf274719847ecdf1c19a0af3aed087b693033f25"
+    },
+    {
+      "id": "d8a43fb2-725a-3d79-8448-7e8b7e04c689",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
     },
     {
       "id": "e50cf2cb-7262-3e30-b090-89c1b567cd04",

@@ -3,12 +3,12 @@
   "enisaUuid": "29ba5977-8af2-37d8-bbd5-d5b6a782b4e9",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\napparmor: fix check SCTP bind, and connect permission checks\n\nSCTP mediation of bind is not being checked correctly because bind\npermission needs to be checked in the sctp_bind_connect() hook.\n\nRequire for bind permissions when CTP_SET_PEER_PRIMARY_ADDR, and\nSCTP_SOCKOPT_BINDX_ADD are asked for.\n\nThe peer initialized ASCONF cases (SCTP_PARAM_ADD_IP and\nSCTP_PARAM_SET_PRIMARY) are processed in softirq context and are not\nmediated atm. SCTP_PRIMATEY_ADDR, and SCTP_SET_PEER_PRIMARY_ADDR only\nselect among address already in the association.",
   "datePublished": "Nov 30, 2026, 1:31:32 PM",
-  "dateUpdated": "Nov 30, 2026, 1:31:32 PM",
+  "dateUpdated": "Dec 6, 2026, 12:29:40 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/e436d24103c843b4d102940f1e7903165424cf36\nhttps://git.kernel.org/stable/c/2573f4399c0e24f7f68d0d3893ddd89432254ff4\nhttps://git.kernel.org/stable/c/01e02c690b6b85e807330d328592dafd04fc6c87\nhttps://git.kernel.org/stable/c/7a82f9a06459ff1c37b5e97b204430442cc076e3\n",
+  "references": "https://git.kernel.org/stable/c/a0814e55e24b641d68e3c0552f58dd3838c7ee1d\nhttps://git.kernel.org/stable/c/b73b136cd4529a106a872e0e51449b8287e58d25\nhttps://git.kernel.org/stable/c/e436d24103c843b4d102940f1e7903165424cf36\nhttps://git.kernel.org/stable/c/2573f4399c0e24f7f68d0d3893ddd89432254ff4\nhttps://git.kernel.org/stable/c/01e02c690b6b85e807330d328592dafd04fc6c87\nhttps://git.kernel.org/stable/c/7a82f9a06459ff1c37b5e97b204430442cc076e3\n",
   "aliases": "CVE-2026-139097\nGHSA-6cw3-23wx-vgpf\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.35,
   "enisaIdProduct": [
     {
       "id": "0e963403-5956-33b8-bf26-27045691b1a1",
@@ -29,6 +29,16 @@
         }
       },
       "product_version": "patch: 6.18.65"
+    },
+    {
+      "id": "45f1fb91-98b9-3c8f-a83e-705502c04d00",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
     },
     {
       "id": "4d80d4d2-5fc2-398a-9025-744e0482a7f5",
@@ -61,6 +71,16 @@
       "product_version": "56974a6fcfef69ee0825bd66ed13e92070ac5224 <2573f4399c0e24f7f68d0d3893ddd89432254ff4"
     },
     {
+      "id": "70789a84-102c-3641-8812-8e4a5ef3297e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
+    },
+    {
       "id": "7295a0a6-1ff4-33f5-94d4-7ad817b59991",
       "product": {
         "name": "Linux",
@@ -69,6 +89,16 @@
         }
       },
       "product_version": "56974a6fcfef69ee0825bd66ed13e92070ac5224 <e436d24103c843b4d102940f1e7903165424cf36"
+    },
+    {
+      "id": "7475977f-4974-39e8-bc0c-b20adddff752",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "56974a6fcfef69ee0825bd66ed13e92070ac5224 <b73b136cd4529a106a872e0e51449b8287e58d25"
     },
     {
       "id": "7faf9e8c-f1ec-30d2-90eb-00fa64fb3f83",
@@ -109,6 +139,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "d008d373-3830-3149-8004-a4fb95b6401e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "56974a6fcfef69ee0825bd66ed13e92070ac5224 <a0814e55e24b641d68e3c0552f58dd3838c7ee1d"
     }
   ],
   "enisaIdVendor": [

@@ -3,12 +3,12 @@
   "enisaUuid": "b616ea0e-7bd8-3e68-9e7d-e792ddbe5340",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nRDMA/vmw_pvrdma: Pin QP and SRQ rings writable to match device DMA write access\n\npvrdma embeds a pvrdma_ring_state header directly inside the QP and SRQ\nring buffers, and the hypervisor writes cons_head into that header.\nPinning with access=0 does not force a private page copy (no\nFOLL_WRITE), so the hypervisor may write into a shared page.\n\nPass IB_ACCESS_LOCAL_WRITE for all three rings. The SRQ ring_state is\nnot currently used by the driver but is pinned writable for consistency.",
   "datePublished": "Nov 30, 2026, 1:36:13 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:13 PM",
+  "dateUpdated": "Dec 6, 2026, 12:32:16 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/369ad245eefb949a23b82f7010648d7e1f2a768a\nhttps://git.kernel.org/stable/c/153910941c06e0ece5adc82742d195193d74d78c\nhttps://git.kernel.org/stable/c/8b0abb85ef0662323f4f35ad859120658a6538f5\nhttps://git.kernel.org/stable/c/89abac4b60b708037595255ea2614b6967c86ee5\n",
+  "references": "https://git.kernel.org/stable/c/92670f7cd003b186b916e5c68d413f4dac379a15\nhttps://git.kernel.org/stable/c/a3974eca15e331e169bc3e7f0c8f245b5063071e\nhttps://git.kernel.org/stable/c/369ad245eefb949a23b82f7010648d7e1f2a768a\nhttps://git.kernel.org/stable/c/153910941c06e0ece5adc82742d195193d74d78c\nhttps://git.kernel.org/stable/c/8b0abb85ef0662323f4f35ad859120658a6538f5\nhttps://git.kernel.org/stable/c/89abac4b60b708037595255ea2614b6967c86ee5\n",
   "aliases": "CVE-2026-139597\nGHSA-6cvv-82m8-xcwc\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "0b43535d-1b97-30a3-8b58-3d25398e72b4",
@@ -39,6 +39,26 @@
         }
       },
       "product_version": "patch: 6.12.120"
+    },
+    {
+      "id": "678df7fd-5d9c-3b91-b2da-f58f3f7312ed",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "29c8d9eba550c6d73d17cc1618a9f5f2a7345aa1 <92670f7cd003b186b916e5c68d413f4dac379a15"
+    },
+    {
+      "id": "89ce8482-1b1e-331a-9d09-df8982e2d63d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "29c8d9eba550c6d73d17cc1618a9f5f2a7345aa1 <a3974eca15e331e169bc3e7f0c8f245b5063071e"
     },
     {
       "id": "9c51dfbb-c9b1-3e5c-8400-e73bad80cfc1",
@@ -89,6 +109,26 @@
         }
       },
       "product_version": "4.10"
+    },
+    {
+      "id": "cf569ffa-8dc5-335b-8196-38c5d2eeadbb",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
+    },
+    {
+      "id": "d19e4ef6-a171-3850-a0ae-903a94d1cacc",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
     },
     {
       "id": "efaf6fd0-ddf9-369b-b08a-1e86c52a0435",

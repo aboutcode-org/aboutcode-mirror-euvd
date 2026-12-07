@@ -3,13 +3,23 @@
   "enisaUuid": "33081d2d-a9f1-3c72-b514-56f9dc501bc2",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nremoteproc: imx_rproc: Allow mappings ending at region boundary\n\nThe address range checks in imx_rproc_da_to_sys() and\nimx_rproc_da_to_va() use a strict comparison for the exclusive end\naddress of the requested range.\n\nAs a result, a valid request that ends exactly at the end of an address\ntranslation or mapped memory region is rejected. For a region\n[start, start + size), a request [addr, addr + len) is contained when:\n\n    addr >= start && addr + len <= start + size\n\nThis occurs when a loadable ELF segment fills an entire mapped memory\nregion. This can be produced by a linker script that extends the\nresource table section to the end of its designated region:\n\n    .resource_table :\n    {\n      . = ALIGN(8);\n      KEEP(*(.resource_table)) /* Resource table */\n      . = ALIGN(8);\n      . = ORIGIN(m_rsc_tbl) + LENGTH(m_rsc_tbl);\n    } > m_rsc_tbl =0x00\n\nThis produces a ELF program header like:\n\n    LOAD  0x010000 0xa4220000 0xa4220000 0x01000 0x01000 R   0x1000\n\nIn this case, the segment size matches the mapped region size exactly,\ncausing the address translation to fail with:\n\n    bad phdr da 0xa4220000 mem 0x1000\n\nRework the upper-bound checks to allow ranges ending exactly at the region\nboundary while guarding against integer overflow.",
   "datePublished": "Nov 30, 2026, 1:37:36 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:36 PM",
+  "dateUpdated": "Dec 6, 2026, 12:32:47 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/51971df532ffe12c25e9244db51aef0da1bf1cb2\nhttps://git.kernel.org/stable/c/2cf5d80f71038ba32e0e882516994a69dc516a7c\nhttps://git.kernel.org/stable/c/1e2c87fc41cb3ccf3e6aebf8e9092cd9c717c33b\nhttps://git.kernel.org/stable/c/070e864a0bd349664307b88f6b4416689070e4ea\nhttps://git.kernel.org/stable/c/749eed0c7178c8d53ce4c9acdda4a545721c494b\n",
+  "references": "https://git.kernel.org/stable/c/bf46bb019cb5dc6ae9a1a75298c918957374ecd8\nhttps://git.kernel.org/stable/c/51971df532ffe12c25e9244db51aef0da1bf1cb2\nhttps://git.kernel.org/stable/c/2cf5d80f71038ba32e0e882516994a69dc516a7c\nhttps://git.kernel.org/stable/c/1e2c87fc41cb3ccf3e6aebf8e9092cd9c717c33b\nhttps://git.kernel.org/stable/c/070e864a0bd349664307b88f6b4416689070e4ea\nhttps://git.kernel.org/stable/c/749eed0c7178c8d53ce4c9acdda4a545721c494b\n",
   "aliases": "CVE-2026-139747\nGHSA-5hjm-mh2g-9j5h\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.35,
   "enisaIdProduct": [
+    {
+      "id": "23bfbcde-d433-3727-ba2f-7a272afa6556",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
+    },
     {
       "id": "36e7c5c3-8519-3363-815c-2fe90b6baad4",
       "product": {
@@ -29,6 +39,16 @@
         }
       },
       "product_version": "a0ff4aa6f010801b2a61c203c6e09d01b110fddf <1e2c87fc41cb3ccf3e6aebf8e9092cd9c717c33b"
+    },
+    {
+      "id": "460564f6-c626-3106-aabf-8cadec7bff9d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "a0ff4aa6f010801b2a61c203c6e09d01b110fddf <bf46bb019cb5dc6ae9a1a75298c918957374ecd8"
     },
     {
       "id": "76572549-94fa-3fa2-b949-7d6c7ed2161e",

@@ -3,12 +3,12 @@
   "enisaUuid": "2a66c81a-004f-30a5-ac5c-52db0f02537c",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nRDMA/mlx4: Do not allow the user to write to the clock page\n\nmlx4_ib_mmap() maps the internal clock page to userspace through\nrdma_user_mmap_io(), which does not restrict write access. Userspace can\nrequest PROT_WRITE directly, or upgrade a read-only mapping later with\nmprotect() because VM_MAYWRITE remains set.\n\nReject VM_WRITE, VM_EXEC and clear VM_MAYWRITE, applying the same read-only\npolicy as commit c660133c339f (\"RDMA/mlx5: Do not allow the user to write to the\nclock page\"). The rdma-core mlx4 provider requests this mapping with\nPROT_READ, so its existing behavior is unchanged.",
   "datePublished": "Nov 30, 2026, 1:36:02 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:02 PM",
+  "dateUpdated": "Dec 6, 2026, 12:32:13 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/b5427ca525b857877ffda1d56f1a42b0e8fa2a6c\nhttps://git.kernel.org/stable/c/f137ea5a1dd3fc317aea617917371ee3de3571f2\nhttps://git.kernel.org/stable/c/d029a1701e4ed94b28f9a3549b0bc464374353e6\nhttps://git.kernel.org/stable/c/890d601dae33f2610b134c86210a1b8ba55adaaf\nhttps://git.kernel.org/stable/c/33db1d9683b8fb00bc233d0bea093e694ed9afc5\n",
+  "references": "https://git.kernel.org/stable/c/85062cf6186576df6fd6d24539a7c13b5ece18c7\nhttps://git.kernel.org/stable/c/b5427ca525b857877ffda1d56f1a42b0e8fa2a6c\nhttps://git.kernel.org/stable/c/f137ea5a1dd3fc317aea617917371ee3de3571f2\nhttps://git.kernel.org/stable/c/d029a1701e4ed94b28f9a3549b0bc464374353e6\nhttps://git.kernel.org/stable/c/890d601dae33f2610b134c86210a1b8ba55adaaf\nhttps://git.kernel.org/stable/c/33db1d9683b8fb00bc233d0bea093e694ed9afc5\n",
   "aliases": "CVE-2026-139576\nGHSA-mprp-rf8q-x2hq\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.18,
   "enisaIdProduct": [
     {
       "id": "11fa7e23-661e-3558-b817-32843c3ce1e8",
@@ -109,6 +109,26 @@
         }
       },
       "product_version": "patch: 6.6.163"
+    },
+    {
+      "id": "d482c629-c405-3ffd-b564-8e82e725fea8",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "52033cfb5aab2a54e238e93c9e52f61c2c5708aa <85062cf6186576df6fd6d24539a7c13b5ece18c7"
+    },
+    {
+      "id": "d8419b0b-7942-3182-a9b6-add1201e7a11",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
     },
     {
       "id": "e7a46a57-4c93-3846-997c-027e9f5f0a9a",

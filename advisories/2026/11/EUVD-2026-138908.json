@@ -3,12 +3,12 @@
   "enisaUuid": "7d23074a-6455-3564-a976-d86fb56bde15",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nALSA: ump: Drain sequencer callbacks before freeing their client\n\nseq_ump_client_free() cancels group_notify_work while the endpoint still\npublishes seq_ops and seq_client. A received Function Block update can\nenter the sequencer callback after cancellation and queue the work again.\nEven disabling the work cannot protect a callback that already loaded\nseq_client and then resumes after the client has been freed.\n\nA USB UMP endpoint can continue receiving while its sequencer binding\nis removed. The following order uses the same endpoint and client:\n\n  Sequencer binding removal             UMP input completion\n  -------------------------             --------------------\n  cancel_work_sync()\n                                        load seq_ops and seq_client\n  delete sequencer client\n  clear endpoint binding\n  kfree(client)\n                                        schedule group_notify_work\n                                        read client->seq_client\n\nCover all calls through seq_ops with SRCU in the UMP core. Withdraw the\noperations pointer and wait for those callbacks before canceling work\nand deleting the client. No producer can then queue work after the final\ncancellation, and both the client and callback code remain available\nuntil the last in-flight callback returns.\n\nPublish seq_ops with release/acquire ordering so the separately stored\nseq_client is initialized before any callback uses it. Use SRCU because\nsequencer notification delivery can sleep; no callback needs to change\nits existing execution context or allocation behavior.",
   "datePublished": "Nov 30, 2026, 1:32:31 PM",
-  "dateUpdated": "Nov 30, 2026, 1:32:31 PM",
+  "dateUpdated": "Dec 6, 2026, 12:30:19 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/257c999b0a11912f08daeee86078b2139cdeb79f\nhttps://git.kernel.org/stable/c/becb29ee5eacd3251783d891f6c0d39140e37ec1\nhttps://git.kernel.org/stable/c/c88dbfbd092315cabf71deccd8685541186f8533\nhttps://git.kernel.org/stable/c/9b30046de03acb3b3f2135d45af6be7ee0b565b6\n",
+  "references": "https://git.kernel.org/stable/c/46903d7386cb68ad1c5c88ecb269ea7804af96c3\nhttps://git.kernel.org/stable/c/257c999b0a11912f08daeee86078b2139cdeb79f\nhttps://git.kernel.org/stable/c/becb29ee5eacd3251783d891f6c0d39140e37ec1\nhttps://git.kernel.org/stable/c/c88dbfbd092315cabf71deccd8685541186f8533\nhttps://git.kernel.org/stable/c/9b30046de03acb3b3f2135d45af6be7ee0b565b6\n",
   "aliases": "CVE-2026-139203\nGHSA-6hq9-cgfv-9g6m\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "55560c64-40f5-3970-a9a1-b524350c022a",
@@ -39,6 +39,16 @@
         }
       },
       "product_version": "patch: 7.4-rc1"
+    },
+    {
+      "id": "7856dd1c-10ef-3848-83d1-801a5449e106",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "4a16a3af05712e7fd5a205f34e2908055bd9fb5e <46903d7386cb68ad1c5c88ecb269ea7804af96c3"
     },
     {
       "id": "7a584fca-1ed2-3f25-b0f4-10eaa9d1f2b7",
@@ -79,6 +89,16 @@
         }
       },
       "product_version": "6.5"
+    },
+    {
+      "id": "dfef7ba9-39f1-382b-9fc9-fc35b734043d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
     },
     {
       "id": "e4999721-f72d-387d-bbdc-c70197e61276",

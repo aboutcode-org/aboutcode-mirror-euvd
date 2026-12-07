@@ -3,12 +3,12 @@
   "enisaUuid": "40b4e411-52a5-3cb3-8d2a-e8c61b6232c2",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsit: charge ip_tunnel_prl_entry allocations to memcg\n\nipip6_tunnel_add_prl() allocates struct ip_tunnel_prl_entry for each\npotential router entry added via SIOCADDPRL.\nAn unprivileged user with CAP_NET_ADMIN in a user namespace can add\nan unbounded number of entries, consuming uncharged kernel memory.\n\nCommit 1b51d8271973 (\"memcg: ipv6/sit: account and don't WARN on\nip_tunnel_prl structs allocation\") added accounting to the temporary\nbuffer in ipip6_tunnel_get_prl(), but missed the entry allocations\nin ipip6_tunnel_add_prl().\n\nUse GFP_KERNEL_ACCOUNT when allocating struct ip_tunnel_prl_entry.",
   "datePublished": "Nov 30, 2026, 1:37:15 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:15 PM",
+  "dateUpdated": "Dec 6, 2026, 12:32:43 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/adce976c0c1cab403454225f2fde3d175804a62e\nhttps://git.kernel.org/stable/c/b01aaeb24d0eafcc1b43b60c17065ecabfbc8a02\nhttps://git.kernel.org/stable/c/b1653742c1ad7313959aa0f4e8508192360b7059\nhttps://git.kernel.org/stable/c/40a2b90f5190fcc7b083809fa93f2799abefeeb1\n",
+  "references": "https://git.kernel.org/stable/c/7190bb661d796b1eec04169678b8a2b69b2a4540\nhttps://git.kernel.org/stable/c/b9e281e07335a1189bfa881f47c6284c8454f54a\nhttps://git.kernel.org/stable/c/adce976c0c1cab403454225f2fde3d175804a62e\nhttps://git.kernel.org/stable/c/b01aaeb24d0eafcc1b43b60c17065ecabfbc8a02\nhttps://git.kernel.org/stable/c/b1653742c1ad7313959aa0f4e8508192360b7059\nhttps://git.kernel.org/stable/c/40a2b90f5190fcc7b083809fa93f2799abefeeb1\n",
   "aliases": "GHSA-7qj5-c568-xf7m\nCVE-2026-139709\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.35,
   "enisaIdProduct": [
     {
       "id": "0163501a-2caa-32e2-bf54-66e80feae89f",
@@ -29,6 +29,16 @@
         }
       },
       "product_version": "patch: 7.4-rc1"
+    },
+    {
+      "id": "278217ec-6a55-3a7e-b2f6-3452191b82e9",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
     },
     {
       "id": "35d306fe-a43d-3218-81ee-7c2c870f0c5b",
@@ -89,6 +99,36 @@
         }
       },
       "product_version": "5.15"
+    },
+    {
+      "id": "9ec4616e-f443-33f2-9ee0-124c5b56fc1f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "1b51d8271973e4966078f0c1a5cb061ae9a424d2 <7190bb661d796b1eec04169678b8a2b69b2a4540"
+    },
+    {
+      "id": "bf241ecb-0f84-3bce-836e-81527b013c55",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
+    },
+    {
+      "id": "d1989102-f02f-3149-8c85-f133dc632759",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "1b51d8271973e4966078f0c1a5cb061ae9a424d2 <b9e281e07335a1189bfa881f47c6284c8454f54a"
     },
     {
       "id": "d4d01ad8-a956-3d56-828b-4c134aa06f5e",

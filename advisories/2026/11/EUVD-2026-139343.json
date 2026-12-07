@@ -3,15 +3,35 @@
   "enisaUuid": "f84d71f2-8792-3411-b82b-1a31d29361da",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nserial: sh-sci: Unregister UART on sysfs setup failure\n\nsci_probe_single() registers the UART port before sci_probe() creates\nthe RX FIFO tuning attributes. If either device_create_file() call\nfails, probe returns an error without removing the port from the serial\ncore. Device-managed resources are then released while the port remains\nregistered.\n\nUnregister the UART port before returning either sysfs creation error.\nIf the second attribute fails, remove the first attribute before\nunregistering the port. Keep the existing probe failure policy and leave\nthe successful initialization path unchanged.\n\nThis issue was identified during our ongoing static-analysis research while\nreviewing kernel code.",
   "datePublished": "Nov 30, 2026, 1:36:35 PM",
-  "dateUpdated": "Dec 1, 2026, 5:43:01 AM",
+  "dateUpdated": "Dec 6, 2026, 12:32:26 AM",
   "baseScore": 7.0,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
-  "references": "https://git.kernel.org/stable/c/ea3964844d40b97d8947d39d52c83acaca8e6967\nhttps://git.kernel.org/stable/c/d45fdbc01e0541f4fb28c9644522b98a732e7c4f\nhttps://git.kernel.org/stable/c/084c328f680811fe65d013d1b09d7f329e256fa4\nhttps://git.kernel.org/stable/c/c5b33c86d86da3ccff8c05e2a28719e3ec933f70\n",
+  "references": "https://git.kernel.org/stable/c/dd31dd4005a6e0f91600d9fce5fe7a3d97b9d09e\nhttps://git.kernel.org/stable/c/200ae6a996e8a034cadfb5541f72c513ae31cf24\nhttps://git.kernel.org/stable/c/ea3964844d40b97d8947d39d52c83acaca8e6967\nhttps://git.kernel.org/stable/c/d45fdbc01e0541f4fb28c9644522b98a732e7c4f\nhttps://git.kernel.org/stable/c/084c328f680811fe65d013d1b09d7f329e256fa4\nhttps://git.kernel.org/stable/c/c5b33c86d86da3ccff8c05e2a28719e3ec933f70\n",
   "aliases": "CVE-2026-139637\nGHSA-g765-82vw-pwxj\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.12,
   "enisaIdProduct": [
+    {
+      "id": "10a73558-6b68-344c-a9e3-a7e679385330",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
+    },
+    {
+      "id": "19bb109c-621b-3088-b532-8d6b0f6dd917",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "5d23188a473da0b2fe6849ccf03578eebfead30e <200ae6a996e8a034cadfb5541f72c513ae31cf24"
+    },
     {
       "id": "2d39abcc-0661-3316-9e6d-14c1e1ff8a69",
       "product": {
@@ -21,6 +41,16 @@
         }
       },
       "product_version": "4.11"
+    },
+    {
+      "id": "47c40ae9-0fb0-35e9-8cbe-e2e303781375",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
     },
     {
       "id": "4da71603-f603-320a-8aba-c06c08472b77",
@@ -91,6 +121,16 @@
         }
       },
       "product_version": "5d23188a473da0b2fe6849ccf03578eebfead30e <ea3964844d40b97d8947d39d52c83acaca8e6967"
+    },
+    {
+      "id": "c61f482e-b583-37dd-860b-602f83302b8f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "5d23188a473da0b2fe6849ccf03578eebfead30e <dd31dd4005a6e0f91600d9fce5fe7a3d97b9d09e"
     },
     {
       "id": "d5bab4c6-41c2-36bd-a066-e07c6553e65c",

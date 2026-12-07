@@ -3,12 +3,12 @@
   "enisaUuid": "4ac0309a-cc28-3b65-9fbb-41ef179792c5",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Keep the symbols of a program until it has ended\n\nWhen the last reference to a program goes, __bpf_prog_put_noref() takes\nits symbols out of the kallsyms tree and frees its line info at once, and\nwaits for the grace periods only with the rest.  But the program may still\nbe running: the link or the array it was called from is gone, the call is\nnot over.\n\nsearch_bpf_extables() finds the exception table of a program by its\nsymbol.  A load that faults, and that the table is there to fix up, is\nfatal from then on:\n\n  Oops: general protection fault, probably for non-canonical address\n  0xdead0000000006f8: 0000 [#1] SMP NOPTI\n  RIP: 0010:0xffffffffc06008f6\n\nIt takes a program that is detached and closed on one CPU while it runs on\nanother.  Unwinders and bpf_prog_find_from_stack() do not know the program\nany more either, and the stack dump of a BPF stream reads the freed line\ninfo.\n\nFree the line info behind the grace periods the program needs, as it is\ndone with the BTF that its text comes from.  Remove the symbols in\nbpf_prog_free_deferred(), which runs behind them as well.  The symbols are\nlooked up under rcu_read_lock(), so the images and the program itself are\nfreed one more grace period later.  All that the program refers to is\nreleased when it was before.",
   "datePublished": "Nov 30, 2026, 1:33:26 PM",
-  "dateUpdated": "Nov 30, 2026, 1:33:26 PM",
+  "dateUpdated": "Dec 6, 2026, 12:30:47 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/bb21e91536ab2637409653a27d7472844632aa2f\nhttps://git.kernel.org/stable/c/bdcf213ad29d2ad47c0cdefc17dbcc5aaf1c8c13\nhttps://git.kernel.org/stable/c/b1c708a5d3811a67fc1b7a855b9237bb091e7193\nhttps://git.kernel.org/stable/c/4eaf4d71b91a983489227336adcab33d8eae58a5\n",
+  "references": "https://git.kernel.org/stable/c/ddb453853282c5e6341a6fb36858a8ff43ab7792\nhttps://git.kernel.org/stable/c/59ac1962f58e5a13a87de32570889ea727ec4f27\nhttps://git.kernel.org/stable/c/bb21e91536ab2637409653a27d7472844632aa2f\nhttps://git.kernel.org/stable/c/bdcf213ad29d2ad47c0cdefc17dbcc5aaf1c8c13\nhttps://git.kernel.org/stable/c/b1c708a5d3811a67fc1b7a855b9237bb091e7193\nhttps://git.kernel.org/stable/c/4eaf4d71b91a983489227336adcab33d8eae58a5\n",
   "aliases": "CVE-2026-139295\nGHSA-fvf3-g55g-97fw\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "1002fb51-9f13-3584-bf6a-bad9e7c01fc6",
@@ -71,6 +71,26 @@
       "product_version": "patch: 0"
     },
     {
+      "id": "4c03355b-6d38-3740-a324-798f60164bae",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "3dec541b2e632d630fe7142ed44f0b3702ef1f8c <ddb453853282c5e6341a6fb36858a8ff43ab7792"
+    },
+    {
+      "id": "5751bc63-39cf-3408-95d3-01be61908210",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
+    },
+    {
       "id": "58e97918-7492-323d-a12f-ac8f4295553a",
       "product": {
         "name": "Linux",
@@ -99,6 +119,26 @@
         }
       },
       "product_version": "3dec541b2e632d630fe7142ed44f0b3702ef1f8c <bb21e91536ab2637409653a27d7472844632aa2f"
+    },
+    {
+      "id": "9e05b297-166a-38f4-a79d-47f4fda1f092",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
+    },
+    {
+      "id": "bbd4ecc2-9f35-3027-b00f-66ec2b86fe9a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "3dec541b2e632d630fe7142ed44f0b3702ef1f8c <59ac1962f58e5a13a87de32570889ea727ec4f27"
     },
     {
       "id": "f2295de2-273d-3293-9d62-f14b2095d23a",

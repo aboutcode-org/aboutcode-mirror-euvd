@@ -3,13 +3,23 @@
   "enisaUuid": "4cbcbd12-ce2d-3d53-9546-6feafdfdd923",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nfutex: Fix private hash use-after-free on resize\n\npoll_state_synchronize_rcu(mm->futex.phash.batches) is used by\nfutex_ref_drop() to check that a grace period has passed since the\ncurrent hash was published. This relies on batches referencing a grace\nperiod which started after the hash pointer was assigned.\n\n__futex_pivot_hash() sets mmph->batches before it replaces mmph->hash:\n\n    scoped_guard(rcu) {\n            mmph->batches = get_state_synchronize_rcu();\n            rcu_assign_pointer(mmph->hash, new);\n    }\n\nThe scoped_guard(rcu) doesn't stop new grace periods from starting, and\nif one starts between those two assignments, futex_ref_drop() can move\nforward while a reader still holds a pointer to the old hash.\n\nFix things by setting mmph->batches after assigning mmph->hash.  The\nscoped_guard(rcu) isn't needed, so let's drop that as well.",
   "datePublished": "Oct 18, 2026, 3:48:24 PM",
-  "dateUpdated": "Oct 19, 2026, 9:25:41 AM",
+  "dateUpdated": "Dec 6, 2026, 12:43:29 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/5d5dc18b3a9ac011619b7d3af4514bf9e9b6a6af\nhttps://git.kernel.org/stable/c/f35e3b5784221654f9cdbd6222275a7fa203f6c3\n",
+  "references": "https://git.kernel.org/stable/c/f4446ad7a5caeafda1830481470e23b8698a2856\nhttps://git.kernel.org/stable/c/5d5dc18b3a9ac011619b7d3af4514bf9e9b6a6af\nhttps://git.kernel.org/stable/c/f35e3b5784221654f9cdbd6222275a7fa203f6c3\n",
   "aliases": "GHSA-qwmc-gmgx-xf8h\nCVE-2026-98788\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.16,
   "enisaIdProduct": [
+    {
+      "id": "028d6c29-4485-328b-83d0-4248cbc67e59",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.18.67"
+    },
     {
       "id": "281f410a-5a02-3d27-8327-33160c5e4c18",
       "product": {
@@ -29,6 +39,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "4bf95294-b06a-3601-b463-a81387837bd0",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "56180dd20c19e5b0fa34822997a9ac66b517e7b3 <f4446ad7a5caeafda1830481470e23b8698a2856"
     },
     {
       "id": "56040359-d014-3ba8-b7ac-337c7edf01e7",

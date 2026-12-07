@@ -3,12 +3,12 @@
   "enisaUuid": "38084856-7156-3ff4-8aef-db623ead5e72",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ns390/ism: Zerorize dmb at allocation\n\nSashiko reported [1] that 'Missing __GFP_ZERO in folio_alloc() causes\nuninitialized kernel memory to be exposed in the receive message buffer'.\nAn ism dmb is receive-only, so the data is not leaked to a remote peer.\nIn general the smc kernel module (dibs client) will only push newly\nreceived data to userspace. We still should not have uninitialized data\nin a receive buffer.\n\nSince\ncommit 750afb08ca71 (\"cross-tree: phase out dma_zalloc_coherent()\")\ndma_alloc_coherent no longer required the __GFP_ZERO flag, but when\ncommit 83781384a96b (\"s390/ism: Properly fix receive message buffer allocation\")\nswitched to folio_alloc(), it should have added back the __GFP_ZERO flag.\n\nAdd __GFP_ZERO flag and state in dibs.h that register_dbm() provides\na zerorized buffer (dibs_lo already does).",
   "datePublished": "Nov 30, 2026, 1:35:55 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:55 PM",
+  "dateUpdated": "Dec 6, 2026, 12:32:11 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/16836fe17059c66c18c784cc2bc3ee2365dbd2ee\nhttps://git.kernel.org/stable/c/366cc3951cde5d4c94ca996c84f3c5e84c49860e\nhttps://git.kernel.org/stable/c/bad6f3692c39f1a655d7c61dc4e28d4607b11182\nhttps://git.kernel.org/stable/c/a0227fa24e8a2a0397cc4eb669731ff8d9161bbd\n",
+  "references": "https://git.kernel.org/stable/c/bc519d9522696cb66d6532c7cec0744c3377c972\nhttps://git.kernel.org/stable/c/16836fe17059c66c18c784cc2bc3ee2365dbd2ee\nhttps://git.kernel.org/stable/c/366cc3951cde5d4c94ca996c84f3c5e84c49860e\nhttps://git.kernel.org/stable/c/bad6f3692c39f1a655d7c61dc4e28d4607b11182\nhttps://git.kernel.org/stable/c/a0227fa24e8a2a0397cc4eb669731ff8d9161bbd\n",
   "aliases": "GHSA-jj97-f6pf-vfr5\nCVE-2026-139564\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "0a48b0aa-ad67-31ee-9aad-463efc46fef2",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "patch: 7.4-rc1"
-    },
-    {
-      "id": "0db8908f-89ba-3bf8-92e1-1db81fc19189",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "121fb75414ab8debafd548bded9d888cd5a8f165"
     },
     {
       "id": "0eb544f4-1913-3baa-8a91-f6af3e347f7f",
@@ -81,6 +71,26 @@
       "product_version": "patch: 6.12.120"
     },
     {
+      "id": "64ad6dd1-5db1-3d42-8742-92102684a3e1",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "6.6.29 <6.6.164"
+    },
+    {
+      "id": "6ebfbe9d-bbad-3b61-8fa2-65da2e95a2ba",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "121fb75414ab8debafd548bded9d888cd5a8f165 <bc519d9522696cb66d6532c7cec0744c3377c972"
+    },
+    {
       "id": "8fa8f634-75ea-3ed5-8abb-905202cab0ff",
       "product": {
         "name": "Linux",
@@ -89,6 +99,16 @@
         }
       },
       "product_version": "6.9"
+    },
+    {
+      "id": "a0de9421-547b-3d5e-a1db-cb83cf9cf2d3",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
     },
     {
       "id": "af7a45f8-297d-309a-908a-29eb65660ce9",
@@ -109,16 +129,6 @@
         }
       },
       "product_version": "6.8.8 <6.9"
-    },
-    {
-      "id": "b77a59d1-f694-3e13-bca8-4e09f961c0c1",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "6.6.29 <6.7"
     },
     {
       "id": "bd9c54ed-36a3-394b-945f-d2c9794e37ee",

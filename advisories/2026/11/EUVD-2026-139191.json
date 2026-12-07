@@ -3,12 +3,12 @@
   "enisaUuid": "f4cb12cf-5d14-384d-92bd-9dd78c57b136",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: mt76: mt7996: disable the RX NAPIs before the DMA cleanup\n\nmt7996_unregister_device() leaves the RX NAPIs enabled, so\nmt76_dma_cleanup() deletes enabled NAPIs and destroys page pools that\nare still bound to them. On rmmod, the kernel warns in\n__netif_napi_del_locked() for every RX queue and in\npage_pool_disable_direct_recycling(). Until the IRQ tasklet is disabled,\nan interrupt can still schedule a NAPI that was already deleted.\n\nDisable every RX NAPI that was added before the MCU exit and the DMA\ncleanup. This includes the host RRO queues: mt76_dma_init() skips them,\nbut mt7996_dma_rro_start() adds their NAPIs later when WED is not\nactive, so a check for mt76_queue_is_wed_rro() would miss them.",
   "datePublished": "Nov 30, 2026, 1:35:11 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:11 PM",
+  "dateUpdated": "Dec 6, 2026, 12:31:54 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/5a1f0b14b5848fdb98f5247e136b856949a19ca9\nhttps://git.kernel.org/stable/c/2444e9827eeda37d9adbe169478fcbf131ab12b9\nhttps://git.kernel.org/stable/c/f70275b7e45de9cf21e4de87e8405057ed6bcca9\nhttps://git.kernel.org/stable/c/7a5a3843178c61d99d939b231318692d08fff79b\n",
+  "references": "https://git.kernel.org/stable/c/b4f623e4d1794074dfda7603b611f092e22a896e\nhttps://git.kernel.org/stable/c/5a1f0b14b5848fdb98f5247e136b856949a19ca9\nhttps://git.kernel.org/stable/c/2444e9827eeda37d9adbe169478fcbf131ab12b9\nhttps://git.kernel.org/stable/c/f70275b7e45de9cf21e4de87e8405057ed6bcca9\nhttps://git.kernel.org/stable/c/7a5a3843178c61d99d939b231318692d08fff79b\n",
   "aliases": "CVE-2026-139485\nGHSA-jrmp-h343-vrw2\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "062858f9-e2fe-3308-aa52-33d087ab84ae",
@@ -91,6 +91,16 @@
       "product_version": "98686cd21624c75a043e96812beadddf4f6f48e5 <7a5a3843178c61d99d939b231318692d08fff79b"
     },
     {
+      "id": "e4701922-d696-365d-b9ba-f5985f8f5368",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "98686cd21624c75a043e96812beadddf4f6f48e5 <b4f623e4d1794074dfda7603b611f092e22a896e"
+    },
+    {
       "id": "e9f23545-6421-3bb9-9d3d-248172627946",
       "product": {
         "name": "Linux",
@@ -99,6 +109,16 @@
         }
       },
       "product_version": "6.2"
+    },
+    {
+      "id": "efe95d0c-b093-3b1f-8d74-495c30a1591d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
     },
     {
       "id": "fb49bde5-2ce4-3124-9043-e1da85934c6b",

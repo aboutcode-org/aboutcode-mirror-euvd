@@ -3,12 +3,12 @@
   "enisaUuid": "05d19fc3-8af8-31e3-8227-efa6754a30d1",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nipv6: Prevent rt6_insert_exception() for dying fib6_info.\n\nBefore the cited commit, fib6_nh_flush_exceptions() always set\nfrom->exception_bucket_flushed = 1 under rt6_exception_lock to\nprevent rt6_insert_exception() from inserting a new exception\nfor a dying fib6_info.\n\nThe flag was replaced with the FIB6_EXCEPTION_BUCKET_FLUSHED\nbit stored in nh->rt6i_exception_bucket.\n\nThe problem is that now the bit is only set when the bucket\nis not NULL and fib6_nh_flush_exceptions() is called from\nfib6_nh_release() after fib6_ref has already reached zero.\n\nIf rt6_insert_exception() is called while the target fib6_info\nis being removed via fib6_purge_rt(), a new exception could be\ncreated successfully because rt6_flush_exceptions() no longer\nsets the bit.\n\nThis creates a reference cycle between the fib6_info and the\nexception route, leaking the fib6_info, its nexthop device,\nand all per-CPU routes in fib6_nh->rt6i_pcpu, which stalls netdev\nunregistration.\n\n[   34.680602] unregister_netdevice: waiting for gre6 to become free. Usage count = 68\n[   44.920675] unregister_netdevice: waiting for gre6 to become free. Usage count = 68\n[   55.176582] unregister_netdevice: waiting for gre6 to become free. Usage count = 68\n\nLet's call fib6_drop_pcpu_from() before rt6_flush_exceptions(),\nto set fib6_destroying before rt6_exception_lock, and check\nf6i->fib6_destroying in rt6_insert_exception().\n\nNote that FIB6_EXCEPTION_BUCKET_FLUSHED logic is dead and\nwe can clean it up in net-next.",
   "datePublished": "Oct 18, 2026, 3:19:11 PM",
-  "dateUpdated": "Oct 19, 2026, 9:22:24 AM",
+  "dateUpdated": "Dec 6, 2026, 12:43:27 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/649ffc76ed5483b2caf35ed90d3787538efc4e53\nhttps://git.kernel.org/stable/c/e03e77071e75ce726d877f0a4349a28b6e1f487a\nhttps://git.kernel.org/stable/c/0346ec2f080b40d95ed05b853bb9226289e75212\n",
+  "references": "https://git.kernel.org/stable/c/2ac94a62ccf6477e6d26da75721f3cf799168231\nhttps://git.kernel.org/stable/c/5b3542c6ff498a1cdf940b346c82e624e7f32554\nhttps://git.kernel.org/stable/c/4678c9d4ecd139028a3f7a8ba3ae59997bcd05da\nhttps://git.kernel.org/stable/c/649ffc76ed5483b2caf35ed90d3787538efc4e53\nhttps://git.kernel.org/stable/c/e03e77071e75ce726d877f0a4349a28b6e1f487a\nhttps://git.kernel.org/stable/c/0346ec2f080b40d95ed05b853bb9226289e75212\n",
   "aliases": "GHSA-3wx3-9xwg-38ff\nCVE-2026-98598\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "079d7ffa-c9cd-39de-9b98-d661a0acbc2a",
@@ -31,6 +31,26 @@
       "product_version": "patch: 0"
     },
     {
+      "id": "27af1e4b-3452-37f6-a165-7e34a202a7c6",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.121"
+    },
+    {
+      "id": "356cb37a-0680-351e-9481-cb8a194d3460",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "cc5c073a693fa6ed7a207b0436114f68cce72434 <4678c9d4ecd139028a3f7a8ba3ae59997bcd05da"
+    },
+    {
       "id": "36a779c6-87db-3151-a2e0-54e993718659",
       "product": {
         "name": "Linux",
@@ -39,6 +59,16 @@
         }
       },
       "product_version": "cc5c073a693fa6ed7a207b0436114f68cce72434 <0346ec2f080b40d95ed05b853bb9226289e75212"
+    },
+    {
+      "id": "4ab5f90a-0e72-32c7-9056-98cd555f4083",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "cc5c073a693fa6ed7a207b0436114f68cce72434 <5b3542c6ff498a1cdf940b346c82e624e7f32554"
     },
     {
       "id": "51d80e0e-aa0b-3f1b-a38f-dce9ddfefda1",
@@ -81,6 +111,16 @@
       "product_version": "5.3"
     },
     {
+      "id": "be8bc739-6245-3c41-bd3c-613cb062540a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
+    },
+    {
       "id": "c3458a76-6c78-32da-8f71-d7ff359a1c28",
       "product": {
         "name": "Linux",
@@ -89,6 +129,26 @@
         }
       },
       "product_version": "cc5c073a693fa6ed7a207b0436114f68cce72434 <649ffc76ed5483b2caf35ed90d3787538efc4e53"
+    },
+    {
+      "id": "c7266011-9e83-314e-8029-f85615f024bb",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
+    },
+    {
+      "id": "ccb58d88-3c4b-3b0d-bc57-f37e8d9b508f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "cc5c073a693fa6ed7a207b0436114f68cce72434 <2ac94a62ccf6477e6d26da75721f3cf799168231"
     }
   ],
   "enisaIdVendor": [

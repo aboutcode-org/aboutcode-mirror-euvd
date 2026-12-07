@@ -3,15 +3,25 @@
   "enisaUuid": "780b3235-4e7d-3875-b8fd-61bcd387e6bc",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ntcp: avoid double destroy in tcp_abort() of an unaccepted child\n\ntcp_abort() checks for TCP_CLOSE while only owning the socket lock,\nthen grabs the BH lock before calling tcp_done_with_error().\n\nFor a child still sitting in a listener accept queue (which can be\nreached via SOCK_DESTROY or bpf_sock_destroy()), inet_csk_listen_stop()\ncan run in this window: it only holds the child BH lock, and calls\ninet_child_forget(), which disconnects, orphans and destroys the child.\n\ntcp_abort() then calls tcp_done_with_error() -> tcp_done(), which sees\nSOCK_DEAD and calls inet_csk_destroy_sock() a second time, leading to\na double sock_put() and a use-after-free.\n\nRecheck TCP_CLOSE after acquiring the BH lock, unless we just closed\na listener ourselves, in which case tcp_done_with_error() must still\nrun to report the error.\n\nNote that the WARN_ON(sock_owned_by_user(child)) in\ninet_csk_listen_stop() can still trigger in this window.\n\n[edumazet: recheck TCP_CLOSE under the BH lock instead of moving the test, smaller diff]",
   "datePublished": "Nov 30, 2026, 1:31:33 PM",
-  "dateUpdated": "Dec 1, 2026, 5:41:09 AM",
+  "dateUpdated": "Dec 6, 2026, 12:29:42 AM",
   "baseScore": 7.8,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-  "references": "https://git.kernel.org/stable/c/b6bdafd96b74ad0684f09599f9d56695c1854968\nhttps://git.kernel.org/stable/c/35732ee7c3a78061dea9421d44d382c94f53ff6c\nhttps://git.kernel.org/stable/c/ee9cfcb38b09569c50ce0ab3dabafa201c498ae1\nhttps://git.kernel.org/stable/c/92f78b000427f5705171497135fe4f0d202c0a88\nhttps://git.kernel.org/stable/c/dbd62ad55a4c898f5a4c9edb20c0c062afb799df\n",
+  "references": "https://git.kernel.org/stable/c/76c8e15be0dded08b7772b64bfbfc964bfe38146\nhttps://git.kernel.org/stable/c/b6bdafd96b74ad0684f09599f9d56695c1854968\nhttps://git.kernel.org/stable/c/35732ee7c3a78061dea9421d44d382c94f53ff6c\nhttps://git.kernel.org/stable/c/ee9cfcb38b09569c50ce0ab3dabafa201c498ae1\nhttps://git.kernel.org/stable/c/92f78b000427f5705171497135fe4f0d202c0a88\nhttps://git.kernel.org/stable/c/dbd62ad55a4c898f5a4c9edb20c0c062afb799df\n",
   "aliases": "GHSA-fhq6-gwg3-f43j\nCVE-2026-139098\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.32,
   "enisaIdProduct": [
+    {
+      "id": "09548abe-ea54-3fa9-a559-259fde69cc87",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "6.1.132 <6.1.194"
+    },
     {
       "id": "0ba59390-c5fe-3a3b-a7c3-54bf36ffa36f",
       "product": {
@@ -133,14 +143,14 @@
       "product_version": "6.10.8 <6.11"
     },
     {
-      "id": "7946ed16-d153-380b-971c-4a9d70a320ab",
+      "id": "59b3c971-632f-373b-86c8-1166fd0bda08",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "6.1.132 <6.2"
+      "product_version": "patch: 6.1.194"
     },
     {
       "id": "8b5a3ff0-d859-37dc-abd0-5768dca0d5ec",
@@ -163,14 +173,14 @@
       "product_version": "bac76cf89816bff06c4ec2f3df97dc34e150a1c4 <dbd62ad55a4c898f5a4c9edb20c0c062afb799df"
     },
     {
-      "id": "a35845d2-7bef-341f-8713-da538ab6a997",
+      "id": "b3becfbd-a846-308e-be89-c747be5aa668",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "b753821e069413d801a7c6df3c0b45cff2b443ad"
+      "product_version": "b753821e069413d801a7c6df3c0b45cff2b443ad <76c8e15be0dded08b7772b64bfbfc964bfe38146"
     },
     {
       "id": "f706575c-db98-3f46-a6a9-dcbefc3ffa0f",

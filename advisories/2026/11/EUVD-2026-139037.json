@@ -3,12 +3,12 @@
   "enisaUuid": "9ac71519-bbf2-3159-bd1e-497b20c9ff38",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Claim the per-CPU send_signal irq_work before filling it\n\nirq_work_is_busy() cannot see the per-CPU send_signal_work while\nit is being filled: the check only matches after irq_work_queue()\nhas claimed the work. A concurrent caller therefore passes it, both\ncallers race for the same irq_work, and the loser's signal is\nsilently lost along with its task reference while the queued work\nruns with a mix of both callers' fields.\n\nkprobe, tracepoint and perf_event programs exclude each other on\nthe same CPU through bpf_prog_active, so for two callers to meet,\none of the programs has to be a raw tracepoint or an fentry one.\nAnd since commit 87c544108b61 (\"bpf: Send signals asynchronously\nif !preemptible\") this path runs with IRQs enabled too, so a hard\nIRQ can interrupt the fill as well, not only an NMI. Found by code\ninspection and reproduced with a perf_event NMI program racing an\nfentry one.\n\nClaim the work through work->task itself: cmpxchg() it from NULL\nto the target task before touching the other fields, and set it\nback to NULL once the callback has consumed them. A context\nfinding the work claimed returns the documented -EBUSY.",
   "datePublished": "Nov 30, 2026, 1:33:47 PM",
-  "dateUpdated": "Nov 30, 2026, 1:33:47 PM",
+  "dateUpdated": "Dec 6, 2026, 12:31:02 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/411e337da595b592a50889c3f993589cafc657e9\nhttps://git.kernel.org/stable/c/e9bb3295cf2119f0625c4fcba78e8779565e3e58\nhttps://git.kernel.org/stable/c/2c34c23342d3a8d4ea034d914bc3b528fa00fbf4\nhttps://git.kernel.org/stable/c/2d1f101ee619435873ed8a23fcb3bd09204a5024\n",
+  "references": "https://git.kernel.org/stable/c/1069a6af6a566b61ecb005a09c30dd1288c7eda6\nhttps://git.kernel.org/stable/c/2e65e40f5ac805dc7263ee00b395546f88df33a4\nhttps://git.kernel.org/stable/c/411e337da595b592a50889c3f993589cafc657e9\nhttps://git.kernel.org/stable/c/e9bb3295cf2119f0625c4fcba78e8779565e3e58\nhttps://git.kernel.org/stable/c/2c34c23342d3a8d4ea034d914bc3b528fa00fbf4\nhttps://git.kernel.org/stable/c/2d1f101ee619435873ed8a23fcb3bd09204a5024\n",
   "aliases": "CVE-2026-139332\nGHSA-pqpv-crmg-4fm2\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "06ce1114-5d2c-3a96-8dc6-7a18a7f9b4cd",
@@ -41,6 +41,16 @@
       "product_version": "5.5.18 <5.6"
     },
     {
+      "id": "445c43c0-2465-33d6-9615-48ac898d2cc9",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "1bc7896e9ef44fd77858b3ef0b8a6840be3a4494 <2e65e40f5ac805dc7263ee00b395546f88df33a4"
+    },
+    {
       "id": "464aadbb-d0f2-37c2-95fb-d3a27e8d6d19",
       "product": {
         "name": "Linux",
@@ -61,6 +71,16 @@
       "product_version": "5.4.33 <5.5"
     },
     {
+      "id": "5fc67618-75a4-31c4-8dea-c42501bdba1e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
+    },
+    {
       "id": "6ab8019c-b707-31d9-8606-736a511e5206",
       "product": {
         "name": "Linux",
@@ -79,6 +99,26 @@
         }
       },
       "product_version": "1bc7896e9ef44fd77858b3ef0b8a6840be3a4494 <e9bb3295cf2119f0625c4fcba78e8779565e3e58"
+    },
+    {
+      "id": "707c6fe4-d9f7-3193-b6c5-d0f18695de58",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
+    },
+    {
+      "id": "8f97e6b5-c032-374c-a5dc-b273b202df5a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "1bc7896e9ef44fd77858b3ef0b8a6840be3a4494 <1069a6af6a566b61ecb005a09c30dd1288c7eda6"
     },
     {
       "id": "917f23d4-b0cb-3479-95fc-f71ec08817d3",

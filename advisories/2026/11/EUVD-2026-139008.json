@@ -3,13 +3,23 @@
   "enisaUuid": "fb410183-ef01-3c31-aec3-b895862c8a66",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Assume no bounds for buffers behind a tail call\n\nThe bpf_map_elem, bpf_sk_storage_map and sockmap iterators hand the key\nand the value of an element to the program as buffers.  The verifier notes\nhow far a program reaches into them, and the iterator compares that with\nthe map when the program is attached.  A program that does not touch the\nbuffers passes.  It can tail-call another program of the same target,\nwhich gets the same context, and whose reach nobody compares with the\nmap:\n\n  BUG: KASAN: slab-out-of-bounds in ___bpf_prog_run+0xa46a/0xae80\n\nThe program array can be filled at any time, so there is nothing to look\nat when the link is made.  For the same reason a program with a tail call\nis taken to use the whole stack and the whole packet.  Take it to reach\nas far as can be into the buffers as well, so that these iterators refuse\nit with -EACCES.",
   "datePublished": "Nov 30, 2026, 1:33:30 PM",
-  "dateUpdated": "Nov 30, 2026, 1:33:30 PM",
+  "dateUpdated": "Dec 6, 2026, 12:30:53 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/eab5fefb00bdbbcf37eb53d5483c49f7079b11cd\nhttps://git.kernel.org/stable/c/d27a5bdee454ebab3eda81ac1670d828d9bb5857\nhttps://git.kernel.org/stable/c/4a3b402d90231b4e0fe092cf7cc61268469c9357\nhttps://git.kernel.org/stable/c/7fa323d77688e8b62b2f0bf6c3208a2c96d4a5e7\n",
+  "references": "https://git.kernel.org/stable/c/db32e74589e9b3785fe3fa9d7a3d863d97ea6ec5\nhttps://git.kernel.org/stable/c/46cea00cf17af4b2572bea9f32c2cbf50a986cef\nhttps://git.kernel.org/stable/c/eab5fefb00bdbbcf37eb53d5483c49f7079b11cd\nhttps://git.kernel.org/stable/c/d27a5bdee454ebab3eda81ac1670d828d9bb5857\nhttps://git.kernel.org/stable/c/4a3b402d90231b4e0fe092cf7cc61268469c9357\nhttps://git.kernel.org/stable/c/7fa323d77688e8b62b2f0bf6c3208a2c96d4a5e7\n",
   "aliases": "CVE-2026-139303\nGHSA-96g8-xx9w-334p\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
+    {
+      "id": "083e32bb-cfd2-319d-88b5-37cb40ce2a83",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
+    },
     {
       "id": "1105e837-5dde-3431-b0b2-2f2f7165184e",
       "product": {
@@ -19,6 +29,16 @@
         }
       },
       "product_version": "d6c4503cc29638f328e1a6e6fefbdbda401c28fc <eab5fefb00bdbbcf37eb53d5483c49f7079b11cd"
+    },
+    {
+      "id": "16ddbbf4-5368-3b8c-8730-dc88c2666d6f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
     },
     {
       "id": "50106600-4d5b-3fba-8c4d-7759eb4b1681",
@@ -81,6 +101,16 @@
       "product_version": "patch: 6.18.66"
     },
     {
+      "id": "a58242fd-726e-389d-b32d-3000a3351fa1",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "d6c4503cc29638f328e1a6e6fefbdbda401c28fc <db32e74589e9b3785fe3fa9d7a3d863d97ea6ec5"
+    },
+    {
       "id": "a7accb5a-3b31-3548-83c9-13c66589fd42",
       "product": {
         "name": "Linux",
@@ -109,6 +139,16 @@
         }
       },
       "product_version": "patch: 6.12.120"
+    },
+    {
+      "id": "d0887506-ac91-3e1c-8454-c2fb15bd7756",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "d6c4503cc29638f328e1a6e6fefbdbda401c28fc <46cea00cf17af4b2572bea9f32c2cbf50a986cef"
     }
   ],
   "enisaIdVendor": [

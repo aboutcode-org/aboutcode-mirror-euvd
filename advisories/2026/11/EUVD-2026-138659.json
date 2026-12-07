@@ -3,12 +3,12 @@
   "enisaUuid": "57190ef4-62e9-3852-b2c3-fff0c769dcd5",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\napparmor: check connect permission for SCTP\n\nSCTP can start an association through sendmsg() or CONNECTX. These paths\ncall the SCTP-specific sctp_bind_connect hook instead of the normal socket\nconnect hook, but AppArmor does not register it. As a result, a profile can\ndeny connect and allow send or setopt, yet a task can still create an SCTP\nassociation.\n\nRegister the SCTP hook. Ask for connect permission when SENDMSG_CONNECT\nor CONNECTX creates an association.",
   "datePublished": "Nov 30, 2026, 1:31:38 PM",
-  "dateUpdated": "Nov 30, 2026, 1:31:38 PM",
+  "dateUpdated": "Dec 6, 2026, 12:29:47 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/9e1b00b726b2187d4ad9bcaa41a9f3d443968e94\nhttps://git.kernel.org/stable/c/051ea2743b32f83bf7d3673a3a134e7d232dbf39\nhttps://git.kernel.org/stable/c/250e001cc4bf5f8ca3bdfa028454db16813cf3aa\nhttps://git.kernel.org/stable/c/2f764c08bb191a8c8f4051926dba0d25d195f39b\n",
+  "references": "https://git.kernel.org/stable/c/00e9d0e1600e236b5fe51f69ece12228fdb38151\nhttps://git.kernel.org/stable/c/69e83b404854ce5ff5121667378e2c0526360aba\nhttps://git.kernel.org/stable/c/9e1b00b726b2187d4ad9bcaa41a9f3d443968e94\nhttps://git.kernel.org/stable/c/051ea2743b32f83bf7d3673a3a134e7d232dbf39\nhttps://git.kernel.org/stable/c/250e001cc4bf5f8ca3bdfa028454db16813cf3aa\nhttps://git.kernel.org/stable/c/2f764c08bb191a8c8f4051926dba0d25d195f39b\n",
   "aliases": "CVE-2026-139106\nGHSA-4gw8-q7hw-76xc\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.35,
   "enisaIdProduct": [
     {
       "id": "1d48cc31-ad42-3f71-bcc5-23cc368a7a4a",
@@ -21,6 +21,16 @@
       "product_version": "56974a6fcfef69ee0825bd66ed13e92070ac5224 <250e001cc4bf5f8ca3bdfa028454db16813cf3aa"
     },
     {
+      "id": "3415e406-b322-3eee-a8cb-cd807a262432",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "56974a6fcfef69ee0825bd66ed13e92070ac5224 <69e83b404854ce5ff5121667378e2c0526360aba"
+    },
+    {
       "id": "4de6c151-3a14-3e6b-bc0a-5db2d384c8f1",
       "product": {
         "name": "Linux",
@@ -29,6 +39,16 @@
         }
       },
       "product_version": "56974a6fcfef69ee0825bd66ed13e92070ac5224 <9e1b00b726b2187d4ad9bcaa41a9f3d443968e94"
+    },
+    {
+      "id": "569fa87d-9b69-38ac-82f3-a4b26e501984",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
     },
     {
       "id": "5c3b66d8-83b0-3be0-a166-04196b455f1f",
@@ -79,6 +99,26 @@
         }
       },
       "product_version": "56974a6fcfef69ee0825bd66ed13e92070ac5224 <2f764c08bb191a8c8f4051926dba0d25d195f39b"
+    },
+    {
+      "id": "967ccdc4-f890-3c8e-8332-fef085536e76",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
+    },
+    {
+      "id": "979b28a6-aaab-3094-b3d5-4f9d0ddfb262",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "56974a6fcfef69ee0825bd66ed13e92070ac5224 <00e9d0e1600e236b5fe51f69ece12228fdb38151"
     },
     {
       "id": "9cff8aed-8fbc-3e75-9937-c7c398634f0a",

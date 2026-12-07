@@ -3,12 +3,12 @@
   "enisaUuid": "bc2ce380-29e5-3a64-bfcd-b3c4ce125e11",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nspi: omap2-mcspi: handle DMA setup failures\n\nThe DMA paths ignore failures from dmaengine_slave_config(), descriptor\npreparation and dmaengine_submit(), and carry FIXME comments about\nfalling back to PIO. A failed setup can leave a half-started transfer\nor wait for a completion that never arrives.\n\nCheck each step and clean up with dmaengine_terminate_sync() on error.\nPrepare both descriptors before issuing either channel. Fall back to\nPIO only for host-mode transfers that have a TX buffer, when no DMA has\nbeen started and cleanup succeeded. RX-only and target-mode transfers\nreturn the error instead, since the bus may already be clocking.\n\nThe FIFO is enabled before the DMA attempt, but the PIO path polls\nper-word TXS/RXS and does not expect FIFO mode. Disable the FIFO, with\nthe channel off while its bits change, before falling back.\n\nTested on an AM642 board with a TI 6.12.57 vendor kernel built with\nthis patch and booted from RAM. On a McSPI bus using DMA, 200\niterations of 4096-byte TX and 1024-byte RX spidev transfers completed\nwith no errors, timeouts or kernel warnings. With a temporary change\nthat fails every DMA-sized TX setup, 60 spidev writes fell back to PIO\nwith no errors or timeouts. That test used a bus with no device\nattached and did not show a difference with and without the FIFO\ndisable, which is based on reading the code.",
   "datePublished": "Nov 30, 2026, 1:34:02 PM",
-  "dateUpdated": "Nov 30, 2026, 1:34:02 PM",
+  "dateUpdated": "Dec 6, 2026, 12:31:12 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/945a413d47ac6565747b802ab35efb8ce668e099\nhttps://git.kernel.org/stable/c/968589dd84df706f7671d94ecc719821c8f61729\nhttps://git.kernel.org/stable/c/2edf2a5f293fb927f3a0b997d7f652770ca12ca7\nhttps://git.kernel.org/stable/c/121e6311647d331f48e0baee5824293a7d1f53ba\nhttps://git.kernel.org/stable/c/c126e07bde21c518f1356937ac240500d1bc81c0\n",
+  "references": "https://git.kernel.org/stable/c/4e195bf11b23d00a2751ea9c503a353f0439a2c0\nhttps://git.kernel.org/stable/c/945a413d47ac6565747b802ab35efb8ce668e099\nhttps://git.kernel.org/stable/c/968589dd84df706f7671d94ecc719821c8f61729\nhttps://git.kernel.org/stable/c/2edf2a5f293fb927f3a0b997d7f652770ca12ca7\nhttps://git.kernel.org/stable/c/121e6311647d331f48e0baee5824293a7d1f53ba\nhttps://git.kernel.org/stable/c/c126e07bde21c518f1356937ac240500d1bc81c0\n",
   "aliases": "GHSA-r2g9-rhph-5p9f\nCVE-2026-139360\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "320905ae-4158-31cc-ac19-07a5692c5b17",
@@ -71,6 +71,16 @@
       "product_version": "53741ed8f0a3fc646576b6d7adf563f403ba6c03 <121e6311647d331f48e0baee5824293a7d1f53ba"
     },
     {
+      "id": "830937e1-ae55-3557-9588-fab3ce49fee6",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "53741ed8f0a3fc646576b6d7adf563f403ba6c03 <4e195bf11b23d00a2751ea9c503a353f0439a2c0"
+    },
+    {
       "id": "8b5c5ab9-1c02-3e24-b75c-bd5a2d287a46",
       "product": {
         "name": "Linux",
@@ -119,6 +129,16 @@
         }
       },
       "product_version": "patch: 7.3.6"
+    },
+    {
+      "id": "c93eb878-e1f6-318f-a897-19d34531fe92",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
     },
     {
       "id": "e0afa045-bf7a-38e2-95b2-de3a85023084",

@@ -3,12 +3,12 @@
   "enisaUuid": "d58b36bd-cfee-3ab4-ad88-44fee1847c3a",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Don't converge a loop on an iterator that was created anew\n\nWhen the verifier reaches bpf_iter_*_next() in a state that is equal to\na state that is still being explored it concludes that the loop\nconverged, since an active iterator will be drained eventually.\nstates_equal() matches ids through idmap, so the same is concluded for\nan iterator that was destroyed and created again since the old state:\n\n  bpf_iter_num_new(&it, 0, 10);\n  loop:\n          if (bpf_ktime_get_ns())\n                  goto remake;\n  next:\n          if (!bpf_iter_num_next(&it))\n                  goto out;\n          goto loop;\n  remake:\n          bpf_iter_num_destroy(&it);\n          bpf_iter_num_new(&it, 0, 10);\n          goto next;\n\nSuch prog is accepted when the call of bpf_iter_num_next() is the first\nprune point after bpf_iter_num_new() and it never returns. Otherwise\nit's rejected with \"infinite loop detected\".\n\nRequire the iterator to have the same id in both states.",
   "datePublished": "Nov 30, 2026, 1:36:26 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:26 PM",
+  "dateUpdated": "Dec 6, 2026, 12:32:23 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/f5d3e5382dbca1a639fe124a38acd526155a5103\nhttps://git.kernel.org/stable/c/fe416645a7c67cd7d1127ea707e7027145ddf2c5\nhttps://git.kernel.org/stable/c/cc3ad4a2f4812f1efeb6fff6eba6260f8fc6faa6\nhttps://git.kernel.org/stable/c/6f3ee3516305da3043f1787e3890381a54151730\n",
+  "references": "https://git.kernel.org/stable/c/bf70598853c0f3ab691cecf36c4197ee040b2b52\nhttps://git.kernel.org/stable/c/f5d3e5382dbca1a639fe124a38acd526155a5103\nhttps://git.kernel.org/stable/c/fe416645a7c67cd7d1127ea707e7027145ddf2c5\nhttps://git.kernel.org/stable/c/cc3ad4a2f4812f1efeb6fff6eba6260f8fc6faa6\nhttps://git.kernel.org/stable/c/6f3ee3516305da3043f1787e3890381a54151730\n",
   "aliases": "GHSA-r9vv-h9jm-867c\nCVE-2026-139621\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "05322c17-6c5c-380e-b8e5-a8a0ff76ea8b",
@@ -109,6 +109,26 @@
         }
       },
       "product_version": "06accc8779c1d558a5b5a21f2ac82b0c95827ddd <6f3ee3516305da3043f1787e3890381a54151730"
+    },
+    {
+      "id": "b8077c2d-b33c-351a-ac3e-a400350d17d2",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
+    },
+    {
+      "id": "b9358214-0aa8-33b0-9434-6865d47b56db",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "06accc8779c1d558a5b5a21f2ac82b0c95827ddd <bf70598853c0f3ab691cecf36c4197ee040b2b52"
     }
   ],
   "enisaIdVendor": [

@@ -3,14 +3,14 @@
   "enisaUuid": "52f62b66-3095-3c05-b547-30d6e4105c6c",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsctp: validate cookie AUTH state before use\n\nWhen cookie authentication is disabled, COOKIE_ECHO restores fixed-size\nAUTH fields directly from peer-controlled cookie bytes.  A forged RANDOM\nlength, HMAC list, or CHUNKS list can then reach association consumers\nwith lengths or identifiers that were never validated against the local\nbacking arrays.\n\nA forged RANDOM length can cause out-of-bounds reads during key-vector\nconstruction.  A forged HMAC identifier also caused a 32-byte write past\na zero-length AUTH chunk, providing a primitive for a local privilege\nescalation chain.\n\nValidate the cookie's RANDOM, HMACS, and CHUNKS parameters at the cookie\ntrust boundary before copying them into the association.  Reject invalid\ntypes, malformed lengths, unsupported HMAC identifiers, HMAC lists\nwithout SHA1, and forbidden chunk ids.",
   "datePublished": "Aug 26, 2026, 2:36:59 PM",
-  "dateUpdated": "Oct 21, 2026, 12:46:23 PM",
+  "dateUpdated": "Dec 6, 2026, 12:42:42 AM",
   "baseScore": 9.8,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-  "references": "https://git.kernel.org/stable/c/4a4410de8dc6903d859c9e1731fc6dcee28bd072\nhttps://git.kernel.org/stable/c/7f17984cfa697613800eb693e183b06884129bd3\nhttps://git.kernel.org/stable/c/88619b117be1daf633ce32210570ce35a0bd1c98\nhttps://git.kernel.org/stable/c/3dbb44d88b1e94dd31fe43588af7437b34b44d56\n",
+  "references": "https://git.kernel.org/stable/c/4a4410de8dc6903d859c9e1731fc6dcee28bd072\nhttps://git.kernel.org/stable/c/7f17984cfa697613800eb693e183b06884129bd3\nhttps://git.kernel.org/stable/c/7f2d730c8c353b78415a1ec10b2c9504da13721a\nhttps://git.kernel.org/stable/c/88619b117be1daf633ce32210570ce35a0bd1c98\nhttps://git.kernel.org/stable/c/3dbb44d88b1e94dd31fe43588af7437b34b44d56\n",
   "aliases": "CVE-2026-74752\nGHSA-3494-mfxc-798j\n",
   "assigner": "Linux",
-  "epss": 0.44,
+  "epss": 0.52,
   "enisaIdProduct": [
     {
       "id": "2b8659e6-2746-303a-ae12-711e8189a3b0",
@@ -53,6 +53,16 @@
       "product_version": "1f485649f52929d9937b346a920a522a7363e202 <3dbb44d88b1e94dd31fe43588af7437b34b44d56"
     },
     {
+      "id": "46f12d25-01a5-3c22-b15a-0394b8804dac",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.18.67"
+    },
+    {
       "id": "6d91f637-478c-3e8a-aa31-c0a889a464b1",
       "product": {
         "name": "Linux",
@@ -61,6 +71,16 @@
         }
       },
       "product_version": "patch: 6.12.114"
+    },
+    {
+      "id": "6f4b4213-55f1-312c-9128-1b26dee25a47",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "1f485649f52929d9937b346a920a522a7363e202 <7f2d730c8c353b78415a1ec10b2c9504da13721a"
     },
     {
       "id": "821cc406-3153-3592-9ce4-787d87e8ea8d",

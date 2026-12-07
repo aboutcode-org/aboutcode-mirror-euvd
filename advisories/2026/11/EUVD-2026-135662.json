@@ -3,9 +3,9 @@
   "enisaUuid": "2af5ccb7-11c4-3dc7-b53e-5e7c579e0d8a",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nvfio/fsl-mc: prevent read-only region mappings from becoming writable\n\nvfio_fsl_mc_mmap() rejects writable mappings of regions without the\nWRITE flag, but leaves VM_MAYWRITE set.  Userspace can map such a region\nread-only and then upgrade the mapping to writable with mprotect().\n\nClear VM_MAYWRITE for regions without the WRITE flag, as i915 does for\nits read-only objects and as fixed in drm/vc4 (CVE-2026-68445),\ndrm/panthor (CVE-2024-53071) and commit a5edadbae57e (\"ptp: vmclock:\nprevent read-only mappings from becoming writable\").\n\nNote this is defensive hardening: the fsl-mc bus publishes all device\nregions with the WRITE flag set, so no device can currently reach the\nread-only path.  The guard costs nothing and keeps the mmap() interface\nhonest if a read-only region ever appears.",
   "datePublished": "Nov 25, 2026, 6:26:11 PM",
-  "dateUpdated": "Dec 1, 2026, 6:51:57 AM",
+  "dateUpdated": "Dec 6, 2026, 12:44:15 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/6e510ddb55675ff2bf8eaa9c93d4e35416f5c027\nhttps://git.kernel.org/stable/c/95d4575c6a73596689bc01cab742bd2410b00e9a\nhttps://git.kernel.org/stable/c/7aaac9b7fb576512f096ca6841ebddb158e2b228\nhttps://git.kernel.org/stable/c/6358b4f3e87c4a81d476dae59737ca083c367292\nhttps://git.kernel.org/stable/c/7094d4fe5fb6860e150e790784193e07c8a1ff9f\nhttps://git.kernel.org/stable/c/3043b82aace2dddb7d12585ceee69afcaf657fb7\nhttps://git.kernel.org/stable/c/25fd8b27ee8d4f59cc2ad99cf67aef4570b82096\n",
+  "references": "https://git.kernel.org/stable/c/6e510ddb55675ff2bf8eaa9c93d4e35416f5c027\nhttps://git.kernel.org/stable/c/95d4575c6a73596689bc01cab742bd2410b00e9a\nhttps://git.kernel.org/stable/c/1a1a44d4da6c936421b849a84a42eaedbbe85b84\nhttps://git.kernel.org/stable/c/7aaac9b7fb576512f096ca6841ebddb158e2b228\nhttps://git.kernel.org/stable/c/6358b4f3e87c4a81d476dae59737ca083c367292\nhttps://git.kernel.org/stable/c/7094d4fe5fb6860e150e790784193e07c8a1ff9f\nhttps://git.kernel.org/stable/c/3043b82aace2dddb7d12585ceee69afcaf657fb7\nhttps://git.kernel.org/stable/c/25fd8b27ee8d4f59cc2ad99cf67aef4570b82096\n",
   "aliases": "GHSA-8jq5-qprg-9r8j\nCVE-2026-99810\n",
   "assigner": "Linux",
   "epss": 0.3,
@@ -141,6 +141,16 @@
       "product_version": "67247289688d49a610a956c23c4ff032f0281845 <95d4575c6a73596689bc01cab742bd2410b00e9a"
     },
     {
+      "id": "aaad5b29-bbde-392e-9a88-e7446bad4050",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "67247289688d49a610a956c23c4ff032f0281845 <1a1a44d4da6c936421b849a84a42eaedbbe85b84"
+    },
+    {
       "id": "b59671d8-ca45-3d4b-ac4c-f49073e71073",
       "product": {
         "name": "Linux",
@@ -159,6 +169,16 @@
         }
       },
       "product_version": "patch: 7.4-rc1"
+    },
+    {
+      "id": "eb94e284-3c4c-3467-9318-b086867a70d5",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
     },
     {
       "id": "ff86b9d3-832d-389f-b66b-5ca27ac35fa2",

@@ -3,12 +3,12 @@
   "enisaUuid": "4edf5727-4c7f-360a-a0ba-f64e57cfc1dc",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Don't take an extension for a writable raw tracepoint program\n\nbpf_probe_register() compares max_tp_access of the program that is\nattached with the size of the buffer that the tracepoint lets programs\nwrite to.  An extension of that program, or of one of its global\nfunctions, gets the same context and the same pointer to the buffer.  What\nit accesses is noted in its own max_tp_access, which nobody looks at.  So\nit reads and writes behind the buffer, of a tracepoint that may have none:\n\n  BUG: KASAN: stack-out-of-bounds in bpf_prog_5843f2b820eb4929_tr26_ext_far+0xf4/0x10c\n  Write of size 4 at addr ffffc90000d8f894 by task wext/103\n\nRefuse such extensions.",
   "datePublished": "Nov 30, 2026, 1:33:28 PM",
-  "dateUpdated": "Nov 30, 2026, 1:33:28 PM",
+  "dateUpdated": "Dec 6, 2026, 12:30:50 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/d8fc1e57bbc1643f11f879d5949f6656b77f5822\nhttps://git.kernel.org/stable/c/0c8326070fdab676f598637d30951aa8c0aaa932\nhttps://git.kernel.org/stable/c/853a52778354426bafbcb2f02de77a381b47dd05\nhttps://git.kernel.org/stable/c/189e329c62250c9cf7e16eaa5e9630d4a6440a9f\nhttps://git.kernel.org/stable/c/7fe348f18b37b3f4c8beb981ef3f84564047380a\n",
+  "references": "https://git.kernel.org/stable/c/5a938b9398170588841a546f2f2cc8acfec4bacf\nhttps://git.kernel.org/stable/c/d8fc1e57bbc1643f11f879d5949f6656b77f5822\nhttps://git.kernel.org/stable/c/0c8326070fdab676f598637d30951aa8c0aaa932\nhttps://git.kernel.org/stable/c/853a52778354426bafbcb2f02de77a381b47dd05\nhttps://git.kernel.org/stable/c/189e329c62250c9cf7e16eaa5e9630d4a6440a9f\nhttps://git.kernel.org/stable/c/7fe348f18b37b3f4c8beb981ef3f84564047380a\n",
   "aliases": "CVE-2026-139300\nGHSA-2rgm-2xfr-rqp8\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "34373400-c01f-3d31-b97e-8132ec049c39",
@@ -39,6 +39,16 @@
         }
       },
       "product_version": "be8704ff07d2374bcc5c675526f95e70c6459683 <853a52778354426bafbcb2f02de77a381b47dd05"
+    },
+    {
+      "id": "454585bd-0722-328c-bd97-ece4de9f3a6b",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "be8704ff07d2374bcc5c675526f95e70c6459683 <5a938b9398170588841a546f2f2cc8acfec4bacf"
     },
     {
       "id": "71100b3c-83f3-3583-8aae-e605877d775b",
@@ -79,6 +89,16 @@
         }
       },
       "product_version": "be8704ff07d2374bcc5c675526f95e70c6459683 <0c8326070fdab676f598637d30951aa8c0aaa932"
+    },
+    {
+      "id": "afe588a5-5c45-3455-9588-bbc601261b95",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
     },
     {
       "id": "b0abbd80-4c18-3d7b-afdf-8d52db4873b6",

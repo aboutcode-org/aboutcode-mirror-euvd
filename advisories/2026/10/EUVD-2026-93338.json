@@ -3,23 +3,13 @@
   "enisaUuid": "6a5caf66-3551-3fcd-b2fd-d17d1ca9a76d",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nRDMA/erdma: Use IRQ-safe XArray helpers for QP and CQ tables\n\nLocked QP and CQ lookups from EQ interrupts can deadlock with\ncreate-path XArray updates. If an interrupt arrives while the create\npath holds the plain xa_lock, the lookup spins forever trying to\nacquire the same lock.\n\nUse IRQ-safe XArray helpers for all QP and CQ create-path updates,\nincluding the GSI QP store and error paths. Initialize both arrays with\nXA_FLAGS_LOCK_IRQ so sleeping allocations preserve interrupt state.",
   "datePublished": "Oct 6, 2026, 8:46:40 AM",
-  "dateUpdated": "Nov 23, 2026, 7:59:48 AM",
+  "dateUpdated": "Dec 6, 2026, 12:43:19 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/5e30a8fd207b399b77f30d603ceb8f1f05cdebdc\nhttps://git.kernel.org/stable/c/56be3d8d8911da3b7ed444100279b658e871e694\nhttps://git.kernel.org/stable/c/e32aa1d85126e6d5ef6efd594ced3f75178886ce\nhttps://git.kernel.org/stable/c/74d4085221a7ec5440996af199ccadfa75b9eb0e\nhttps://git.kernel.org/stable/c/00baeade709fb66da647e8327e8398bb532e30f7\n",
+  "references": "https://git.kernel.org/stable/c/8f1619c8c4c8a0b527d214be094321f0e4864f83\nhttps://git.kernel.org/stable/c/5e30a8fd207b399b77f30d603ceb8f1f05cdebdc\nhttps://git.kernel.org/stable/c/56be3d8d8911da3b7ed444100279b658e871e694\nhttps://git.kernel.org/stable/c/e32aa1d85126e6d5ef6efd594ced3f75178886ce\nhttps://git.kernel.org/stable/c/74d4085221a7ec5440996af199ccadfa75b9eb0e\nhttps://git.kernel.org/stable/c/00baeade709fb66da647e8327e8398bb532e30f7\n",
   "aliases": "GHSA-c26j-r98f-9j66\nCVE-2026-98353\n",
   "assigner": "Linux",
-  "epss": 0.15,
+  "epss": 0.16,
   "enisaIdProduct": [
-    {
-      "id": "0c5f6d39-2252-3e2d-abb1-06431bedd07a",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "6.1.191 <6.2"
-    },
     {
       "id": "197f1a72-9c7f-3374-abaf-6202b2e57ee9",
       "product": {
@@ -81,6 +71,16 @@
       "product_version": "6e32f84b63c054e09392153125d7202abab2d14b"
     },
     {
+      "id": "4df34aa6-caa7-3dae-8840-7c3f93b21c5b",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "6.1.188 <6.1.194"
+    },
+    {
       "id": "671d2ec7-9c8c-3bbf-a4ab-6f9d130faa6d",
       "product": {
         "name": "Linux",
@@ -91,14 +91,14 @@
       "product_version": "1fc9c1933959d2776a1ce7bf424251b8b5b586cd <e32aa1d85126e6d5ef6efd594ced3f75178886ce"
     },
     {
-      "id": "7e5840f7-2306-3608-999a-6de1373730dd",
+      "id": "74e69d0e-a580-35cc-85d7-a9d268cfdef0",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "6.1.188 <6.2"
+      "product_version": "610ef81797bb4f709e8675c1d8d093bb9ccdcbd8 <8f1619c8c4c8a0b527d214be094321f0e4864f83"
     },
     {
       "id": "80742aa3-83c0-3d1d-ad27-99b00d142e23",
@@ -109,16 +109,6 @@
         }
       },
       "product_version": "6.18.52 <6.18.58"
-    },
-    {
-      "id": "8ed3db4c-561f-3976-b62a-9cfc6a62add6",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "610ef81797bb4f709e8675c1d8d093bb9ccdcbd8"
     },
     {
       "id": "a9fefbf2-4542-3f98-953a-b968ed5e7370",

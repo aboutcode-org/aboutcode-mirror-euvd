@@ -3,12 +3,12 @@
   "enisaUuid": "871e72a6-c639-3df1-8dc5-4813e416d183",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncxl/region: Unregister the pmem region when the bridge is unbound\n\nRemoving cxl_acpi unbinds the nvdimm bridge before the regions it\nserves. A region probe can therefore register its cxl_pmem_region and\nonly then find the bridge unbound, which leaves the new device with\nnothing to remove it.\n\nThe orphan outlives the teardown and pins its region and its memdevs, so\na later cxl_acpi bind renumbers the root port, ports, endpoints,\ndecoders and the memdev.\n\nUnregister the cxl_pmem_region when the bridge is unbound.\n\nFound by code inspection. Racing a cxl_region bind against a cxl_acpi\nunbind leaked a pmem_region device on 12 of 12 attempts, and none with\nthis patch.",
   "datePublished": "Nov 30, 2026, 1:36:53 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:53 PM",
+  "dateUpdated": "Dec 6, 2026, 12:32:34 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/6c112bc45f5b87229eeb569097b14b937552a55f\nhttps://git.kernel.org/stable/c/e46c57c6503eeee46d925b2e09f963a5faa813f4\nhttps://git.kernel.org/stable/c/08b4602dbac862678d7dafbba7a32de6a97cc863\nhttps://git.kernel.org/stable/c/bb26797c08d408ea7e8d3625045f0fe28714a425\n",
+  "references": "https://git.kernel.org/stable/c/399a196433d04f560d937087bb811214ebb96f2a\nhttps://git.kernel.org/stable/c/6c112bc45f5b87229eeb569097b14b937552a55f\nhttps://git.kernel.org/stable/c/e46c57c6503eeee46d925b2e09f963a5faa813f4\nhttps://git.kernel.org/stable/c/08b4602dbac862678d7dafbba7a32de6a97cc863\nhttps://git.kernel.org/stable/c/bb26797c08d408ea7e8d3625045f0fe28714a425\n",
   "aliases": "GHSA-25f5-3cx4-pfpm\nCVE-2026-139669\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "031993e2-09ab-3d17-9d03-0c9e3eaf8858",
@@ -39,6 +39,16 @@
         }
       },
       "product_version": "f17b558d6663101f876a1d9cbbad3de0c8f4ce4d <e46c57c6503eeee46d925b2e09f963a5faa813f4"
+    },
+    {
+      "id": "3deda6f3-de5f-3b5c-923a-277c92a8f5ac",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
     },
     {
       "id": "3fc8a684-68f6-3fe8-94fc-f3d6a2d2b635",
@@ -109,6 +119,16 @@
         }
       },
       "product_version": "patch: 6.12.120"
+    },
+    {
+      "id": "d692cf15-403b-34c1-a4de-f89dfb5c9fdc",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "f17b558d6663101f876a1d9cbbad3de0c8f4ce4d <399a196433d04f560d937087bb811214ebb96f2a"
     }
   ],
   "enisaIdVendor": [

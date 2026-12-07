@@ -3,12 +3,12 @@
   "enisaUuid": "71be7881-91c7-3794-8032-f485f8f3048c",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\niio: light: apds9306: fix PM reference leak in apds9306_read_data()\n\napds9306_read_data() calls pm_runtime_resume_and_get() but several\nerror paths return directly without calling pm_runtime_put_autosuspend(),\nleaking the runtime PM reference and preventing the device from\nautosuspending.\n\nUse PM_RUNTIME_ACQUIRE_AUTOSUSPEND() and PM_RUNTIME_ACQUIRE_ERR() to\nautomatically handle runtime PM reference release on all return paths.",
   "datePublished": "Sep 16, 2026, 10:32:24 AM",
-  "dateUpdated": "Oct 19, 2026, 8:55:09 AM",
+  "dateUpdated": "Dec 6, 2026, 12:42:52 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/f3d97800b03cd39ec135e544dcd0a93ffd18e4c7\nhttps://git.kernel.org/stable/c/3ce75e455dd6eaa775fb0badb31c0b100c7a01fe\nhttps://git.kernel.org/stable/c/d378fceaafd79e0dc59d3546bda251a3058062c0\n",
+  "references": "https://git.kernel.org/stable/c/170cab04b01c3dbd072259e367b7ba6ad5c97ca3\nhttps://git.kernel.org/stable/c/f3d97800b03cd39ec135e544dcd0a93ffd18e4c7\nhttps://git.kernel.org/stable/c/3ce75e455dd6eaa775fb0badb31c0b100c7a01fe\nhttps://git.kernel.org/stable/c/d378fceaafd79e0dc59d3546bda251a3058062c0\n",
   "aliases": "CVE-2026-89935\nGHSA-hc82-2r97-wgw7\n",
   "assigner": "Linux",
-  "epss": 0.21,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "02814c67-2ff4-37bf-abdb-c2f3f26b2b3a",
@@ -39,6 +39,16 @@
         }
       },
       "product_version": "patch: 7.2.5"
+    },
+    {
+      "id": "2bf12557-6cd7-3eba-a5a5-b68ca38aa22c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "620d1e6c7a3fcc54c641f091e07b9040f13def19 <170cab04b01c3dbd072259e367b7ba6ad5c97ca3"
     },
     {
       "id": "3e0b8fa0-1a58-30a2-9c5e-6f280e6cb1db",
@@ -89,6 +99,16 @@
         }
       },
       "product_version": "620d1e6c7a3fcc54c641f091e07b9040f13def19 <d378fceaafd79e0dc59d3546bda251a3058062c0"
+    },
+    {
+      "id": "ff9ea745-09d0-3e2e-95d2-0d1f6261c7b3",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.121"
     }
   ],
   "enisaIdVendor": [

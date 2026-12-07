@@ -3,15 +3,25 @@
   "enisaUuid": "d27a0719-a455-33e8-a245-469706a82adf",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nBluetooth: L2CAP: fix race condition in l2cap_sock_shutdown()\n\nl2cap_sock_shutdown() has the race condition\n\n    [Task 1]                      [Task 2]\n    l2cap_sock_shutdown           l2cap_sock_connect\n      l2cap_chan_lock               l2cap_chan_connect\n      conn = ... /* == NULL*/\n      l2cap_chan_unlock ------------> l2cap_chan_lock\n      if (conn) /* false */\n                                      __l2cap_chan_add(conn, chan)\n      l2cap_chan_lock <-------------- l2cap_chan_unlock\n      l2cap_chan_close /* chan->conn->lock not held! */\n\nconn->lock protects conn->chan_l and is not properly held here.\n\nUse the l2cap_chan_close_unlocked() helper that ensures conn->lock is\nheld for l2cap_chan_close().",
   "datePublished": "Nov 30, 2026, 1:31:26 PM",
-  "dateUpdated": "Dec 1, 2026, 5:41:07 AM",
+  "dateUpdated": "Dec 6, 2026, 12:29:39 AM",
   "baseScore": 7.8,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
   "references": "https://git.kernel.org/stable/c/6dbe2ac00eb330be99898cd390be883221d6d156\nhttps://git.kernel.org/stable/c/79ff49a72c06abdf76872dccc687e2a83c4f407f\n",
   "aliases": "CVE-2026-139085\nGHSA-wqmv-3c44-696j\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
+    {
+      "id": "023cc51d-e61f-3acf-9e0d-8584ba3316cd",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "c90c1d57a698fde0bebd6c0846054680880df916"
+    },
     {
       "id": "134d6b3a-ebb9-3577-abaf-e6f6e9792e6a",
       "product": {
@@ -61,6 +71,16 @@
         }
       },
       "product_version": "18ab6b6078fa8191ca30a3065d57bf35d5635761"
+    },
+    {
+      "id": "9f5d5f36-4086-332f-afab-918a6848656f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "6.1.194 <6.2"
     },
     {
       "id": "a6c7d7f6-64ae-36bf-9153-8004c40e6c98",

@@ -3,14 +3,14 @@
   "enisaUuid": "29ce82e9-0d69-322f-a523-c96cad0fe155",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nBluetooth: L2CAP: Fix use-after-free in l2cap_unregister_user\n\nAfter commit ab4eedb790ca (\"Bluetooth: L2CAP: Fix corrupted list in\nhci_chan_del\"), l2cap_conn_del() uses conn->lock to protect access to\nconn->users. However, l2cap_register_user() and l2cap_unregister_user()\ndon't use conn->lock, creating a race condition where these functions can\naccess conn->users and conn->hchan concurrently with l2cap_conn_del().\n\nThis can lead to use-after-free and list corruption bugs, as reported\nby syzbot.\n\nFix this by changing l2cap_register_user() and l2cap_unregister_user()\nto use conn->lock instead of hci_dev_lock(), ensuring consistent locking\nfor the l2cap_conn structure.",
   "datePublished": "Apr 3, 2026, 3:15:41 PM",
-  "dateUpdated": "Oct 19, 2026, 6:35:45 PM",
+  "dateUpdated": "Dec 6, 2026, 12:42:14 AM",
   "baseScore": 8.8,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-  "references": "https://git.kernel.org/stable/c/11a87dd5df428a4b79a84d2790cac7f3c73f1f0d\nhttps://git.kernel.org/stable/c/c22a5e659959eb77c2fbb58a5adfaf3c3dab7abf\nhttps://git.kernel.org/stable/c/da3000cbe4851458a22be38bb18c0689c39fdd5f\nhttps://git.kernel.org/stable/c/71030f3b3015a412133a805ff47970cdcf30c2b8\nhttps://git.kernel.org/stable/c/752a6c9596dd25efd6978a73ff21f3b592668f4a\n",
+  "references": "https://git.kernel.org/stable/c/2579fc4bff8a68033e7d387ea9e9f429be9d4a02\nhttps://git.kernel.org/stable/c/11a87dd5df428a4b79a84d2790cac7f3c73f1f0d\nhttps://git.kernel.org/stable/c/c22a5e659959eb77c2fbb58a5adfaf3c3dab7abf\nhttps://git.kernel.org/stable/c/da3000cbe4851458a22be38bb18c0689c39fdd5f\nhttps://git.kernel.org/stable/c/71030f3b3015a412133a805ff47970cdcf30c2b8\nhttps://git.kernel.org/stable/c/752a6c9596dd25efd6978a73ff21f3b592668f4a\n",
   "aliases": "CVE-2026-23461\nGHSA-ggw5-jw3c-r95v\n",
   "assigner": "Linux",
-  "epss": 0.25,
+  "epss": 0.24,
   "enisaIdProduct": [
     {
       "id": "0cd0eab1-cb34-3b85-9227-82cfe71cbd51",
@@ -31,6 +31,16 @@
         }
       },
       "product_version": "ab4eedb790cae44313759b50fe47da285e2519d5 <71030f3b3015a412133a805ff47970cdcf30c2b8"
+    },
+    {
+      "id": "24819c10-bc50-3e3a-99e4-b1785826c042",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "c90c1d57a698fde0bebd6c0846054680880df916 <2579fc4bff8a68033e7d387ea9e9f429be9d4a02"
     },
     {
       "id": "356f3545-14d2-3910-a45c-2b2474d531bc",

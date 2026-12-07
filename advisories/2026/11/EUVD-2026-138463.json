@@ -3,12 +3,12 @@
   "enisaUuid": "902afb8f-7e4e-3aae-a978-ae4b9a5c3751",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\napparmor: fix profile leak when a policy load fails\n\nThe error paths of aa_replace_profiles() and aa_unpack() do not break\nthe refcount cycle between label and proxy. They just aa_put_profile()\nthe new profiles, which drops the label refcount from 2 to 1, and the\nproxy keeps the profile alive. Every failed atomic policy load\n(e.g. \"profile can not be replaced\", or a later profile in the blob\nfailing to unpack) leaks every new profile in the set, along with its\nproxy, rules and its loaddata reference.\n\nThe leak is usually not visible from userspace, because the raw_data\ndirectory for a failed load is not created, but it becomes visible\nwhen the blob is deduplicated onto an existing loaddata, which then\nkeeps its policy/raw_data/<rev> directory forever.\n\nAdd aa_put_unpublished_profile(), which drops the profile's own proxy\nbefore putting the profile, and use it on those error paths. The\nproxy of an unpacked profile is always freshly allocated and not\nreferenced by anything else before the profile is published, so\nputting it is safe.",
   "datePublished": "Nov 30, 2026, 1:17:27 PM",
-  "dateUpdated": "Nov 30, 2026, 1:17:27 PM",
+  "dateUpdated": "Dec 6, 2026, 12:44:19 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/086a46c82e33270815c8bbbdae5238136d44cb19\nhttps://git.kernel.org/stable/c/fd17fdf972e16cbbcc7e930a8e03fdb694319aa9\nhttps://git.kernel.org/stable/c/2390625ee60eb12b6ffd9834511df250c1634bb3\nhttps://git.kernel.org/stable/c/ce94927fa4173fcc1eca27bdc65a140064c8f1e6\n",
+  "references": "https://git.kernel.org/stable/c/0d9f58ac13c92723cd3907deb0acc357ee4a3317\nhttps://git.kernel.org/stable/c/6ccc653c7e95f02e1e271f26c6d3bc80f264ab6d\nhttps://git.kernel.org/stable/c/086a46c82e33270815c8bbbdae5238136d44cb19\nhttps://git.kernel.org/stable/c/fd17fdf972e16cbbcc7e930a8e03fdb694319aa9\nhttps://git.kernel.org/stable/c/2390625ee60eb12b6ffd9834511df250c1634bb3\nhttps://git.kernel.org/stable/c/ce94927fa4173fcc1eca27bdc65a140064c8f1e6\n",
   "aliases": "CVE-2026-99831\nGHSA-jjh7-jg7m-38jv\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "066630cc-a416-3988-b34e-bcc0c46f0306",
@@ -21,6 +21,16 @@
       "product_version": "patch: 0"
     },
     {
+      "id": "115b1302-1569-3f4c-811e-d8cd47d5eeed",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
+    },
+    {
       "id": "16120627-9b88-3792-b160-da9a7490ff5c",
       "product": {
         "name": "Linux",
@@ -31,6 +41,16 @@
       "product_version": "4.13"
     },
     {
+      "id": "39dc5e4c-debe-3856-b995-531eaf697fca",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
+    },
+    {
       "id": "4a26139f-6da6-31aa-aada-c735203e5fea",
       "product": {
         "name": "Linux",
@@ -39,6 +59,16 @@
         }
       },
       "product_version": "637f688dc3dc304a89f441d76f49a0e35bc49c08 <ce94927fa4173fcc1eca27bdc65a140064c8f1e6"
+    },
+    {
+      "id": "4bf0616f-51df-3dd6-82d9-ae1e845a6f2b",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "637f688dc3dc304a89f441d76f49a0e35bc49c08 <0d9f58ac13c92723cd3907deb0acc357ee4a3317"
     },
     {
       "id": "726ba700-27a5-34ec-90e1-bd7e6ef6473e",
@@ -89,6 +119,16 @@
         }
       },
       "product_version": "637f688dc3dc304a89f441d76f49a0e35bc49c08 <fd17fdf972e16cbbcc7e930a8e03fdb694319aa9"
+    },
+    {
+      "id": "b9062d61-9f7c-37a1-b96a-d3ee6a2ac2db",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "637f688dc3dc304a89f441d76f49a0e35bc49c08 <6ccc653c7e95f02e1e271f26c6d3bc80f264ab6d"
     },
     {
       "id": "d616889f-089d-3a04-935d-211abe98a018",

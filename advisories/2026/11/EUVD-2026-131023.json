@@ -3,12 +3,12 @@
   "enisaUuid": "a3d28450-cc88-3d89-a566-1743b78bd347",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nKVM: arm64: vgic: Stop the target vcpu when disabling LPIs\n\nDisabling LPIs is pretty nasty, as it directly messes with the AP list\nof the affected CPU, which could be running... This has the potential to\nlead to really bad behaviours, and we should not be doing that.\n\nTake example on the way the Active state is handled and simply pause the\nthe vcpu so that we are sure it is in a quiescent state, and the state be\nsafely manipulated.\n\nNobody has any expectation of performance for this anyway.",
   "datePublished": "Nov 20, 2026, 5:49:07 AM",
-  "dateUpdated": "Nov 23, 2026, 8:04:31 AM",
+  "dateUpdated": "Dec 6, 2026, 12:43:57 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/565f1289963ac659aef74e5654c4b08a526390e1\nhttps://git.kernel.org/stable/c/b5d4692948f2fc6cf6f1b7223bd10c3d1c3bb104\nhttps://git.kernel.org/stable/c/9b12da785bd0af7f0976ec24332f33634f7ee924\nhttps://git.kernel.org/stable/c/8f431c3829f38bacbf69447cbffda6968b260f5d\nhttps://git.kernel.org/stable/c/a1b4bd2c2c262b8094c86afb99364d16ac08cb66\n",
+  "references": "https://git.kernel.org/stable/c/8824385bbc5ed3ff78d8c874324e126c119b9934\nhttps://git.kernel.org/stable/c/565f1289963ac659aef74e5654c4b08a526390e1\nhttps://git.kernel.org/stable/c/b5d4692948f2fc6cf6f1b7223bd10c3d1c3bb104\nhttps://git.kernel.org/stable/c/9b12da785bd0af7f0976ec24332f33634f7ee924\nhttps://git.kernel.org/stable/c/8f431c3829f38bacbf69447cbffda6968b260f5d\nhttps://git.kernel.org/stable/c/a1b4bd2c2c262b8094c86afb99364d16ac08cb66\n",
   "aliases": "GHSA-c82c-9q2v-x42c\nCVE-2026-99573\n",
   "assigner": "Linux",
-  "epss": 0.2,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "0264416f-c17f-3b4a-b127-3da943ac49da",
@@ -101,6 +101,16 @@
       "product_version": "96085b949672dca19773495813b577eb3bedf06e <565f1289963ac659aef74e5654c4b08a526390e1"
     },
     {
+      "id": "add89224-f744-3b57-bf53-57665ecefc6f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "96085b949672dca19773495813b577eb3bedf06e <8824385bbc5ed3ff78d8c874324e126c119b9934"
+    },
+    {
       "id": "c2c7ac75-f8a6-3e20-99a7-dd762f21e437",
       "product": {
         "name": "Linux",
@@ -129,6 +139,16 @@
         }
       },
       "product_version": "96085b949672dca19773495813b577eb3bedf06e <8f431c3829f38bacbf69447cbffda6968b260f5d"
+    },
+    {
+      "id": "f753fa36-0263-3aa5-92a5-258f1d2ad01b",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
     }
   ],
   "enisaIdVendor": [

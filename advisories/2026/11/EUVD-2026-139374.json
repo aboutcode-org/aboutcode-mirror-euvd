@@ -3,12 +3,12 @@
   "enisaUuid": "345f9b8b-0c4f-310f-8aa1-fcc0f320ae0b",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncrypto: qat - fix active_devs leak on crypto alg registration failure\n\nadf_dev_start() registered both alg sets in a single condition.\nIf qat_algs_register() succeeds but qat_asym_algs_register() fails,\nADF_STATUS_CRYPTO_ALGS_REGISTERED is left clear, so adf_dev_stop() skips\nqat_algs_unregister(): the skciphers and aeads stay registered with\nactive_devs stuck at 1, pinning the module.\n\nBoth helpers leak active_devs internally as well - they increment it and\nreturn without decrementing when a crypto_register_*() call fails, and\nthe asym path also leaves the already-registered akcipher behind.\n\nSplit the registration in adf_dev_start() so that an asym failure\nunregisters qat_algs, and unwind active_devs (and the akcipher) on the\nerror paths of both register helpers. While at it, propagate the error\ncode returned by the register helpers instead of a blanket -EFAULT.",
   "datePublished": "Nov 30, 2026, 1:36:52 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:52 PM",
+  "dateUpdated": "Dec 6, 2026, 12:32:33 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/76309cbe017eb1d92c91b2d65f8c1004800b542c\nhttps://git.kernel.org/stable/c/3a880ae5b2af51b356ade94058e19a1311269f10\nhttps://git.kernel.org/stable/c/2d542d1332979f959e1746b93b838c9ed276a750\nhttps://git.kernel.org/stable/c/f4d507971c074cd608cf5385c7d77ddf98c04455\nhttps://git.kernel.org/stable/c/178829f1b5b259938188a10f4103fdb901b6435e\n",
+  "references": "https://git.kernel.org/stable/c/ea0f1c2cc1ae6fd6c72ff5a4489038dfd79e0dbc\nhttps://git.kernel.org/stable/c/76309cbe017eb1d92c91b2d65f8c1004800b542c\nhttps://git.kernel.org/stable/c/3a880ae5b2af51b356ade94058e19a1311269f10\nhttps://git.kernel.org/stable/c/2d542d1332979f959e1746b93b838c9ed276a750\nhttps://git.kernel.org/stable/c/f4d507971c074cd608cf5385c7d77ddf98c04455\nhttps://git.kernel.org/stable/c/178829f1b5b259938188a10f4103fdb901b6435e\n",
   "aliases": "CVE-2026-139668\nGHSA-8cxf-4q6q-vfrh\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "0e49eb7d-a05b-3f01-af85-3815bc632c83",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "9b2f33a1bfcda90b857431a764c9c8f9a412bbe5 <f4d507971c074cd608cf5385c7d77ddf98c04455"
-    },
-    {
-      "id": "168c7f95-0f0b-35e7-8cd2-247f293fa513",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "6.1.63 <6.2"
     },
     {
       "id": "23b1735f-ee2f-3a0f-8ea1-024a0d355c0e",
@@ -59,6 +49,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "400d4645-e386-3911-8bbf-9e12c1604eb0",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "6.1.63 <6.1.194"
     },
     {
       "id": "410383b8-63d4-3c62-90ae-ce5acfd7af5d",
@@ -101,6 +101,26 @@
       "product_version": "9b2f33a1bfcda90b857431a764c9c8f9a412bbe5 <2d542d1332979f959e1746b93b838c9ed276a750"
     },
     {
+      "id": "73bc0d53-72b2-3197-ad4b-413a51d5fb2f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "dc44e3fdb091c157fb68cdb9be10c43798b6f16d <ea0f1c2cc1ae6fd6c72ff5a4489038dfd79e0dbc"
+    },
+    {
+      "id": "80aa3be7-28b8-3825-bfdc-b130d768c182",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
+    },
+    {
       "id": "92f78d8a-ed44-34ac-9432-a7db25b81306",
       "product": {
         "name": "Linux",
@@ -139,16 +159,6 @@
         }
       },
       "product_version": "9b2f33a1bfcda90b857431a764c9c8f9a412bbe5 <3a880ae5b2af51b356ade94058e19a1311269f10"
-    },
-    {
-      "id": "c6213442-0dbc-31e2-b426-38b365bfc751",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "dc44e3fdb091c157fb68cdb9be10c43798b6f16d"
     },
     {
       "id": "d8811996-33b5-36db-bf32-670cdf8faa0c",

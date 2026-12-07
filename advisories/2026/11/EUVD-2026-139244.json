@@ -3,12 +3,12 @@
   "enisaUuid": "3ab816b0-b99a-3b12-ae23-48d5735c867f",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\niommu/arm-smmu-v3: Don't rb_erase() a never-inserted stream node\n\narm_smmu_insert_master() skips inserting a stream whose StreamID duplicates\none the same master already owns (bridged PCI devices can present duplicate\nIDs), leaving that master->streams[i].node zeroed and unlinked from the\nsmmu->streams rb-tree.\n\nBoth the insert error-rollback loop and arm_smmu_remove_master() then call\nrb_erase() on every master->streams[i].node unconditionally. rb_erase() on\na zeroed node sees a NULL parent, treats the node as the tree root and sets\nroot->rb_node = NULL, silently emptying the whole SID tree and breaking SID\nlookups (and DMA) for every other master on the SMMU.\n\nMark each node with RB_CLEAR_NODE() after sort_nonatomic() reorders the\narray, since sorting relocates the entries and would leave the earlier\nself-referential RB_CLEAR_NODE() pointer stale. An un-inserted node then\nstays RB_EMPTY_NODE() and is skipped in both erase loops; inserted nodes\nare linked by rb_find_add() and erased as before.",
   "datePublished": "Nov 30, 2026, 1:35:41 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:41 PM",
+  "dateUpdated": "Dec 6, 2026, 12:32:03 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/535bcf5895519650b4fee9d01ed42fda81f3dd0f\nhttps://git.kernel.org/stable/c/7bd2c17d756a97c8fd590460382eac97bd74ccc9\nhttps://git.kernel.org/stable/c/57729bca305c529a2a8dd08e1733002bb6daab9b\nhttps://git.kernel.org/stable/c/2888520bdcbe0599cfc77b2fad8dc6c95505a3cb\n",
+  "references": "https://git.kernel.org/stable/c/0a5811ca2c3cfbea4681b65875962781c3f36d1e\nhttps://git.kernel.org/stable/c/9f4355d05824a6e1b2ec025869e4ca0751f80f09\nhttps://git.kernel.org/stable/c/535bcf5895519650b4fee9d01ed42fda81f3dd0f\nhttps://git.kernel.org/stable/c/7bd2c17d756a97c8fd590460382eac97bd74ccc9\nhttps://git.kernel.org/stable/c/57729bca305c529a2a8dd08e1733002bb6daab9b\nhttps://git.kernel.org/stable/c/2888520bdcbe0599cfc77b2fad8dc6c95505a3cb\n",
   "aliases": "GHSA-cvwr-fv2f-hgv6\nCVE-2026-139538\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "1fc30c33-94a2-32ae-bbb5-7b133fbf7eb8",
@@ -19,6 +19,16 @@
         }
       },
       "product_version": "patch: 7.4-rc1"
+    },
+    {
+      "id": "2ecc070d-c59c-318f-9785-daa59809b9d4",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
     },
     {
       "id": "374aa9e2-6554-3b9e-a743-75546be178c6",
@@ -41,16 +51,6 @@
       "product_version": "47a17be21a625f6c67a8a486867ffcc7eefecc97"
     },
     {
-      "id": "5717fe36-0964-3e51-a887-d723a684d749",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "6.1.138 <6.2"
-    },
-    {
       "id": "57a5be3d-78ba-3611-8259-d8db71020324",
       "product": {
         "name": "Linux",
@@ -71,14 +71,14 @@
       "product_version": "6.12.28 <6.12.120"
     },
     {
-      "id": "7541fdc7-8977-3e65-b831-b870a145be8d",
+      "id": "63b725d1-c99e-38ee-b6ee-d687364429fa",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "8316820e4082052666872398a31c91668d1f8461"
+      "product_version": "6.1.138 <6.1.194"
     },
     {
       "id": "7a068d81-5bdb-375f-aa05-3454c20b3f1d",
@@ -121,6 +121,16 @@
       "product_version": "6.15"
     },
     {
+      "id": "a7cab6d9-8777-3b53-9729-c0e8693062d3",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "8316820e4082052666872398a31c91668d1f8461 <0a5811ca2c3cfbea4681b65875962781c3f36d1e"
+    },
+    {
       "id": "ba3e9614-5024-358e-a16a-19d9c952fb56",
       "product": {
         "name": "Linux",
@@ -151,24 +161,24 @@
       "product_version": "b00d24997a11c10d3e420614f0873b83ce358a34 <57729bca305c529a2a8dd08e1733002bb6daab9b"
     },
     {
-      "id": "cb13ef5c-bb19-3ee4-9db9-a0623fb75a06",
+      "id": "cb365667-e6c5-3106-a717-21f93106b9ee",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "4306dbd7676e41032813620e49cd821a25559852"
+      "product_version": "4306dbd7676e41032813620e49cd821a25559852 <9f4355d05824a6e1b2ec025869e4ca0751f80f09"
     },
     {
-      "id": "d1282826-16f0-3785-8be1-09d6b45d75ee",
+      "id": "e9e1f50a-7cfe-3557-8b09-4758f8ad793d",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "6.6.90 <6.7"
+      "product_version": "6.6.90 <6.6.164"
     },
     {
       "id": "ea6ec9b0-9f9b-39e6-9994-4b279ab7cc89",
@@ -199,6 +209,16 @@
         }
       },
       "product_version": "5.15.182 <5.16"
+    },
+    {
+      "id": "fd14a99b-66b9-36fc-a903-d0843818ac14",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
     }
   ],
   "enisaIdVendor": [

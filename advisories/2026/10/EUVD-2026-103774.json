@@ -3,12 +3,12 @@
   "enisaUuid": "14bef1ae-4c9d-3f07-a40a-836eb354821e",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmtd: core: avoid double-free of OTP NVMEM device\n\nIf factory OTP setup fails after the user OTP NVMEM device has been\nregistered, mtd_otp_nvmem_add() unregisters the user device but leaves\nmtd->otp_user_nvmem set. On an error, the caller unregisters it again.\nFor -EOPNOTSUPP, registration continues and normal teardown unregisters\nit again.\n\nClear mtd->otp_user_nvmem after unregistering it.",
   "datePublished": "Oct 18, 2026, 3:49:46 PM",
-  "dateUpdated": "Nov 30, 2026, 12:08:41 PM",
+  "dateUpdated": "Dec 6, 2026, 12:43:31 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/4b87d9a89934402b4d29aac77d4e41fb7aaf237a\nhttps://git.kernel.org/stable/c/cecf007418b93a2cbc94269e07fe2fb28f54d8fb\nhttps://git.kernel.org/stable/c/26300879cd8e4612dce66bb8f6ff7cd35fcf3e59\n",
+  "references": "https://git.kernel.org/stable/c/1ef9c422977834cf31b6c13e0dc5e25a45487003\nhttps://git.kernel.org/stable/c/0f21b82b9730296aa0d47ed7f51071d6f5d774f2\nhttps://git.kernel.org/stable/c/c6d5bd17843ce8b9b473800b64f4d76ea3f5f534\nhttps://git.kernel.org/stable/c/4b87d9a89934402b4d29aac77d4e41fb7aaf237a\nhttps://git.kernel.org/stable/c/cecf007418b93a2cbc94269e07fe2fb28f54d8fb\nhttps://git.kernel.org/stable/c/26300879cd8e4612dce66bb8f6ff7cd35fcf3e59\n",
   "aliases": "CVE-2026-98834\nGHSA-cqw6-frjh-g7f6\n",
   "assigner": "Linux",
-  "epss": 0.2,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "08dc40ad-2b90-33e5-b404-01c0f189b04f",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "dd6c85f98ff33b009b819090268cbf679dc208b9"
-    },
-    {
-      "id": "0bfd44e3-e047-354d-ba00-8fb630d94b07",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "6.1.28 <6.2"
     },
     {
       "id": "17e04da8-dcdf-3c0d-ae88-a1a03d97b5e8",
@@ -141,14 +131,24 @@
       "product_version": "6.2.15 <6.3"
     },
     {
-      "id": "bb2d83c5-8c1b-34e3-ad14-75c2b692168a",
+      "id": "a111fa01-2413-32a2-9024-57bd0cc5be03",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "f1b4affca1e13706ca2eb075bf6775421236d7d1"
+      "product_version": "patch: 6.12.121"
+    },
+    {
+      "id": "b57d6e14-7acb-3ad5-ace3-f5b254d3e98a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "f1b4affca1e13706ca2eb075bf6775421236d7d1 <1ef9c422977834cf31b6c13e0dc5e25a45487003"
     },
     {
       "id": "d47d429a-ba8c-36e9-8d24-271591391fe7",
@@ -161,6 +161,26 @@
       "product_version": "patch: 6.18.66"
     },
     {
+      "id": "e2801e53-cec4-393f-87f7-8ff36dbb82f7",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
+    },
+    {
+      "id": "e36ca6df-e0e4-3689-b275-6b80386a9311",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "e0489f6e221f5ddee6cb3bd51b992b790c5fa4b9 <c6d5bd17843ce8b9b473800b64f4d76ea3f5f534"
+    },
+    {
       "id": "e4e06fae-0d03-3bae-857b-6d829ccff6b6",
       "product": {
         "name": "Linux",
@@ -169,6 +189,36 @@
         }
       },
       "product_version": "e0489f6e221f5ddee6cb3bd51b992b790c5fa4b9 <4b87d9a89934402b4d29aac77d4e41fb7aaf237a"
+    },
+    {
+      "id": "eb0d522d-637a-33b3-bc13-5c34f14c225c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "e0489f6e221f5ddee6cb3bd51b992b790c5fa4b9 <0f21b82b9730296aa0d47ed7f51071d6f5d774f2"
+    },
+    {
+      "id": "eba098d2-7656-3b8f-aa01-5d5dc964e075",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "6.1.28 <6.1.194"
+    },
+    {
+      "id": "f9258201-b783-3886-85b8-8ee4f84d0281",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
     }
   ],
   "enisaIdVendor": [

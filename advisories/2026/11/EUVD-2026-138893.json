@@ -3,12 +3,12 @@
   "enisaUuid": "4fb47a0f-476e-3adf-bebb-81556a91ae30",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: harden qdisc_pkt_len_segs_init() against malicious GSO packets\n\nAn SKB_GSO_DODGY packet can carry untrusted gso_size and headers.\n\nFor instance, gso_size=1 and hdr_len=65532 for a 524275-byte frame\nmakes qdisc_pkt_len_segs_init() compute an accounted length of\nabout 4,294,574,091 bytes (after gso_segs silently wrapped in a u16).\n\nWith DRR quantum 256, the dequeue path then needs ~16.8 million\ndeficit refills before it can dequeue the skb, keeping the CPU in\nthe qdisc path long enough to trigger the soft-lockup watchdog.\n\nCommit 8f735d64382d (\"net/sched: bound qdisc_pkt_len to prevent\nqdisc soft lockup\") added QDISC_PKT_LEN_MAX to bound size table\namplification. Use the same bound for DODGY packets:\n\n- Make gso_segs a u32 and drop packets whose segment count does\n  not fit GSO_MAX_SEGS, instead of silently truncating it.\n\n- Drop packets whose estimated qdisc_pkt_len() would exceed\n  QDISC_PKT_LEN_MAX.",
   "datePublished": "Nov 30, 2026, 1:32:23 PM",
-  "dateUpdated": "Nov 30, 2026, 1:32:23 PM",
+  "dateUpdated": "Dec 6, 2026, 12:30:14 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/3befe3ce154f542f608736d5b1d7b4ee725afeab\nhttps://git.kernel.org/stable/c/c6648c9f3b51c5a8a3df470c1542b2aa378d88f9\n",
+  "references": "https://git.kernel.org/stable/c/1023b7dc8a94f2c1402d42bc30937a0cb4459496\nhttps://git.kernel.org/stable/c/3befe3ce154f542f608736d5b1d7b4ee725afeab\nhttps://git.kernel.org/stable/c/c6648c9f3b51c5a8a3df470c1542b2aa378d88f9\n",
   "aliases": "CVE-2026-139188\nGHSA-jp82-8hr2-vxgq\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "0ec122f3-5250-3217-8bb5-02d2663bb0e0",
@@ -89,6 +89,26 @@
         }
       },
       "product_version": "patch: 7.4-rc1"
+    },
+    {
+      "id": "f5b587b5-8e20-3380-afac-69e297bdfc0c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.18.67"
+    },
+    {
+      "id": "f88fa446-4769-3775-911b-1a805c73a6a7",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "15e5a030716468dce4032fa0f398d840fa2756f6 <1023b7dc8a94f2c1402d42bc30937a0cb4459496"
     }
   ],
   "enisaIdVendor": [

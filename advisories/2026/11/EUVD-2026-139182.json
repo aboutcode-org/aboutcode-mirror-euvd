@@ -3,12 +3,12 @@
   "enisaUuid": "4b85cd5a-7445-3e69-abca-811716bad57e",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nALSA: hda: Don't free card at probe error in vga_switcheroo handler\n\nThe vga_switcheroo handler azx_vs_set_state() calls\nazx_probe_contine() for enabling the audio, and if an error happens\nduring the probe, azx_probe_continue() releases its associated sound\ncard object at the error path.  The card release procedure includes\nthe call of vga_switcheroo_unregister_client(), and this triggers the\nvgasr_mutex lock again that had been already held by the caller\n(vga_switcheroo_process_delayed_switch()) -- leading to a deadlock.\n\n(Moreover, the card release will cause a potential UAF at the error\nmessage in azx_vs_set_state() since the card object is already gone;\nthis was the original report by Sashiko.)\n\nFor avoiding the unneeded crash, it's better to avoid the card release\nin this error path, so we make azx_probe_continue() behaving\nconditionally.  In return, set hda->init_failed flag, so that any\nfurther (re-)attempts will be filtered after that point.\n\nThe check of hda->init_failed is dropped from azx_vs_can_switch().\nIt's because otherwise vga_switcheroo can't be switched to turn off\nGPU once when a probe error happens at the audio side.",
   "datePublished": "Nov 30, 2026, 1:35:06 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:06 PM",
+  "dateUpdated": "Dec 6, 2026, 12:31:48 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/78ad572331d84e9cba816e1feda1b177bc3cbfa4\nhttps://git.kernel.org/stable/c/4acca8f8fb5bd836081c1dcc710daaaf3caab0f5\nhttps://git.kernel.org/stable/c/9634a8b99b2651b9708f3137820d1c7beb3edba1\nhttps://git.kernel.org/stable/c/7e1ad3c55baa80399f1727dfd2303fa4d1558d9a\n",
+  "references": "https://git.kernel.org/stable/c/c12c5e57a4fa6e24db0b550bbe6d0acb18588572\nhttps://git.kernel.org/stable/c/acbd278f398076b63dbfe36e514dda456e3deb79\nhttps://git.kernel.org/stable/c/78ad572331d84e9cba816e1feda1b177bc3cbfa4\nhttps://git.kernel.org/stable/c/4acca8f8fb5bd836081c1dcc710daaaf3caab0f5\nhttps://git.kernel.org/stable/c/9634a8b99b2651b9708f3137820d1c7beb3edba1\nhttps://git.kernel.org/stable/c/7e1ad3c55baa80399f1727dfd2303fa4d1558d9a\n",
   "aliases": "CVE-2026-139476\nGHSA-gx28-6x4v-r767\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "05891f58-14f0-3f31-9d0e-be58de19b78b",
@@ -49,6 +49,16 @@
         }
       },
       "product_version": "5.15.3 <5.16"
+    },
+    {
+      "id": "2bb3351c-3ac0-31fc-b0ce-2b583ca54b43",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "39173303c83859723dab32c2abfb97296d6af3bf <c12c5e57a4fa6e24db0b550bbe6d0acb18588572"
     },
     {
       "id": "2ece6085-5c38-3295-afff-c7b9d31e15e7",
@@ -111,6 +121,26 @@
       "product_version": "patch: 0"
     },
     {
+      "id": "5943bccd-9138-31f9-89ca-5c8fa1bd78dc",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
+    },
+    {
+      "id": "6fa569af-e8a8-3647-a339-6d281298fa93",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "39173303c83859723dab32c2abfb97296d6af3bf <acbd278f398076b63dbfe36e514dda456e3deb79"
+    },
+    {
       "id": "7709268b-e6c4-38a3-9355-b82baffbf797",
       "product": {
         "name": "Linux",
@@ -169,6 +199,16 @@
         }
       },
       "product_version": "patch: 6.18.65"
+    },
+    {
+      "id": "d5b7f49b-5dfa-3169-8d5a-759a93d06288",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
     }
   ],
   "enisaIdVendor": [

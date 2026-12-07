@@ -3,12 +3,12 @@
   "enisaUuid": "a2724703-ef71-3438-9510-faa566fc3416",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nipv4: reserve one IP ID per segment for UDP GSO packets\n\n__ip_make_skb() reserves a single IP ID for UDP GSO packets, but GSO\nassigns one IP ID per segment. Following packets then reuse these IDs,\neither from inet->inet_id or from the shared generator.\n\nUnless IP_PMTUDISC_DO/PROBE is used, DF is not set on UDP GSO packets,\nso segments can be fragmented on the path and IP ID reuse can lead to\nincorrect reassembly.\n\nReserve one IP ID per segment, using the same test as udp_send_skb().",
   "datePublished": "Nov 30, 2026, 1:35:26 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:26 PM",
+  "dateUpdated": "Dec 6, 2026, 12:31:58 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/ead315a34b00c336119972a4a656563479ad8c92\nhttps://git.kernel.org/stable/c/f5af710028e52b9b2b85b2fd3baebaa861ae9af3\nhttps://git.kernel.org/stable/c/cbb761da1cf92677872536a13fbe206e18f909c7\nhttps://git.kernel.org/stable/c/d5852b716d1bd55ecd523c24f972bc2c3b1d95b9\nhttps://git.kernel.org/stable/c/852c08d6a99149dc71c51cea125b5083f555237e\n",
+  "references": "https://git.kernel.org/stable/c/ed6decf732b50a95d151394ae3a7d4f5a070804f\nhttps://git.kernel.org/stable/c/ead315a34b00c336119972a4a656563479ad8c92\nhttps://git.kernel.org/stable/c/f5af710028e52b9b2b85b2fd3baebaa861ae9af3\nhttps://git.kernel.org/stable/c/cbb761da1cf92677872536a13fbe206e18f909c7\nhttps://git.kernel.org/stable/c/d5852b716d1bd55ecd523c24f972bc2c3b1d95b9\nhttps://git.kernel.org/stable/c/852c08d6a99149dc71c51cea125b5083f555237e\n",
   "aliases": "GHSA-8w5w-969v-6f24\nCVE-2026-139513\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "18a9f75d-d62a-38f1-ab45-ea6ec209bdfa",
@@ -81,6 +81,16 @@
       "product_version": "bec1f6f697362c5bc635dacd7ac8499d0a10a4e7 <852c08d6a99149dc71c51cea125b5083f555237e"
     },
     {
+      "id": "8d5ae80b-7b78-3632-80ce-b521abc1d971",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "bec1f6f697362c5bc635dacd7ac8499d0a10a4e7 <ed6decf732b50a95d151394ae3a7d4f5a070804f"
+    },
+    {
       "id": "96a019e5-0cd9-3eba-a06e-589244e2d9d3",
       "product": {
         "name": "Linux",
@@ -89,6 +99,16 @@
         }
       },
       "product_version": "patch: 6.6.163"
+    },
+    {
+      "id": "9802dcfb-e642-3d9f-84dc-ad9ae57e1fdb",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
     },
     {
       "id": "9da3a5da-df6a-3ec2-a834-8f7379ae79a3",

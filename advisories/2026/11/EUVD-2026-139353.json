@@ -3,13 +3,33 @@
   "enisaUuid": "093d466c-474a-306c-b5f5-c1737c9b48e8",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncrypto: qat - hold cfg->lock when accessing config sections\n\nadf_cfg_sec_find() walks the per-device section list without holding\ncfg->lock, and the returned section pointer is used later under the\nlock. A concurrent section deletion under cfg->lock\n(adf_cfg_del_all_except() on device down, or adf_cfg_dev_remove() on\nremoval) can free the section first, leading to a use-after-free.\n\nThe debugfs dev_cfg reader has the same problem: qat_dev_cfg_show()\nwalks both the section list and each section's param_head under the\nglobal qat_cfg_read_lock mutex, not the per-device cfg->lock used by the\nadd and delete paths, so the two do not serialise. Updating an existing\nkey frees the old key_val under cfg->lock, so even a config write\nconcurrent with an open dev_cfg read can free an entry mid-walk, a wider\nwindow than section deletion alone.\n\nTake cfg->lock around the section lookup in adf_cfg_add_key_value_param()\nand around the lookup and insert in adf_cfg_section_add(), and use\ndown_read()/up_read(&cfg->lock) in the debugfs start/stop callbacks.\nRemove the now-unused qat_cfg_read_lock.\n\nWhile here, return -ENOENT rather than -EFAULT when the section is not\nfound; EFAULT (bad userspace address) is not meaningful for this case.",
   "datePublished": "Nov 30, 2026, 1:36:41 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:41 PM",
+  "dateUpdated": "Dec 6, 2026, 12:32:28 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/1686fb8e8abbd3994952a7b3762683f86cc1d579\nhttps://git.kernel.org/stable/c/7eb8b19a140ac4feeb0acb2b3e7077fc8c5fbef6\nhttps://git.kernel.org/stable/c/0b3ae981c8f95f22f412d2f5933e453529a44ca8\nhttps://git.kernel.org/stable/c/cb3a1364fed9ea7b063e3ae026177a145abb5940\n",
+  "references": "https://git.kernel.org/stable/c/9f36d13f1fd4940fb4acf8340772a55dba9ead22\nhttps://git.kernel.org/stable/c/fe51ffbd53850b58fed39f635180d8d50fe96e0d\nhttps://git.kernel.org/stable/c/1686fb8e8abbd3994952a7b3762683f86cc1d579\nhttps://git.kernel.org/stable/c/7eb8b19a140ac4feeb0acb2b3e7077fc8c5fbef6\nhttps://git.kernel.org/stable/c/0b3ae981c8f95f22f412d2f5933e453529a44ca8\nhttps://git.kernel.org/stable/c/cb3a1364fed9ea7b063e3ae026177a145abb5940\n",
   "aliases": "GHSA-rqc4-6f7w-c54c\nCVE-2026-139647\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
+    {
+      "id": "23d14459-a434-35e9-a818-5e765ca39048",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "d8cba25d2c68992a6e7c1d329b690a9ebe01167d <9f36d13f1fd4940fb4acf8340772a55dba9ead22"
+    },
+    {
+      "id": "5ce12e5f-c3dc-37eb-9cea-069a803ccfcc",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "d8cba25d2c68992a6e7c1d329b690a9ebe01167d <fe51ffbd53850b58fed39f635180d8d50fe96e0d"
+    },
     {
       "id": "5d685e9e-71d7-32ea-b090-23e55477649b",
       "product": {
@@ -39,6 +59,16 @@
         }
       },
       "product_version": "d8cba25d2c68992a6e7c1d329b690a9ebe01167d <0b3ae981c8f95f22f412d2f5933e453529a44ca8"
+    },
+    {
+      "id": "85952047-f73c-3598-82da-5c7c631e2186",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
     },
     {
       "id": "a39a9dd4-833f-3a92-a7de-1d11aebd67df",
@@ -89,6 +119,16 @@
         }
       },
       "product_version": "patch: 7.3.6"
+    },
+    {
+      "id": "db6e0251-df8d-31a1-a328-63ced98bd602",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
     },
     {
       "id": "fd13d188-0333-340a-af06-706b47b8aa9c",

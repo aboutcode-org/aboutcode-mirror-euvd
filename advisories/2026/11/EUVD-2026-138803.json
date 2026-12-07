@@ -3,9 +3,9 @@
   "enisaUuid": "e0a34f3e-eb7f-394a-b80e-ed934384a2f2",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nfs: make sure to call fsnotify_inoderemove() only once when inode is dead\n\nDaehyeon reported a race wherein fsnotify_removeinode() can be called\nwhen inode still has a live alias.  This can lead to several undesired\noutcomes such as crashes in fsnotify code or avoidance of inode mark\nnotifications.\n\nCheck that inode is really \"dead\", meaning no nlink and no more aliases\nbefore calling fsnotify_inoderemove() for final cleanup of inode marks.\nAlso do not allow open_by_handle() to add new aliases to a \"dead\" inode.\n\nIdeally, we'd call fsnotify_inoderemove() once last inode reference is\ndropped to make things simpler. Alas fsnotify inode marks currently hold\ninode references and thus this doesn't work. Once we teach fsnotify to\navoid holding inode references, these games with dead inodes can go as\nwell.",
   "datePublished": "Nov 30, 2026, 1:27:24 PM",
-  "dateUpdated": "Dec 2, 2026, 9:21:32 AM",
+  "dateUpdated": "Dec 6, 2026, 12:29:35 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/288194ff49e8e98b4369e73a40c1eb9aeb8fc2e1\nhttps://git.kernel.org/stable/c/ced6f89824f84baeb80a1775e72776978e641808\nhttps://git.kernel.org/stable/c/18ba0295bd43fc086408f3cf515bc57491dbbe3c\nhttps://git.kernel.org/stable/c/669bb5af15d41a21359d00a441490f87a88eb52a\n",
+  "references": "https://git.kernel.org/stable/c/bd2f23299d16233c68ea942165276afe1a1af30d\nhttps://git.kernel.org/stable/c/a57ede27ce519523dc0fc3768b4ef64b9df9b4ee\nhttps://git.kernel.org/stable/c/288194ff49e8e98b4369e73a40c1eb9aeb8fc2e1\nhttps://git.kernel.org/stable/c/ced6f89824f84baeb80a1775e72776978e641808\nhttps://git.kernel.org/stable/c/18ba0295bd43fc086408f3cf515bc57491dbbe3c\nhttps://git.kernel.org/stable/c/669bb5af15d41a21359d00a441490f87a88eb52a\n",
   "aliases": "GHSA-fx5m-vvq4-77xr\nCVE-2026-139051\n",
   "assigner": "Linux",
   "epss": 0.35,
@@ -49,6 +49,36 @@
         }
       },
       "product_version": "patch: 7.4-rc1"
+    },
+    {
+      "id": "77cf95c1-30d8-3936-b20f-40cbff888650",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "7a91bf7f5c22c8407a9991cbd9ce5bb87caa6b4a <a57ede27ce519523dc0fc3768b4ef64b9df9b4ee"
+    },
+    {
+      "id": "79f33b9d-6602-385c-82de-f7cc83c8af76",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
+    },
+    {
+      "id": "7ab6cb9b-0516-3b30-85b8-8dd574b154db",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
     },
     {
       "id": "7b644668-3f73-3ab5-b0f8-7eb3bea146df",
@@ -109,6 +139,16 @@
         }
       },
       "product_version": "7a91bf7f5c22c8407a9991cbd9ce5bb87caa6b4a <669bb5af15d41a21359d00a441490f87a88eb52a"
+    },
+    {
+      "id": "fe73692c-5569-3239-8aa1-079a754ee8e1",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "7a91bf7f5c22c8407a9991cbd9ce5bb87caa6b4a <bd2f23299d16233c68ea942165276afe1a1af30d"
     }
   ],
   "enisaIdVendor": [

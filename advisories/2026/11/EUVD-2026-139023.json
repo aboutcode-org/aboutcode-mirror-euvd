@@ -3,12 +3,12 @@
   "enisaUuid": "f1af78d3-091e-316c-a33f-369f1e49c22d",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Read the probe of a perf event under event_mutex\n\nFor a perf event on a kprobe or uprobe event which was made in tracefs,\nbpf_get_kprobe_info() and bpf_get_uprobe_info() look the probe up by\nname in the list of dynamic events, and hand a pointer to its symbol or\nfile name back to the caller. None of the callers holds event_mutex.\n\nThe perf event keeps its trace event alive, nothing else. Other dynamic\nevents are removed from the list and freed during the walk. And a probe\nwhich shares its event with other probes can be deleted while the event\nis in use, so even the probe which is found can be freed, together with\nthe string, before the caller has measured and copied it. The result is\na use-after-free in the walk, in strlen() and in the copy to user space,\nor a NULL pointer dereference.\n\nThe readers are BPF_OBJ_GET_INFO_BY_FD and fdinfo of a perf link, for\nwhoever holds a descriptor of the link, and BPF_TASK_FD_QUERY. The other\nside is anybody who may write to dynamic_events, kprobe_events or\nuprobe_events.\n\nTake event_mutex in bpf_get_perf_event_info() and give the caller a copy\nof the name, which it has to free.",
   "datePublished": "Nov 30, 2026, 1:33:39 PM",
-  "dateUpdated": "Nov 30, 2026, 1:33:39 PM",
+  "dateUpdated": "Dec 6, 2026, 12:30:55 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/e1b668adaa02c6f45f0d68b466aacb854e6b473c\nhttps://git.kernel.org/stable/c/f5d96a5f4aea1fcd9b4093f274715c052bf7715c\nhttps://git.kernel.org/stable/c/fd3e7631fb502f6b51dc25e4724acc836683145d\nhttps://git.kernel.org/stable/c/be367c0bf210854265cf6b6dcaf74c5ad632978c\nhttps://git.kernel.org/stable/c/3ccd700543f16a2b2ab656f35dcaeb6bd7c45e22\n",
+  "references": "https://git.kernel.org/stable/c/7faa8575003a8cc461e789fc09c6f97d0cfdb860\nhttps://git.kernel.org/stable/c/e1b668adaa02c6f45f0d68b466aacb854e6b473c\nhttps://git.kernel.org/stable/c/f5d96a5f4aea1fcd9b4093f274715c052bf7715c\nhttps://git.kernel.org/stable/c/fd3e7631fb502f6b51dc25e4724acc836683145d\nhttps://git.kernel.org/stable/c/be367c0bf210854265cf6b6dcaf74c5ad632978c\nhttps://git.kernel.org/stable/c/3ccd700543f16a2b2ab656f35dcaeb6bd7c45e22\n",
   "aliases": "GHSA-fx87-3mf7-jv2w\nCVE-2026-139318\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "047b25c4-56d4-30d9-9e4f-6f8363c835c7",
@@ -71,6 +71,16 @@
       "product_version": "41bdc4b40ed6fb26c6acc655ed9a243a348709c9 <3ccd700543f16a2b2ab656f35dcaeb6bd7c45e22"
     },
     {
+      "id": "76cdf1bb-7509-3d29-aa2d-8437d70f6694",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
+    },
+    {
       "id": "96a63d43-09c2-33a9-82fa-1d62d07f703b",
       "product": {
         "name": "Linux",
@@ -109,6 +119,16 @@
         }
       },
       "product_version": "patch: 7.3.6"
+    },
+    {
+      "id": "e439d585-90bd-363f-a3c3-1b0afbed1472",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "41bdc4b40ed6fb26c6acc655ed9a243a348709c9 <7faa8575003a8cc461e789fc09c6f97d0cfdb860"
     },
     {
       "id": "e472353a-40c8-3504-b861-da74f6a605b2",

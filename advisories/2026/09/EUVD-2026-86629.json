@@ -3,9 +3,9 @@
   "enisaUuid": "aa8dd336-775a-3ddd-b70f-f7cbcd59a862",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nBluetooth: hci_sysfs: Fix NULL pointer dereference in device_del()\n\nA NULL pointer dereference in klist_put() occurs when a child device (such\nas a BNEP network device in bnep_session) is concurrently being\nunregistered while hci_conn_del_sysfs() reparents child devices.\n\nThis is caused by a race condition between hci_conn_del_sysfs() and\nconcurrent child device unregistration (e.g. bnep_session calling\nunregister_netdev()). During device unregistration, device_del() snapshots\na non-NULL parent pointer. Concurrently, hci_conn_del_sysfs() finds the\nchild device using device_find_any_child() and calls device_move() to\nreparent it to NULL, which removes the node from its parent's klist and\nclears knode_parent. Subsequently, device_del() calls\nklist_del(&dev->p->knode_parent) using the stale parent snapshot, causing\nklist_put() to dereference knode_klist(n)->put on an already removed node,\nresulting in a NULL pointer dereference.\n\nThis race was introduced by commit 27aabf27fd01 (\"Bluetooth: fix\nuse-after-free in device_for_each_child()\"), which replaced\ndevice_find_child(..., __match_tty) with device_find_any_child() in\nhci_conn_del_sysfs(). That change was intended to avoid a use-after-free\nwhere conn->dev outlived its parent hdev->dev when child devices held\nreferences to conn->dev, because conn->dev only held a reference to\nhdev->dev while registered in sysfs.\n\nFix the issue properly by taking an explicit reference to the parent device\nwith get_device(&hdev->dev) in hci_conn_init_sysfs() and dropping it with\nput_device(parent) in bt_link_release() when the conn device is freed. This\nensures that hdev->dev remains valid for the entire lifecycle of conn->dev,\nresolving the underlying use-after-free. With the parent reference held\nproperly, restore the __match_tty filter in hci_conn_del_sysfs() so that\ndevice_move() is only invoked on persistent RFCOMM TTY devices as\noriginally intended, eliminating the race condition with unregistering\nnetwork devices.",
   "datePublished": "Sep 25, 2026, 10:23:13 AM",
-  "dateUpdated": "Oct 21, 2026, 12:53:55 PM",
+  "dateUpdated": "Dec 6, 2026, 12:43:13 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/55b76500546e5f2e7fdd7ae7283530b620de6e61\nhttps://git.kernel.org/stable/c/66cc55b69928b742d24b4c5b66d195ae96900e48\nhttps://git.kernel.org/stable/c/eeabdb25c3209569367e99a85ca9a503b64a646d\nhttps://git.kernel.org/stable/c/9e9ece97b8e716890793de261574b8efef7d8702\nhttps://git.kernel.org/stable/c/9b851b09b392da68bd715601f10a5adb2d8d19b8\n",
+  "references": "https://git.kernel.org/stable/c/deaa87f909e40ef5231f6ded39cf01ff9e89d69b\nhttps://git.kernel.org/stable/c/55b76500546e5f2e7fdd7ae7283530b620de6e61\nhttps://git.kernel.org/stable/c/66cc55b69928b742d24b4c5b66d195ae96900e48\nhttps://git.kernel.org/stable/c/eeabdb25c3209569367e99a85ca9a503b64a646d\nhttps://git.kernel.org/stable/c/9e9ece97b8e716890793de261574b8efef7d8702\nhttps://git.kernel.org/stable/c/9b851b09b392da68bd715601f10a5adb2d8d19b8\n",
   "aliases": "CVE-2026-97975\nGHSA-2vfm-8xc8-7w2c\n",
   "assigner": "Linux",
   "epss": 0.17,
@@ -71,14 +71,14 @@
       "product_version": "patch: 0"
     },
     {
-      "id": "3d40c336-8ead-3b5d-9ff7-ddf01aa8a791",
+      "id": "50038dde-5ce0-32d6-b69d-754510884c9c",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "6.1.120 <6.2"
+      "product_version": "patch: 6.1.194"
     },
     {
       "id": "53b90e79-bdac-3887-b19c-9effa9bde900",
@@ -211,14 +211,14 @@
       "product_version": "7b277bd569bb6a2777f0014f84b4344f444fd49d <66cc55b69928b742d24b4c5b66d195ae96900e48"
     },
     {
-      "id": "b643d5a9-6461-3549-a267-334d5875d0e9",
+      "id": "c85eb28b-cc8c-340e-8317-5ad2017fc7ad",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "0f67ca2a80acf8b207240405b7f72d660665d3df"
+      "product_version": "6.1.120 <6.1.194"
     },
     {
       "id": "d04f06bb-465a-36ec-928a-d270bdea11e2",
@@ -239,6 +239,16 @@
         }
       },
       "product_version": "5.15.174 <5.16"
+    },
+    {
+      "id": "eaa5a3b9-224e-39df-b33c-eef8ba1d192d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "0f67ca2a80acf8b207240405b7f72d660665d3df <deaa87f909e40ef5231f6ded39cf01ff9e89d69b"
     },
     {
       "id": "fc4fb7a6-f39e-36e4-9999-db8661715dd4",

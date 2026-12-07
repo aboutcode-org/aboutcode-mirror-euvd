@@ -3,13 +3,23 @@
   "enisaUuid": "51311d1e-d76f-3b00-bb2d-2bf84d959c32",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ninet: frags: bound the wmem charge of the socket completing a reassembly\n\nWhen a socket owned fragment completes a reassembly queue,\ninet_frag_reasm_prepare() and inet_frag_reasm_finish() charge the\ntruesize of all other fragments to its sk_wmem_alloc. These fragments\nwere orphaned when queued, and might have been sent by someone else,\nfor instance padded TUN packets.\n\nCommit 3ae20e4697eb (\"inet: frags: limit the truesize of a reassembly\nqueue\") bounds this charge to INT_MAX / 2 per queue, but a socket can\ncomplete several queues while the reassembled skbs are still alive,\nfor instance held in a qdisc. sk_wmem_alloc can then go past INT_MAX,\nrefcount_add() saturates it with a WARN, and the socket is leaked.\n\nThis is reachable from an unprivileged user/network namespace, by\nraising ipfrag_high_thresh.\n\nRefuse the reassembly if the charge would push sk_wmem_alloc above\n2 * sk_sndbuf, the bound ip_append_data() uses, plus 4MB of slack for\nfragments inflated by a refragmentation with a small MTU, and never\nabove INT_MAX / 2. The cap matters for tun sockets, which use\nsk_sndbuf = INT_MAX, and whose skbs are still owned when act_ct or\nopenvswitch reassemble them at ingress.\n\nSeveral queues can complete at the same time on different cpus for\nthe same socket, so the charge is reserved with a cmpxchg() loop in\ninet_frag_reasm_prepare(), before it modifies the queue, and settled\nin inet_frag_reasm_finish(). Move the size checks of ip_frag_reasm(),\nip6_frag_reasm() and nf_ct_frag6_reasm() before\ninet_frag_reasm_prepare(), using the first fragment which becomes the\nhead, so that a successful inet_frag_reasm_prepare() is always followed\nby inet_frag_reasm_finish(). All callers already kill the queue when\ninet_frag_reasm_prepare() returns NULL.\n\nFound by code inspection (AI review), not reproduced.",
   "datePublished": "Nov 30, 2026, 1:38:03 PM",
-  "dateUpdated": "Nov 30, 2026, 1:38:03 PM",
+  "dateUpdated": "Dec 6, 2026, 12:32:58 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/2970a56311e4b26e12acdc9c53887243283e8b02\nhttps://git.kernel.org/stable/c/6ee928d489fae99aa2108dff346b5afa142b9d3d\nhttps://git.kernel.org/stable/c/dad6663a5dbf5f23c5921f0e2d0709560d388fa6\nhttps://git.kernel.org/stable/c/38f0414192e7ed0a7f250a64d5dfacd6d6139098\nhttps://git.kernel.org/stable/c/b71c101bbb9814d163c00234d43c41f0a17907d4\n",
+  "references": "https://git.kernel.org/stable/c/e7bd918655f18b93f14e0dc37086ca14924d9a4e\nhttps://git.kernel.org/stable/c/2970a56311e4b26e12acdc9c53887243283e8b02\nhttps://git.kernel.org/stable/c/6ee928d489fae99aa2108dff346b5afa142b9d3d\nhttps://git.kernel.org/stable/c/dad6663a5dbf5f23c5921f0e2d0709560d388fa6\nhttps://git.kernel.org/stable/c/38f0414192e7ed0a7f250a64d5dfacd6d6139098\nhttps://git.kernel.org/stable/c/b71c101bbb9814d163c00234d43c41f0a17907d4\n",
   "aliases": "GHSA-9xwx-hp55-684h\nCVE-2026-139793\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.33,
   "enisaIdProduct": [
+    {
+      "id": "01b26a91-c6a5-3f25-b054-fa8af8aea86b",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "6.1.85 <6.1.194"
+    },
     {
       "id": "057ab435-acf9-33b0-ae10-14f7e0fca0d4",
       "product": {
@@ -49,16 +59,6 @@
         }
       },
       "product_version": "18685451fc4e546fc0e718580d32df3c0e5c8272 <6ee928d489fae99aa2108dff346b5afa142b9d3d"
-    },
-    {
-      "id": "285da190-679d-3bb3-87b2-831b51d0287c",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "7d0567842b78390dd9b60f00f1d8f838d540e325"
     },
     {
       "id": "34b762f8-2a43-3e00-b353-fb99de56890a",
@@ -131,6 +131,16 @@
       "product_version": "18685451fc4e546fc0e718580d32df3c0e5c8272 <b71c101bbb9814d163c00234d43c41f0a17907d4"
     },
     {
+      "id": "9c923793-34a0-32c6-8a4c-2076c89ce88a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "7d0567842b78390dd9b60f00f1d8f838d540e325 <e7bd918655f18b93f14e0dc37086ca14924d9a4e"
+    },
+    {
       "id": "9d6e1877-860b-322c-80c6-98547faca5c6",
       "product": {
         "name": "Linux",
@@ -161,16 +171,6 @@
       "product_version": "6.6.26 <6.6.163"
     },
     {
-      "id": "bb4832f7-5f67-39f0-98ee-29614e436077",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "6.1.85 <6.2"
-    },
-    {
       "id": "bc82845d-68d9-30cd-a015-ca1ae916659b",
       "product": {
         "name": "Linux",
@@ -179,6 +179,16 @@
         }
       },
       "product_version": "18685451fc4e546fc0e718580d32df3c0e5c8272 <dad6663a5dbf5f23c5921f0e2d0709560d388fa6"
+    },
+    {
+      "id": "bebfdea8-bf7f-30ee-b630-a1bceed5ef35",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
     },
     {
       "id": "ce9697f3-61a0-3c08-b54b-8d4c3b96cb53",

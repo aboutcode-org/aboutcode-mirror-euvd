@@ -3,12 +3,12 @@
   "enisaUuid": "7a47fc11-c1e1-3146-aaa2-f56d428ea1cf",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nKVM: x86/xen: Enforce 4-byte alignment of vcpu_info registration\n\nXen's map_guest_area() enforces that vcpu_info is aligned to\nsizeof(xen_ulong_t). KVM has no such check, allowing a guest to\nregister vcpu_info at an arbitrary byte alignment.\n\nEnforce unconditional 4-byte alignment regardless of the current\nshinfo mode. This is sufficient because subsequent commits ensure\nthat all locked atomic operations on vcpu_info fields use at most\n32-bit accesses. Return -ENXIO on failure, matching Xen's\nmap_guest_area() behaviour for unaligned requests.\n\nOriginally observed in review of an unrelated patch:\nhttps://lore.kernel.org/all/20260604193554.1BA311F00893@smtp.kernel.org/",
   "datePublished": "Nov 19, 2026, 2:21:50 PM",
-  "dateUpdated": "Nov 19, 2026, 2:35:58 PM",
+  "dateUpdated": "Dec 6, 2026, 12:43:41 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/0381288c2fad72cdbe868216c179f6cbefc2ea01\nhttps://git.kernel.org/stable/c/b7af8dc92af17e107d15360e62470ec862fa3d7f\nhttps://git.kernel.org/stable/c/ff7b7447397638c31200e87993589ea42d6f96ff\nhttps://git.kernel.org/stable/c/eacdb76c5f04956035c5d7f7e1973028f30684a2\n",
+  "references": "https://git.kernel.org/stable/c/69d12ae0e4fc74bbac8e0c3d352124855a8ede0a\nhttps://git.kernel.org/stable/c/0381288c2fad72cdbe868216c179f6cbefc2ea01\nhttps://git.kernel.org/stable/c/b7af8dc92af17e107d15360e62470ec862fa3d7f\nhttps://git.kernel.org/stable/c/ff7b7447397638c31200e87993589ea42d6f96ff\nhttps://git.kernel.org/stable/c/eacdb76c5f04956035c5d7f7e1973028f30684a2\n",
   "aliases": "GHSA-m4vj-4hr4-c26x\nCVE-2026-99342\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "111e948d-e4c6-331f-9016-87288e507520",
@@ -91,6 +91,16 @@
       "product_version": "73e69a86347afe8156aa50c436fc192b280b0cd7 <0381288c2fad72cdbe868216c179f6cbefc2ea01"
     },
     {
+      "id": "d03f4385-2baf-31e0-97e2-7e10e9253ccb",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
+    },
+    {
       "id": "d6f7d09f-5441-310e-9015-292221e26b9f",
       "product": {
         "name": "Linux",
@@ -99,6 +109,16 @@
         }
       },
       "product_version": "73e69a86347afe8156aa50c436fc192b280b0cd7 <ff7b7447397638c31200e87993589ea42d6f96ff"
+    },
+    {
+      "id": "e62cebcc-e355-3d07-aaf4-2cda373c3470",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "73e69a86347afe8156aa50c436fc192b280b0cd7 <69d12ae0e4fc74bbac8e0c3d352124855a8ede0a"
     },
     {
       "id": "f720c2c9-0ba7-37cc-9ce6-5fa1c5f6fee9",

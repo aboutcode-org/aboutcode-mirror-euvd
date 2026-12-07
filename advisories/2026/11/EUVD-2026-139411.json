@@ -3,12 +3,12 @@
   "enisaUuid": "37f9c61d-0b94-39c4-bf1d-c1776d29a717",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncrypto: mxs-dcp - handle zero-length skcipher requests\n\nZero-length skcipher requests are valid no-ops, but MXS-DCP queues them.\nWhen such a request reaches the worker, last_out_len remains zero. The\nCBC completion path then subtracts AES_BLOCK_SIZE from this unsigned\nvalue when updating the IV, causing the offset to underflow. On\ndecryption, the resulting source address precedes aes_in_buf.\n\nReturn success before enqueueing zero-length requests. This avoids the\ninvalid source access and leaves the IV unchanged for a no-op.",
   "datePublished": "Nov 30, 2026, 1:37:12 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:12 PM",
+  "dateUpdated": "Dec 6, 2026, 12:32:40 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/a36c69235d1c3e801cbe03de583b5542054cebdb\nhttps://git.kernel.org/stable/c/d76146f7693ae0b9b969c3d2025bf289b3480756\nhttps://git.kernel.org/stable/c/7e7ec8c8b16138e592e2a441ec3afa2f17607e56\nhttps://git.kernel.org/stable/c/ac1d6a65a1e1f069f119df42c6b57dbdff5f6be8\n",
+  "references": "https://git.kernel.org/stable/c/a9340b8ed543893d4cfa38cf50063278e89fec63\nhttps://git.kernel.org/stable/c/fd9ae5bee2555809608ca3f05fc5eadafedece3a\nhttps://git.kernel.org/stable/c/a36c69235d1c3e801cbe03de583b5542054cebdb\nhttps://git.kernel.org/stable/c/d76146f7693ae0b9b969c3d2025bf289b3480756\nhttps://git.kernel.org/stable/c/7e7ec8c8b16138e592e2a441ec3afa2f17607e56\nhttps://git.kernel.org/stable/c/ac1d6a65a1e1f069f119df42c6b57dbdff5f6be8\n",
   "aliases": "CVE-2026-139705\nGHSA-f2wx-9hwh-f25q\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.35,
   "enisaIdProduct": [
     {
       "id": "0195f57a-9c0e-35fd-845b-ebf6a147492b",
@@ -71,6 +71,16 @@
       "product_version": "fadd7a6e616b89c7f4f7bfa7b824f290bab32c3c <ac1d6a65a1e1f069f119df42c6b57dbdff5f6be8"
     },
     {
+      "id": "3f8460b3-216b-38d0-b695-552b0f758de3",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "fadd7a6e616b89c7f4f7bfa7b824f290bab32c3c <fd9ae5bee2555809608ca3f05fc5eadafedece3a"
+    },
+    {
       "id": "48cd0828-5436-3572-a902-7ff702e7979c",
       "product": {
         "name": "Linux",
@@ -101,6 +111,16 @@
       "product_version": "patch: 7.3.6"
     },
     {
+      "id": "58f102d7-c41f-32be-9072-f8c7c344b3bb",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
+    },
+    {
       "id": "597703d8-af84-336f-b2cb-23379517760c",
       "product": {
         "name": "Linux",
@@ -109,6 +129,16 @@
         }
       },
       "product_version": "patch: 6.18.65"
+    },
+    {
+      "id": "7cd3057c-37a1-362a-885e-2fb754edadaa",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
     },
     {
       "id": "9da8529d-ac92-3e8b-831b-2d20623f7ac9",
@@ -169,6 +199,16 @@
         }
       },
       "product_version": "4.19.86 <4.20"
+    },
+    {
+      "id": "da87849c-853a-3486-a9f6-9d67cb421f12",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "fadd7a6e616b89c7f4f7bfa7b824f290bab32c3c <a9340b8ed543893d4cfa38cf50063278e89fec63"
     },
     {
       "id": "dd1fff14-f49e-30e9-85bd-01af63fce6d6",

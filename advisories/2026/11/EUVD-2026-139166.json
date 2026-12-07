@@ -3,12 +3,12 @@
   "enisaUuid": "3ff4ea5d-d5ce-3b7c-9b93-cc581bde5562",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nPCI/P2PDMA: Do not tear down the allocate attribute on registration failure\n\npci_p2pdma_add_resource() installs pci_p2pdma_unmap_mappings() as a devres\naction with the devres allocated p2p_pgmap as its data, and only then adds\nthe range to the pool:\n\n  error = devm_add_action_or_reset(&pdev->dev, pci_p2pdma_unmap_mappings,\n                                   p2p_pgmap);\n  if (error)\n          goto pages_free;\n\n  p2pdma = rcu_dereference_protected(pdev->p2pdma, 1);\n  error = gen_pool_add_owner(p2pdma->pool, ...);\n  if (error)\n          goto pages_free;\n\nThe action removes the allocate attribute for the whole device, which tears\ndown existing userspace mappings of every BAR already registered on it.\nBoth failures here get that wrong, in opposite ways.\n\ndevm_add_action_or_reset() runs the action when it cannot allocate its\ndevres node, so an -ENOMEM while registering a second BAR unmaps the first\none. Use devm_add_action() and let the error path unwind only what this\ncall created.\n\ngen_pool_add_owner() allocates a chunk and can also fail with -ENOMEM.\nThere the action is registered, and the error path frees p2p_pgmap with\ndevm_kfree() while leaving the action pointing at it. On unbind devres\nruns the action and pci_p2pdma_unmap_mappings() dereferences\np2p_pgmap->mem->owner->kobj, which is freed memory. Give that failure its\nown label and drop the action with devm_remove_action(), which removes it\nwithout running it.",
   "datePublished": "Nov 30, 2026, 1:34:57 PM",
-  "dateUpdated": "Nov 30, 2026, 1:34:57 PM",
+  "dateUpdated": "Dec 6, 2026, 12:31:42 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/ea24957f8be21b0724fcb968b73860257b718b63\nhttps://git.kernel.org/stable/c/4fea96c997265874cfa1788494f9ce2d413b6d92\nhttps://git.kernel.org/stable/c/29a3a087228b372b9e7ebaf363550e4a1c95ba61\nhttps://git.kernel.org/stable/c/7c4d6505a1f8a1ebe8019b7f988ed494b696653b\n",
+  "references": "https://git.kernel.org/stable/c/b06db69fbae327a02f1970bda782145c565a11d0\nhttps://git.kernel.org/stable/c/ea24957f8be21b0724fcb968b73860257b718b63\nhttps://git.kernel.org/stable/c/4fea96c997265874cfa1788494f9ce2d413b6d92\nhttps://git.kernel.org/stable/c/29a3a087228b372b9e7ebaf363550e4a1c95ba61\nhttps://git.kernel.org/stable/c/7c4d6505a1f8a1ebe8019b7f988ed494b696653b\n",
   "aliases": "CVE-2026-139460\nGHSA-x3m7-5g97-5667\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "10c287af-d285-3cb9-9dc7-84cd3598c59e",
@@ -39,6 +39,26 @@
         }
       },
       "product_version": "patch: 6.18.65"
+    },
+    {
+      "id": "59c06481-ebc6-394b-bf41-b63dce5e3bd8",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "7e9c7ef83d785236f5a8c3761dd053fae9b92fb8 <b06db69fbae327a02f1970bda782145c565a11d0"
+    },
+    {
+      "id": "5b67f72e-7a89-3d8b-99a3-f1174951499b",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
     },
     {
       "id": "64d7f266-fc0e-38a6-8f1c-5d179b0facc0",

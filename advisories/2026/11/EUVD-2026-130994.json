@@ -3,13 +3,23 @@
   "enisaUuid": "755c57d3-6439-3b49-b6a0-78d9b74854d4",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/ksm: fix userfaultfd protection during merge and unmerge\n\nKSM loses userfaultfd protection when replace_page() builds a new PTE from\nvma->vm_page_prot.  Dropping its uffd bit lets a subsequent write go\nthrough ordinary COW instead of userfaultfd write protection handling. \nFor RWP, a merged page also becomes readable without faulting.\n\nKeeping the uffd bit and restoring PAGE_NONE fixes merging, but we also\nhave to handle unmerging.  An existing KSM page can be protected with RWP\nbefore MADV_UNMERGEABLE, so unmerging already needs fixing independently\nof preserving RWP during merging.\n\nUnsharing replaces a shared page with a private one and should leave\nuserfaultfd protection in place, as do_wp_page() already does for write\nprotection.  Currently, an unshare fault reaches do_uffd_rwp() before it\ncan proceed to do_wp_page().\n\n- With synchronous RWP, handle_userfault() returns VM_FAULT_SIGBUS.\n  break_ksm() then reports success with a KSM page still merged.\n\n- With asynchronous RWP, protection is cleared before unsharing.\n\nPreserve the uffd bit when merging, and restore PAGE_NONE for RWP.  Let\nFAULT_FLAG_UNSHARE skip RWP fault handling and keep PAGE_NONE on each\nprivate copy as well.  Unsharing can then complete with RWP still armed\nfor a subsequent access.",
   "datePublished": "Nov 20, 2026, 5:50:43 AM",
-  "dateUpdated": "Nov 30, 2026, 12:08:53 PM",
+  "dateUpdated": "Dec 6, 2026, 12:44:11 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/c511c0af3653e753e1b7f00a1fb0c7c7a204a20a\nhttps://git.kernel.org/stable/c/4712cc65a41d0e69117fbf5b977a4f3e3e7bed05\nhttps://git.kernel.org/stable/c/5cf7267b79f276c27825a2ebb95deda788a29e77\nhttps://git.kernel.org/stable/c/990d6c2194a938a19a8cf94c6cfd75171345089b\n",
+  "references": "https://git.kernel.org/stable/c/eacdf038ba20034236d7e597fd62dbdba09838b0\nhttps://git.kernel.org/stable/c/6231451bff59a5944616b53309ec11999e48781b\nhttps://git.kernel.org/stable/c/c511c0af3653e753e1b7f00a1fb0c7c7a204a20a\nhttps://git.kernel.org/stable/c/4712cc65a41d0e69117fbf5b977a4f3e3e7bed05\nhttps://git.kernel.org/stable/c/5cf7267b79f276c27825a2ebb95deda788a29e77\nhttps://git.kernel.org/stable/c/990d6c2194a938a19a8cf94c6cfd75171345089b\n",
   "aliases": "CVE-2026-99701\nGHSA-rg9v-572c-3q97\n",
   "assigner": "Linux",
-  "epss": 0.2,
+  "epss": 0.17,
   "enisaIdProduct": [
+    {
+      "id": "08118ba9-182a-331e-afcf-7586367d2e1f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
+    },
     {
       "id": "2afb1c56-4c92-3b1e-b598-b2498520ca94",
       "product": {
@@ -29,6 +39,16 @@
         }
       },
       "product_version": "63b2d4174c4ad1f40b48d7138e71bcb564c1fe03 <4712cc65a41d0e69117fbf5b977a4f3e3e7bed05"
+    },
+    {
+      "id": "45268dbe-3111-3de5-bd07-0e3b4be429e6",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "63b2d4174c4ad1f40b48d7138e71bcb564c1fe03 <6231451bff59a5944616b53309ec11999e48781b"
     },
     {
       "id": "479706eb-6164-3aa2-9c22-28f8ad17d151",
@@ -81,6 +101,16 @@
       "product_version": "63b2d4174c4ad1f40b48d7138e71bcb564c1fe03 <990d6c2194a938a19a8cf94c6cfd75171345089b"
     },
     {
+      "id": "caba890b-b870-3c9e-af8f-2d1866ada0b5",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
+    },
+    {
       "id": "cba65d5b-1897-3c85-9af5-30dcf33638bb",
       "product": {
         "name": "Linux",
@@ -109,6 +139,16 @@
         }
       },
       "product_version": "63b2d4174c4ad1f40b48d7138e71bcb564c1fe03 <5cf7267b79f276c27825a2ebb95deda788a29e77"
+    },
+    {
+      "id": "e94bcdca-5389-39d7-9806-f4e2daacf639",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "63b2d4174c4ad1f40b48d7138e71bcb564c1fe03 <eacdf038ba20034236d7e597fd62dbdba09838b0"
     }
   ],
   "enisaIdVendor": [

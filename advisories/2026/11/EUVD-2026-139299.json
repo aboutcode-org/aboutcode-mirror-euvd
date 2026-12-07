@@ -3,13 +3,23 @@
   "enisaUuid": "20c12398-670b-3d87-996b-0934b038bd60",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nRDMA/mlx5: Set QP event handler before firmware QPC insertion\n\nFour QP creation paths assigned base->container_mibqp and\nbase->mqp.event after the firmware create call that inserts the QP into\ndev->qp_table.tree. A firmware error EQE in that window reaches\nqp->event() with a NULL pointer.\n\nMove both assignments before the firmware call.\n\nAlso set ibqp.qp_num inside mlx5_qpc_create_qp() before\ncreate_resource_common() so an EQE arriving early does not observe\nqp_num==0.\n\nIn addition, add a WARN_ON_ONCE(!qp->event) guard in\nrsc_event_notifier() as a safeguard for future regressions.",
   "datePublished": "Nov 30, 2026, 1:36:11 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:11 PM",
+  "dateUpdated": "Dec 6, 2026, 12:32:14 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/52f40c02f9b91a14d34cdf7ebff833716aa60acf\nhttps://git.kernel.org/stable/c/b5ff026b41d2ff4c7708e8ce9750388ea09e6e96\nhttps://git.kernel.org/stable/c/2570ac441eda1a76aaf7aa4dd56bbe297e527ec8\nhttps://git.kernel.org/stable/c/05a078c97eb0bb7158526dae414b853737692485\n",
+  "references": "https://git.kernel.org/stable/c/239334ffcc9ac80d2f4b4f63360d7183f1400267\nhttps://git.kernel.org/stable/c/26abecae3cd28728039f023ffc4e8f5c2059d8a7\nhttps://git.kernel.org/stable/c/52f40c02f9b91a14d34cdf7ebff833716aa60acf\nhttps://git.kernel.org/stable/c/b5ff026b41d2ff4c7708e8ce9750388ea09e6e96\nhttps://git.kernel.org/stable/c/2570ac441eda1a76aaf7aa4dd56bbe297e527ec8\nhttps://git.kernel.org/stable/c/05a078c97eb0bb7158526dae414b853737692485\n",
   "aliases": "CVE-2026-139593\nGHSA-m8xw-g3p3-jq4f\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
+    {
+      "id": "1ff1e0de-fd6a-3d2a-9a22-9f26b8e997ef",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "e126ba97dba9edeb6fafa3665b5f8497fc9cdf8c <26abecae3cd28728039f023ffc4e8f5c2059d8a7"
+    },
     {
       "id": "21e40713-6c2e-3e13-b652-e3175be5fb13",
       "product": {
@@ -41,6 +51,16 @@
       "product_version": "3.11"
     },
     {
+      "id": "4db46c07-c0a8-3e70-ba77-18b52be8dea7",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
+    },
+    {
       "id": "4e73d50e-8229-31e6-b9df-eedb9c92a9e9",
       "product": {
         "name": "Linux",
@@ -69,6 +89,16 @@
         }
       },
       "product_version": "patch: 7.4-rc1"
+    },
+    {
+      "id": "742fdd90-5465-3b86-a693-361c8908bd42",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
     },
     {
       "id": "80c5e698-e0a1-3db4-8942-a6b2d118b686",
@@ -109,6 +139,16 @@
         }
       },
       "product_version": "patch: 6.12.120"
+    },
+    {
+      "id": "e843b743-cd15-39d2-9ead-1479e44aa194",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "e126ba97dba9edeb6fafa3665b5f8497fc9cdf8c <239334ffcc9ac80d2f4b4f63360d7183f1400267"
     }
   ],
   "enisaIdVendor": [

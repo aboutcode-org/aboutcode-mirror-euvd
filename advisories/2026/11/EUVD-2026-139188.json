@@ -3,12 +3,12 @@
   "enisaUuid": "c8366754-3a2b-320f-97f3-b37880d386de",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nfs/ntfs3: check return values in indx_delete_entry()\n\nWhen the index tree collapses down to an empty root,\nindx_delete_entry() calls attr_set_size() and ni_remove_attr() for\nboth ATTR_ALLOC and ATTR_BITMAP, but their return values are\noverwritten by the following call without being checked.\n\nIn most other call sites of these functions the return value is\nchecked, so add the same checks here in case an error at this point\nis meaningful.\n\nFound by Linux Verification Center (linuxtesting.org) with SVACE.",
   "datePublished": "Nov 30, 2026, 1:35:09 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:09 PM",
+  "dateUpdated": "Dec 6, 2026, 12:31:52 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/49d8d1dae9673515e8430aa2567e4460045e9362\nhttps://git.kernel.org/stable/c/481b2bacf375df8a7104670adcb40bdbd7d013d0\nhttps://git.kernel.org/stable/c/349bca68c6070e17dc16bdff59e2318a5d37509a\nhttps://git.kernel.org/stable/c/131f7d7abf0f10edc6ea6b032f8a3908bdb13ce8\n",
+  "references": "https://git.kernel.org/stable/c/50730dfed620ed680b536b4074a3e0c55c2ee47d\nhttps://git.kernel.org/stable/c/653f14944a409e272d57bdd38bb3e6a70a34e4d0\nhttps://git.kernel.org/stable/c/49d8d1dae9673515e8430aa2567e4460045e9362\nhttps://git.kernel.org/stable/c/481b2bacf375df8a7104670adcb40bdbd7d013d0\nhttps://git.kernel.org/stable/c/349bca68c6070e17dc16bdff59e2318a5d37509a\nhttps://git.kernel.org/stable/c/131f7d7abf0f10edc6ea6b032f8a3908bdb13ce8\n",
   "aliases": "CVE-2026-139482\nGHSA-3grg-7367-jx79\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "34db8343-e849-3fe3-8577-a99ef1c4966d",
@@ -61,6 +61,16 @@
       "product_version": "patch: 6.18.66"
     },
     {
+      "id": "5a74ec30-dbab-39e9-8a28-764f19ed9396",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "82cae269cfa953032fbb8980a7d554d60fb00b17 <50730dfed620ed680b536b4074a3e0c55c2ee47d"
+    },
+    {
       "id": "5bb46a2c-4a87-331c-929c-d40687b0779e",
       "product": {
         "name": "Linux",
@@ -69,6 +79,16 @@
         }
       },
       "product_version": "5.15"
+    },
+    {
+      "id": "5dc3a24b-60f5-309e-9e9a-83d0a18d5b54",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
     },
     {
       "id": "6ba2743c-eb5a-3e2a-bf38-bd4b800f5782",
@@ -89,6 +109,26 @@
         }
       },
       "product_version": "patch: 7.4-rc1"
+    },
+    {
+      "id": "93e0c7f3-869a-37f5-b240-1a74942b48dd",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
+    },
+    {
+      "id": "c8af1f7d-5a0f-3e8b-9eda-ced75d6f6b3a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "82cae269cfa953032fbb8980a7d554d60fb00b17 <653f14944a409e272d57bdd38bb3e6a70a34e4d0"
     },
     {
       "id": "f289f137-4169-3c2f-9730-b0bedd563e4c",

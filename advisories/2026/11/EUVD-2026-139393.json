@@ -3,13 +3,23 @@
   "enisaUuid": "84cbd4f3-a2de-398d-ba81-3c8710fad539",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncxl/hdm: Reject switch decoder interleave ways that overflow targets\n\nSwitch decoder enumeration validates that the interleave ways encoding\nis legal, but not that the resulting number of ways fits the available\ntargets. This can overrun the target array (target_list.target_id[])\nduring enumeration of 12 or 16 way interleaves.\n\nBound the target count where it is established rather than at each use.\nReject an HDM capability whose reported target count is zero or exceeds\nthe target list register capacity, and reject a zero target switch\ndecoder allocation in cxl_switch_decoder_init(). Enumeration is then\nleft with a single check: reject a decoder whose interleave ways exceed\nthe targets it has.\n\nAdd a clarifying comment that target_count is a direct count, not\n0-based like decoder_count.",
   "datePublished": "Nov 30, 2026, 1:37:03 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:03 PM",
+  "dateUpdated": "Dec 6, 2026, 12:32:38 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/b877b56f723509f6ee427f16f468e71ffd0ae8b7\nhttps://git.kernel.org/stable/c/2bd35f247569de9f5158d89a8ef755ac48d91b00\nhttps://git.kernel.org/stable/c/d78f2bbb536a6c813bcc61b03ebb634afa061e71\nhttps://git.kernel.org/stable/c/32833685fe18f9de96bf3ae674a5123c750245f8\nhttps://git.kernel.org/stable/c/3696326ca14cf018788d64232a068fdf26b1ff31\n",
+  "references": "https://git.kernel.org/stable/c/3741419986003f4bb6775698d23bfb54d3e52cfb\nhttps://git.kernel.org/stable/c/b877b56f723509f6ee427f16f468e71ffd0ae8b7\nhttps://git.kernel.org/stable/c/2bd35f247569de9f5158d89a8ef755ac48d91b00\nhttps://git.kernel.org/stable/c/d78f2bbb536a6c813bcc61b03ebb634afa061e71\nhttps://git.kernel.org/stable/c/32833685fe18f9de96bf3ae674a5123c750245f8\nhttps://git.kernel.org/stable/c/3696326ca14cf018788d64232a068fdf26b1ff31\n",
   "aliases": "GHSA-v4p7-cc4m-9vg5\nCVE-2026-139687\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
+    {
+      "id": "0e9a4f2f-9eeb-3665-b3cb-e27a45123667",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "d17d0540a0dbf109210f7b57a37571e2978da0fa <3741419986003f4bb6775698d23bfb54d3e52cfb"
+    },
     {
       "id": "157e1776-f257-3439-8cd5-eaaf92d94905",
       "product": {
@@ -69,6 +79,16 @@
         }
       },
       "product_version": "d17d0540a0dbf109210f7b57a37571e2978da0fa <32833685fe18f9de96bf3ae674a5123c750245f8"
+    },
+    {
+      "id": "656fbab6-3acb-394d-8ec5-efbf0c892eee",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
     },
     {
       "id": "7621ddcb-463f-3723-b562-87f6ad02cdb6",

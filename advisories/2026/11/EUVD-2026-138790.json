@@ -3,12 +3,12 @@
   "enisaUuid": "eb667617-a820-3103-9f12-4714f20aa096",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: microchip-isc: disable histogram and flush AWB work on teardown\n\nisc_stop_streaming() and the isc_start_streaming() error path dropped the\nruntime PM reference with the histogram still enabled. A HISDONE firing\njust before the stop, or a failed isc_update_profile() on the start path,\ncan queue isc_awb_work(), which reads the histogram registers before\ntaking its own PM reference and faults on the unclocked device.\n\nDisable the histogram, synchronize the IRQ and flush the work before the\ndevice is left unclocked. isc_configure() is the one enabling the\nhistogram and then calling isc_update_profile(), so do the cleanup in its\nown failure path; isc_stop_streaming() does the same on teardown.\nsynchronize_irq() must come before cancel_work_sync(), so an in-flight\nhandler cannot re-queue awb_work after it is cancelled.",
   "datePublished": "Nov 30, 2026, 1:27:17 PM",
-  "dateUpdated": "Nov 30, 2026, 1:27:17 PM",
+  "dateUpdated": "Dec 6, 2026, 12:29:34 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/04d698f5bdb23f5e013fcbe751eb7a0b7a007b36\nhttps://git.kernel.org/stable/c/e57d9cea533d232ffa31fd77f6d79fa704af57fc\nhttps://git.kernel.org/stable/c/6dc8e17c26a9042291f7b6e70042c1499a20929a\nhttps://git.kernel.org/stable/c/77496797f854d0a74621ed1b8fafc4d63a2b9666\nhttps://git.kernel.org/stable/c/00d87c379915a3689b2488bd37f490875d79e20f\n",
+  "references": "https://git.kernel.org/stable/c/c55e42a7db72f0bbb6e56a93e426a973b3a05057\nhttps://git.kernel.org/stable/c/04d698f5bdb23f5e013fcbe751eb7a0b7a007b36\nhttps://git.kernel.org/stable/c/e57d9cea533d232ffa31fd77f6d79fa704af57fc\nhttps://git.kernel.org/stable/c/6dc8e17c26a9042291f7b6e70042c1499a20929a\nhttps://git.kernel.org/stable/c/77496797f854d0a74621ed1b8fafc4d63a2b9666\nhttps://git.kernel.org/stable/c/00d87c379915a3689b2488bd37f490875d79e20f\n",
   "aliases": "GHSA-c8qv-c3ww-jcx5\nCVE-2026-139038\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.35,
   "enisaIdProduct": [
     {
       "id": "1442c48d-2e69-3667-bd1a-3bd263ffb1f7",
@@ -71,6 +71,16 @@
       "product_version": "patch: 0"
     },
     {
+      "id": "6e184e42-603d-38f2-87a1-46030eed0f79",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "93d4a26c3dabcee4d8bd6c9a1aba779484dc3cc3 <c55e42a7db72f0bbb6e56a93e426a973b3a05057"
+    },
+    {
       "id": "77f116e9-7224-399c-8f8a-5c531bf9cbd0",
       "product": {
         "name": "Linux",
@@ -119,6 +129,16 @@
         }
       },
       "product_version": "patch: 6.6.163"
+    },
+    {
+      "id": "bc96f16e-eae1-34b0-81f7-44282667ad39",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
     },
     {
       "id": "ddaad99e-a8e4-30fb-9650-0ed75042eed9",

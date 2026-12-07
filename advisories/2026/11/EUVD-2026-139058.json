@@ -3,12 +3,12 @@
   "enisaUuid": "c3704648-10f0-32fb-b39f-8b9b5cab4bcf",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nASoC: rt5645: Shut down the button timer on removal\n\njack_detect_work can rearm btn_check_timer, and the timer callback can\nqueue jack_detect_work. Deleting the timer before cancelling the work\ndoes not break this cycle: an already running worker can rearm the timer\nafter timer_delete_sync() returns. The timer can then outlive removal.\n\nUse timer_shutdown_sync() before cancelling the delayed work so that\nsubsequent attempts to rearm the timer are ignored. The IRQ producer has\nalready been removed at this point. Keep the restartable timer deletion\nin the suspend path.\n\nThis issue was identified as part of our ongoing research while\nreviewing kernel code.",
   "datePublished": "Nov 30, 2026, 1:33:58 PM",
-  "dateUpdated": "Nov 30, 2026, 1:33:58 PM",
+  "dateUpdated": "Dec 6, 2026, 12:31:11 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/58c4138e1bf55d6bfec862c8d6b625adb1c36be4\nhttps://git.kernel.org/stable/c/5e665d0573310bd0ac97f27513f19b06bc5713fb\nhttps://git.kernel.org/stable/c/73c282c249edc67a19b01100539a56f76669805f\nhttps://git.kernel.org/stable/c/f0ecc305442f20a6df2575943e9897825d80cc5d\n",
+  "references": "https://git.kernel.org/stable/c/7ba5350240bdb04e6d6a1683d2e34102ebc198c4\nhttps://git.kernel.org/stable/c/6d31664952c4b3f3fe3227bc0e248face857462a\nhttps://git.kernel.org/stable/c/58c4138e1bf55d6bfec862c8d6b625adb1c36be4\nhttps://git.kernel.org/stable/c/5e665d0573310bd0ac97f27513f19b06bc5713fb\nhttps://git.kernel.org/stable/c/73c282c249edc67a19b01100539a56f76669805f\nhttps://git.kernel.org/stable/c/f0ecc305442f20a6df2575943e9897825d80cc5d\n",
   "aliases": "GHSA-2c86-275j-3vgm\nCVE-2026-139353\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "04565f04-a099-3c80-a1f8-decc17d1969d",
@@ -19,6 +19,16 @@
         }
       },
       "product_version": "7ff6319e7da5c09f0ce86d122d46040807262325 <73c282c249edc67a19b01100539a56f76669805f"
+    },
+    {
+      "id": "1a1ad741-01ad-34bf-ad40-32775f99bc36",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
     },
     {
       "id": "3b5e6cc7-be71-30de-b5e6-10244c5f3e21",
@@ -91,6 +101,26 @@
       "product_version": "7ff6319e7da5c09f0ce86d122d46040807262325 <58c4138e1bf55d6bfec862c8d6b625adb1c36be4"
     },
     {
+      "id": "adbc16a7-9dfd-3589-8c93-42fabfdd38c7",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "7ff6319e7da5c09f0ce86d122d46040807262325 <6d31664952c4b3f3fe3227bc0e248face857462a"
+    },
+    {
+      "id": "b4d68bef-4d34-3566-85e8-299f91817d49",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
+    },
+    {
       "id": "d1ba38ba-4fb9-3ff0-b0f0-56d4a449850e",
       "product": {
         "name": "Linux",
@@ -99,6 +129,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "fd6d1e43-6292-3ca3-833c-72fb804b060f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "7ff6319e7da5c09f0ce86d122d46040807262325 <7ba5350240bdb04e6d6a1683d2e34102ebc198c4"
     },
     {
       "id": "ffa2dad2-f407-3ac1-9d1f-7465eb3afb1f",

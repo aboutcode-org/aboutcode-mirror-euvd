@@ -3,14 +3,14 @@
   "enisaUuid": "c3e10a04-673e-342c-a570-bf2339da6fd7",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nblk-iolatency: flush enable_work after going offline\n\nblkcg_iolatency_exit() flushes enable_work before it deactivates the\npolicy, but iolatency_pd_offline() schedules it again for the last group\nwith a target, so the blk_iolatency is freed with the work queued. Flush\nit after the deactivation.",
   "datePublished": "Nov 30, 2026, 1:31:59 PM",
-  "dateUpdated": "Dec 1, 2026, 5:41:30 AM",
+  "dateUpdated": "Dec 6, 2026, 12:30:02 AM",
   "baseScore": 7.0,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
-  "references": "https://git.kernel.org/stable/c/291a540566035835f8da42c6e68a8bdb89b04d98\nhttps://git.kernel.org/stable/c/68a4ccb37c1249e8c03c8b9152dcc46a0f6d8cb7\nhttps://git.kernel.org/stable/c/e35f02c7e7e2b248fa2c8034240eb31a48a9403b\nhttps://git.kernel.org/stable/c/9debb2a0b8af1f13f30ef059bda305d4e95a6db8\nhttps://git.kernel.org/stable/c/020f61242d6ebeba5f8f2ef6e429aeffdd63f1c1\n",
+  "references": "https://git.kernel.org/stable/c/1f0f1be5a413a670cdff8402322dbcb148c74fac\nhttps://git.kernel.org/stable/c/291a540566035835f8da42c6e68a8bdb89b04d98\nhttps://git.kernel.org/stable/c/68a4ccb37c1249e8c03c8b9152dcc46a0f6d8cb7\nhttps://git.kernel.org/stable/c/e35f02c7e7e2b248fa2c8034240eb31a48a9403b\nhttps://git.kernel.org/stable/c/9debb2a0b8af1f13f30ef059bda305d4e95a6db8\nhttps://git.kernel.org/stable/c/020f61242d6ebeba5f8f2ef6e429aeffdd63f1c1\n",
   "aliases": "CVE-2026-139144\nGHSA-xcjv-gfjh-29m9\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "072dc38f-1fc3-3b34-aaaa-a115cfd28882",
@@ -93,6 +93,16 @@
       "product_version": "5b0ff3ebbef791341695b718f8d2870869cf1d01"
     },
     {
+      "id": "4bdd8efc-d002-37f5-bc7c-c406eb20fd36",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
+    },
+    {
       "id": "520553f0-2dfe-36b6-8df7-39bbb1c7a34d",
       "product": {
         "name": "Linux",
@@ -171,6 +181,16 @@
         }
       },
       "product_version": "8a177a36da6c54c98b8685d4f914cb3637d53c0d <e35f02c7e7e2b248fa2c8034240eb31a48a9403b"
+    },
+    {
+      "id": "91308e61-a500-3453-a357-8c5f8a46aa45",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "8a177a36da6c54c98b8685d4f914cb3637d53c0d <1f0f1be5a413a670cdff8402322dbcb148c74fac"
     },
     {
       "id": "9d4db3b8-567d-3e0f-8028-2e368aeaf669",

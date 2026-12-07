@@ -1,23 +1,36 @@
 {
   "id": "EUVD-2026-13416",
   "enisaUuid": "8c8e8ea2-c9aa-3984-82e8-998625d39749",
-  "description": "Xerte Online Toolkits versions 3.14 and earlier contain an unauthenticated arbitrary file upload vulnerability in the template import functionality. The issue exists in /website_code/php/import/import.php where missing authentication checks allow an attacker to upload a crafted ZIP archive disguised as a project template. The archive can contain a malicious PHP payload placed in the media/ directory, which is extracted into a web-accessible USER-FILES/{projectID}--{targetFolder}/ path. An attacker can then directly access the uploaded PHP file to achieve remote code execution under the web server context.",
-  "datePublished": "Mar 20, 2026, 12:31:28 AM",
-  "dateUpdated": "Mar 20, 2026, 12:31:28 AM",
+  "description": "Xerte Online Toolkits before 3.13.8 and 3.14.1 contains an unrestricted file upload vulnerability that allows unauthenticated attackers to upload PHP code because website_code/php/import/import.php performs no session or permission check. Attackers can POST a crafted template ZIP whose media directory contains PHP files, which are extracted into the web-accessible USER-FILES directory and executed as the web server user.",
+  "datePublished": "Mar 20, 2026, 12:06:28 AM",
+  "dateUpdated": "Dec 6, 2026, 9:39:09 PM",
   "baseScore": 9.3,
   "baseScoreVersion": "4.0",
   "baseScoreVector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
-  "references": "https://xot.xerte.org.uk/\nhttps://packetstorm.news/files/id/216288/\nhttps://nvd.nist.gov/vuln/detail/CVE-2026-32985\n",
+  "references": "https://www.xerte.org.uk/index.php/en/news/blog/80-news/357-xerte-3-13-en-3-14-important-security-update-now-available\nhttps://github.com/thexerteproject/xerteonlinetoolkits/commit/830f5ac39e77a1ffb72bac755605e65eda1103c5\nhttps://github.com/thexerteproject/xerteonlinetoolkits/commit/67e9ace0a74a0be22372cf993176458e447c1977\nhttps://blog.haicen.me/posts/xerte-online-toolkits/\nhttps://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/multi/http/xerte_unauthenticated_template_import_rce.rb\nhttps://xot.xerte.org.uk/\nhttps://www.vulncheck.com/advisories/xerte-online-toolkits-unauthenticated-template-import-arbitrary-file-upload-leading-to-remote-code-execution\n",
   "aliases": "GHSA-wx98-99rr-664q\nCVE-2026-32985\n",
   "assigner": "VulnCheck",
-  "epss": 0.77,
+  "epss": 1.48,
   "enisaIdProduct": [
     {
-      "id": "b2068ad2-a4d2-399c-bf1b-0073acd768a8",
+      "id": "8b7352cf-80f9-368d-8004-93dbbd28ac24",
       "product": {
-        "name": "Xerte Online Toolkits"
+        "name": "Xerte Online Toolkits",
+        "vendor": {
+          "name": "Xerte"
+        }
       },
-      "product_version": "0 \u22643.14"
+      "product_version": "3.14.0 <3.14.1"
+    },
+    {
+      "id": "e14896fb-02cf-394f-93f0-1d910be9fc31",
+      "product": {
+        "name": "Xerte Online Toolkits",
+        "vendor": {
+          "name": "Xerte"
+        }
+      },
+      "product_version": "0 <3.13.8"
     }
   ],
   "enisaIdVendor": [

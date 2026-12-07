@@ -3,14 +3,14 @@
   "enisaUuid": "4e946b12-6e63-3869-9ce9-76755e96b09d",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Use the frame mem type in devmap egress XDP\n\nA devmap egress program that removes a whole fragment of a redirected\nxdp_frame with bpf_xdp_adjust_tail() or bpf_xdp_pull_data() frees it\nwith page_frag_free() whatever the frame's memory type is. For a\nMEM_TYPE_PAGE_POOL frame from a page_pool based driver this drops the\npage reference owned by the pool while the pool still accounts the\nfragment (\"page_pool leak\" bad page, leaked pp reference).\n\nkernel/bpf/devmap.c:dev_map_bpf_prog_run() points xdp.rxq at an\non-stack\n\n    struct xdp_rxq_info rxq = { .dev = rx_dev };\n\nwhose mem.type is 0, i.e. MEM_TYPE_PAGE_SHARED, and\nnet/core/filter.c:bpf_xdp_shrink_data() releases frags according to\nrxq->mem.type. cpumap, which runs programs on xdp_frames the same way,\nalready copies xdpf->mem_type into its private rxq for each frame.\n\nWith 9000 byte frames from virtio_net and an egress program that cuts the\nfragments off:\n\n  BUG: Bad page state in process swapper/3  pfn:10660b\n  page dumped because: page_pool leak\n   bad_page+0xbd/0x190\n   __free_frozen_pages+0x5c7/0x900\n   bpf_xdp_adjust_tail+0x3be/0x480\n   bpf_prog_dad43f894a3faff7_egress+0x15c/0x1cd\n   dev_map_bpf_prog_run+0x288/0x610\n\nThe pool waits for these pages for ever when its device is gone. That is\nthe harmless case. A page of the pool can hold more than one fragment\nwhile its refcount is 1: the first page_frag_free() frees it under the\nfragment which is still in use, and the second one runs into\n\n  page dumped because: VM_BUG_ON_PAGE(page_ref_count(page) == 0)\n  kernel BUG at include/linux/mm.h:1846!\n\nveth is not affected. It takes references of its own on the pages and\nredirects the frame as MEM_TYPE_PAGE_SHARED.\n\nFix by setting rxq.mem.type from each frame before running the devmap\nprogram, as cpu_map_bpf_prog_run_xdp() does.",
   "datePublished": "Nov 30, 2026, 1:33:43 PM",
-  "dateUpdated": "Dec 1, 2026, 5:42:17 AM",
+  "dateUpdated": "Dec 6, 2026, 12:31:00 AM",
   "baseScore": 8.1,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-  "references": "https://git.kernel.org/stable/c/55a5ecf8531f57f714925b28c1a1bb4601b224c6\nhttps://git.kernel.org/stable/c/42a02f01ec4fb8716ce747c3934d925638ff5c44\nhttps://git.kernel.org/stable/c/f014c65f9de79122e818a977af7261127ee0e98c\nhttps://git.kernel.org/stable/c/b3ca872947ef322c475ceaa7a76a9ebb3356152e\n",
+  "references": "https://git.kernel.org/stable/c/c4a88a0c086ce724d48ee655eed35bc111581eec\nhttps://git.kernel.org/stable/c/07dd884ca00c8cf56e91e61876a5637ab43aeb37\nhttps://git.kernel.org/stable/c/55a5ecf8531f57f714925b28c1a1bb4601b224c6\nhttps://git.kernel.org/stable/c/42a02f01ec4fb8716ce747c3934d925638ff5c44\nhttps://git.kernel.org/stable/c/f014c65f9de79122e818a977af7261127ee0e98c\nhttps://git.kernel.org/stable/c/b3ca872947ef322c475ceaa7a76a9ebb3356152e\n",
   "aliases": "CVE-2026-139326\nGHSA-pw93-cjfq-pmw5\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.57,
   "enisaIdProduct": [
     {
       "id": "03970f16-88dd-3932-a51f-1e28fc231d70",
@@ -23,6 +23,26 @@
       "product_version": "patch: 7.3.6"
     },
     {
+      "id": "041eae5d-65c6-3a71-913f-af48fc03edb4",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "49454f09936a9a96edfb047156889879cb4001eb <07dd884ca00c8cf56e91e61876a5637ab43aeb37"
+    },
+    {
+      "id": "04eb5d50-0923-3c8f-992b-b26fa68a834a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "a778fbe087c19f4ece5f5fc14173328f070c3803 <c4a88a0c086ce724d48ee655eed35bc111581eec"
+    },
+    {
       "id": "06b289ce-156e-3c5d-9691-6f33bda56814",
       "product": {
         "name": "Linux",
@@ -33,16 +53,6 @@
       "product_version": "9167d1c274a336e4763eeb3f3f9cb763c55df5aa"
     },
     {
-      "id": "100c7111-0613-3e74-b2ff-3060f9f99e4e",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "49454f09936a9a96edfb047156889879cb4001eb"
-    },
-    {
       "id": "15b59b9c-c88b-3276-b571-631dfb956b70",
       "product": {
         "name": "Linux",
@@ -51,16 +61,6 @@
         }
       },
       "product_version": "ca9984c5f0ab3690d98b13937b2485a978c8dd73 <b3ca872947ef322c475ceaa7a76a9ebb3356152e"
-    },
-    {
-      "id": "185a8168-ddaa-3b5c-87fd-71edfd198979",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "a778fbe087c19f4ece5f5fc14173328f070c3803"
     },
     {
       "id": "1c86612b-50a5-35c6-81e2-1678460d9a35",
@@ -143,14 +143,24 @@
       "product_version": "ca9984c5f0ab3690d98b13937b2485a978c8dd73 <42a02f01ec4fb8716ce747c3934d925638ff5c44"
     },
     {
-      "id": "a927e118-039a-324f-9ab7-ae4d7fd32510",
+      "id": "9dcd654e-0591-3262-883f-3dcf5a7de201",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "6.6.59 <6.7"
+      "product_version": "patch: 6.6.164"
+    },
+    {
+      "id": "b74f71bf-ed05-32f0-945b-27b97d8f16d0",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
     },
     {
       "id": "baf5bcb1-e922-3a0f-9aeb-a73604231f9b",
@@ -163,14 +173,14 @@
       "product_version": "6.12"
     },
     {
-      "id": "c3ac60a1-2ac6-386f-a38f-2d2ad64de706",
+      "id": "cea9bd96-1d8a-3b0b-9f19-590b46b1e8f9",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "6.1.115 <6.2"
+      "product_version": "6.1.115 <6.1.194"
     },
     {
       "id": "d65cee02-4699-3847-a027-98e9135eb157",
@@ -191,6 +201,16 @@
         }
       },
       "product_version": "5.15.170 <5.16"
+    },
+    {
+      "id": "f42ed18b-be88-3a41-934d-479aa4ad7148",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "6.6.59 <6.6.164"
     }
   ],
   "enisaIdVendor": [

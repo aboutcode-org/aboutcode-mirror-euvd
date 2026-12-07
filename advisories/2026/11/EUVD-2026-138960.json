@@ -3,13 +3,23 @@
   "enisaUuid": "d4c6c9cc-69bb-3b0a-99a5-aa15c341a1e2",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nxsk: freeze deferred pool teardown without blocking unregister\n\nDeferred pool destruction calls ndo_bpf() under RTNL. system_wq is\nnot frozen during system sleep, so that callback can run after a\ndevice has suspended and gated its clocks. Use system_freezable_wq\nso running destruction finishes before device suspend and new work\nwaits until process thaw.\n\nKeep assigned pools visible to NETDEV_UNREGISTER independently of\nthe socket list. A released socket has already left that list, but\nits final pool put can queue destruction after workqueues freeze.\nA resume-time unregister would then wait for a device reference\nwhose release cannot run until the resume completes.\n\nTrack assigned pools per netdev with netdev operations locking and detach\nremaining pools after the notifier socket walk, including copy-mode pools.\nThis also covers leased queues without scanning pools from unrelated\ndevices or network namespaces. Remove the entry on assignment failure and\nnormal teardown. The deferred worker still owns the pool and later observes\nthe cleared device pointer, avoiding a second driver detach or put.\n\nThe lifetime problem was identified by code inspection of the deferred\nrelease and system-sleep paths.",
   "datePublished": "Nov 30, 2026, 1:33:03 PM",
-  "dateUpdated": "Nov 30, 2026, 1:33:03 PM",
+  "dateUpdated": "Dec 6, 2026, 12:30:34 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/b63d4baaa5b5450f07e85ae36311fbe770e0f43e\nhttps://git.kernel.org/stable/c/d20aa0909529597e07b83771a980e070d767c945\nhttps://git.kernel.org/stable/c/e20e5f49c083eeba97f5cb14e02f637473c799e2\nhttps://git.kernel.org/stable/c/fece8420e76fe53ee84f0439f18d026b4c7641da\n",
+  "references": "https://git.kernel.org/stable/c/72fd498cb332311ab22c323ac363d29c02c23bb7\nhttps://git.kernel.org/stable/c/8c2d54b73d07357eb592c7938052c6832f9ea029\nhttps://git.kernel.org/stable/c/b63d4baaa5b5450f07e85ae36311fbe770e0f43e\nhttps://git.kernel.org/stable/c/d20aa0909529597e07b83771a980e070d767c945\nhttps://git.kernel.org/stable/c/e20e5f49c083eeba97f5cb14e02f637473c799e2\nhttps://git.kernel.org/stable/c/fece8420e76fe53ee84f0439f18d026b4c7641da\n",
   "aliases": "CVE-2026-139255\nGHSA-g8gf-87x9-66g6\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
+    {
+      "id": "004f820e-423d-390b-af96-afe7db6b9d3b",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
+    },
     {
       "id": "017c5abb-1ce1-33eb-b382-ec260733dd67",
       "product": {
@@ -19,6 +29,16 @@
         }
       },
       "product_version": "1c1efc2af158869795d3334a12fed2afd9c51539 <fece8420e76fe53ee84f0439f18d026b4c7641da"
+    },
+    {
+      "id": "15ab37ae-81e2-3cf4-a734-21726ac0096a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
     },
     {
       "id": "3dc36abd-5353-3350-9d7c-8046eb40f0ef",
@@ -41,6 +61,16 @@
       "product_version": "patch: 7.4-rc1"
     },
     {
+      "id": "7b4a5695-ceb8-32eb-9df6-edb2dc203450",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "1c1efc2af158869795d3334a12fed2afd9c51539 <72fd498cb332311ab22c323ac363d29c02c23bb7"
+    },
+    {
       "id": "80cee6ed-c0f1-3cc6-8d92-742bef687046",
       "product": {
         "name": "Linux",
@@ -59,6 +89,16 @@
         }
       },
       "product_version": "patch: 7.3.6"
+    },
+    {
+      "id": "ac912c43-5f9e-36ab-bfb1-aa65ce7b7c4f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "1c1efc2af158869795d3334a12fed2afd9c51539 <8c2d54b73d07357eb592c7938052c6832f9ea029"
     },
     {
       "id": "c968ec19-63ba-3a8f-8b71-cd7e18a6cc42",

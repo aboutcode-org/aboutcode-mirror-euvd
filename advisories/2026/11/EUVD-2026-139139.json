@@ -3,12 +3,12 @@
   "enisaUuid": "b74b8f49-bbd1-382d-85e3-263854982511",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbtrfs: roll back sprout setup after device add failure\n\nbtrfs_init_new_device() calls btrfs_setup_sprout() before creating the\nfirst writable chunks for a seed filesystem. That moves the seed devices\nout of fs_info->fs_devices, clears the seeding state and installs a new\nfsid for the sprout filesystem.\n\nIf a later step fails, the error path removes the new device but leaves\nfs_info->fs_devices in the partially initialized sprout state.  The\nmounted filesystem can then be left with no open devices after the\nfailed device add.\n\nAdd the inverse of btrfs_setup_sprout() and use it from the error path\nso the mounted seed filesystem is restored before the temporary\nseed_devices copy is released.\n\n[ Fix a conflict with per-profile available space, revert sprout before\n  updating per-profile available space estimation. ]",
   "datePublished": "Nov 30, 2026, 1:34:42 PM",
-  "dateUpdated": "Nov 30, 2026, 1:34:42 PM",
+  "dateUpdated": "Dec 6, 2026, 12:31:29 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/cad71cd6e45ca7268109d945c302cee9fb7c1de7\nhttps://git.kernel.org/stable/c/3a660bffa0ea6151f01b76f8a4f55c842a7b3a9a\nhttps://git.kernel.org/stable/c/98b03534b8f98ecac03dda2f366b70f8a845844a\nhttps://git.kernel.org/stable/c/f5166f53b60b4d1ee9957c0baccd3b09735001d4\n",
+  "references": "https://git.kernel.org/stable/c/2d11a4d00d031bdfd2e19c9a4ac98f3ee8b25023\nhttps://git.kernel.org/stable/c/3a89935e44cfbaf5f2f94c4270993b34d0a47074\nhttps://git.kernel.org/stable/c/cad71cd6e45ca7268109d945c302cee9fb7c1de7\nhttps://git.kernel.org/stable/c/3a660bffa0ea6151f01b76f8a4f55c842a7b3a9a\nhttps://git.kernel.org/stable/c/98b03534b8f98ecac03dda2f366b70f8a845844a\nhttps://git.kernel.org/stable/c/f5166f53b60b4d1ee9957c0baccd3b09735001d4\n",
   "aliases": "GHSA-qh7v-2qh6-qmmh\nCVE-2026-139433\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "026b45ec-61fc-34e8-b25e-a5d778ef9c10",
@@ -19,6 +19,26 @@
         }
       },
       "product_version": "2b82032c34ec40515d3c45c36cd1961f37977de8 <98b03534b8f98ecac03dda2f366b70f8a845844a"
+    },
+    {
+      "id": "0287569b-5bab-313d-8cd2-32c9cfda694e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
+    },
+    {
+      "id": "361e31c0-7ce5-3c48-9fc2-5462638f44ce",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
     },
     {
       "id": "3ac766a5-b389-3a99-b16e-871efb9ff735",
@@ -79,6 +99,26 @@
         }
       },
       "product_version": "patch: 7.4-rc1"
+    },
+    {
+      "id": "dedc8912-2810-3b57-80e4-3a41deffb7e0",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "2b82032c34ec40515d3c45c36cd1961f37977de8 <3a89935e44cfbaf5f2f94c4270993b34d0a47074"
+    },
+    {
+      "id": "e8f77ed0-ba79-3207-be45-2cfc2591332e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "2b82032c34ec40515d3c45c36cd1961f37977de8 <2d11a4d00d031bdfd2e19c9a4ac98f3ee8b25023"
     },
     {
       "id": "f24b802c-c9b6-3b1d-8cb4-986f34999bdd",

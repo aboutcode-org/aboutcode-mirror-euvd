@@ -3,15 +3,25 @@
   "enisaUuid": "4b7fab08-c784-315a-ace2-f3ceb1c49147",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnetfilter: nft_ct: move custom expectation support to helper\n\nOriginally, the ct expectation support called nf_ct_helper_ext_add() for\nconfirmed conntracks, which is invalid, triggering a splat. This was\nfixed by commit 1710eb913bdc (\"netfilter: nft_ct: skip expectations for\nconfirmed conntrack\") which restricted it to unconfirmed conntracks.\n\nHowever, early insertion of expectations into the expectations list when\nthe conntrack is unconfirmed leads to stale entries pointing to the\nwrong hlist_head through .pprev due to ct extension reallocation.\n\nCommit 7c9664351980 (\"netfilter: move nat hlist_head to nf_conn\") moved\nthe nat hlist_head to nf_conn for this reason:\n\n     1. ...\n     2. When reallocation of extension area occurs we need to fixup the\n        bysource hash head via hlist_replace_rcu.\n\nI'd rather not increase the size of the struct nf_conn for this feature\nhas very limited scope: only one expectation can be created at a time\ngiven expect_clash() will make nf_ct_expect_related() reports EBUSY.\nFor this reason, relax nf_ct_expect_related() not to drop packets in\ncase expectation creation fails, therefore, expectation creation becomes\nbest effort.\n\nTo address this issue, add an internal ct helper and attach it to the\nconntrack entry to streamline the custom ct expectation support with\nexisting ct helpers.\n\nExpose a new nf_conntrack_helper_release() function to release the\ninternal helper that is allocated and attached to the conntrack entry to\ncreate the custom expectations. The nft_ct module removal always waits\nfor rcu grace period, then the NULL helper callback is observed after\nthis.\n\nThis patch also restricts the creation of expectations to different\nhelpers other than this custom helper that is created for this type of\nexpectations.",
   "datePublished": "Sep 17, 2026, 4:07:42 PM",
-  "dateUpdated": "Dec 1, 2026, 6:51:50 AM",
+  "dateUpdated": "Dec 6, 2026, 12:43:00 AM",
   "baseScore": 7.8,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-  "references": "https://git.kernel.org/stable/c/c612a3696f1956d0e701d84eff206441f8531ffa\nhttps://git.kernel.org/stable/c/e3bc65b900fa1ed8df8d37ec3e8b6dca681ea972\nhttps://git.kernel.org/stable/c/74d9fa9e0d2747d998ef3e63594ce828e71c81ef\nhttps://git.kernel.org/stable/c/4fc4b1df31463c4388691a54565f1597ef2abe3c\nhttps://git.kernel.org/stable/c/af3fe52fd108fd38235e4813df62442ed0f1d8ff\nhttps://git.kernel.org/stable/c/3679da4ad8be84cddaf40bc307fef1fe13e051ff\n",
+  "references": "https://git.kernel.org/stable/c/c612a3696f1956d0e701d84eff206441f8531ffa\nhttps://git.kernel.org/stable/c/e3bc65b900fa1ed8df8d37ec3e8b6dca681ea972\nhttps://git.kernel.org/stable/c/7191bc4054fb197669a6081103f85e340c5e4c22\nhttps://git.kernel.org/stable/c/1b586e4c5aeb0590711cafe9e83aacdaf1b6a0ef\nhttps://git.kernel.org/stable/c/74d9fa9e0d2747d998ef3e63594ce828e71c81ef\nhttps://git.kernel.org/stable/c/4fc4b1df31463c4388691a54565f1597ef2abe3c\nhttps://git.kernel.org/stable/c/af3fe52fd108fd38235e4813df62442ed0f1d8ff\nhttps://git.kernel.org/stable/c/3679da4ad8be84cddaf40bc307fef1fe13e051ff\n",
   "aliases": "CVE-2026-90237\nGHSA-9xwh-87xc-mh2g\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.16,
   "enisaIdProduct": [
+    {
+      "id": "0df406e3-d76d-39a3-9809-d782e4a373da",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "857b46027d6f91150797295752581b7155b9d0e1 <7191bc4054fb197669a6081103f85e340c5e4c22"
+    },
     {
       "id": "2136de1c-8efe-3892-ab83-48bd1ae54902",
       "product": {
@@ -33,6 +43,16 @@
       "product_version": "857b46027d6f91150797295752581b7155b9d0e1 <e3bc65b900fa1ed8df8d37ec3e8b6dca681ea972"
     },
     {
+      "id": "238c249b-8824-3aef-b1c1-fb0f462abc74",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.164"
+    },
+    {
       "id": "26f289c7-4291-3d15-b979-3bdfc3c48f8a",
       "product": {
         "name": "Linux",
@@ -51,6 +71,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "3cec55fa-fe81-3bde-a23e-cc49b00ebe3a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "857b46027d6f91150797295752581b7155b9d0e1 <1b586e4c5aeb0590711cafe9e83aacdaf1b6a0ef"
     },
     {
       "id": "66dcd7f9-d2d1-3e09-9ced-fb64bf8f4bb1",
@@ -131,6 +161,16 @@
         }
       },
       "product_version": "patch: 7.2.6"
+    },
+    {
+      "id": "d71cf190-0c77-3617-a990-72b8f1e64cae",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.194"
     },
     {
       "id": "dae44fb2-5f61-378d-80f5-55fd2b7a6e3e",
