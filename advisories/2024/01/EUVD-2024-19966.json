@@ -1,29 +1,26 @@
 {
   "id": "EUVD-2024-19966",
   "enisaUuid": "e69e47a4-81da-3d6a-8614-fe7c03ff478b",
-  "description": "flaskBlog is a simple blog app built with Flask. Improper storage and rendering of the `/user/<user>` page allows a user's comments to execute arbitrary javascript code. The html template `user.html` contains the following code snippet to render comments made by a user: `<div class=\"content\" tag=\"content\">{{comment[2]|safe}}</div>`. Use of the \"safe\" tag causes flask to _not_ escape the rendered content. To remediate this, simply remove the `|safe` tag from the HTML above. No fix is is available and users are advised to manually edit their installation.",
+  "description": "flaskBlog is a simple blog app built with Flask. Prior to 1.0.0, improper storage and rendering of the `/user/<user>` page allows a user's comments to execute arbitrary javascript code. The html template `user.html` contains the following code snippet to render comments made by a user: `<div class=\"content\" tag=\"content\">{{comment[2]|safe}}</div>`. Use of the \"safe\" tag causes flask to _not_ escape the rendered content. To remediate this, simply remove the `|safe` tag from the HTML above. This vulnerability is fixed in 1.0.0.",
   "datePublished": "Jan 17, 2024, 8:25:29 PM",
-  "dateUpdated": "Aug 1, 2024, 10:43:34 PM",
+  "dateUpdated": "Dec 7, 2026, 4:02:09 PM",
   "baseScore": 6.5,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:L/I:L/A:L",
-  "references": "https://github.com/DogukanUrker/flaskBlog/security/advisories/GHSA-mrcw-j96f-p6v6\n",
+  "references": "https://github.com/DogukanUrker/flaskBlog/security/advisories/GHSA-mrcw-j96f-p6v6\nhttps://github.com/DogukanUrker/flaskBlog/commit/5d63ead5a1b5064e3fe5e8a37d01ccf1116ab584\nhttps://github.com/DogukanUrker/FlaskBlog/releases/tag/1.0.0\n",
   "aliases": "CVE-2024-22414\n",
   "assigner": "GitHub_M",
-  "epss": 0.2,
+  "epss": 0.41,
   "enisaIdProduct": [
     {
-      "id": "059d97eb-6aee-3dc2-a992-810f788081ec",
+      "id": "860852fa-4a73-33c8-8c38-440408be4ba4",
       "product": {
-        "name": "flaskBlog"
+        "name": "flaskBlog",
+        "vendor": {
+          "name": "DogukanUrker"
+        }
       },
-      "product_version": "*"
-    },
-    {
-      "id": "89b4258e-04be-38e5-b6eb-e27496cf35f1",
-      "product": {
-        "name": "flaskBlog"
-      }
+      "product_version": "< 1.0.0"
     }
   ],
   "enisaIdVendor": [
