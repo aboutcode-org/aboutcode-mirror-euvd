@@ -3,14 +3,14 @@
   "enisaUuid": "3e6f4a88-42b7-35c7-9d12-2b45a81c6ffa",
   "description": "MariaDB Server before 10.6.26, 10.7 through 10.11.x before 10.11.17, 11.0 through 11.4.x before 11.4.11, 11.5 through 11.8.x before 11.8.7, and 12.0 through 12.3.x before 12.3.2 contains a stack-based buffer overflow in OEMDEF::GetXdef() in storage/connect/reldef.cpp. When opening a CONNECT table of type OEM, the function copied the table's SUBTYPE option, upper-cased, into a 40-byte stack buffer after the prefix \"Get\" without checking its length, unlike the equivalent check in OEMColumns(). Users with the FILE privilege on a server with the CONNECT engine installed can create an OEM table whose MODULE names an existing shared library in the plugin directory and whose SUBTYPE is longer than 36 characters, then access the table to overflow the buffer and crash the server.",
   "datePublished": "Dec 4, 2026, 12:50:26 AM",
-  "dateUpdated": "Dec 4, 2026, 10:31:59 AM",
+  "dateUpdated": "Dec 8, 2026, 9:06:36 PM",
   "baseScore": 5.9,
   "baseScoreVersion": "4.0",
   "baseScoreVector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
   "references": "https://jira.mariadb.org/browse/MDEV-39281\nhttps://github.com/MariaDB/server/commit/04e993f0bff982d134f87af51667466c47cbd248\n",
   "aliases": "CVE-2026-144662\nGHSA-qj7j-rx5h-jf87\n",
   "assigner": "AISLE",
-  "epss": 0.0,
+  "epss": 0.85,
   "enisaIdProduct": [
     {
       "id": "7a0f6c98-53c4-3a81-bf2e-494a26f4ba63",

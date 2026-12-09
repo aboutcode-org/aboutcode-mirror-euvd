@@ -3,12 +3,12 @@
   "enisaUuid": "4af803d4-5a9d-3c2c-a2b2-71d470d025b3",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbinfmt_misc: restore write access before closing files opened by open_exec()\n\nbm_register_write() opens an executable file using open_exec(), which\ninternally calls do_open_execat() and denies write access on the file to\navoid modification while it is being executed.\n\nHowever, when an error occurs, bm_register_write() closes the file using\nfilp_close() directly. This does not restore the write permission, which\nmay cause subsequent write operations on the same file to fail.\n\nFix this by calling exe_file_allow_write_access() before filp_close() to\nrestore the write permission properly.",
   "datePublished": "Dec 16, 2025, 2:21:16 PM",
-  "dateUpdated": "Oct 15, 2026, 1:09:40 AM",
+  "dateUpdated": "Dec 8, 2026, 12:42:16 PM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/54274ff90488b6c0f595a6518faed3cf0bc966eb\nhttps://git.kernel.org/stable/c/480ac88431703f2adbb8e6b5bd73c3f3cf9f3d7f\nhttps://git.kernel.org/stable/c/fbab8c08e1a6dbaef81e22d672a7647553101d16\nhttps://git.kernel.org/stable/c/6cce7bc7fac8471c832696720d9c8f2a976d9c54\nhttps://git.kernel.org/stable/c/e785f552ab04dbca01d31f0334f4561240b04459\nhttps://git.kernel.org/stable/c/90f601b497d76f40fa66795c3ecf625b6aced9fd\n",
   "aliases": "GHSA-6286-qq46-83p9\nCVE-2025-68239\n",
   "assigner": "Linux",
-  "epss": 0.2,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "0cb998c1-8f62-3ca1-ab13-eac5b97cf7f5",

@@ -3,7 +3,7 @@
   "enisaUuid": "ba2ec371-c922-3a71-8434-6a5fcff53f46",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nALSA: usb-audio: fix race condition to UAF in snd_usbmidi_free\n\nThe previous commit 0718a78f6a9f (\"ALSA: usb-audio: Kill timer properly at\nremoval\") patched a UAF issue caused by the error timer.\n\nHowever, because the error timer kill added in this patch occurs after the\nendpoint delete, a race condition to UAF still occurs, albeit rarely.\n\nAdditionally, since kill-cleanup for urb is also missing, freed memory can\nbe accessed in interrupt context related to urb, which can cause UAF.\n\nTherefore, to prevent this, error timer and urb must be killed before\nfreeing the heap memory.",
   "datePublished": "Oct 15, 2025, 7:58:21 AM",
-  "dateUpdated": "Oct 15, 2026, 1:08:48 AM",
+  "dateUpdated": "Dec 8, 2026, 12:41:27 PM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/e63f049c7764b615d1d50cb486745fa63372b42d\nhttps://git.kernel.org/stable/c/e16985513e89466a236d2a7c202783b4dd0c5a46\nhttps://git.kernel.org/stable/c/dc4874366cf6cf4a31d8fa4b7f0e2a5b2d7647ba\nhttps://git.kernel.org/stable/c/647d6b8d22be12842fde6ed0c56859ebc615f21e\nhttps://git.kernel.org/stable/c/af600e7f5526d16146b3ae99f6ad57bfea79ca33\nhttps://git.kernel.org/stable/c/353d8c715cc951a980728133c9dd64ca5a0a186c\nhttps://git.kernel.org/stable/c/9f2c0ac1423d5f267e7f1d1940780fc764b0fee3\n",
   "aliases": "CVE-2025-39997\nGHSA-xc3r-7j5x-74w4\n",

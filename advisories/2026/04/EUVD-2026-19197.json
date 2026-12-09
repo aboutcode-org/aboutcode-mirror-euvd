@@ -3,14 +3,14 @@
   "enisaUuid": "8ef44eaa-e864-3f9f-a69d-ff7f1c02fdc6",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnetfilter: conntrack: add missing netlink policy validations\n\nHyunwoo Kim reports out-of-bounds access in sctp and ctnetlink.\n\nThese attributes are used by the kernel without any validation.\nExtend the netlink policies accordingly.\n\nQuoting the reporter:\n  nlattr_to_sctp() assigns the user-supplied CTA_PROTOINFO_SCTP_STATE\n  value directly to ct->proto.sctp.state without checking that it is\n  within the valid range. [..]\n\n  and: ... with exp->dir = 100, the access at\n  ct->master->tuplehash[100] reads 5600 bytes past the start of a\n  320-byte nf_conn object, causing a slab-out-of-bounds read confirmed by\n  UBSAN.",
   "datePublished": "Apr 6, 2026, 7:38:19 AM",
-  "dateUpdated": "Oct 19, 2026, 6:35:47 PM",
+  "dateUpdated": "Dec 8, 2026, 12:48:38 PM",
   "baseScore": 7.1,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:H",
   "references": "https://git.kernel.org/stable/c/e7b5766693477c52424cc6c79dd30a7a9c7db52c\nhttps://git.kernel.org/stable/c/78bba9f73942aa7dca47d817d8cec0fb9b443b70\nhttps://git.kernel.org/stable/c/be88a337bf07afb1ee173f1099294d1b7ab3fefe\nhttps://git.kernel.org/stable/c/c5e918390002edf0cff80a0e7ce1f86f16a9507c\nhttps://git.kernel.org/stable/c/9174d28f3f15d8c4962f5980c0be167633880443\nhttps://git.kernel.org/stable/c/67c53c1978cef3c504237275e39c857e2f6af56e\nhttps://git.kernel.org/stable/c/0fbae1e74493d5a160a70c51aeba035d8266ea7d\nhttps://git.kernel.org/stable/c/f900e1d77ee0ef87bfb5ab3fe60f0b3d8ad5ba05\n",
   "aliases": "CVE-2026-31407\nGHSA-cf8w-8g67-48gv\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "02466696-8d81-3a6d-b9c2-ce5ba0a2783f",

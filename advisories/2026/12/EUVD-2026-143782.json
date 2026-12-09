@@ -3,14 +3,14 @@
   "enisaUuid": "e65d9707-3387-3ce9-a077-f84f4cce8382",
   "description": "Knot DNS 3.4.1 before 3.5.9 and 3.6.x before 3.6.1 contain a link following vulnerability in self_key() in src/libknot/quic/tls_common.c that, when QUIC or TLS is enabled without a configured certificate, creates the auto-generated private key file in the KASP database directory with open() without O_NOFOLLOW or O_EXCL and then changes its owner to the configured server user with fchown(). Local attackers who can write to the KASP database directory, such as the knot service account, can place a dangling symbolic link at the key path so that knotd, when started as root before it drops privileges, creates a file at an arbitrary location owned by the knot user, leading to privilege escalation to root.",
   "datePublished": "Dec 3, 2026, 11:00:19 PM",
-  "dateUpdated": "Dec 3, 2026, 11:00:19 PM",
+  "dateUpdated": "Dec 8, 2026, 6:05:33 PM",
   "baseScore": 7.3,
   "baseScoreVersion": "4.0",
   "baseScoreVector": "CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
   "references": "https://gitlab.nic.cz/knot/knot-dns/-/commit/abbce24f2e722d2ace21993948707f3ed9bc1ce3\nhttps://gitlab.nic.cz/knot/knot-dns/-/commit/7a88dfef273a30df4e3ceb522ee56171db31a5d8\nhttps://gitlab.nic.cz/knot/knot-dns/-/commit/1bc5974578c518983718be0184f74dcfbbe46f8d\nhttps://www.knot-dns.cz/2026-10-08-version-359.html\nhttps://www.knot-dns.cz/2026-10-09-version-361.html\nhttps://gitlab.nic.cz/knot/knot-dns\n",
-  "aliases": "CVE-2026-144473\n",
+  "aliases": "GHSA-5j8m-x5fx-gmgw\nCVE-2026-144473\n",
   "assigner": "AISLE",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
     {
       "id": "3c37efd7-14ac-3956-a898-015099b4af07",

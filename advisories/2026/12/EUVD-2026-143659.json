@@ -3,14 +3,14 @@
   "enisaUuid": "1bb40e5c-1c9d-3588-a515-1cd3bfa7df09",
   "description": "Sysbox-fs remount authorization could be bypassed by spoofing the mount(2) filesystem-type argument, incorrectly exempting read-only procfs/sysfs bind submounts based on their real filesystem type, combining MS_REMOUNT with move or propagation flags that sysbox-fs prioritized differently from the kernel, or racing changes to syscall string arguments between validation and kernel use. A process with CAP_SYS_ADMIN inside a Sysbox container could make protected read-only immutable mounts writable and modify or delete host-visible files, subject to filesystem permissions. Targets include kernel-header/module mounts and procfs read-only-paths submounts such as /proc/bus. Docker Desktop was affected when Enhanced Container Isolation (ECI) was enabled. The issues are fixed in Sysbox Community Edition 0.7.2, Sysbox Enterprise Edition 0.7.9 and Docker Desktop 4.101.0.",
   "datePublished": "Dec 3, 2026, 6:36:07 PM",
-  "dateUpdated": "Dec 3, 2026, 6:36:07 PM",
+  "dateUpdated": "Dec 8, 2026, 9:24:15 PM",
   "baseScore": 6.0,
   "baseScoreVersion": "4.0",
   "baseScoreVector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:H/UI:N/VC:N/VI:N/VA:N/SC:N/SI:H/SA:H",
   "references": "https://github.com/nestybox/sysbox-fs/security/advisories/GHSA-j5mr-7rj2-7p5x\nhttps://docs.docker.com/desktop/enterprise/hardened-desktop/enhanced-container-isolation/#advanced-system-call-protection\nhttps://docs.docker.com/desktop/release-notes/\n",
   "aliases": "CVE-2026-132634\n",
   "assigner": "Docker",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
     {
       "id": "47507d22-4c54-381e-85fa-2104b4a754b8",

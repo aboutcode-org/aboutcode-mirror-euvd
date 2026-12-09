@@ -3,12 +3,12 @@
   "enisaUuid": "0f6cb60e-0ef0-3942-81bc-8fb02c904309",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: rsi: fix kthread lifetime race between self-exit and external-stop\n\nRSI driver use both self-exit(kthread_complete_and_exit) and external-stop\n(kthread_stop) when killing a kthread. Generally, kthread_stop() is called\nfirst, and in this case, no particular issues occur.\n\nHowever, in rare instances where kthread_complete_and_exit() is called\nfirst and then kthread_stop() is called, a UAF occurs because the kthread\nobject, which has already exited and been freed, is accessed again.\n\nTherefore, to prevent this with minimal modification, you must remove\nkthread_stop() and change the code to wait until the self-exit operation\nis completed.",
   "datePublished": "May 28, 2026, 9:36:41 AM",
-  "dateUpdated": "Oct 15, 2026, 1:21:10 AM",
+  "dateUpdated": "Dec 8, 2026, 12:54:19 PM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/4ac3095da22fc50e51ec10c3b8323c21ab3e441a\nhttps://git.kernel.org/stable/c/9dfe8a4458a063c6433526bc59112a169eee1aa3\nhttps://git.kernel.org/stable/c/4f697813162d5f9151726a6d2bee82bffe4b0256\nhttps://git.kernel.org/stable/c/95fcb436586dc3c2983537d557ac05bbc6a027f3\nhttps://git.kernel.org/stable/c/16d9f674c619838bdeae42abc0929c9c5477ea1f\nhttps://git.kernel.org/stable/c/4f9a4ae8d2c198f01611ea376034c326ef43ab56\nhttps://git.kernel.org/stable/c/4f4c9b13c485abd0a2d2c97f9db339d1dd8e147f\nhttps://git.kernel.org/stable/c/db57a1aa54ff68669781976e4edb045e09e2b65b\n",
   "aliases": "GHSA-qcf3-qg3w-g99p\nCVE-2026-46187\n",
   "assigner": "Linux",
-  "epss": 0.11,
+  "epss": 0.1,
   "enisaIdProduct": [
     {
       "id": "01a750c6-cf17-3ac0-b95e-a3d8a58d37e3",

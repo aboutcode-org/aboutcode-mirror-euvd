@@ -3,7 +3,7 @@
   "enisaUuid": "4095213b-4fd8-3c68-af9a-f5698c9823d0",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nthermal: int340x: Add NULL check for adev\n\nNot all devices have an ACPI companion fwnode, so adev might be NULL.\nThis is similar to the commit cd2fd6eab480\n(\"platform/x86: int3472: Check for adev == NULL\").\n\nAdd a check for adev not being set and return -ENODEV in that case to\navoid a possible NULL pointer deref in int3402_thermal_probe().\n\nNote, under the same directory, int3400_thermal_probe() has such a\ncheck.\n\n[ rjw: Subject edit, added Fixes: ]",
   "datePublished": "Apr 16, 2025, 2:13:16 PM",
-  "dateUpdated": "Nov 10, 2026, 12:35:56 PM",
+  "dateUpdated": "Dec 8, 2026, 12:39:46 PM",
   "baseScore": 5.5,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",

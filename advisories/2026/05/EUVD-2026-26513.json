@@ -3,12 +3,12 @@
   "enisaUuid": "40d3ef18-5f82-38dd-bca0-31b3a450a0a1",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nksmbd: use check_add_overflow() to prevent u16 DACL size overflow\n\nset_posix_acl_entries_dacl() and set_ntacl_dacl() accumulate ACE sizes\nin u16 variables. When a file has many POSIX ACL entries, the\naccumulated size can wrap past 65535, causing the pointer arithmetic\n(char *)pndace + *size to land within already-written ACEs. Subsequent\nwrites then overwrite earlier entries, and pndacl->size gets a\ntruncated value.\n\nUse check_add_overflow() at each accumulation point to detect the\nwrap before it corrupts the buffer, consistent with existing\ncheck_mul_overflow() usage elsewhere in smbacl.c.",
   "datePublished": "May 1, 2026, 1:56:03 PM",
-  "dateUpdated": "Oct 15, 2026, 1:18:01 AM",
+  "dateUpdated": "Dec 8, 2026, 12:50:52 PM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/41e53a773db6342ac9a689ee5ba635c31744c9f0\nhttps://git.kernel.org/stable/c/8d5729350b236896f51379588d9a690b7fafb8db\nhttps://git.kernel.org/stable/c/e1955a94b6f17f4b058afa955a6f187eb3ed7615\nhttps://git.kernel.org/stable/c/5e7b8f3c539d69b2ed5f2408e2f75e68ce7eef43\nhttps://git.kernel.org/stable/c/ef7902be3f215b6bf7babe4dc9dd9a7d57dad7a7\nhttps://git.kernel.org/stable/c/299f962c0b02d048fb45d248b4da493d03f3175d\n",
   "aliases": "CVE-2026-31704\nGHSA-xmgr-rx43-m3gf\n",
   "assigner": "Linux",
-  "epss": 0.16,
+  "epss": 0.12,
   "enisaIdProduct": [
     {
       "id": "0c2cc8ef-5faa-3392-ac3d-efcfc3fbb96b",

@@ -3,14 +3,14 @@
   "enisaUuid": "2f28d9b7-3b1b-334f-bc1b-d16fd7ace9c9",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndm-thin: fix metadata refcount underflow\n\nThere's a bug in dm-thin in the function rebalance_children. If the\ninternal btree node has one entry, the code tries to copy all btree\nentries from the node's child to the node itself and then decrement the\nchild's reference count.\n\nIf the child node is shared (it has reference count > 1), we won't free\nit, so there would be two pointers to each of the grandchildren nodes.\nBut the reference counts of the grandchildren is not increased, thus the\nreference count doesn't match the number of pointers that point to the\ngrandchildren. This results in \"device mapper: space map common: unable\nto decrement block\" errors.\n\nFix this bug by incrementing reference counts on the grandchildren if the\nbtree node is shared.",
   "datePublished": "May 28, 2026, 9:35:13 AM",
-  "dateUpdated": "Oct 19, 2026, 7:26:43 PM",
+  "dateUpdated": "Dec 8, 2026, 12:53:35 PM",
   "baseScore": 7.8,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
   "references": "https://git.kernel.org/stable/c/b719d12cb94df345e9ad2715fd0abe9afcaeb111\nhttps://git.kernel.org/stable/c/f49b41c9eb7c6ff00df27cd49cea210abbadd8ad\nhttps://git.kernel.org/stable/c/f06f6aededd792a754cd677c02b3d3016d868c2c\nhttps://git.kernel.org/stable/c/12161e03d33afce781f68fa11cc6060538862fad\nhttps://git.kernel.org/stable/c/323d252a4a378834e4fe68298ca61cfc5dd3a460\nhttps://git.kernel.org/stable/c/85311a585a26640760cd0f3349ab9f2905691044\nhttps://git.kernel.org/stable/c/5ec0debbcfd43596e32c1239e993de06a704e04c\nhttps://git.kernel.org/stable/c/09a65adc7d8bbfce06392cb6d375468e2728ead5\n",
   "aliases": "CVE-2026-46107\nGHSA-c6hr-v224-3w2w\n",
   "assigner": "Linux",
-  "epss": 0.13,
+  "epss": 0.1,
   "enisaIdProduct": [
     {
       "id": "059df5b6-218c-3ac8-8a79-b1ad9c03bcd9",
