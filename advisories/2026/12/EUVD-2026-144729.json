@@ -3,14 +3,14 @@
   "enisaUuid": "1bd1f68c-8f03-36ee-ba84-a9932a8af24d",
   "description": "Improper authentication in the legacy login path (LoginFactory.doLogin) in dotCMS versions before 26.11.11-01 allows any authenticated user, including a front-end user, to sign in as another account, including a CMS Administrator, with any password on installations configured with the LDAP pre-authenticator (auth.pipeline.pre). When the directory did not authenticate the account, the login accepted the pre-authenticator's fallback result without checking the password stored in dotCMS. The path was reachable through credentials supplied in the request URI to several legacy back-end AJAX actions; in releases where ALLOW_BASIC_AUTH defaults to JWT_TOKEN it additionally requires ALLOW_BASIC_AUTH=ALL. Default installations without the LDAP pre-authenticator are not affected. The REST, Basic and WebDAV logins were not affected.\n\nFixed in 26.11.11-01 and later. The legacy login now requires the password stored in dotCMS after the pre-authenticator answers, as the REST login already did, refuses inactive accounts on the directory path, and the legacy AJAX actions no longer accept user names and passwords in the request URI.",
   "datePublished": "Dec 4, 2026, 8:17:40 PM",
-  "dateUpdated": "Dec 4, 2026, 8:17:40 PM",
+  "dateUpdated": "Dec 9, 2026, 4:50:16 PM",
   "baseScore": 7.7,
   "baseScoreVersion": "4.0",
   "baseScoreVector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
   "references": "https://dev.dotcms.com/docs/manage/access-and-security/security-and-privacy/known-security-issues?issueNumber=SI-194\n",
-  "aliases": "CVE-2026-132111\n",
+  "aliases": "GHSA-wv6v-w3c5-qp74\nCVE-2026-132111\n",
   "assigner": "dotCMS",
-  "epss": 0.0,
+  "epss": 0.8,
   "enisaIdProduct": [
     {
       "id": "6c481734-a63e-3d17-8e86-71920ca71e20",
