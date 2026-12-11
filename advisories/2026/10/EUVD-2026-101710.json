@@ -1,26 +1,86 @@
 {
   "id": "EUVD-2026-101710",
   "enisaUuid": "67f1ce93-b9b5-3152-964e-c086a6ab961f",
-  "description": "qs : qs.stringify with arrayFormat 'comma' throws an uncaught TypeError on array elements carrying a non-callable own toString (DoS)",
-  "datePublished": "Oct 27, 2026, 4:10:55 PM",
-  "dateUpdated": "Oct 27, 2026, 4:10:55 PM",
+  "description": "### Summary\n\n\n\n`qs.stringify` with `arrayFormat: 'comma'` throws `TypeError: Cannot convert object to primitive value` when an array element cannot be coerced to a string, such as an object with an own non-callable `toString` (`{ \"toString\": \"x\" }`) or a null-prototype object. The comma format joins array elements with `Array.prototype.join` and, under `encodeValuesOnly`, first passes each element through `String()` in `utils.encode`; neither guards against an element whose string coercion fails.\n\n\n\n### Details\n\n\n\nIn `lib/stringify.js`, the comma branch collapses the array with `obj.join(',')`. For an element whose own `toString` is not callable, `ToPrimitive` skips it, falls through to `Object.prototype.valueOf` (which returns the object itself), and throws. Under `encodeValuesOnly: true`, the same element first reaches `String(str)` in `utils.encode` (`lib/utils.js`) and throws there. Nested arrays (`{ \"a\": [[{ \"toString\": \"x\" }]] }`) throw the same way, through `Array.prototype.toString`. The `indices`, `brackets`, and `repeat` formats walk into object elements instead of coercing them, and are not affected.\n\n\n\nSuch elements can come from untrusted input. `JSON.parse` produces `{ \"a\": [{ \"toString\": \"x\" }] }` with no qs option involved. `qs.parse(\"a[0][toString]=x\", { allowPrototypes: true })` keeps the `toString` key, and `qs.parse(\"a[][b]=c\", { plainObjects: true })` produces a null-prototype element; the default parse options drop `toString` and produce ordinary objects, which do not throw. Express 4's default `query parser`, Express 5's `extended` query parser, and body-parser's `urlencoded({ extended: true })` all call `qs.parse` with `allowPrototypes: true`.\n\n\n\n#### PoC\n\n\n\n```js\n\n\n\nvar qs = require(\"qs\");\n\n\n\nqs.stringify(JSON.parse(\"{\\\"a\\\":[{\\\"toString\\\":\\\"x\\\"}]}\"), { arrayFormat: \"comma\" });\n\n\n\nqs.stringify(qs.parse(\"a[0][toString]=x\", { allowPrototypes: true }), { arrayFormat: \"comma\" });\n\n\n\nqs.stringify(qs.parse(\"a[][b]=c\", { plainObjects: true }), { arrayFormat: \"comma\", encodeValuesOnly: true });\n\n\n\n// TypeError: Cannot convert object to primitive value\n\n\n\n```\n\n\n\n#### Fix\n\n\n\nApplied in a952e75 on `main` and released as v6.16.1, and backported to the 6.10 through 6.15 lines: an element whose string coercion would fail is coerced to its primitive `valueOf`, if any, or else to `Object.prototype.toString`, so it renders as `[object Object]`, the same as any other object element already does under the comma format. Nested arrays are walked the way `join` walks them. Every input that did not previously throw serializes exactly as before, and a `toString` or `valueOf` that itself throws still propagates.\n\n\n\n### Affected version details\n\n\n\nThe 6.7, 6.8, and 6.9 lines have no fixed release.\n\n\n\nThe `join` path was introduced with the comma format in b84acba and first shipped in v6.7.0; v6.6.x and earlier ignore `arrayFormat: 'comma'` and are not affected. The `encodeValuesOnly` `String()` site was introduced in 4c4b23d (v6.11.1); before that, the same input throws at `join`.\n\n\n\n### Impact\n\n\n\nAn unauthenticated request can make any code path that re-serializes attacker-influenced data with `qs.stringify` and `arrayFormat: 'comma'` (for example, rebuilding a query string from `req.query` for a redirect or an upstream request, or serializing a parsed JSON body) throw synchronously. In a typical Node.js HTTP framework the throw is caught by the framework error boundary and the affected request returns a 500; the process survives and other requests are unaffected. Where the call runs outside an error boundary, such as an `async` Express 4 handler (where the throw becomes an unhandled promise rejection) or a bare `http` request handler, the process exits, so the impact in that case depends on the application error handling rather than on qs. The default `arrayFormat` (`indices`) is not affected.",
+  "datePublished": "Oct 14, 2026, 10:05:24 PM",
+  "dateUpdated": "Dec 10, 2026, 2:11:33 AM",
   "baseScore": 6.3,
   "baseScoreVersion": "4.0",
   "baseScoreVector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
-  "references": "https://github.com/ljharb/qs/security/advisories/GHSA-6pq8-jhm2-2vcw\nhttps://github.com/ljharb/qs/commit/a952e7519338ef0cfb25694a2988848f93333727\nhttps://nvd.nist.gov/vuln/detail/CVE-2026-110816\nhttps://github.com/ljharb/qs/releases/tag/v6.16.1\n",
+  "references": "https://github.com/ljharb/qs/security/advisories/GHSA-6pq8-jhm2-2vcw\nhttps://github.com/ljharb/qs/commit/a952e7519338ef0cfb25694a2988848f93333727\nhttps://github.com/ljharb/qs/commit/6b2cbdce8c0c3c3c4e3a253fb45eca5ffff25b44\nhttps://github.com/ljharb/qs/commit/0b6a87887f60f8b1497470a3311c01bf019bf9d1\nhttps://github.com/ljharb/qs/commit/0add6d50492f58864095ee2555f97634c64b3b4b\nhttps://github.com/ljharb/qs/commit/e2182ae223a52bf77372ed03c893133b85e91f29\nhttps://github.com/ljharb/qs/commit/654af39e3c91bc87dce3a3517b96d6a9c872c4be\nhttps://github.com/ljharb/qs/commit/e365e868ba3799c446ea39d9bec7448f2336d30d\n",
   "aliases": "GHSA-6pq8-jhm2-2vcw\nCVE-2026-110816\n",
   "assigner": "harborist",
-  "epss": 0.37,
+  "epss": 0.42,
   "enisaIdProduct": [
     {
-      "id": "35fe0adb-56af-3f40-ab43-8855cd702068",
+      "id": "5d45676f-1a63-3c5b-a636-f6f1dcd92d16",
       "product": {
         "name": "qs",
         "vendor": {
           "name": "ljharb"
         }
       },
-      "product_version": "6.7.0 <6.16.1"
+      "product_version": "6.12.0 <6.12.7"
+    },
+    {
+      "id": "68944e4b-c55b-302c-9f16-d4ad444ef7d7",
+      "product": {
+        "name": "qs",
+        "vendor": {
+          "name": "ljharb"
+        }
+      },
+      "product_version": "6.16.0 <6.16.1"
+    },
+    {
+      "id": "996d6805-73db-3648-98a4-5c971c6c0761",
+      "product": {
+        "name": "qs",
+        "vendor": {
+          "name": "ljharb"
+        }
+      },
+      "product_version": "6.7.0 <6.10.8"
+    },
+    {
+      "id": "cfde4858-9148-3a56-af34-bddbb31e219f",
+      "product": {
+        "name": "qs",
+        "vendor": {
+          "name": "ljharb"
+        }
+      },
+      "product_version": "6.15.0 <6.15.5"
+    },
+    {
+      "id": "d9f201e8-5f25-3b3c-9ce8-e11825cd06b0",
+      "product": {
+        "name": "qs",
+        "vendor": {
+          "name": "ljharb"
+        }
+      },
+      "product_version": "6.14.0 <6.14.4"
+    },
+    {
+      "id": "e8b92e44-fdb7-39b5-a732-74bdfef59ba4",
+      "product": {
+        "name": "qs",
+        "vendor": {
+          "name": "ljharb"
+        }
+      },
+      "product_version": "6.11.0 <6.11.5"
+    },
+    {
+      "id": "faeda083-d62c-3e19-8934-0d92eaf4a53a",
+      "product": {
+        "name": "qs",
+        "vendor": {
+          "name": "ljharb"
+        }
+      },
+      "product_version": "6.13.0 <6.13.5"
     }
   ],
   "enisaIdVendor": [

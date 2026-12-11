@@ -1,33 +1,203 @@
 {
   "id": "EUVD-2026-71451",
   "enisaUuid": "5de2c4a4-238e-348f-8520-5aa7dafed895",
-  "description": "An information disclosure vulnerability in the ugw-deviceinfo method of /cgi-bin/wwwugw.cgi in MBS-Solutions X-Serie Gateway firmware V6_00_05 returns detailed system version fields (operatingsystem, gatewayversion) to any authenticated user, including users with the low-privileged Standard role.",
+  "description": "A low-privileged remote attacker with the Standard role can invoke ugw-deviceinfo method of /cgi-bin/wwwugw.cgi, which are not exposed in the web interface, resulting in the disclosure of sensitive information about the operating system and gateway version.",
   "datePublished": "Sep 4, 2026, 12:00:00 AM",
-  "dateUpdated": "Dec 9, 2026, 2:00:33 PM",
-  "baseScore": 6.5,
-  "baseScoreVersion": "3.1",
-  "baseScoreVector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
-  "references": "https://en.mbs-solutions.de/mbs\nhttps://en.mbs-solutions.de/xserie\nhttps://github.com/SilviaMun/vulnerability-research/tree/main/CVE-2026-75163\n",
+  "dateUpdated": "Dec 10, 2026, 7:22:27 AM",
+  "baseScore": 7.1,
+  "baseScoreVersion": "4.0",
+  "baseScoreVector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+  "references": "https://www.certvde.com/en/advisories/VDE-2026-095/\n",
   "aliases": "CVE-2026-75163\nGHSA-c3pm-j34v-xj63\n",
   "assigner": "mitre",
   "epss": 0.33,
   "enisaIdProduct": [
     {
-      "id": "c145d1c2-9398-37b8-82ba-73df2d41d349",
+      "id": "1ea71c61-02d5-37c2-a96a-55eb6aca0566",
       "product": {
-        "name": "n/a",
+        "name": "Double-A x-link",
         "vendor": {
-          "name": "n/a"
+          "name": "MBS"
         }
       },
-      "product_version": "n/a"
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "1fc80c84-73be-3b9c-aae0-50a3be30aebb",
+      "product": {
+        "name": "Triple-X KNX+LON",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "3552e9da-114d-3949-811d-bbc5db9ec719",
+      "product": {
+        "name": "Single-X",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "532364da-a8b5-3d4b-89ff-dacdfd4ea1a5",
+      "product": {
+        "name": "Triple-X PROFINET+LON",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "5aea9221-0d1f-3e96-965d-af9d6f2d399f",
+      "product": {
+        "name": "Triple-X PROFINET+KNX",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "5fa518af-ea86-3285-901b-c8c760235a5d",
+      "product": {
+        "name": "Triple-X PROFINET+DALI",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "7eaa8998-f7f4-336a-ba77-b154de215941",
+      "product": {
+        "name": "Triple-X KNX+DALI",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "803f6378-c2b6-3bd3-9fe0-f8eb841d45e6",
+      "product": {
+        "name": "Double-X CAN",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "96d23a57-d994-3b68-8d99-27ab5bc36ae7",
+      "product": {
+        "name": "Double-X M-Bus",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "b2fe87fd-5729-37b3-a814-658d1b0dada3",
+      "product": {
+        "name": "Double-X x-link",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "c8e45a54-b12a-3917-9274-68ad7a8b0db2",
+      "product": {
+        "name": "Double-A Profibus",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "cccfab26-74bb-3382-ad03-4009872f3a1b",
+      "product": {
+        "name": "Triple-X PROFINET+M-Bus",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "e3803006-b29d-3fd4-9283-3c580c361923",
+      "product": {
+        "name": "Double-X LON",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "edb83135-bbe3-3d24-9b40-1fbc690dad6c",
+      "product": {
+        "name": "Triple-X KNX+M-Bus",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "f765c864-cd8d-310a-8901-3ed361ad2eb4",
+      "product": {
+        "name": "Single-A",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "f7e22924-66a2-3e29-a70a-dbe52f9d1be5",
+      "product": {
+        "name": "Double-X DALI",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "f88a6e74-c040-36b7-8f14-fabab80c9b8d",
+      "product": {
+        "name": "Double-X KNX",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "fd15e5c6-779d-3a88-ad3b-9cce751525d2",
+      "product": {
+        "name": "Double-X PROFINET",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
     }
   ],
   "enisaIdVendor": [
     {
-      "id": "35100618-8388-3f4f-af8d-370e65f060fb",
+      "id": "da4bb030-6c51-3cb2-83dd-db4f00dd2fca",
       "vendor": {
-        "name": "n/a"
+        "name": "MBS"
       }
     }
   ]

@@ -1,33 +1,203 @@
 {
   "id": "EUVD-2026-71447",
   "enisaUuid": "90ce2df4-5487-35c5-9bad-45825dd7f53f",
-  "description": "Insecure Permission vulnerability in MBS-Solutions X-Serie Gateway firmware V6_00_05 allows the low-privileged service user to execute /usr/bin/tcpdump as root without a password. By leveraging the tcpdump -z option, an authenticated attacker can achieve arbitrary command execution.",
+  "description": "A low-privileged remote attacker can execute /usr/bin/tcpdump as root without a password by abusing the -z option of tcpdump, resulting in full system compromise.",
   "datePublished": "Sep 4, 2026, 12:00:00 AM",
-  "dateUpdated": "Dec 9, 2026, 2:00:23 PM",
-  "baseScore": 8.8,
-  "baseScoreVersion": "3.1",
-  "baseScoreVector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-  "references": "https://en.mbs-solutions.de/mbs\nhttps://en.mbs-solutions.de/xserie\nhttps://github.com/SilviaMun/vulnerability-research/tree/main/CVE-2026-75166\n",
+  "dateUpdated": "Dec 10, 2026, 7:22:57 AM",
+  "baseScore": 9.3,
+  "baseScoreVersion": "4.0",
+  "baseScoreVector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+  "references": "https://www.certvde.com/en/advisories/VDE-2026-095/\n",
   "aliases": "CVE-2026-75166\nGHSA-9445-3g3g-jjrx\n",
   "assigner": "mitre",
   "epss": 0.49,
   "enisaIdProduct": [
     {
-      "id": "9a85cce4-b707-3037-a8d9-9cadfe947f66",
+      "id": "1340e983-cc02-3b23-bbfb-352fc33b6447",
       "product": {
-        "name": "n/a",
+        "name": "Single-X",
         "vendor": {
-          "name": "n/a"
+          "name": "MBS"
         }
       },
-      "product_version": "n/a"
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "1e339504-aefc-3047-bc96-1fd136910fe1",
+      "product": {
+        "name": "Triple-X KNX+M-Bus",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "31dd68b3-d227-327f-818b-8516d638cd0d",
+      "product": {
+        "name": "Double-X LON",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "39f2faec-5c4d-3463-ab64-d5fdae1577f0",
+      "product": {
+        "name": "Triple-X PROFINET+LON",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "3b8661ab-15cb-3a91-aa9c-dc587eb20d53",
+      "product": {
+        "name": "Double-X x-link",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "3f8e823a-03d6-3228-a2fb-07279d63a5d1",
+      "product": {
+        "name": "Double-X DALI",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "4310a2e7-9d06-311c-93f1-1beb1da2d08b",
+      "product": {
+        "name": "Double-X PROFINET",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "4edb07c4-e54d-399b-9a77-22c4721ec62e",
+      "product": {
+        "name": "Double-A x-link",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "5070037c-81c6-3a0a-8640-97e7eb7d14cc",
+      "product": {
+        "name": "Triple-X PROFINET+DALI",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "5cbb3570-be0c-3587-9dee-2dcde5d65c71",
+      "product": {
+        "name": "Single-A",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "5f8e984f-c561-3789-a855-c8c2550c6ba2",
+      "product": {
+        "name": "Triple-X PROFINET+M-Bus",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "631df253-3abf-30e0-bf80-cb71fb9e20bc",
+      "product": {
+        "name": "Triple-X KNX+LON",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "69454e26-b19d-32c4-b551-6be4f5e6655a",
+      "product": {
+        "name": "Double-X KNX",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "72bd3748-9b3c-368b-ab0b-0ff6935683f1",
+      "product": {
+        "name": "Triple-X KNX+DALI",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "8eac5a85-9df3-3abb-9685-a91cf1323066",
+      "product": {
+        "name": "Double-X M-Bus",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "96ba3200-e0bc-35f8-b813-d5202dbff9de",
+      "product": {
+        "name": "Triple-X PROFINET+KNX",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "9c6ff393-9ff0-320a-b4da-719f68826c10",
+      "product": {
+        "name": "Double-X CAN",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
+    },
+    {
+      "id": "efd017f4-4527-3312-9e81-8254fa3e07bc",
+      "product": {
+        "name": "Double-A Profibus",
+        "vendor": {
+          "name": "MBS"
+        }
+      },
+      "product_version": "1.0.0 <6.0.12"
     }
   ],
   "enisaIdVendor": [
     {
-      "id": "f891925e-0690-35f3-a686-281ee5511876",
+      "id": "9a113e8c-c385-3390-a6af-a5ab27977a95",
       "vendor": {
-        "name": "n/a"
+        "name": "MBS"
       }
     }
   ]

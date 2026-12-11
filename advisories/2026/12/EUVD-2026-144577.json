@@ -3,14 +3,14 @@
   "enisaUuid": "ba29516b-07f8-3778-83a4-610e569930f8",
   "description": "A heap out-of-bounds write flaw was found in GRUB2's DNS response parser. In recv_hook() (grub-core/net/dns.c), the address array is allocated from the DNS answer count (ancount), but A/AAAA appends across CNAME-triggered reparses do not check that capacity. The power-of-two CNAME cycle detector can lag for non-power-of-two cycle periods, allowing naddresses to exceed ancount and write past the allocated heap buffer when GRUB performs DNS resolution during boot.",
   "datePublished": "Dec 4, 2026, 6:40:00 PM",
-  "dateUpdated": "Dec 4, 2026, 7:35:50 PM",
+  "dateUpdated": "Dec 10, 2026, 4:11:06 AM",
   "baseScore": 8.1,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H",
-  "references": "https://access.redhat.com/security/cve/CVE-2026-92728\nhttps://bugzilla.redhat.com/show_bug.cgi?id=2465375\nhttps://github.com/aniziki/grub2boot\n",
-  "aliases": "CVE-2026-92728\n",
+  "references": "https://access.redhat.com/security/cve/CVE-2026-92728\nhttps://bugzilla.redhat.com/show_bug.cgi?id=2465375\nhttps://github.com/aniziki/grub2boot\nhttps://gitlab.freedesktop.org/gnu-grub/grub/-/commit/9ed762f4d7d9b184dca478f7a16fc0c0eed501d0\nhttps://gitlab.freedesktop.org/gnu-grub/grub/-/releases/grub-2.18-rc1\n",
+  "aliases": "GHSA-pcj8-hcmh-83ph\nCVE-2026-92728\n",
   "assigner": "redhat",
-  "epss": 0.0,
+  "epss": 0.56,
   "enisaIdProduct": [],
   "enisaIdVendor": []
 }
