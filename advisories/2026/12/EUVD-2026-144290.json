@@ -1,16 +1,16 @@
 {
   "id": "EUVD-2026-144290",
   "enisaUuid": "6f692d52-bf98-3f8a-84d3-9c6df5df6988",
-  "description": "FreeRDP before 3.33.1 contains a global buffer overflow in location_send() in the client location dynamic channel, which casts the static location_callbacks table to LOCATION_CALLBACK and reads clientVersion 28 bytes past its end, and location_on_close frees the channel callback without clearing references to it. Sending location updates reads out-of-bounds global memory, so PDUs go out with a random protocol version, and a send after the channel closes uses freed memory.",
+  "description": "FreeRDP before 3.33.1 contains a global buffer over-read vulnerability in location_send() of the location dynamic virtual channel client, which reads a clientVersion field 28 bytes past the static location_callbacks table. Each location update sent through the LocationSend client API reads out-of-bounds global memory, encoding base location and delta PDUs with an arbitrary protocol version and producing malformed PDUs.",
   "datePublished": "Dec 4, 2026, 4:10:03 PM",
-  "dateUpdated": "Dec 4, 2026, 6:53:54 PM",
+  "dateUpdated": "Dec 12, 2026, 2:14:48 PM",
   "baseScore": 6.9,
   "baseScoreVersion": "4.0",
   "baseScoreVector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
-  "references": "https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-x863-43r4-f7c2\nhttps://www.vulncheck.com/advisories/freerdp-before-3.33.1-global-buffer-overflow-via-location-send-in-location-channel\n",
-  "aliases": "CVE-2026-145084\n",
+  "references": "https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-x863-43r4-f7c2\nhttps://github.com/FreeRDP/FreeRDP/commit/44949507d20e8a9616829b569430d819bdfc2607\nhttps://www.vulncheck.com/advisories/freerdp-before-3.33.1-global-buffer-overflow-via-location-send-in-location-channel\n",
+  "aliases": "GHSA-j7p3-j9c7-9x2r\nCVE-2026-145084\n",
   "assigner": "VulnCheck",
-  "epss": 0.0,
+  "epss": 0.83,
   "enisaIdProduct": [
     {
       "id": "37ad3f6d-c996-3fd3-ba64-ea7f27f5f9d6",

@@ -1,16 +1,16 @@
 {
   "id": "EUVD-2026-104692",
   "enisaUuid": "2ff5fe95-fb07-34be-8c49-ee30adb937b9",
-  "description": "Letta through 0.16.8 ships a compose.yaml that does not enable LETTA_SERVER_SECURE, so the password middleware is never added and all API routes are unauthenticated, and it exposes a superuser PostgreSQL port with default credentials. Remote attackers can execute arbitrary Python via POST /v1/tools/run, manage /v1/admin users, or run OS commands via COPY PROGRAM.",
+  "description": "Letta through 0.16.8 contains an insecure default configuration that allows unauthenticated attackers to access every REST API route because compose.yaml omits LETTA_SERVER_SECURE, so CheckPasswordMiddleware is never added. Remote attackers can call POST /v1/tools/run on port 8283 to execute Python code in the server container, abuse /v1/admin routes, and access all tenants' agents and data.",
   "datePublished": "Oct 20, 2026, 12:46:14 AM",
-  "dateUpdated": "Oct 20, 2026, 4:07:28 PM",
+  "dateUpdated": "Dec 12, 2026, 2:14:56 PM",
   "baseScore": 9.3,
   "baseScoreVersion": "4.0",
   "baseScoreVector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
-  "references": "https://www.lasso.security/vulnerability-database/cve-2026-77936\nhttps://github.com/letta-ai/letta/blob/1131535716e8a31c9a437f8695e25ac98f203a24/compose.yaml#L17\nhttps://github.com/letta-ai/letta/blob/1131535716e8a31c9a437f8695e25ac98f203a24/letta/server/rest_api/app.py#L799\nhttps://www.vulncheck.com/advisories/letta-through-0.16.8-insecure-default-configuration-unauthenticated-api-and-postgresql-access\n",
+  "references": "https://www.lasso.security/vulnerability-database/cve-2026-77936\nhttps://github.com/letta-ai/letta/blob/1131535716e8a31c9a437f8695e25ac98f203a24/letta/server/rest_api/app.py#L799\nhttps://github.com/letta-ai/letta/blob/1131535716e8a31c9a437f8695e25ac98f203a24/compose.yaml\nhttps://www.vulncheck.com/advisories/letta-through-0.16.8-insecure-default-configuration-unauthenticated-api-and-postgresql-access\n",
   "aliases": "GHSA-g524-hhf9-5x95\nCVE-2026-77936\n",
   "assigner": "VulnCheck",
-  "epss": 0.0,
+  "epss": 0.8,
   "enisaIdProduct": [
     {
       "id": "8d57b36a-fd42-33e7-9b4e-e5ef30825370",

@@ -1,16 +1,16 @@
 {
   "id": "EUVD-2026-119555",
   "enisaUuid": "50cbfd0e-7a1a-33fe-98ff-a1d3c9f65569",
-  "description": "OpenEMR from 7.0.1 before 8.4.0 contains a flaw in src/Common/Auth/OneTimeAuth.php that ignores the enforce_onetime_use and max_access_count flags, never revokes consumed service_auth tokens, and checks login_pin without rate limiting or strict comparison. Attackers holding a captured token can replay it or brute-force the PIN to open patient-portal sessions exposing PHI.",
+  "description": "OpenEMR from 7.0.1 before 8.4.0 lacks rate limiting on the OneTimeAuth portal login PIN in src/Common/Auth/OneTimeAuth.php, allowing unauthenticated attackers to brute force PINs. Attackers holding a captured invoice token can iterate login_pin against portal/index.php to gain a patient-portal session exposing PHI and payment actions.",
   "datePublished": "Nov 8, 2026, 1:15:37 PM",
-  "dateUpdated": "Nov 13, 2026, 3:20:20 AM",
-  "baseScore": 9.3,
+  "dateUpdated": "Dec 12, 2026, 2:14:33 PM",
+  "baseScore": 8.3,
   "baseScoreVersion": "4.0",
-  "baseScoreVector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
-  "references": "https://github.com/openemr/openemr/security/advisories/GHSA-xg3m-9pfq-c8r6\nhttps://www.vulncheck.com/advisories/openemr-7.0.1-before-8.4.0-onetimeauth-token-replay-and-pin-brute-force\n",
+  "baseScoreVector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N",
+  "references": "https://github.com/openemr/openemr/security/advisories/GHSA-xg3m-9pfq-c8r6\nhttps://github.com/openemr/openemr/commit/817c5c8b5ed2919e7c9c4d9b76b8bbea8d78988a\nhttps://www.vulncheck.com/advisories/openemr-7.0.1-before-8.4.0-onetimeauth-token-replay-and-pin-brute-force\n",
   "aliases": "CVE-2026-124445\nGHSA-9cwc-jcxx-r43v\n",
   "assigner": "VulnCheck",
-  "epss": 0.35,
+  "epss": 0.52,
   "enisaIdProduct": [
     {
       "id": "bba992e4-6757-31b7-a937-353b0774875e",

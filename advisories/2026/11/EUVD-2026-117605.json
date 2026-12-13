@@ -1,27 +1,17 @@
 {
   "id": "EUVD-2026-117605",
   "enisaUuid": "5af5a147-a1cb-3094-8da7-1b7e76942d49",
-  "description": "PyMoDAQ before 4.4.13, and pymodaq_data, pymodaq_gui, and pymodaq_utils before 5.1.15, 5.2.x before 5.2.14, and 5.3.x before 5.3.10, contain deserialization of untrusted data and eval injection vulnerabilities that allow attackers to execute arbitrary code by supplying crafted files that a user opens. Attackers can store pickled objects in HDF5 string nodes that StringARRAY.array_to_string() passes to pickle.loads() when the node is browsed or read, place Python expressions in HDF5 attributes that JsonConverter.json2object() evaluates, supply a .dock file that load_layout_state() unpickles from the Dashboard Load layout action, or embed Python expressions in XML settings files that elt_to_dict() and set_txt_from_elt() evaluate.",
+  "description": "PyMoDAQ before 4.4.13, before 5.1.15, 5.2.0 before 5.2.14, and 5.3.0 before 5.3.10 contains an insecure deserialization vulnerability in StringARRAY.array_to_string() that passes HDF5 string node bytes to pickle.loads(). Attackers can trick users into opening a crafted .h5 file in the h5browser or data loaders to execute arbitrary Python code on the instrument-control computer.",
   "datePublished": "Nov 5, 2026, 5:14:58 PM",
-  "dateUpdated": "Nov 9, 2026, 10:24:15 PM",
+  "dateUpdated": "Dec 12, 2026, 2:14:31 PM",
   "baseScore": 8.5,
   "baseScoreVersion": "4.0",
   "baseScoreVector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
-  "references": "https://github.com/PyMoDAQ/PyMoDAQ/security/advisories/GHSA-jw9g-5c9x-cf84\nhttps://github.com/PyMoDAQ/PyMoDAQ/commit/6c7fff74d82624c640bd79513f5b4675ea6d88da\nhttps://github.com/PyMoDAQ/PyMoDAQ/commit/3bf9042a58f5d4870a2b45fe2c9423aafe6b9203\nhttps://github.com/PyMoDAQ/PyMoDAQ/commit/ae0042513eb979c84da690825902658c625718d1\nhttps://github.com/PyMoDAQ/PyMoDAQ/commit/041e8a22b3dbe3c986ec0ea3c6b46a22f5efe374\nhttps://github.com/PyMoDAQ/PyMoDAQ/releases/tag/5.3.10\nhttps://github.com/PyMoDAQ/PyMoDAQ/releases/tag/5.2.14\nhttps://github.com/PyMoDAQ/PyMoDAQ/releases/tag/5.1.15\nhttps://github.com/PyMoDAQ/PyMoDAQ/releases/tag/4.4.13\nhttps://github.com/PyMoDAQ/PyMoDAQ/blob/5.3.9/packages/pymodaq_data/src/pymodaq_data/h5modules/backends.py#L477-L478\nhttps://www.vulncheck.com/advisories/pymodaq-before-5.3.10-arbitrary-code-execution-via-crafted-hdf5-dock-layout-and-xml-settings-files\n",
+  "references": "https://github.com/PyMoDAQ/PyMoDAQ/security/advisories/GHSA-jw9g-5c9x-cf84\nhttps://github.com/PyMoDAQ/PyMoDAQ/releases/tag/5.3.10\nhttps://github.com/PyMoDAQ/PyMoDAQ/releases/tag/5.2.14\nhttps://github.com/PyMoDAQ/PyMoDAQ/releases/tag/5.1.15\nhttps://github.com/PyMoDAQ/PyMoDAQ/releases/tag/4.4.13\nhttps://github.com/PyMoDAQ/PyMoDAQ/commit/6c7fff74d82624c640bd79513f5b4675ea6d88da\nhttps://github.com/PyMoDAQ/PyMoDAQ/commit/bdc4861cf4493b8959e3f1e8c23d9c694d17be48\nhttps://github.com/PyMoDAQ/PyMoDAQ/commit/a45d5e7277301a36691175347f1f0d8541d3db78\nhttps://github.com/PyMoDAQ/PyMoDAQ/commit/2236a112bf5ac6a09080d3d68a9a7e41b2646424\nhttps://github.com/PyMoDAQ/PyMoDAQ/blob/5.3.9/packages/pymodaq_data/src/pymodaq_data/h5modules/backends.py#L477-L478\nhttps://www.vulncheck.com/advisories/pymodaq-before-5.3.10-arbitrary-code-execution-via-crafted-hdf5-dock-layout-and-xml-settings-files\n",
   "aliases": "CVE-2026-120859\n",
   "assigner": "VulnCheck",
-  "epss": 0.19,
+  "epss": 0.32,
   "enisaIdProduct": [
-    {
-      "id": "162b6590-8568-36c7-8116-1323cdf58fb6",
-      "product": {
-        "name": "pymodaq_gui",
-        "vendor": {
-          "name": "PyMoDAQ"
-        }
-      },
-      "product_version": "5.3.0 <5.3.10"
-    },
     {
       "id": "1cb909c2-11ee-35b6-ac38-934c4ffc049c",
       "product": {
@@ -43,16 +33,6 @@
       "product_version": "5.3.0 <5.3.10"
     },
     {
-      "id": "37b74a92-8e16-3946-9d70-9a4a93252ff2",
-      "product": {
-        "name": "pymodaq_utils",
-        "vendor": {
-          "name": "PyMoDAQ"
-        }
-      },
-      "product_version": "5.2.0 <5.2.14"
-    },
-    {
       "id": "478dd52a-c92e-36b8-b492-ce7b250bbcd1",
       "product": {
         "name": "PyMoDAQ",
@@ -63,16 +43,6 @@
       "product_version": "0 <4.4.13"
     },
     {
-      "id": "8937ac36-67b8-32b6-b702-584d441fb1b9",
-      "product": {
-        "name": "pymodaq_utils",
-        "vendor": {
-          "name": "PyMoDAQ"
-        }
-      },
-      "product_version": "0 <5.1.15"
-    },
-    {
       "id": "99cca694-1e52-300e-a86b-f9fdd1462c6b",
       "product": {
         "name": "pymodaq_data",
@@ -81,36 +51,6 @@
         }
       },
       "product_version": "0 <5.1.15"
-    },
-    {
-      "id": "d56587e1-744c-3991-9a31-4aa0724a109f",
-      "product": {
-        "name": "pymodaq_gui",
-        "vendor": {
-          "name": "PyMoDAQ"
-        }
-      },
-      "product_version": "0 <5.1.15"
-    },
-    {
-      "id": "e1450985-2526-308a-81f1-12ab1efe18d1",
-      "product": {
-        "name": "pymodaq_gui",
-        "vendor": {
-          "name": "PyMoDAQ"
-        }
-      },
-      "product_version": "5.2.0 <5.2.14"
-    },
-    {
-      "id": "f314a206-b562-3a44-9305-10067cd0ee4c",
-      "product": {
-        "name": "pymodaq_utils",
-        "vendor": {
-          "name": "PyMoDAQ"
-        }
-      },
-      "product_version": "5.3.0 <5.3.10"
     }
   ],
   "enisaIdVendor": [

@@ -1,26 +1,26 @@
 {
   "id": "EUVD-2026-125213",
   "enisaUuid": "0b839056-5ac6-3432-9f47-0c9126afd552",
-  "description": "Nezha Dashboard before 2.6.0 contains multiple authorization, tenant isolation, and resource exhaustion vulnerabilities that allow members or unauthenticated attackers to abuse NAT, DDNS, OAuth, cron, and server transfer features. Attackers can claim undeclared Dashboard hostnames to capture login bodies, hijack DDNS profiles, create executable schedules without exec scope, or exhaust memory via buffered NAT requests.",
+  "description": "Nezha Dashboard from 2.1.0 before 2.6.0 contains an incorrect authorization vulnerability that allows authenticated members to capture Dashboard hostnames by registering them as NAT domains. Attackers can register an unlisted alternate Dashboard hostname via createNAT or updateNAT so login requests are forwarded to their agent, capturing administrators' credentials.",
   "datePublished": "Nov 13, 2026, 9:36:21 AM",
-  "dateUpdated": "Nov 13, 2026, 8:49:25 PM",
-  "baseScore": 8.7,
+  "dateUpdated": "Dec 12, 2026, 2:14:35 PM",
+  "baseScore": 8.5,
   "baseScoreVersion": "4.0",
-  "baseScoreVector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
-  "references": "https://github.com/nezhahq/nezha/security/advisories/GHSA-63mg-cxm4-98q3\nhttps://github.com/nezhahq/nezha/commit/027bfcf6521f192635b946b7583c3ab39500ab98\nhttps://github.com/nezhahq/nezha/commit/7cd0371b56f7bce83c3953b2bf4711b2105d5818\nhttps://www.vulncheck.com/advisories/nezha-dashboard-before-2.6.0-multiple-authorization-and-tenant-isolation-flaws\n",
+  "baseScoreVector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
+  "references": "https://github.com/nezhahq/nezha/security/advisories/GHSA-63mg-cxm4-98q3\nhttps://github.com/nezhahq/nezha/commit/027bfcf6521f192635b946b7583c3ab39500ab98\nhttps://www.vulncheck.com/advisories/nezha-dashboard-before-2.6.0-multiple-authorization-and-tenant-isolation-flaws\n",
   "aliases": "GHSA-qvqv-36x9-93g4\nCVE-2026-126307\n",
   "assigner": "VulnCheck",
-  "epss": 0.0,
+  "epss": 0.64,
   "enisaIdProduct": [
     {
-      "id": "6a3b30b2-f01c-3d7d-b219-ba70ff02413f",
+      "id": "c48f87e7-68f2-3193-8822-728abb6ac3fe",
       "product": {
         "name": "nezha",
         "vendor": {
           "name": "nezhahq"
         }
       },
-      "product_version": "0 <2.6.0"
+      "product_version": "2.1.0 <2.6.0"
     }
   ],
   "enisaIdVendor": [

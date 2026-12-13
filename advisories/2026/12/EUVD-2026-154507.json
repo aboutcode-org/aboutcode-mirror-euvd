@@ -1,0 +1,34 @@
+{
+  "id": "EUVD-2026-154507",
+  "enisaUuid": "6d04138e-b829-386f-9a83-d92844007223",
+  "description": "Soul before 0.14.3 contains an insufficient session expiration vulnerability that allows attackers with a stolen token to keep sessions alive indefinitely by confusing access and refresh tokens. Because decodeToken() verifies only signatures and refreshAccessToken() never revokes refresh tokens, attackers can use refresh tokens for API access after logout or repeatedly exchange access tokens for new refresh tokens.",
+  "datePublished": "Dec 12, 2026, 1:26:28 PM",
+  "dateUpdated": "Dec 12, 2026, 1:26:28 PM",
+  "baseScore": 6.3,
+  "baseScoreVersion": "4.0",
+  "baseScoreVector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N",
+  "references": "https://github.com/thevahidal/soul/security/advisories/GHSA-r3mr-692r-wf8f\nhttps://github.com/thevahidal/soul/commit/12e72d392bc63608ecbdbdaacc4d26602cca2fa0\nhttps://github.com/thevahidal/soul/releases/tag/soul-cli-v0.14.3\nhttps://github.com/thevahidal/soul/blob/soul-cli-v0.14.2/src/utils/index.js#L48-L55\nhttps://github.com/thevahidal/soul/blob/soul-cli-v0.14.2/src/middlewares/auth.js#L23-L33\nhttps://github.com/thevahidal/soul/blob/soul-cli-v0.14.2/src/controllers/auth/token.js#L133-L160\nhttps://www.vulncheck.com/advisories/soul-before-0.14.3-insufficient-session-expiration-via-token-confusion\n",
+  "aliases": "GHSA-g56x-vwq5-9w3w\nCVE-2026-150643\n",
+  "assigner": "VulnCheck",
+  "epss": 0.0,
+  "enisaIdProduct": [
+    {
+      "id": "b3c1d481-c682-35ae-b241-88faaf66bca3",
+      "product": {
+        "name": "soul",
+        "vendor": {
+          "name": "thevahidal"
+        }
+      },
+      "product_version": "0 <0.14.3"
+    }
+  ],
+  "enisaIdVendor": [
+    {
+      "id": "b1f5bc04-ab12-3ec0-80fe-b6cb096776d0",
+      "vendor": {
+        "name": "thevahidal"
+      }
+    }
+  ]
+}
