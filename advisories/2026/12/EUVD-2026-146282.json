@@ -3,12 +3,12 @@
   "enisaUuid": "33254950-737d-359a-b82c-41ac548fa8fb",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet/mlx5e: SHAMPO: Do not merge packets with different kTLS RX state\n\nHW-GRO (SHAMPO) sessions are not terminated by HW when the kTLS RX\noffload indication in the CQE changes. The driver applies the offload\nmetadata of the first packet in the session only, so ciphertext and\nplaintext can end up in the same skb under a single skb->decrypted\nindication, and resync requests carried by non-first packets are lost.\n\nDo not merge a CQE whose decryption state differs from skb->decrypted,\nwhich the first packet of the session sets. Never merge a CQE that\ncarries a resync request or a TLS error, so that each of them starts a\nsession and is handled.\n\nThe failure was reproduced on ConnectX-7 with HW GRO and kTLS RX offload\non and 0.3% loss added by netem on the sender's egress: TlsDecryptError\nincreased and the receiving sockets failed with EBADMSG. With this\npatch, TlsDecryptError stays 0.",
   "datePublished": "Dec 7, 2026, 1:39:15 AM",
-  "dateUpdated": "Dec 7, 2026, 1:39:15 AM",
+  "dateUpdated": "Dec 14, 2026, 10:25:32 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/ab1db28c775bfbc3817a3230ef439cb9d658a694\nhttps://git.kernel.org/stable/c/d84d791f29570b04d858493e8f425405506038b7\nhttps://git.kernel.org/stable/c/e421df3c838692c0c3503768ec3c9183f6df77aa\n",
+  "references": "https://git.kernel.org/stable/c/5e30e42e8bdf2be6661922eed978e7aa3b13fd06\nhttps://git.kernel.org/stable/c/54391486850ce4be0dada5cf85db42ffeb4bdcc4\nhttps://git.kernel.org/stable/c/b1d8bf0590800f9da6c25d61caef9639c4f9c009\nhttps://git.kernel.org/stable/c/ab1db28c775bfbc3817a3230ef439cb9d658a694\nhttps://git.kernel.org/stable/c/d84d791f29570b04d858493e8f425405506038b7\nhttps://git.kernel.org/stable/c/e421df3c838692c0c3503768ec3c9183f6df77aa\n",
   "aliases": "GHSA-3ggx-7649-w5gp\nCVE-2026-143753\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.29,
   "enisaIdProduct": [
     {
       "id": "03db7d7d-0ab4-3c47-81c2-2665e87d335f",
@@ -21,6 +21,26 @@
       "product_version": "92552d3abd329fbc598c9ded30743ab96df36a30 <ab1db28c775bfbc3817a3230ef439cb9d658a694"
     },
     {
+      "id": "28491ac3-b727-33c2-bd7a-cd313dc7bd72",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.195"
+    },
+    {
+      "id": "32f0fa84-6a57-3087-bfe1-6f5272e2ab51",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "92552d3abd329fbc598c9ded30743ab96df36a30 <54391486850ce4be0dada5cf85db42ffeb4bdcc4"
+    },
+    {
       "id": "75406346-1cc0-35de-a84f-cf6783f8cc17",
       "product": {
         "name": "Linux",
@@ -29,6 +49,26 @@
         }
       },
       "product_version": "5.16"
+    },
+    {
+      "id": "9fd1e9ae-b135-3e2c-9784-ad82991bc1a1",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "92552d3abd329fbc598c9ded30743ab96df36a30 <5e30e42e8bdf2be6661922eed978e7aa3b13fd06"
+    },
+    {
+      "id": "a09fcd55-fc52-3c49-9a88-718da7276e62",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "92552d3abd329fbc598c9ded30743ab96df36a30 <b1d8bf0590800f9da6c25d61caef9639c4f9c009"
     },
     {
       "id": "b7aed6e9-d4e9-3653-9e33-52f5392479bb",
@@ -51,6 +91,16 @@
       "product_version": "92552d3abd329fbc598c9ded30743ab96df36a30 <e421df3c838692c0c3503768ec3c9183f6df77aa"
     },
     {
+      "id": "bc23245c-300c-3ee8-af50-b03d1958654c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.122"
+    },
+    {
       "id": "c4718dde-ce9e-39ce-b9a0-cc3957cfb3af",
       "product": {
         "name": "Linux",
@@ -59,6 +109,16 @@
         }
       },
       "product_version": "patch: 7.4-rc5"
+    },
+    {
+      "id": "d422ed35-c371-3cd3-939f-9e325aa59e81",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.165"
     },
     {
       "id": "d6fe88b8-7834-3721-834a-96f6e8f255b5",

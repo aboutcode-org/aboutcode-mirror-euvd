@@ -3,12 +3,12 @@
   "enisaUuid": "72fe5165-99bf-3ecb-a84e-5b27ec2ef8ed",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nfuse: clear the old EOF tail before writeback-cache writes\n\nBuffered writeback-cache writes go through iomap_file_buffered_write(),\nbut do not clear cached data between the old EOF and the write position.\nIf a shared mapping dirtied the tail of the old EOF page, an extending\nwrite can expose those bytes as file contents instead of zeros. A later\nwriteback can also send them to the server.\n\nClear the gap under the existing inode lock before the buffered write.\nUse the same page-cache cleanup as fuse_perform_write() does for\nwrite-through writes, leaving the write range itself untouched.",
   "datePublished": "Dec 7, 2026, 1:29:25 AM",
-  "dateUpdated": "Dec 7, 2026, 1:36:23 AM",
+  "dateUpdated": "Dec 14, 2026, 10:24:37 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/b6336e770893e9f5b1c11f645770a86c8a2fe6ed\nhttps://git.kernel.org/stable/c/281021e4805f7d7dd1c54b1e2cb84a9738642719\nhttps://git.kernel.org/stable/c/d9013d15b9379b323f1bcdfff7e7d96df537268a\n",
+  "references": "https://git.kernel.org/stable/c/b3d204986b4d8fc3c21593d376f7865e747046a1\nhttps://git.kernel.org/stable/c/8fe56ceff8a49fad091727b478dac790c5fa22c3\nhttps://git.kernel.org/stable/c/d61e6e7038a4dd0ea10dad7166f6518f9a848494\nhttps://git.kernel.org/stable/c/b6336e770893e9f5b1c11f645770a86c8a2fe6ed\nhttps://git.kernel.org/stable/c/281021e4805f7d7dd1c54b1e2cb84a9738642719\nhttps://git.kernel.org/stable/c/d9013d15b9379b323f1bcdfff7e7d96df537268a\n",
   "aliases": "CVE-2026-143605\nGHSA-r84q-p44g-cjr8\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.36,
   "enisaIdProduct": [
     {
       "id": "0415418a-6b0a-3312-932b-ec84bdddf538",
@@ -29,6 +29,26 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "303cdc0e-245f-306c-8b39-e4dc29579223",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.195"
+    },
+    {
+      "id": "350d24ad-d2f0-3854-9973-0f9762877c9f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.122"
     },
     {
       "id": "54ffce35-ad93-326e-ad71-d4b338ce257c",
@@ -61,6 +81,16 @@
       "product_version": "4d99ff8f12eb20c6cde292f185cb1c8c334ba0ed <281021e4805f7d7dd1c54b1e2cb84a9738642719"
     },
     {
+      "id": "765fb96e-f35d-3240-b8dd-f01ea773d6fb",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "4d99ff8f12eb20c6cde292f185cb1c8c334ba0ed <8fe56ceff8a49fad091727b478dac790c5fa22c3"
+    },
+    {
       "id": "878f0e82-56a7-33d0-93d0-0e7b7f60efb7",
       "product": {
         "name": "Linux",
@@ -71,6 +101,16 @@
       "product_version": "patch: 6.18.67"
     },
     {
+      "id": "930db77c-244e-3c4e-a2d6-6faa637030ab",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.165"
+    },
+    {
       "id": "bf7fb07b-fc73-3f22-8042-413323942e6d",
       "product": {
         "name": "Linux",
@@ -79,6 +119,26 @@
         }
       },
       "product_version": "patch: 7.4-rc4"
+    },
+    {
+      "id": "d95ad365-ca8f-3fe7-bc8e-ec9cb68b6921",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "4d99ff8f12eb20c6cde292f185cb1c8c334ba0ed <d61e6e7038a4dd0ea10dad7166f6518f9a848494"
+    },
+    {
+      "id": "da7abe74-1e8a-3f30-82fb-97ce54fd716c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "4d99ff8f12eb20c6cde292f185cb1c8c334ba0ed <b3d204986b4d8fc3c21593d376f7865e747046a1"
     },
     {
       "id": "e3fbb576-6824-3d60-b509-3f16731cd829",

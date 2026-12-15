@@ -3,12 +3,12 @@
   "enisaUuid": "d6537fbb-dd40-372e-be41-a8ba819ef8da",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Check that a program and a struct_ops map are for the same struct\n\nA map takes a program when the id of the struct and the index of the\nmember are the same. Ids of types are not unique among modules. Compare\nBTF too.\n\nBPF_PROG_ASSOC_STRUCT_OPS takes any struct_ops map, and the callers of\nbpf_prog_get_assoc_struct_ops() take the result for their own struct.\nPass the struct_ops that the caller wants, return NULL for another one.\nThe callers are scx_prog_sched() of sched_ext and bpf_testmod, they\nchange with the prototype.",
   "datePublished": "Dec 7, 2026, 1:38:15 AM",
-  "dateUpdated": "Dec 7, 2026, 1:38:15 AM",
+  "dateUpdated": "Dec 14, 2026, 10:25:13 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/adb6ff0017bc4d89c124f373e70bb3e288c0f914\nhttps://git.kernel.org/stable/c/80184a7381c11eae0103f0c432e2adf6a5fd476f\n",
+  "references": "https://git.kernel.org/stable/c/c64d55039a2b8832d38641277b7d3636516b291d\nhttps://git.kernel.org/stable/c/06f915e350732db9559c2548d1a4c264d47b356c\nhttps://git.kernel.org/stable/c/adb6ff0017bc4d89c124f373e70bb3e288c0f914\nhttps://git.kernel.org/stable/c/80184a7381c11eae0103f0c432e2adf6a5fd476f\n",
   "aliases": "GHSA-vhqp-mvj5-8rw4\nCVE-2026-143700\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.27,
   "enisaIdProduct": [
     {
       "id": "1f2d7937-65c2-3c00-8bd6-ec1ef2c9692c",
@@ -19,6 +19,26 @@
         }
       },
       "product_version": "f6be98d19985411ca1f3d53413d94d5b7f41c200 <80184a7381c11eae0103f0c432e2adf6a5fd476f"
+    },
+    {
+      "id": "31a7e5db-a50a-372a-b969-095c11273032",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "f6be98d19985411ca1f3d53413d94d5b7f41c200 <06f915e350732db9559c2548d1a4c264d47b356c"
+    },
+    {
+      "id": "4f945879-c23e-3cc7-a4c0-4bc976cf5547",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "f6be98d19985411ca1f3d53413d94d5b7f41c200 <c64d55039a2b8832d38641277b7d3636516b291d"
     },
     {
       "id": "509cc713-ed97-33e4-91b1-4924cc1ea856",
@@ -39,6 +59,26 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "7b534feb-bcf8-3416-a38a-deeaca6b41ea",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.122"
+    },
+    {
+      "id": "8e55bde0-1961-366b-bd37-0274bcd90c77",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.18.68"
     },
     {
       "id": "a7c7f974-55a9-367c-88cd-55fcf962ec7b",

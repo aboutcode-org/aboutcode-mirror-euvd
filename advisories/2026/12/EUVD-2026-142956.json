@@ -3,12 +3,12 @@
   "enisaUuid": "01b6c9c6-ca0e-3b99-a7df-14b2b788fbbd",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Emit timed may_goto for JITed progs only\n\nThe timed form of may_goto calls arch_bpf_timed_may_goto(). This function\ntakes its argument and returns its result in BPF_REG_AX, in a register of\nthe cpu. Only JITed code can call it.\n\nThe verifier emits the timed form when the arch has a JIT that supports it.\nIt does not look at the prog. With CONFIG_BPF_JIT_ALWAYS_ON=n the\ninterpreter can run such a prog: the JIT is off, or it fails. The\ninterpreter calls the function like a helper. The function takes what the C\ncode left in that register for a pointer, and bpf_check_timed_may_goto()\nreads and writes through it.\n\nEmit the timed form only when the prog asks for a JIT, and make the JIT\nmandatory for such a prog. All other progs get the form that counts down\nfrom BPF_MAX_LOOPS.\n\nOne test of verifier_may_goto_1 shows the insns of the timed form. Load it\nonly when progs are JITed.",
   "datePublished": "Dec 3, 2026, 9:21:36 AM",
-  "dateUpdated": "Dec 3, 2026, 9:21:36 AM",
+  "dateUpdated": "Dec 14, 2026, 10:23:36 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/4373cf52166e170c8e4f24919240fbc6d8d346ab\nhttps://git.kernel.org/stable/c/1ddffb57b36239e84b8224b12e34b87f6031b29c\n",
+  "references": "https://git.kernel.org/stable/c/d39c991c821100b1e2c764d705abb665f3b82f0d\nhttps://git.kernel.org/stable/c/4373cf52166e170c8e4f24919240fbc6d8d346ab\nhttps://git.kernel.org/stable/c/1ddffb57b36239e84b8224b12e34b87f6031b29c\n",
   "aliases": "GHSA-5rwj-rjm7-24gj\nCVE-2026-143306\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.27,
   "enisaIdProduct": [
     {
       "id": "25c30f45-3ce6-3ce7-b37c-4f67a2e1e049",
@@ -59,6 +59,26 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "bdc5655a-3d24-35db-acd7-59d60ada3735",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "e723608bf428014b15d9904e062f44f5fe473ad6 <d39c991c821100b1e2c764d705abb665f3b82f0d"
+    },
+    {
+      "id": "e5986894-56d4-3307-b3fb-f457d7989851",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.18.68"
     },
     {
       "id": "e9cab409-2910-3163-ba43-842f8e38a63d",

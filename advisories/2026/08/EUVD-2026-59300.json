@@ -3,9 +3,9 @@
   "enisaUuid": "695f699a-c5bb-37de-beab-9ad7d88798f8",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Fix insn_aux_data leak on verifier err_free_env path\n\nWhen bpf_check() allocates env->insn_aux_data successfully but later\nfails to allocate env->succ, it jumps directly to err_free_env.\n\nThe existing vfree(env->insn_aux_data) sits before the err_free_env\nlabel, so that direct jump bypasses it and leaks insn_aux_data.\n\nMove vfree(env->insn_aux_data) into err_free_env so all early and late\nexit paths release it consistently.",
   "datePublished": "Aug 15, 2026, 5:56:26 AM",
-  "dateUpdated": "Aug 17, 2026, 5:13:58 AM",
+  "dateUpdated": "Dec 14, 2026, 10:25:55 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/d8df91756890de058646597367507b239a6d2025\nhttps://git.kernel.org/stable/c/26490a375cb9be9bac96b5171610fd85ca6c2305\n",
+  "references": "https://git.kernel.org/stable/c/8aa6018dc1442aa9b0bc40532806e7d0b96f7e50\nhttps://git.kernel.org/stable/c/d8df91756890de058646597367507b239a6d2025\nhttps://git.kernel.org/stable/c/26490a375cb9be9bac96b5171610fd85ca6c2305\n",
   "aliases": "CVE-2026-72401\nGHSA-f5wx-qgf8-mmv9\n",
   "assigner": "Linux",
   "epss": 0.21,
@@ -59,6 +59,16 @@
         }
       },
       "product_version": "patch: 7.1.5"
+    },
+    {
+      "id": "938390cb-34d1-3be8-8238-6ee3220510d7",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "045a86605435fd5e8dca0c40ad3c2ca0263af6ad <8aa6018dc1442aa9b0bc40532806e7d0b96f7e50"
     },
     {
       "id": "d8d0ce2c-220b-3f24-a076-fb357d878a73",

@@ -3,13 +3,33 @@
   "enisaUuid": "d4c4bbaf-8788-39d9-a864-f1d5768c5a07",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nRDMA/irdma: avoid use-after-free in icrdma_remove\n\nicrdma_remove() dereferences iwdev after calling\nirdma_ib_unregister_device():\n\n  irdma_ib_unregister_device(iwdev)\n    -> ib_unregister_device(&iwdev->ibdev)\n      -> __ib_unregister_device()\n        -> ib_dealloc_device()\n\nirdma registers irdma_ib_dealloc_device() as the dealloc_driver\ncallback in its ib_device_ops. The RDMA core explicitly documents\nib_unregister_device() that when ops.dealloc_driver is used, ib_dev\nwill be freed upon return from the function.\n\nThe ib_device is embedded in struct irdma_device and iwdev itself was\nallocated by ib_alloc_device(irdma_device, ibdev). Consequently, once\nirdma_ib_unregister_device() returns, iwdev must no longer be\ndereferenced.\n\nHowever, icrdma_remove() currently accesses iwdev->rf afterwards when\ndeinitializing interrupts, destroying ah_tbl_lock, and freeing rf.\nAlthough the final ib_device storage is released with kfree_rcu(), the\nobject lifetime has already ended and callers must not rely on the RCU\ngrace period to continue dereferencing iwdev.\n\nSave iwdev->rf before unregistering the RDMA device and use the saved\npointer for the remaining cleanup.\n\nThis issue was found by manual code inspection.",
   "datePublished": "Nov 19, 2026, 2:44:33 PM",
-  "dateUpdated": "Nov 19, 2026, 2:44:33 PM",
+  "dateUpdated": "Dec 14, 2026, 10:26:08 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/e5388f15d595dd4d7599a43e9cb58c0656a6aec6\nhttps://git.kernel.org/stable/c/47eb0ec18f7bbd40cf1f1d261f15ef3c03e4c8d6\nhttps://git.kernel.org/stable/c/8a8088b899e4cdfe558428cd6113d45df81625be\n",
+  "references": "https://git.kernel.org/stable/c/850bfbad8aee6eabea9aadf88aea59824dbc570f\nhttps://git.kernel.org/stable/c/e5388f15d595dd4d7599a43e9cb58c0656a6aec6\nhttps://git.kernel.org/stable/c/47eb0ec18f7bbd40cf1f1d261f15ef3c03e4c8d6\nhttps://git.kernel.org/stable/c/8a8088b899e4cdfe558428cd6113d45df81625be\n",
   "aliases": "CVE-2026-99522\nGHSA-gfx7-j6q8-pv78\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
+    {
+      "id": "01d3bb09-3c60-3ebf-b89f-d08fd13e964f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.122"
+    },
+    {
+      "id": "28d2e0fb-ab53-34ff-8666-0a186f0495ce",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "8498a30e1b9484629598cce97d200f517445e26b <850bfbad8aee6eabea9aadf88aea59824dbc570f"
+    },
     {
       "id": "2f110c64-3338-32ec-ad50-58a9d76518c5",
       "product": {

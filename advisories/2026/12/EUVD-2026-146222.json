@@ -3,12 +3,12 @@
   "enisaUuid": "818c5106-4960-3de6-84aa-f46d713b0807",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ntracing: Ignore .function on the function trace event\n\nFor the function event, parse_pred() handles the .function suffix\nbefore the ftrace_event_is_function() case, so \"ip.function == schedule\"\nbuilds a predicate with no regex. Setting it through perf then\ndereferences the NULL pred->regex in ftrace_function_set_filter_pred().\n\nThe \"ip\" field of that event already takes a function name, so ignore\nthe suffix there and let the function event case handle it.",
   "datePublished": "Dec 7, 2026, 1:27:07 AM",
-  "dateUpdated": "Dec 7, 2026, 1:31:33 AM",
+  "dateUpdated": "Dec 14, 2026, 10:24:10 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/d5056f6de1e528c912650b5da5f1daadf15548bc\nhttps://git.kernel.org/stable/c/898ae86caa016a60ac6a2b854dae3d8bd794e034\nhttps://git.kernel.org/stable/c/2b17c05fdf166f465549ac2cd74b6d007477b720\nhttps://git.kernel.org/stable/c/56ca039905c288dee8142ee1e86e6064a71903dd\nhttps://git.kernel.org/stable/c/56ce4ed6316cae9536ea891d6686b92f1d930c00\n",
   "aliases": "CVE-2026-143494\nGHSA-8qw4-2wgw-j6rr\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "127eea28-60b7-3446-a89a-a21ac926fd73",
@@ -19,6 +19,16 @@
         }
       },
       "product_version": "cfb58e278c6a6b167e24f5820fce9f63bf802b30 <56ca039905c288dee8142ee1e86e6064a71903dd"
+    },
+    {
+      "id": "176402e9-1610-30dd-a069-88f2dd02cd67",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "49de97d6d4fb6606e3209294d4a72573d3602aa5"
     },
     {
       "id": "35e76b4c-c6f6-3eea-b744-38e872a9f05e",
@@ -109,6 +119,16 @@
         }
       },
       "product_version": "6.6"
+    },
+    {
+      "id": "d883f88f-d589-321e-8060-00db4d9564bf",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "6.1.195 <6.2"
     },
     {
       "id": "f45cc08d-3161-30ac-93b8-4dc71166a152",

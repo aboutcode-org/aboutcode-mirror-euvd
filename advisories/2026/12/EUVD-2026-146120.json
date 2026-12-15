@@ -3,12 +3,12 @@
   "enisaUuid": "8b74bf63-0e14-36df-9b67-1798def06976",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/amdgpu: unwind module init on failure\n\namdgpu_init() registers the ATPX handler with vga_switcheroo and\nallocates the ACPI XCC/NUMA info before it initializes KFD, but its\nerror paths do not undo any of that:\n\n- when amdgpu_amdkfd_init() fails, only amdgpu_sync_fini() is called;\n- when pci_register_driver() fails, its result is returned as is, so\n  KFD, the ATPX handler, the ACPI info and the sync slab cache are all\n  left behind.\n\nA failed module init frees the module, so vga_switcheroo keeps a\npointer to a handler in freed memory and /dev/kfd keeps file operations\nthat point into it. A later amdgpu load cannot register its own ATPX\nhandler, and vga_switcheroo_enable() calls into the stale one.\n\nThe KFD path is easy to reach since KFD init failures are no longer\nignored: kfd_init() returns -EINVAL for an out of range sched_policy or\nmax_num_of_queues_per_device module parameter.\n\nUnwind in the reverse order of initialization, starting from the last\nstep that succeeded, with the same calls and in the same order as\namdgpu_exit().\namdgpu_amdkfd_fini() is a no-op when KFD was not initialized, which\ncovers the ignored -ENOENT case, and amdgpu_unregister_atpx_handler()\nonly removes a handler that amdgpu registered itself.\n\n(cherry picked from commit c2c34905fb40d3bddae0d2539830975781715e25)",
   "datePublished": "Dec 7, 2026, 1:37:20 AM",
-  "dateUpdated": "Dec 7, 2026, 1:37:20 AM",
+  "dateUpdated": "Dec 14, 2026, 10:24:53 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/736bec7c41bc5bd1993e4682362a09a003ee5f09\nhttps://git.kernel.org/stable/c/be94997dd5558a0e53bee97306d659e9327dcab9\n",
+  "references": "https://git.kernel.org/stable/c/1ddea68dc3571dec13aa3d0c11e821a73f7fba46\nhttps://git.kernel.org/stable/c/91c28612749f9e53d4b2362fee0b7f21e45637bb\nhttps://git.kernel.org/stable/c/17d8ba6a04876d4c4498d88ffd6aac7b3b879318\nhttps://git.kernel.org/stable/c/697d04e1afa4b7552d09cf450e16ff65d90ec457\nhttps://git.kernel.org/stable/c/736bec7c41bc5bd1993e4682362a09a003ee5f09\nhttps://git.kernel.org/stable/c/be94997dd5558a0e53bee97306d659e9327dcab9\n",
   "aliases": "GHSA-mfgj-r63c-q9p3\nCVE-2026-143652\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.16,
   "enisaIdProduct": [
     {
       "id": "11e81f3e-3733-3bac-892a-5f34f6be65a3",
@@ -19,6 +19,26 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "12061fd0-b40b-399b-9392-3c4c71edb16f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.18.68"
+    },
+    {
+      "id": "1470a220-0c4a-3a85-9607-c09737bf3f8a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "d38ceaf99ed015f2a0b9af3499791bd3a3daae21 <697d04e1afa4b7552d09cf450e16ff65d90ec457"
     },
     {
       "id": "373c7b56-7500-35b1-824d-a1c47f727570",
@@ -51,6 +71,36 @@
       "product_version": "d38ceaf99ed015f2a0b9af3499791bd3a3daae21 <736bec7c41bc5bd1993e4682362a09a003ee5f09"
     },
     {
+      "id": "42fcf893-1824-3ebd-ad85-c92da15cb1a1",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "d38ceaf99ed015f2a0b9af3499791bd3a3daae21 <91c28612749f9e53d4b2362fee0b7f21e45637bb"
+    },
+    {
+      "id": "8c41f945-6b29-3f29-be41-f72713c9e1a0",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.165"
+    },
+    {
+      "id": "9020b79e-f240-3471-a904-57124f96c61a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "d38ceaf99ed015f2a0b9af3499791bd3a3daae21 <17d8ba6a04876d4c4498d88ffd6aac7b3b879318"
+    },
+    {
       "id": "98dc8b9c-8fd6-3a5e-a059-d74881b22bc2",
       "product": {
         "name": "Linux",
@@ -69,6 +119,36 @@
         }
       },
       "product_version": "4.2"
+    },
+    {
+      "id": "c39f30fa-1169-35e5-a0c2-c02deb22f078",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.195"
+    },
+    {
+      "id": "cca3b860-8306-3e03-b2fd-393016741f75",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "d38ceaf99ed015f2a0b9af3499791bd3a3daae21 <1ddea68dc3571dec13aa3d0c11e821a73f7fba46"
+    },
+    {
+      "id": "f420e9da-0242-348e-a196-ce809bae94da",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.122"
     }
   ],
   "enisaIdVendor": [

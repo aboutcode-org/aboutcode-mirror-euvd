@@ -3,14 +3,52 @@
   "enisaUuid": "34d04a38-f894-3718-b701-95fe7c7e8dde",
   "description": "A flaw was found in Netty's HTTP/2 codec (netty-codec-http2). An unauthenticated remote attacker could exploit this vulnerability by sending numerous HTTP/2 settings frames with header table size updates while keeping connections open without sending requests. Because the internal buffer holding these updates lacks a size limit and is not drained until request headers are processed, memory usage grows continuously. This can lead to server heap exhaustion and cause a Denial of Service (DoS).",
   "datePublished": "Dec 2, 2026, 6:27:18 PM",
-  "dateUpdated": "Dec 3, 2026, 10:40:33 AM",
+  "dateUpdated": "Dec 14, 2026, 10:39:16 PM",
   "baseScore": 7.5,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-  "references": "https://access.redhat.com/security/cve/CVE-2026-142450\nhttps://bugzilla.redhat.com/show_bug.cgi?id=2588742\nhttps://github.com/netty/netty/security/advisories/GHSA-2p3h-phr9-jf38\n",
+  "references": "https://access.redhat.com/errata/RHSA-2026:114385\nhttps://access.redhat.com/security/cve/CVE-2026-142450\nhttps://bugzilla.redhat.com/show_bug.cgi?id=2588742\nhttps://github.com/netty/netty/security/advisories/GHSA-2p3h-phr9-jf38\n",
   "aliases": "CVE-2026-142450\n",
   "assigner": "redhat",
-  "epss": 0.0,
-  "enisaIdProduct": [],
-  "enisaIdVendor": []
+  "epss": 1.19,
+  "enisaIdProduct": [
+    {
+      "id": "6544a86d-e9eb-390f-9c48-fbce0ceee609",
+      "product": {
+        "name": "Red Hat OpenShift Dev Spaces 3.32",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1796414914"
+    },
+    {
+      "id": "766a66c3-40f0-3698-a3e9-dc7e53bdf4cd",
+      "product": {
+        "name": "Red Hat OpenShift Dev Spaces 3.32",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1796415610"
+    },
+    {
+      "id": "ef0ebb54-682d-33dc-9a24-94db08db296b",
+      "product": {
+        "name": "Red Hat OpenShift Dev Spaces 3.32",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1796342600"
+    }
+  ],
+  "enisaIdVendor": [
+    {
+      "id": "e11668c9-a06d-3343-b53a-c03b16b68375",
+      "vendor": {
+        "name": "Red Hat"
+      }
+    }
+  ]
 }

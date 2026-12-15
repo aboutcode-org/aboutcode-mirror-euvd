@@ -3,14 +3,14 @@
   "enisaUuid": "e1360d61-f4a6-3524-ad90-2fe2206c8975",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ntls: Break the connection after a burst of empty data records\n\nTLS permits zero-length application_data records, and RFC 8446\nsuggests them for generating cover traffic. Nothing bounds how many of\nthem a reader processes back to back, though. They advance neither\nloop bound in tls_sw_recvmsg() and tls_sw_read_sock(), so a peer\nstreaming them faster than the reader decrypts them keeps it in the\nkernel for as long as they arrive. recvmsg() does not check for signals\nwhile records are ready, and its peek and async paths queue every empty\nrecord on rx_list. read_sock consumers like nvme-tcp hold the socket\nlock throughout and never get control back.\n\nBreak the connection once a reader decrypts more than 128 consecutive\nempty data records without sleeping or returning to its caller in\nbetween, treating the burst as a protocol violation like a malformed\nrecord header. A stream of empty records which the reader keeps up with\ncosts no more than any other traffic, so the count starts over on every\nread and whenever the reader waits for the next record. The strparser\nis stopped before it parses the next record, so the reader gets the\nerror from tls_rx_rec_wait() and no later record is delivered.\nReturning to the caller and keeping the connection alive would need a\nway to wake read_sock consumers which installed their own sk_data_ready\nafter the handshake, a lot of code for a peer that is either broken or\nmalicious.\n\nConsume empty records in recvmsg() rather than queuing them on rx_list,\nso that repeated MSG_PEEK cannot pile them up past the per-read count.\nDecrypt them synchronously, too. Once a recvmsg() call has decrypted a\nrecord asynchronously, recv_end replaces the error with the result of\nprocess_rx_list(), so a call that saw only empty records returns 0, a\nfalse EOF, instead of the error or -EAGAIN.",
   "datePublished": "Dec 3, 2026, 9:20:17 AM",
-  "dateUpdated": "Dec 4, 2026, 3:30:35 AM",
+  "dateUpdated": "Dec 14, 2026, 10:22:59 AM",
   "baseScore": 7.5,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-  "references": "https://git.kernel.org/stable/c/aeba2ad3ea054c28e6d5e4e3497aae10fb4b9234\nhttps://git.kernel.org/stable/c/201f0531e413d6cdd9673a77bea340839e1713ae\n",
+  "references": "https://git.kernel.org/stable/c/35bbc3c8512e6d6a943dc7f7a2a15f59afcc18fd\nhttps://git.kernel.org/stable/c/b4f9956fa9ab374ea211d84a6d7200238e286f4e\nhttps://git.kernel.org/stable/c/013ea18d48d3cd617eefa3505f90c4f1c6a78f0a\nhttps://git.kernel.org/stable/c/f552915f27d9cf9a367f87095786e287fed31d54\nhttps://git.kernel.org/stable/c/aeba2ad3ea054c28e6d5e4e3497aae10fb4b9234\nhttps://git.kernel.org/stable/c/201f0531e413d6cdd9673a77bea340839e1713ae\n",
   "aliases": "CVE-2026-143188\nGHSA-w667-fj2r-9hcw\n",
   "assigner": "Linux",
-  "epss": 0.2,
+  "epss": 0.5,
   "enisaIdProduct": [
     {
       "id": "2f5734d2-e094-3a3c-b8c3-fb9d4221aebb",
@@ -23,6 +23,26 @@
       "product_version": "c46234ebb4d1eee5e09819f49169e51cfc6eb909 <aeba2ad3ea054c28e6d5e4e3497aae10fb4b9234"
     },
     {
+      "id": "309fcc40-4449-32f5-921f-e88f0fff0595",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.165"
+    },
+    {
+      "id": "35a32bba-0e28-3a50-ac09-22e6508f5a3a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.18.68"
+    },
+    {
       "id": "36eb62fb-3258-3472-b065-b7c0e6dfc544",
       "product": {
         "name": "Linux",
@@ -31,6 +51,56 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "53425ad4-5858-34b3-bd34-f6708d68ab8c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "c46234ebb4d1eee5e09819f49169e51cfc6eb909 <b4f9956fa9ab374ea211d84a6d7200238e286f4e"
+    },
+    {
+      "id": "612fb7bc-9f77-34e8-b6df-7f45dd21d6ff",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "c46234ebb4d1eee5e09819f49169e51cfc6eb909 <35bbc3c8512e6d6a943dc7f7a2a15f59afcc18fd"
+    },
+    {
+      "id": "61dbf700-da08-3df8-b381-3d89013aedcf",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.195"
+    },
+    {
+      "id": "71baeff8-8be7-36e8-af16-91ac50969ce8",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "c46234ebb4d1eee5e09819f49169e51cfc6eb909 <f552915f27d9cf9a367f87095786e287fed31d54"
+    },
+    {
+      "id": "7a7d4636-75cb-3e9b-b744-36e744290da3",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.122"
     },
     {
       "id": "91fdad99-4828-33e0-b9d0-65ead68dc33e",
@@ -61,6 +131,16 @@
         }
       },
       "product_version": "c46234ebb4d1eee5e09819f49169e51cfc6eb909 <201f0531e413d6cdd9673a77bea340839e1713ae"
+    },
+    {
+      "id": "df4f0f2c-e0ce-3770-a803-4cbba28b1c51",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "c46234ebb4d1eee5e09819f49169e51cfc6eb909 <013ea18d48d3cd617eefa3505f90c4f1c6a78f0a"
     },
     {
       "id": "ec3bc3b9-3a3d-30e6-a914-12f299b8e01e",

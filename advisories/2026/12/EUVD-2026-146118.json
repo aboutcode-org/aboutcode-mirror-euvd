@@ -3,15 +3,35 @@
   "enisaUuid": "84402633-f957-359e-b989-26642956e077",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/amdkfd: Acquire buffers in CRIU queue restore (again)\n\nCRIU queue restore doesn't acquire the bo buffers in the same way\nnormal queue creation does. In normal queue creation, the driver\ngets an additional reference on the queue's underlying buffers\nthat lasts until the queue is destroyed; this prevents the\nqueue's buffers from being removed from underneath it.\n\nAcquire them, but don't get the svm bo. SVM isn't yet fully\nrestored by this point in CRIU and so there's no svm range to get.\nThis will be addressed in the next patch.\n\nv2: Don't use checkpoint ctl_stack_size\nv5: Also avoid cwsr in criu failure path\n\n(cherry picked from commit 56ca6fb5b148eb045aef34c4e05f1f56864611d5)",
   "datePublished": "Dec 7, 2026, 1:37:18 AM",
-  "dateUpdated": "Dec 8, 2026, 12:08:27 AM",
+  "dateUpdated": "Dec 14, 2026, 10:24:52 AM",
   "baseScore": 7.8,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-  "references": "https://git.kernel.org/stable/c/5a56f10d99d03a2d90da54f578caa609a8517aaf\nhttps://git.kernel.org/stable/c/37820a7c716636b6ea499cc73875617886f4377f\n",
+  "references": "https://git.kernel.org/stable/c/969b3c7c9368bb03c9582935257caefbf49e4dc5\nhttps://git.kernel.org/stable/c/8c2f7223c1e781f8e988b8e745d0a46a55877284\nhttps://git.kernel.org/stable/c/5a56f10d99d03a2d90da54f578caa609a8517aaf\nhttps://git.kernel.org/stable/c/37820a7c716636b6ea499cc73875617886f4377f\n",
   "aliases": "GHSA-3gh3-7cp8-97wq\nCVE-2026-143650\n",
   "assigner": "Linux",
-  "epss": 0.16,
+  "epss": 0.15,
   "enisaIdProduct": [
+    {
+      "id": "1653d75c-9ac0-3cd0-bcfe-36f2cb9a953d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.122"
+    },
+    {
+      "id": "18681715-c362-3d82-82bd-03d6aa0c9aed",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.18.68"
+    },
     {
       "id": "1f7f4935-437a-3989-a567-b0b4953b24ef",
       "product": {
@@ -31,6 +51,26 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "7cc121e1-af04-3ca1-b2b4-df97ed90fa85",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "fb91065851cd5f2735348c5f3eddeeca3d7c2973 <969b3c7c9368bb03c9582935257caefbf49e4dc5"
+    },
+    {
+      "id": "91c64b1b-63c1-3f3e-a2ff-904ced638f59",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "fb91065851cd5f2735348c5f3eddeeca3d7c2973 <8c2f7223c1e781f8e988b8e745d0a46a55877284"
     },
     {
       "id": "b5e2e314-7e1c-362c-9466-50d314cef3f3",

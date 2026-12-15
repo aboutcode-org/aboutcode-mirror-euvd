@@ -3,13 +3,33 @@
   "enisaUuid": "2afe373e-5477-3098-9211-e6398ab38fa7",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbtrfs: zstd: fix UAF due to race between putting workspace and reclaim\n\nWhen we put a workspace with a level matching the requested level, we add\nit back to the lru list of the workspace manager and set the timer to\nrun the reclaim function (zstd_reclaim_timer_fn()). If that workspace than\ngets used by some other task, obtained with zstd_find_workspace(), for\nsome compression level lower than the workspace's level, we set the\nworkspace's req_level field to the requested level (done in\nzstd_find_workspace()) and leave it in the lru list without updating the\nlast_used field of the workspace. Once the last_used field ages past the\nZSTD_BTRFS_RECLAIM_JIFFIES value, when zstd_put_workspace() is called it\nskips the lru update branch because the workspace's req_level does not\nmatch its level, and then it sets its req_level to 0 before releasing\nthe workspace manager's lock - and after that and before\nzstd_put_workspace() does:\n\n  if (workspace->level == clip_level(ZSTD_BTRFS_MAX_LEVEL))\n       cond_wake_up(&zwsm->wait);\n\nthe reclaim function, zstd_reclaim_timer_fn(), can run, see the workspace\nin the lru list and see that it has a req_level of 0 and an expired\nlast_used time, and therefore call zstd_free_workspace() to free the\nworkspace, right before the task that is putting the workspace executes\nthe code above to read its level.\n\nFix this by reading the workspace's level before unlocking the workspace\nmanager in zstd_put_workspace().",
   "datePublished": "Dec 7, 2026, 1:38:37 AM",
-  "dateUpdated": "Dec 7, 2026, 1:38:37 AM",
+  "dateUpdated": "Dec 14, 2026, 10:25:24 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/b30980efa96d94fbca2d906749e6ec0300afa49d\nhttps://git.kernel.org/stable/c/44aa26a1bef2a7f9e559bf16c3ab5ec654fec0c8\nhttps://git.kernel.org/stable/c/2d8b3d9b210a388129e41757372d70c66ae20a5b\n",
+  "references": "https://git.kernel.org/stable/c/f550821130887e7d91357a010e8dce26d8c45b53\nhttps://git.kernel.org/stable/c/1cca6d41dc1e4bc487e05f70d2db4ca3eb8e90b8\nhttps://git.kernel.org/stable/c/045ffb6777c53d4b0ad06a43f548ad0165261d93\nhttps://git.kernel.org/stable/c/b30980efa96d94fbca2d906749e6ec0300afa49d\nhttps://git.kernel.org/stable/c/44aa26a1bef2a7f9e559bf16c3ab5ec654fec0c8\nhttps://git.kernel.org/stable/c/2d8b3d9b210a388129e41757372d70c66ae20a5b\n",
   "aliases": "GHSA-8q37-crwp-cx84\nCVE-2026-143721\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.3,
   "enisaIdProduct": [
+    {
+      "id": "1da6adfb-3b3c-3ca5-84d3-2966f4877a85",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.195"
+    },
+    {
+      "id": "35d8c325-3ca5-3d47-a5c2-6cd79df259ba",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "3f93aef535c8ea03e40cd8acf0753b3e6ed33e96 <1cca6d41dc1e4bc487e05f70d2db4ca3eb8e90b8"
+    },
     {
       "id": "83767ec7-e68e-3c73-8501-7b736d5d6481",
       "product": {
@@ -31,6 +51,16 @@
       "product_version": "3f93aef535c8ea03e40cd8acf0753b3e6ed33e96 <2d8b3d9b210a388129e41757372d70c66ae20a5b"
     },
     {
+      "id": "9b064d97-2290-3d08-88ff-ac074cbe3dab",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "3f93aef535c8ea03e40cd8acf0753b3e6ed33e96 <045ffb6777c53d4b0ad06a43f548ad0165261d93"
+    },
+    {
       "id": "a6cfdb8b-c799-3109-83dd-6780260cfc69",
       "product": {
         "name": "Linux",
@@ -39,6 +69,16 @@
         }
       },
       "product_version": "3f93aef535c8ea03e40cd8acf0753b3e6ed33e96 <b30980efa96d94fbca2d906749e6ec0300afa49d"
+    },
+    {
+      "id": "cd8ec657-b5b4-3b57-b4af-6a7a669caed0",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.122"
     },
     {
       "id": "d9e90527-ef21-3117-923b-db436ba2f984",
@@ -89,6 +129,26 @@
         }
       },
       "product_version": "patch: 7.3.8"
+    },
+    {
+      "id": "f870d60b-bdc0-338e-877e-0efb059bb1dc",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.165"
+    },
+    {
+      "id": "ff6b0a8d-ae2c-3769-b892-65a999536b85",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "3f93aef535c8ea03e40cd8acf0753b3e6ed33e96 <f550821130887e7d91357a010e8dce26d8c45b53"
     }
   ],
   "enisaIdVendor": [

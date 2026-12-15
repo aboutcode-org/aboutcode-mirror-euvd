@@ -3,13 +3,23 @@
   "enisaUuid": "119a71f1-6456-38b5-9d66-9fdd3a3823fe",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncpufreq: Skip inactive policies in cpufreq_driver_target()\n\nA policy obtained with cpufreq_cpu_get() may become inactive before\ncpufreq_driver_target() acquires its rwsem, which may lead to a NULL\npointer dereference:\n\n  CPU X                      CPU Y (last CPU in policy)\n  cpufreq_cpu_get()\n                             cpufreq_offline()\n                               __cpufreq_offline()\n                                 ->exit()  /* frees freq_table */\n                                 policy->freq_table = NULL\n  cpufreq_driver_target()\n    __cpufreq_driver_target()\n      __target_index()\n        policy->freq_table[index]  /* NULL dereference */\n\nBefore commit 2372784542cb (\"cpufreq: Drop 'freq_table' argument of\n__target_index()\"), __cpufreq_driver_target() returned an error if\npolicy->freq_table was NULL. Since the offline path clears it under the\npolicy rwsem, which cpufreq_driver_target() also holds, that check was\nsufficient to prevent the crash.\n\nThe race has been reachable in-tree since commit c210063b40ac\n(\"cpufreq: mediatek: Add opp notification support\"), which added the\nfirst caller of cpufreq_driver_target() that can run concurrently with\nCPU offline.\n\nAddress this by making cpufreq_driver_target() return -EBUSY if the\npolicy is inactive after acquiring its rwsem, in analogy with the checks\nin cpufreq_get(), refresh_frequency_limits() and the sysfs show() and\nstore() callbacks.",
   "datePublished": "Dec 7, 2026, 1:36:42 AM",
-  "dateUpdated": "Dec 7, 2026, 1:36:42 AM",
+  "dateUpdated": "Dec 14, 2026, 10:24:40 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/845d275eb3cf467a116ac336bc386fb41ee742ed\nhttps://git.kernel.org/stable/c/1bc5784162e5ed7c94f3ce1ca0efb41ab34ddc2d\nhttps://git.kernel.org/stable/c/c5bdb87573726d3a10c58bb3ae09daf017be2297\n",
+  "references": "https://git.kernel.org/stable/c/5704efd9bf155ce8f190699b894526724f5e68d7\nhttps://git.kernel.org/stable/c/54c8c364434f2b282ebd91200973d9c4e57bff5e\nhttps://git.kernel.org/stable/c/0d08e447962d7381fc59ce8080bd6aa20c2dd6eb\nhttps://git.kernel.org/stable/c/845d275eb3cf467a116ac336bc386fb41ee742ed\nhttps://git.kernel.org/stable/c/1bc5784162e5ed7c94f3ce1ca0efb41ab34ddc2d\nhttps://git.kernel.org/stable/c/c5bdb87573726d3a10c58bb3ae09daf017be2297\n",
   "aliases": "CVE-2026-143618\nGHSA-5r5j-f6p7-9cq2\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
+    {
+      "id": "0d0c1c75-43c7-3dcb-9bf4-406f8e262c17",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.195"
+    },
     {
       "id": "11870584-842d-3748-a5f9-89626424d9c7",
       "product": {
@@ -71,6 +81,36 @@
       "product_version": "patch: 7.4-rc4"
     },
     {
+      "id": "aea38f9d-bfa3-36e1-8222-20d221f82de3",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.165"
+    },
+    {
+      "id": "ba5e4e44-d93d-3c55-ab8b-53a2307e3d8b",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "2372784542cb7a8b256a740840abf4503de0d669 <0d08e447962d7381fc59ce8080bd6aa20c2dd6eb"
+    },
+    {
+      "id": "cdc8374a-e2bf-3c54-a198-f3a7fb6d71d3",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "2372784542cb7a8b256a740840abf4503de0d669 <54c8c364434f2b282ebd91200973d9c4e57bff5e"
+    },
+    {
       "id": "d0783fe5-febb-3766-b66b-5faaa18c3639",
       "product": {
         "name": "Linux",
@@ -81,6 +121,16 @@
       "product_version": "patch: 0"
     },
     {
+      "id": "d4382251-ab4f-3497-a4ff-0e0c6a4122af",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.122"
+    },
+    {
       "id": "ed17bd23-b6ac-3766-8c1b-5891feb65760",
       "product": {
         "name": "Linux",
@@ -89,6 +139,16 @@
         }
       },
       "product_version": "2372784542cb7a8b256a740840abf4503de0d669 <1bc5784162e5ed7c94f3ce1ca0efb41ab34ddc2d"
+    },
+    {
+      "id": "f4c62c82-501d-3973-8d4f-1915ae8317a8",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "2372784542cb7a8b256a740840abf4503de0d669 <5704efd9bf155ce8f190699b894526724f5e68d7"
     }
   ],
   "enisaIdVendor": [

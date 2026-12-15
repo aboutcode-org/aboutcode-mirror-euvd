@@ -3,13 +3,33 @@
   "enisaUuid": "fed13a2d-7c42-3874-bef1-c553b338ad73",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nperf: Fix sigtrap for software events\n\nperf_sigtrap() contains:\n\n\tWARN_ON_ONCE(event->ctx->task != current)\n\nThe warning assumes that an event's ctx->task always matches the task\nthat ends up running the pending task_work. That assumption can be\nbroken by the context fast-swap path.\n\nThe failure sequence is:\n\n  1. A -> B switch, perf_event_context_sched_out() takes the fast path\n     and does WRITE_ONCE(ctx->task, next) / WRITE_ONCE(next_ctx->task, task).\n     An NMI then hits while the context is swapped, and\n     __perf_event_overflow() queues pending task_work on the *current*\n     task (A), even though the event now belongs to B's swapped-in\n     context view.\n\n  2. B -> A switch. Because A now has pending task_work,\n     nr_no_switch_fast is non-zero, so the slow path is taken and\n     ctx->task is *not* swapped back.\n\n  3. A returns to user mode, task_work runs perf_pending_task() ->\n     perf_sigtrap(), and event->ctx->task no longer equals current,\n     tripping the WARN_ON_ONCE().\n\nThe nr_no_switch_fast bits hard rely on perf_pmu_disable() actually working. It\nturns out the software events do not implement the pmu::pmu_{dis,en}able()\nmethods and generally ignore the state, making the above scenario worse in that\nan overflow can happen in the middle of swapping task contexts, making it\nimpossible to reconstruct state.\n\nEnsure software and tracepoint events respect the disable state.",
   "datePublished": "Dec 7, 2026, 1:37:42 AM",
-  "dateUpdated": "Dec 7, 2026, 1:37:42 AM",
+  "dateUpdated": "Dec 14, 2026, 10:25:01 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/13afa931b329e3fd3a9103b82db3991faf13a070\nhttps://git.kernel.org/stable/c/f339fe0f594c4636c7f1f52eab0635904c81c59b\nhttps://git.kernel.org/stable/c/5a0463734a6be9dbc039cf5c052278e9a5641383\nhttps://git.kernel.org/stable/c/38606d2911f7f2fe80388315da0c4a7fc98af0f8\n",
+  "references": "https://git.kernel.org/stable/c/123cd21c1fa7de5dabf62f876b920442922dc16f\nhttps://git.kernel.org/stable/c/e7d575d9c33c1af353794e890f98e566d077e8c8\nhttps://git.kernel.org/stable/c/13afa931b329e3fd3a9103b82db3991faf13a070\nhttps://git.kernel.org/stable/c/f339fe0f594c4636c7f1f52eab0635904c81c59b\nhttps://git.kernel.org/stable/c/5a0463734a6be9dbc039cf5c052278e9a5641383\nhttps://git.kernel.org/stable/c/38606d2911f7f2fe80388315da0c4a7fc98af0f8\n",
   "aliases": "CVE-2026-143673\nGHSA-69rh-45cv-m3mr\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
+    {
+      "id": "07791be3-af14-3fc8-9520-a83e0391619f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "ca6c21327c6af02b7eec31ce4b9a740a18c6c13f <e7d575d9c33c1af353794e890f98e566d077e8c8"
+    },
+    {
+      "id": "08d00771-2f9c-3596-99cc-be67336192b2",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.165"
+    },
     {
       "id": "08d97b23-8c5e-3631-8c0c-57cac8c0a775",
       "product": {
@@ -101,6 +121,16 @@
       "product_version": "ca7b0a10287e2733bdafb01ef0d4038536625fe3"
     },
     {
+      "id": "a02070e9-e66a-3968-9be9-34d0ddc7bfee",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.195"
+    },
+    {
       "id": "c122a7c6-6421-3060-a590-b5101577e849",
       "product": {
         "name": "Linux",
@@ -149,6 +179,16 @@
         }
       },
       "product_version": "patch: 7.3.8"
+    },
+    {
+      "id": "fca70726-d15f-3850-8bcd-756cd5defb9e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "ca6c21327c6af02b7eec31ce4b9a740a18c6c13f <123cd21c1fa7de5dabf62f876b920442922dc16f"
     }
   ],
   "enisaIdVendor": [

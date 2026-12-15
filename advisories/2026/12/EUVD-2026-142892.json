@@ -3,12 +3,12 @@
   "enisaUuid": "489942c2-377b-33b9-9ac6-860a66c5d08e",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbtrfs: zoned: fix possible UAF in wait_eb_writebacks()\n\nwait_eb_writebacks() iterates the fs_info->buffer_tree xarray and waits\nfor the writeback of these extent-buffers. Waiting for writeback needs\nto be done without the rcu_read_lock() held (because it can sleep) and\nthus the loop drops the rcu_read_lock() before calling into\nwait_on_extent_buffer_writeback(). But extent_buffers are freed through\nRCU, so if btrfs_release_extent_buffer_rcu() is scheduled while we're\nstill waiting on the writeback, the extent_buffer will be freed causing\na use-after-free.\n\nSimilar to what is done in find_extent_buffer_nolock(), get a reference\nto the extent_buffer before calling into\nwait_on_extent_buffer_writeback() so a successful writeback does not\nfree the extent_buffer while we still have a reference to it.",
   "datePublished": "Dec 3, 2026, 9:20:54 AM",
-  "dateUpdated": "Dec 3, 2026, 9:20:54 AM",
+  "dateUpdated": "Dec 14, 2026, 10:23:18 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/c5c4e275a5f95f016cd9a0e3cfda63f44b7a9234\nhttps://git.kernel.org/stable/c/03b6dadd0fcb77b7ebcaf3a007f0880acb4844f5\nhttps://git.kernel.org/stable/c/8ca411c7ad2c02ae65ae208a3f7483d6e0159c4f\n",
+  "references": "https://git.kernel.org/stable/c/a361ff7fd0164d93b0f0a2789db9a21719e4b1b0\nhttps://git.kernel.org/stable/c/def2d2618bdf607d3c1e09967237bedccfa24f44\nhttps://git.kernel.org/stable/c/92cec8f121a6f41c33ace50aa92825204d033da3\nhttps://git.kernel.org/stable/c/c5c4e275a5f95f016cd9a0e3cfda63f44b7a9234\nhttps://git.kernel.org/stable/c/03b6dadd0fcb77b7ebcaf3a007f0880acb4844f5\nhttps://git.kernel.org/stable/c/8ca411c7ad2c02ae65ae208a3f7483d6e0159c4f\n",
   "aliases": "CVE-2026-143242\nGHSA-p554-7w7m-j4m7\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "15c63431-8266-307e-8138-c26f195ad27c",
@@ -31,6 +31,16 @@
       "product_version": "2dd7e7bc02829eded71be2342a93dc035f5223f9 <8ca411c7ad2c02ae65ae208a3f7483d6e0159c4f"
     },
     {
+      "id": "38ab34e2-20fd-3db1-9309-1a43a60c861b",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.195"
+    },
+    {
       "id": "45318775-41b1-3652-bccd-08a654881f00",
       "product": {
         "name": "Linux",
@@ -39,6 +49,16 @@
         }
       },
       "product_version": "2dd7e7bc02829eded71be2342a93dc035f5223f9 <c5c4e275a5f95f016cd9a0e3cfda63f44b7a9234"
+    },
+    {
+      "id": "58b5204d-b063-315d-940b-d3d7575c7d23",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "2dd7e7bc02829eded71be2342a93dc035f5223f9 <def2d2618bdf607d3c1e09967237bedccfa24f44"
     },
     {
       "id": "6ef00762-3770-3103-80c8-4dfc8eb33d78",
@@ -61,6 +81,26 @@
       "product_version": "eecada16bcc43562539a466c420697fae53f1c60"
     },
     {
+      "id": "92e0dc52-202d-36a8-9a70-d28f967a8435",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.122"
+    },
+    {
+      "id": "ac062ff0-aee3-3a04-a55d-e5f63475e461",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.165"
+    },
+    {
       "id": "adba6547-8a52-342c-87f6-b46505299035",
       "product": {
         "name": "Linux",
@@ -79,6 +119,26 @@
         }
       },
       "product_version": "patch: 7.4-rc3"
+    },
+    {
+      "id": "b9c897c7-1b9f-30de-82d9-478eeae575e4",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "2dd7e7bc02829eded71be2342a93dc035f5223f9 <a361ff7fd0164d93b0f0a2789db9a21719e4b1b0"
+    },
+    {
+      "id": "c55be50a-b527-3b83-a088-67b1435e06c8",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "2dd7e7bc02829eded71be2342a93dc035f5223f9 <92cec8f121a6f41c33ace50aa92825204d033da3"
     },
     {
       "id": "cd4d51f9-1cf7-36a3-b2c2-6c70cecc1078",

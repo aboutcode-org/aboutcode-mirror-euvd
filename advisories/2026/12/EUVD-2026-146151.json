@@ -3,13 +3,23 @@
   "enisaUuid": "11987404-7acd-39fb-b047-7805b8c92130",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Fix slices behind the end of an XDP packet\n\nA dynptr keeps the size that the packet had at bpf_dynptr_from_xdp().\nWhen the packet has shrunk since, bpf_dynptr_slice() takes the error of\nbpf_xdp_pointer() for \"not linear\" and copies from the frags. A linear\npacket has none, its skb_shared_info is what the buffer held before.\n\nReturn NULL. Don't look at the frags of a linear packet for a length of\n0 at its end either.",
   "datePublished": "Dec 7, 2026, 1:37:53 AM",
-  "dateUpdated": "Dec 7, 2026, 1:37:53 AM",
+  "dateUpdated": "Dec 14, 2026, 10:25:05 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/1eaf3bad5655d959355fe240e760cfafc377c49b\nhttps://git.kernel.org/stable/c/2fc7a1733992e28d4c89f57e2c237b85b236d83c\n",
+  "references": "https://git.kernel.org/stable/c/79a997615aa46ba57ae9ab4acfd9c2098854b434\nhttps://git.kernel.org/stable/c/ff15178702f3a247f376b84497a1aa70125ede48\nhttps://git.kernel.org/stable/c/7fc890a8e0950ef107f02c24787e135a2b9544d7\nhttps://git.kernel.org/stable/c/1eaf3bad5655d959355fe240e760cfafc377c49b\nhttps://git.kernel.org/stable/c/2fc7a1733992e28d4c89f57e2c237b85b236d83c\n",
   "aliases": "CVE-2026-143683\nGHSA-jrf3-gjc5-h2w6\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.33,
   "enisaIdProduct": [
+    {
+      "id": "03b3cd82-8fc8-34a9-bdb0-c6ba1fd1f664",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.122"
+    },
     {
       "id": "247e02f2-616c-3ec3-ad82-af1091ee3775",
       "product": {
@@ -19,6 +29,16 @@
         }
       },
       "product_version": "patch: 7.3.8"
+    },
+    {
+      "id": "77238f3d-8d77-325d-a5f5-3dd09bf32441",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.165"
     },
     {
       "id": "81f849f9-c4ac-3343-9125-a4230cc46402",
@@ -39,6 +59,36 @@
         }
       },
       "product_version": "66e3a13e7c2c44d0c9dd6bb244680ca7529a8845 <1eaf3bad5655d959355fe240e760cfafc377c49b"
+    },
+    {
+      "id": "b077d609-66b1-343b-a508-a7ad36b830c1",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "66e3a13e7c2c44d0c9dd6bb244680ca7529a8845 <ff15178702f3a247f376b84497a1aa70125ede48"
+    },
+    {
+      "id": "c22a0b19-29ac-3bf7-b05d-9f2e760e860a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "66e3a13e7c2c44d0c9dd6bb244680ca7529a8845 <79a997615aa46ba57ae9ab4acfd9c2098854b434"
+    },
+    {
+      "id": "c7f9b37e-0094-3e46-a7b4-3f2f3c797a4e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "66e3a13e7c2c44d0c9dd6bb244680ca7529a8845 <7fc890a8e0950ef107f02c24787e135a2b9544d7"
     },
     {
       "id": "cb06efb1-6e45-31d4-a576-f0e782112cd5",
@@ -69,6 +119,16 @@
         }
       },
       "product_version": "66e3a13e7c2c44d0c9dd6bb244680ca7529a8845 <2fc7a1733992e28d4c89f57e2c237b85b236d83c"
+    },
+    {
+      "id": "ea11a571-e7f5-3428-90e8-521ebe11ace2",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.18.68"
     }
   ],
   "enisaIdVendor": [

@@ -3,12 +3,12 @@
   "enisaUuid": "5db2f442-29dd-395f-b653-9a6d6476a23a",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nserial: core: fix NULL pointer dereference in serial_core_unregister_port()\n\nport->port_dev is NULL when no port device is installed: it is cleared\non teardown, and never set if registration failed before\nserial_core_port_device_add().  serial_core_unregister_port() passes it\nstraight to serial_core_get_ctrl_dev(), which dereferences it:\n\n  KASAN: null-ptr-deref in range [0x0000000000000040-0x0000000000000047]\n  RIP: serial_core_unregister_port\n  Call Trace:\n   serial8250_unregister_port\n   serial8250_remove\n   unbind_store\n\nReturn early when there is no port device, and read port->port_dev\nunder port_mutex.\n\nAlso clear port->port_dev on the serial_core_register_port() error\npath, where the port device has already been removed.",
   "datePublished": "Oct 18, 2026, 3:47:32 PM",
-  "dateUpdated": "Oct 19, 2026, 9:24:59 AM",
+  "dateUpdated": "Dec 14, 2026, 10:26:05 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/54abbb862366dcaf1f22f1e968358147b7d0547d\nhttps://git.kernel.org/stable/c/499485a67fbacf4d9afbdb43522388c64f853428\n",
+  "references": "https://git.kernel.org/stable/c/e480e82d549c6dff0b7e1b17341ff0ec3ce1c100\nhttps://git.kernel.org/stable/c/54abbb862366dcaf1f22f1e968358147b7d0547d\nhttps://git.kernel.org/stable/c/499485a67fbacf4d9afbdb43522388c64f853428\n",
   "aliases": "CVE-2026-98747\nGHSA-6854-f26p-xx8r\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.16,
   "enisaIdProduct": [
     {
       "id": "0846ed98-1822-3d5c-92a1-e9914b999461",
@@ -31,6 +31,16 @@
       "product_version": "patch: 7.2.10"
     },
     {
+      "id": "504d31c2-32e7-3bd6-b077-b84fc31b802c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "84a9582fd203063cd4d301204971ff2cd8327f1a <e480e82d549c6dff0b7e1b17341ff0ec3ce1c100"
+    },
+    {
       "id": "79df9edb-c558-3c80-9555-931fe7f630a3",
       "product": {
         "name": "Linux",
@@ -49,6 +59,16 @@
         }
       },
       "product_version": "84a9582fd203063cd4d301204971ff2cd8327f1a <54abbb862366dcaf1f22f1e968358147b7d0547d"
+    },
+    {
+      "id": "b65e8d9a-385a-3b27-90b6-9257fe9fd297",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.18.68"
     },
     {
       "id": "c32e7205-a461-3fbd-888e-22a489909de0",

@@ -3,13 +3,23 @@
   "enisaUuid": "bc79f9fd-1833-3b54-b739-2e4265761ec6",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf, arm64: Restore the shadow call stack pointer after an exception\n\nbpf_throw() does not return, its return address stays on the shadow\ncall stack. The caller of the program takes it for its own.\ntest_progs -t exceptions crashes the kernel with\nCONFIG_SHADOW_CALL_STACK:\n\n  Internal error: Oops - FPAC: 0000000072000000 [#1]  SMP\n  pc : bpf_test_run+0x410/0x968\n\nJITed code puts nothing on the shadow call stack, and bpf_throw() skips\nonly frames of JITed code. So that address is the only entry that is\nleft behind. Pop it in the prologue of the exception callback.",
   "datePublished": "Dec 7, 2026, 1:37:59 AM",
-  "dateUpdated": "Dec 7, 2026, 1:37:59 AM",
+  "dateUpdated": "Dec 14, 2026, 10:25:06 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/6f98784fa15afa1479f07a6a86fdd687d0e2b5be\nhttps://git.kernel.org/stable/c/918bea2c6b682405b20cde0f44e76b0161dde912\n",
+  "references": "https://git.kernel.org/stable/c/2d831507e6cd8142ffe9a6e74e1e03955195ed67\nhttps://git.kernel.org/stable/c/1fe41955e69f71a51fc74861eed0f6966bb72d94\nhttps://git.kernel.org/stable/c/6f98784fa15afa1479f07a6a86fdd687d0e2b5be\nhttps://git.kernel.org/stable/c/918bea2c6b682405b20cde0f44e76b0161dde912\n",
   "aliases": "GHSA-c5mq-vq3g-756p\nCVE-2026-143686\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.33,
   "enisaIdProduct": [
+    {
+      "id": "1e1ffbcb-c710-372d-af0b-7037e8bc53d4",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "22fc0e80aeb5c0c1377e6c02d7248f8fbf5df7fc <2d831507e6cd8142ffe9a6e74e1e03955195ed67"
+    },
     {
       "id": "269a1ad8-2498-3a7a-9db5-4abfb716b439",
       "product": {
@@ -29,6 +39,26 @@
         }
       },
       "product_version": "22fc0e80aeb5c0c1377e6c02d7248f8fbf5df7fc <918bea2c6b682405b20cde0f44e76b0161dde912"
+    },
+    {
+      "id": "49841db5-34f9-3d26-bdd3-d8e3ea06d23d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.18.68"
+    },
+    {
+      "id": "5a08d915-f63b-3280-81ab-e796b281083f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "22fc0e80aeb5c0c1377e6c02d7248f8fbf5df7fc <1fe41955e69f71a51fc74861eed0f6966bb72d94"
     },
     {
       "id": "79ff0fb4-894c-3f60-8f7b-abc7730c3eb8",
@@ -59,6 +89,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "c0460462-e907-353c-b0f6-6e9f260c620d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.122"
     },
     {
       "id": "d677015e-bbec-366a-868d-b893701f84b4",

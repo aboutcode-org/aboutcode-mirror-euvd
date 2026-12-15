@@ -3,13 +3,33 @@
   "enisaUuid": "5cdd9630-31ae-31f3-9c98-73c1ac3aebdc",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ni40e: xsk: fix xsk_buff_add_frag() error handling in Rx\n\nWhen xsk_buff_add_frag() fails, i40e_clean_rx_irq_zc() frees the frame\nbut stays on the current descriptor, so the next poll restarts from the\nfreed head. If the frags array was full, the retry passes on a frame\nmissing the freed frags, with its head already on the free list. If the\nbuffer is a duplicate, every poll fails the same way and the queue\nstalls.\n\nFree the current buffer along with the frame and move on to the next\ndescriptor, as ice does. The rest of the dropped frame is received as\na new frame. xp_free() skips a duplicate already freed with the frame.",
   "datePublished": "Dec 3, 2026, 9:20:47 AM",
-  "dateUpdated": "Dec 3, 2026, 9:20:47 AM",
+  "dateUpdated": "Dec 14, 2026, 10:23:13 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/6f0f00249de0a4b370b965c02adb51d1e097d8b1\nhttps://git.kernel.org/stable/c/8156557a45183a47309b6606d07c5aad5df4a0a1\nhttps://git.kernel.org/stable/c/a259b7ec09efec032d5521dc2eb751a959c11d15\n",
+  "references": "https://git.kernel.org/stable/c/4f80a34d9117d6d94ea8d0e39483b6b983bdad38\nhttps://git.kernel.org/stable/c/1e085c26b80f91b16b9ca81c6594b0d70c665b44\nhttps://git.kernel.org/stable/c/6f0f00249de0a4b370b965c02adb51d1e097d8b1\nhttps://git.kernel.org/stable/c/8156557a45183a47309b6606d07c5aad5df4a0a1\nhttps://git.kernel.org/stable/c/a259b7ec09efec032d5521dc2eb751a959c11d15\n",
   "aliases": "GHSA-f3p4-hp5g-c36g\nCVE-2026-143232\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
+    {
+      "id": "19731792-d972-3745-a5e6-3126084d12d3",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "1c9ba9c146589ff3d679b21e5e56b2d25ef43edd <4f80a34d9117d6d94ea8d0e39483b6b983bdad38"
+    },
+    {
+      "id": "29a498f4-ee08-36d7-bf84-22ad6bd1e9bf",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.165"
+    },
     {
       "id": "403b8378-54a0-331b-b3ab-179e46bd74e5",
       "product": {
@@ -59,6 +79,26 @@
         }
       },
       "product_version": "patch: 7.3.7"
+    },
+    {
+      "id": "c4e8222c-4444-3af7-b6fb-1dfd25e2f841",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "1c9ba9c146589ff3d679b21e5e56b2d25ef43edd <1e085c26b80f91b16b9ca81c6594b0d70c665b44"
+    },
+    {
+      "id": "d3693224-12a2-3e84-a413-a3ed48c6ec42",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.122"
     },
     {
       "id": "dfc9033c-4825-3bcc-88e3-afd492a95771",

@@ -3,12 +3,12 @@
   "enisaUuid": "7db9760b-97a8-38bb-8dc3-78384d40ec2e",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nvirtio_blk: freeze the virtqueue layout at probe time\n\ninit_vq() reads the writable num_request_queues and poll_queues module\nparameters both at probe and when recreating virtqueues after suspend\nor reset. However, virtio-blk does not update the blk-mq hardware queue\ncount or queue maps on restore.\n\nIncreasing poll_queues can therefore remove the completion callback\nfrom a virtqueue still used for interrupt-driven I/O, leaving requests\nuncompleted. Reducing the effective request queue count through\nnum_request_queues can instead leave existing hardware contexts\nindexing beyond the reallocated vblk->vqs array.\n\nDetermine the virtqueue count and the split between interrupt-driven\nand polling queues once at probe, and reuse this layout when\nrecreating the virtqueues. Changes to these module parameters then\naffect only subsequently probed devices.",
   "datePublished": "Dec 3, 2026, 9:21:27 AM",
-  "dateUpdated": "Dec 3, 2026, 9:21:27 AM",
+  "dateUpdated": "Dec 14, 2026, 10:23:33 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/7efa36da3a581ab93fe4f20333e4c5f44f518e43\nhttps://git.kernel.org/stable/c/d53c1a12ff1cfdb12770ddcfdf5603915d0ba0d8\n",
+  "references": "https://git.kernel.org/stable/c/9cf717a4c33a1be3821ebe112e824e0137fd83c3\nhttps://git.kernel.org/stable/c/4eba14601e2addca55392816efbf540cce065182\nhttps://git.kernel.org/stable/c/5f6a7dc6f2a25dbabf64d4314a52a9f3e58b4cb1\nhttps://git.kernel.org/stable/c/5babeac9c2b3e880d66af82cb9b7b69365bc3cfd\nhttps://git.kernel.org/stable/c/7efa36da3a581ab93fe4f20333e4c5f44f518e43\nhttps://git.kernel.org/stable/c/d53c1a12ff1cfdb12770ddcfdf5603915d0ba0d8\n",
   "aliases": "CVE-2026-143293\nGHSA-cqhc-9gv6-hvcv\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.16,
   "enisaIdProduct": [
     {
       "id": "0cbe6248-e22f-3077-959c-899ce1a34940",
@@ -19,6 +19,16 @@
         }
       },
       "product_version": "patch: 7.3.7"
+    },
+    {
+      "id": "17ddaa36-8c53-3af8-a2db-a6f472d2c79b",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.195"
     },
     {
       "id": "238dfd63-ffc5-3bdb-adcc-b691ca936f45",
@@ -41,6 +51,26 @@
       "product_version": "patch: 0"
     },
     {
+      "id": "33eba9f2-7ca1-3225-b9af-3186e3100ca7",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.18.68"
+    },
+    {
+      "id": "3d144db2-4608-3288-b40e-3ce6ea7706d9",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "0989c41bed96e5dcf7939c6303e3759f02c4c16f <9cf717a4c33a1be3821ebe112e824e0137fd83c3"
+    },
+    {
       "id": "47f41ed0-739a-3c4a-98a3-54922ff41e72",
       "product": {
         "name": "Linux",
@@ -49,6 +79,16 @@
         }
       },
       "product_version": "0989c41bed96e5dcf7939c6303e3759f02c4c16f <d53c1a12ff1cfdb12770ddcfdf5603915d0ba0d8"
+    },
+    {
+      "id": "4c38d823-954d-3baa-a5d9-bd1978c49ebf",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.122"
     },
     {
       "id": "65ff1e71-f03f-3e9f-a1e1-4f2a9950cf77",
@@ -61,6 +101,16 @@
       "product_version": "5.16"
     },
     {
+      "id": "b44c054c-5f59-391e-959e-928b85949e52",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.165"
+    },
+    {
       "id": "cb7e97f7-8e7b-3cf2-8093-cf30a41b35ba",
       "product": {
         "name": "Linux",
@@ -69,6 +119,36 @@
         }
       },
       "product_version": "patch: 7.4-rc2"
+    },
+    {
+      "id": "d50e4e83-0cc6-3055-94c3-76adbcade4ad",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "0989c41bed96e5dcf7939c6303e3759f02c4c16f <4eba14601e2addca55392816efbf540cce065182"
+    },
+    {
+      "id": "d7f87dc9-bf98-3d11-a28d-4314130f2fb4",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "0989c41bed96e5dcf7939c6303e3759f02c4c16f <5babeac9c2b3e880d66af82cb9b7b69365bc3cfd"
+    },
+    {
+      "id": "ed043d1b-c487-37a0-a66d-f9c51c012d47",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "0989c41bed96e5dcf7939c6303e3759f02c4c16f <5f6a7dc6f2a25dbabf64d4314a52a9f3e58b4cb1"
     }
   ],
   "enisaIdVendor": [

@@ -3,12 +3,12 @@
   "enisaUuid": "3f5c9438-2a57-3d4a-8fc7-565e722c9cbe",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: client: fail SMB2 responses with a bad signature\n\nsmb2_check_receive() checks the response signature when signing is on,\nbut a failed check is only logged:\n\n    rc = smb2_verify_signature(&rqst, server);\n    if (rc)\n            cifs_server_dbg(VFS, \"SMB signature verification returned ...\",\n                            rc);\n    ...\n    return map_smb2_to_linux_error(mid->resp_buf, log_error);\n\nThe status from the response is returned as usual, and the caller goes\non to use a response whose signature is wrong. This is the path for\nsynchronous and compound requests and for smb2_writev_callback(). On a\nsigned but unencrypted connection, anyone who can modify the traffic\ncan change e.g. a directory listing or file attributes, and the client\naccepts it.\n\nReturn the verification error instead. That alone is not enough for\ncompound_send_recv(), which still hands the response buffer to the\ncaller after check_receive() fails. smb2_compound_op() then maps the\nstatus from that buffer again and copies the payload out, and other\ncallers look at the buffer on error too, e.g. smb2_open_file() parses\na symlink target out of a STATUS_STOPPED_ON_SYMLINK response. So also\nmark the mid MID_RESPONSE_MALFORMED, and have compound_send_recv() handle\nit like a mid in a bad state: mark the earlier mids cancelled, so that a\nCREATE which did succeed gets its handle closed, and don't pass any\nresponse on.\n\nUnlike the SMB1 fix in commit dc96f01d54cc (\"smb: client: terminate\nsession upon failed client required signing\"), don't reconnect: this\nruns in the thread that sent the request, and only cifsd should call\ncifs_reconnect(). And fail the request whichever side required signing,\nsince a response with a bad signature can't be trusted either way.\n\nFound with a static analysis tool and checked by hand.",
   "datePublished": "Dec 7, 2026, 1:27:17 AM",
-  "dateUpdated": "Dec 7, 2026, 1:31:54 AM",
+  "dateUpdated": "Dec 14, 2026, 10:24:16 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/bd6f419526b52b2bb5509181877e9cb2269975ae\nhttps://git.kernel.org/stable/c/1b0ad6a7629630dc37815b655522d833ae5a728f\nhttps://git.kernel.org/stable/c/2a5bd7a2bbb787483cd69ecf099e2b591e3633b2\n",
+  "references": "https://git.kernel.org/stable/c/1b1a9ac784070e9507947ef87510cb0498b68a85\nhttps://git.kernel.org/stable/c/e3eb2d004540879b51c817f2c2a7a8a8b40b90b3\nhttps://git.kernel.org/stable/c/452e0dafe3529ba0266c0efd92df14f1f7bb29c9\nhttps://git.kernel.org/stable/c/bd6f419526b52b2bb5509181877e9cb2269975ae\nhttps://git.kernel.org/stable/c/1b0ad6a7629630dc37815b655522d833ae5a728f\nhttps://git.kernel.org/stable/c/2a5bd7a2bbb787483cd69ecf099e2b591e3633b2\n",
   "aliases": "GHSA-mmrx-m4gm-7jh3\nCVE-2026-143504\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "1f9704e5-3a02-3b57-8455-8cf84f8488f8",
@@ -21,6 +21,26 @@
       "product_version": "patch: 6.18.67"
     },
     {
+      "id": "24d84ee8-62bd-3a46-85de-d3034b3235b0",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.195"
+    },
+    {
+      "id": "329ac4f7-8017-3cbd-b24b-28f9a450dd23",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "3c1bf7e48e9e463b65b1b90da4500a93dd2b27a7 <e3eb2d004540879b51c817f2c2a7a8a8b40b90b3"
+    },
+    {
       "id": "66630bc2-950d-3bdc-a9dc-a1653879afe9",
       "product": {
         "name": "Linux",
@@ -29,6 +49,36 @@
         }
       },
       "product_version": "3c1bf7e48e9e463b65b1b90da4500a93dd2b27a7 <1b0ad6a7629630dc37815b655522d833ae5a728f"
+    },
+    {
+      "id": "68430bcb-93c3-3699-9ab6-5f82ecb1298d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.122"
+    },
+    {
+      "id": "7c284367-157d-3c87-b2fc-60ec71e7034d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.165"
+    },
+    {
+      "id": "944c853c-3124-34ff-b9df-15559e3d2319",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "3c1bf7e48e9e463b65b1b90da4500a93dd2b27a7 <452e0dafe3529ba0266c0efd92df14f1f7bb29c9"
     },
     {
       "id": "a4768b72-ca09-370e-a5b6-db3b875dc88e",
@@ -59,6 +109,16 @@
         }
       },
       "product_version": "patch: 7.4-rc4"
+    },
+    {
+      "id": "cd1caa5f-1368-30a2-833d-2fa36f1f335f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "3c1bf7e48e9e463b65b1b90da4500a93dd2b27a7 <1b1a9ac784070e9507947ef87510cb0498b68a85"
     },
     {
       "id": "ee924e12-9414-3ef2-b9b3-65ef33740687",

@@ -3,12 +3,12 @@
   "enisaUuid": "4b8b38be-d9f0-3f70-a2a4-e8505768eac2",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: stmmac: take ownership of saved RX state at poll entry\n\nWhen a saved partial packet completes with a poll budget of one, the\nold loop can leave state_saved and state.skb pointing at an skb that\nhas already been delivered or freed. The next poll then reuses that\npointer, causing a use-after-free or double free.\n\nTake the saved state at poll entry and clear the stored ownership\nimmediately. Save it again only if the packet remains incomplete,\nincluding when the next descriptor is still DMA-owned.\n\nTrack the frame-in-progress flag independently of the status read from\nthe next descriptor. The old code keyed the save on the status of the\nlast descriptor looked at, so a loop stopped at a DMA-owned descriptor\n(rx status not yet valid) could drop the saved error/length bookkeeping\nin stmmac_rx_zc().\n\nDrop the saved state both when the queue parameters are reset and when\nthe ring is destroyed. stmmac_reset_rx_queue() is reached from\n__stmmac_open(), stmmac_xdp_open(), stmmac_resume() and\nstmmac_enable_rx_queue(); without draining it there, a partial frame\nsaved before suspend (or before a queue is disabled and re-enabled)\nsurvives while cur_rx and dirty_rx are rewound to zero. On the resume\npath the ring is only re-armed in place: stmmac_clear_descriptors()\nsets the ownership bits and stmmac_init_dma_engine() restores the tail\npointer, but the RX buffer addresses are not reprogrammed. The first\npoll would then resume the stale skb against a ring position that no\nlonger matches the descriptors it was built from.\n__free_dma_rx_desc_resources() releases it on teardown.\n\nApply the same state handling to stmmac_rx_zc(), which also leaves\nstate_saved set when a saved frame finishes at the budget boundary.\nThat path saves only error and length bookkeeping, not an skb pointer.",
   "datePublished": "Dec 3, 2026, 9:22:05 AM",
-  "dateUpdated": "Dec 3, 2026, 9:22:05 AM",
+  "dateUpdated": "Dec 14, 2026, 10:23:52 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/f28cacf31e8a344b2f451a48bb1d21be94c435bd\nhttps://git.kernel.org/stable/c/e0abe47f4db994354d5b8d54fc20540cdd13258c\nhttps://git.kernel.org/stable/c/26219e9402c22181f021034f127a8e278d40545f\n",
+  "references": "https://git.kernel.org/stable/c/9aa76895366b231dbc18a3ad00a26e53607207c8\nhttps://git.kernel.org/stable/c/4ef808cb1146e288c1792d5d178f9942613c4d41\nhttps://git.kernel.org/stable/c/fd8ccea9d484931dac49e7a23f23d611a7b5669e\nhttps://git.kernel.org/stable/c/f28cacf31e8a344b2f451a48bb1d21be94c435bd\nhttps://git.kernel.org/stable/c/e0abe47f4db994354d5b8d54fc20540cdd13258c\nhttps://git.kernel.org/stable/c/26219e9402c22181f021034f127a8e278d40545f\n",
   "aliases": "GHSA-h5gr-xhqc-5php\nCVE-2026-143346\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.29,
   "enisaIdProduct": [
     {
       "id": "0663af7d-e3d9-3fd4-9887-fd4e7d6655ee",
@@ -31,6 +31,36 @@
       "product_version": "ec222003bd948de8f3ffbca522d328af1a8452ad <e0abe47f4db994354d5b8d54fc20540cdd13258c"
     },
     {
+      "id": "38d09671-79aa-30c2-b51b-f7e45122f0d9",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "ec222003bd948de8f3ffbca522d328af1a8452ad <4ef808cb1146e288c1792d5d178f9942613c4d41"
+    },
+    {
+      "id": "57d4bd2f-4076-39ae-9093-702066bf1051",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "ec222003bd948de8f3ffbca522d328af1a8452ad <fd8ccea9d484931dac49e7a23f23d611a7b5669e"
+    },
+    {
+      "id": "7a3a12aa-bcb6-3636-bce0-dc43285d8be0",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "ec222003bd948de8f3ffbca522d328af1a8452ad <9aa76895366b231dbc18a3ad00a26e53607207c8"
+    },
+    {
       "id": "8a1605e0-bdf0-3b9e-9875-304fab77d936",
       "product": {
         "name": "Linux",
@@ -39,6 +69,16 @@
         }
       },
       "product_version": "5.4"
+    },
+    {
+      "id": "9865997a-f707-3e66-8937-67cdb125d493",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.195"
     },
     {
       "id": "a03ccf5b-a1e0-3294-a482-0e145a1d5307",
@@ -79,6 +119,26 @@
         }
       },
       "product_version": "patch: 7.4-rc2"
+    },
+    {
+      "id": "dd15f042-19e7-3c9b-b5d9-eac700dab021",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.165"
+    },
+    {
+      "id": "e78802f2-4036-3a68-8c61-3d0247192652",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.122"
     },
     {
       "id": "ea3cdd29-ec02-3d84-ad21-151064d222bd",

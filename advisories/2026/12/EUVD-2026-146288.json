@@ -3,13 +3,33 @@
   "enisaUuid": "48c0b144-a81c-372d-bda7-ac67d61ab1ce",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nxsk: reject TX checksum requests that overflow skb->csum_start\n\nxsk_skb_metadata() sets the u16 skb->csum_start to hr + csum_start. With\n64K pages, csum_start can be close to U16_MAX, so the sum can overflow.\nThe checksum offset then becomes negative. With XDP_UMEM_TX_SW_CSUM,\nskb_checksum_help() triggers a warning. Without it, the device gets a\nCHECKSUM_PARTIAL skb with a negative offset.\n\nReject this with -EINVAL. Use the limit of skb_partial_csum_set(), which\nalso rejects U16_MAX, the \"not set\" value of transport_header. That\nhelper cannot be used here, as the skb built for an IFF_TX_SKB_NO_LINEAR\ndevice has no linear data.",
   "datePublished": "Dec 7, 2026, 1:39:23 AM",
-  "dateUpdated": "Dec 7, 2026, 1:39:23 AM",
+  "dateUpdated": "Dec 14, 2026, 10:25:33 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/0ecc50fd9c69f22f2a7cf18ad860e173cfe1e3d7\nhttps://git.kernel.org/stable/c/c2fdf0a4f865e31c732dec197ae6450f0ae0edf2\nhttps://git.kernel.org/stable/c/4fdfed6d0990c82ce3c268814ba1b2c6ad0ce49d\n",
+  "references": "https://git.kernel.org/stable/c/958be76fecfe1c6545c9cce3ddabf258178020fd\nhttps://git.kernel.org/stable/c/0ecc50fd9c69f22f2a7cf18ad860e173cfe1e3d7\nhttps://git.kernel.org/stable/c/c2fdf0a4f865e31c732dec197ae6450f0ae0edf2\nhttps://git.kernel.org/stable/c/4fdfed6d0990c82ce3c268814ba1b2c6ad0ce49d\n",
   "aliases": "CVE-2026-143759\nGHSA-2x8q-mgx9-m277\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.29,
   "enisaIdProduct": [
+    {
+      "id": "1b2c0812-3e56-36e4-bec1-24c638eb8813",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "48eb03dd26304c24f03bdbb9382e89c8564e71df <958be76fecfe1c6545c9cce3ddabf258178020fd"
+    },
+    {
+      "id": "27866b31-ff2b-3440-b3c9-db3e721a987f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.122"
+    },
     {
       "id": "2c88de1b-eb8f-3cf1-b874-5efa9419eb98",
       "product": {

@@ -3,9 +3,9 @@
   "enisaUuid": "729504e0-f5cd-3b56-9c3d-b8c6ceaced75",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nBluetooth: validate retained LE Set CIG Parameters command length\n\nhci_cc_le_set_cig_params() validates the controller response but not the\nparameters of the previously sent command.  A short command can claim a\nlarge num_cis without containing the corresponding cis[] array.  A\ncomplete successful response then makes the handler read beyond the\ncommand skb while looking up each CIS ID.\n\nKASAN reports:\n\n  BUG: KASAN: slab-out-of-bounds in hci_cc_le_set_cig_params\n  Read of size 1\n  hci_cc_le_set_cig_params\n  hci_cmd_complete_evt\n  hci_event_packet\n\nObtain the retained parameter length and require both the fixed header and\nthe complete CIS array before using the command data.\n\nThe reproducer no longer triggers a KASAN report with this change.",
   "datePublished": "Dec 3, 2026, 9:21:36 AM",
-  "dateUpdated": "Dec 6, 2026, 12:40:30 AM",
+  "dateUpdated": "Dec 14, 2026, 10:23:37 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/0d9518ff32c61aec8aa139154d87e0ccab1ea52f\nhttps://git.kernel.org/stable/c/82625cebeac8a58d72e39dee80d5656c36d49cb3\nhttps://git.kernel.org/stable/c/5e46649ea03af491739905bc7a3102ee523a434a\nhttps://git.kernel.org/stable/c/3ecf360ec91ddc6c924d48b8b6e9fed35a2c9d20\nhttps://git.kernel.org/stable/c/ed4d302af778b9e2ead28134a2196c09a4ad248a\n",
+  "references": "https://git.kernel.org/stable/c/01cabbc617fdea1f4d98a047a7eb32e2ee1902a2\nhttps://git.kernel.org/stable/c/0d9518ff32c61aec8aa139154d87e0ccab1ea52f\nhttps://git.kernel.org/stable/c/82625cebeac8a58d72e39dee80d5656c36d49cb3\nhttps://git.kernel.org/stable/c/5e46649ea03af491739905bc7a3102ee523a434a\nhttps://git.kernel.org/stable/c/3ecf360ec91ddc6c924d48b8b6e9fed35a2c9d20\nhttps://git.kernel.org/stable/c/ed4d302af778b9e2ead28134a2196c09a4ad248a\n",
   "aliases": "CVE-2026-143307\nGHSA-jrm5-m4f3-qhhj\n",
   "assigner": "Linux",
   "epss": 0.3,
@@ -51,6 +51,16 @@
       "product_version": "patch: 6.18.66"
     },
     {
+      "id": "1d427497-55ff-3598-8116-09f8e43fe11c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "6.1.187 <6.1.195"
+    },
+    {
       "id": "30f6b1e9-e297-38db-b1fc-de8667357feb",
       "product": {
         "name": "Linux",
@@ -59,6 +69,16 @@
         }
       },
       "product_version": "71e9588435c38112d6a8686d3d8e7cc1de8fe22c <3ecf360ec91ddc6c924d48b8b6e9fed35a2c9d20"
+    },
+    {
+      "id": "35d8c7d6-dee7-33ae-aae5-3319bf9f9702",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.195"
     },
     {
       "id": "55b970f7-6400-3c6d-897b-5cc33da162de",
@@ -91,14 +111,14 @@
       "product_version": "71e9588435c38112d6a8686d3d8e7cc1de8fe22c <82625cebeac8a58d72e39dee80d5656c36d49cb3"
     },
     {
-      "id": "65921e6d-1694-3543-b8ff-66255afe5930",
+      "id": "6d703586-65fe-342b-a5e4-e14b454acaf8",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "a35c0b5a965d24b37e0a2d87f6b39fa183f3b722"
+      "product_version": "a35c0b5a965d24b37e0a2d87f6b39fa183f3b722 <01cabbc617fdea1f4d98a047a7eb32e2ee1902a2"
     },
     {
       "id": "790b1a1a-e57c-37ca-b901-00de0c182fd7",
@@ -139,16 +159,6 @@
         }
       },
       "product_version": "patch: 7.4-rc2"
-    },
-    {
-      "id": "cf769594-e40a-3b75-a8fe-88d98be12508",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "6.1.187 <6.2"
     },
     {
       "id": "d9612766-ed15-35a9-b6f9-665ebcf6e234",

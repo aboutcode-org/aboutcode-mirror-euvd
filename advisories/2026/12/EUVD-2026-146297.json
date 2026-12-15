@@ -3,12 +3,12 @@
   "enisaUuid": "cdf278b4-e07b-36f1-be0d-0ac975716eec",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nBluetooth: MGMT: Fix use-after-free in mgmt_powering_down()\n\nmgmt_powering_down() looked up the Set Powered command and read its\nparameters after mgmt_pending_find() dropped mgmt_pending_lock, so the\ncommand could be unlinked and freed in between. Do the lookup and read the\nparameters while holding the lock.",
   "datePublished": "Dec 7, 2026, 1:39:32 AM",
-  "dateUpdated": "Dec 7, 2026, 1:39:32 AM",
+  "dateUpdated": "Dec 14, 2026, 10:25:36 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/1c3edca0f860b00c22cc030fee6a88926f76fbb8\nhttps://git.kernel.org/stable/c/7d86b2955334051af06761c7bf00675016b639b9\nhttps://git.kernel.org/stable/c/845ab50b2197c37b7a21c1190eb00a6f5c16e2f1\nhttps://git.kernel.org/stable/c/7c8dcf322b0d978c80001632c1206d5fe1ee9ba7\n",
+  "references": "https://git.kernel.org/stable/c/9c3a879617ce795067f25b964d3e5adede853e7e\nhttps://git.kernel.org/stable/c/1c3edca0f860b00c22cc030fee6a88926f76fbb8\nhttps://git.kernel.org/stable/c/7d86b2955334051af06761c7bf00675016b639b9\nhttps://git.kernel.org/stable/c/845ab50b2197c37b7a21c1190eb00a6f5c16e2f1\nhttps://git.kernel.org/stable/c/7c8dcf322b0d978c80001632c1206d5fe1ee9ba7\n",
   "aliases": "GHSA-297j-2fr4-rc54\nCVE-2026-143768\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.3,
   "enisaIdProduct": [
     {
       "id": "12fc2588-d9d6-34d9-8b51-de50ec980315",
@@ -71,16 +71,6 @@
       "product_version": "patch: 6.18.67"
     },
     {
-      "id": "6f77ffaa-409d-37be-af0f-a179e8c35b2b",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "6.6.140 <6.7"
-    },
-    {
       "id": "86c9b3b3-c512-3e80-9610-2199aac9ee73",
       "product": {
         "name": "Linux",
@@ -99,6 +89,16 @@
         }
       },
       "product_version": "6.16.10 <6.17"
+    },
+    {
+      "id": "976d9bbd-1873-3db0-9e59-44020ef922c0",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.165"
     },
     {
       "id": "a2ccd13a-7c6d-3558-9b90-ee114b3dd06f",
@@ -141,14 +141,24 @@
       "product_version": "302a1f674c00dd5581ab8e493ef44767c5101aab <7d86b2955334051af06761c7bf00675016b639b9"
     },
     {
-      "id": "f35d5c82-595d-3c31-bdd4-d5e9de5027b2",
+      "id": "e72f5955-28d7-3bd4-b2e7-4ba4ab0a4504",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "0b60eb04b8524e1b4b3f07fea0d16fda9a677d9a"
+      "product_version": "0b60eb04b8524e1b4b3f07fea0d16fda9a677d9a <9c3a879617ce795067f25b964d3e5adede853e7e"
+    },
+    {
+      "id": "e903c259-507c-33e2-af62-98c9e51fa372",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "6.6.140 <6.6.165"
     },
     {
       "id": "fd37abbb-a36a-3251-b3a3-ea5277b6ed55",

@@ -3,13 +3,33 @@
   "enisaUuid": "a302e0fe-f371-368b-affa-8198f8ccb820",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbtrfs: abort transaction on failure to update inode after hole punching\n\nIf we fail to update the inode we simply release the transaction and don't\nabort the transaction. This means the transaction can get committed and we\nwill not persist important updates to the inode item such as nbytes (which\ngets reduced after punching holes) and the timestamps. Fix this by adding\nthe missing abort.",
   "datePublished": "Dec 7, 2026, 1:38:35 AM",
-  "dateUpdated": "Dec 7, 2026, 1:38:35 AM",
+  "dateUpdated": "Dec 14, 2026, 10:25:22 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/5a45810bf6ea3d63eb393e997fb3f890724836e6\nhttps://git.kernel.org/stable/c/b0830e9695e4f4567953ee3247cf9c631a408692\nhttps://git.kernel.org/stable/c/a3217b6b74bedcc5d3f319fdbc3b3bb332fc0d63\nhttps://git.kernel.org/stable/c/591bf0b3cb8dfa8f709b50c448cb90ef26837a91\nhttps://git.kernel.org/stable/c/6cd72166183bfc290fd853470232020c4b807aa2\n",
+  "references": "https://git.kernel.org/stable/c/cd568af5d0ecdeb24818779efd9c031111bdcb50\nhttps://git.kernel.org/stable/c/5a45810bf6ea3d63eb393e997fb3f890724836e6\nhttps://git.kernel.org/stable/c/b0830e9695e4f4567953ee3247cf9c631a408692\nhttps://git.kernel.org/stable/c/a3217b6b74bedcc5d3f319fdbc3b3bb332fc0d63\nhttps://git.kernel.org/stable/c/591bf0b3cb8dfa8f709b50c448cb90ef26837a91\nhttps://git.kernel.org/stable/c/6cd72166183bfc290fd853470232020c4b807aa2\n",
   "aliases": "GHSA-9976-9r26-r8hg\nCVE-2026-143719\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
+    {
+      "id": "0013ef33-45cf-3617-b7dd-6ad7c7ac88a3",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "2aaa66558172b017f36bf38ae69372813dedee9d <cd568af5d0ecdeb24818779efd9c031111bdcb50"
+    },
+    {
+      "id": "10d0de25-276f-3c49-a7f6-935ac2e75ad9",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.195"
+    },
     {
       "id": "14084471-1893-3f5b-9ce7-4075fe7d2785",
       "product": {

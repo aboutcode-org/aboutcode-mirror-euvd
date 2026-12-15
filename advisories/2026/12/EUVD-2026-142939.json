@@ -3,15 +3,25 @@
   "enisaUuid": "c5b4e5c5-175d-3450-a232-4f8b80ef9053",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nipmr, ip6mr: queue netlink route queries out of band\n\nipmr_get_route() and ip6mr_get_route() queue synthetic skbs on the\nunresolved MFC entry to answer RTM_GETROUTE requests once the route\nis resolved. These skbs carry a fake IP header with version 0, and\nipmr_cache_resolve(), ipmr_destroy_unres(), ip6mr_cache_resolve()\nand ip6mr_destroy_unres() rely on this in-band tag to tell them\napart from regular packets queued by the input and output paths.\n\nThe IP version is only validated once, in ip_rcv_core() and\nip6_rcv_core(). A netfilter hook running later, for instance an\nnftables payload statement in a PREROUTING chain owned by an\nunprivileged user namespace, can rewrite the first header byte to\nzero. The SRv6 End.DX6 action also passes the decapsulated packet\nto ip6_mr_input() without checking that the inner header version\nis 6. If no MFC entry exists, the packet is queued and later handled\nas a netlink request: its payload is treated as an nlmsghdr and\nwritten to, mr_fill_mroute() may call skb_put() on a nonlinear skb\n(hitting SKB_LINEAR_ASSERT()), and the skb is unicast to a netlink\nportid taken from stale IPCB/IP6CB bytes in skb->cb[].\n\nipmr_cache_report() also relies on the same tag since\ncommit 94a6736bb5ab (\"ipmr: only copy pktinfo to cache reports\").\n\nStop trusting packet contents: queue route queries on a dedicated\nnl_queries list in the unresolved MFC entry, and pass an explicit\nnl_query flag from the callers.\n\nThe per-entry limit of four queued skbs now applies to both lists\ncombined, as before. The synthetic header keeps version 0, since it\nis copied into the NOCACHE report delivered to the mroute socket.",
   "datePublished": "Dec 3, 2026, 9:21:24 AM",
-  "dateUpdated": "Dec 4, 2026, 3:32:20 AM",
+  "dateUpdated": "Dec 14, 2026, 10:23:31 AM",
   "baseScore": 8.1,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-  "references": "https://git.kernel.org/stable/c/ea7c82feb7a5365c35e2b0ac1bcb78e312410426\nhttps://git.kernel.org/stable/c/787268686c64be60023743b527645a907e38ccca\n",
+  "references": "https://git.kernel.org/stable/c/dac80a93572ab2e80c57723ba8fa28b01b5b87f8\nhttps://git.kernel.org/stable/c/e4bd79388ecc08d2fdacc85d6fa82844d8f932ef\nhttps://git.kernel.org/stable/c/7d30635bf2cf7f09ef87a447d4ec5bcd3efbc523\nhttps://git.kernel.org/stable/c/b99663aae1eb89a814b3167f2b79d2ee788a3d8b\nhttps://git.kernel.org/stable/c/ea7c82feb7a5365c35e2b0ac1bcb78e312410426\nhttps://git.kernel.org/stable/c/787268686c64be60023743b527645a907e38ccca\n",
   "aliases": "CVE-2026-143289\nGHSA-fxjv-56g9-pc5q\n",
   "assigner": "Linux",
-  "epss": 0.2,
+  "epss": 0.45,
   "enisaIdProduct": [
+    {
+      "id": "17ce8433-1235-30ce-9139-e6c435433c5e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.195"
+    },
     {
       "id": "3bde9db8-f581-3e71-82d4-3aea957eddaa",
       "product": {
@@ -21,6 +31,36 @@
         }
       },
       "product_version": "2.6.12"
+    },
+    {
+      "id": "55234a34-6167-3a9f-afae-33c3db9649b6",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 <dac80a93572ab2e80c57723ba8fa28b01b5b87f8"
+    },
+    {
+      "id": "57fad3f7-4e23-3891-8d2d-98813dea75e3",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.122"
+    },
+    {
+      "id": "5b652e24-1bc0-3926-aeee-9515798a1319",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 <b99663aae1eb89a814b3167f2b79d2ee788a3d8b"
     },
     {
       "id": "772a7c8a-d1ee-30a7-a309-73ea0bf13b7c",
@@ -43,6 +83,26 @@
       "product_version": "patch: 0"
     },
     {
+      "id": "998d08ea-2cb4-3855-ad82-e9a97400f716",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.165"
+    },
+    {
+      "id": "9aa71de0-01d3-3210-831c-3e8efdbda1a3",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 <e4bd79388ecc08d2fdacc85d6fa82844d8f932ef"
+    },
+    {
       "id": "c2e84fcf-302e-3ff8-9c32-3a9758d7f148",
       "product": {
         "name": "Linux",
@@ -53,6 +113,16 @@
       "product_version": "patch: 7.3.7"
     },
     {
+      "id": "d1d94c7f-80d0-32ac-97f5-4a0299816d8d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.18.68"
+    },
+    {
       "id": "ebb8e286-03ba-3766-adaf-ade8eab3958a",
       "product": {
         "name": "Linux",
@@ -61,6 +131,16 @@
         }
       },
       "product_version": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 <ea7c82feb7a5365c35e2b0ac1bcb78e312410426"
+    },
+    {
+      "id": "f22e93ac-9aca-3bd7-aeac-d4c9488f7cea",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 <7d30635bf2cf7f09ef87a447d4ec5bcd3efbc523"
     },
     {
       "id": "fcf2c1e4-68d7-3ff8-ac8c-d518e5561312",

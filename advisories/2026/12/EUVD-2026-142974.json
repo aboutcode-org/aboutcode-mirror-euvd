@@ -3,12 +3,12 @@
   "enisaUuid": "310bc5b6-bb68-328f-9049-4ad7207ad159",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Don't move a MAP_FIXED address in arena_get_unmapped_area()\n\nThe user range of an arena must not cross a 4 GiB boundary. Thus\narena_get_unmapped_area() asks the mm for 2 * len bytes and rounds the\nresult up if necessary. This is correct only if the mm finds a free range.\nWith MAP_FIXED the mm does no search and returns addr. For\nMAP_FIXED_NOREPLACE, do_mmap() also sets MAP_FIXED.\n\nWith MAP_FIXED the arena is not at addr after round_up(). Thus mmap()\nremoves mappings outside the range from addr to addr + len. It keeps a part\nof those in this range. Also, round_up() can wrap to address 0, and the\ntest for address 0 is before it.\n\nThe arch code gets twice the length of the mapping. Thus it can refuse a\nvalid MAP_FIXED range. On s390 the arch code also grows the page table for\nthe range. With the double length it can omit this step for a valid range.\n\nThe test for a crossing is not exact. Because ret is a long, ret >> 32\nextends the sign, but the other side is unsigned. The sides are never equal\nfor an address with bit 63 set, and round_up() always runs. Such user\naddresses exist on s390. arena_map_alloc() does the same test with a u64.\n\nWith MAP_FIXED, pass len to the mm. Return -EINVAL if the range crosses a\nboundary, as for address 0. Make ret unsigned, so that only these ranges\nget the error. On x86-64, if round_up() gives address 0 today, mmap() now\nfails with -EINVAL or with -ENOMEM from the mm. Today mmap() can also fail\nfor the address after round_up(), for example with -ENOMEM, -EEXIST, -EPERM\nor -EBUSY.\n\nWithout MAP_FIXED the mm must still find a free range of 2 * len bytes\ninside the address space of the task. The range after round_up() is inside\nit, and round_up() cannot wrap. An address with bit 63 set now moves only\nif its range crosses a boundary.\n\nFor an arena, libbpf uses MAP_FIXED only with map_extra, and\narena_map_alloc() refuses a map_extra range that crosses a boundary. A\nsubsequent mmap() must use the range of the first mmap(). For mmap() of the\nmap fd, this range comes from arena_get_unmapped_area(), thus it crosses no\nboundary. arena_map_alloc() still accepts a map_extra above TASK_SIZE, and\nmmap() of such an arena fails.",
   "datePublished": "Dec 3, 2026, 9:21:51 AM",
-  "dateUpdated": "Dec 3, 2026, 9:21:51 AM",
+  "dateUpdated": "Dec 14, 2026, 10:23:44 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/c6850945f8da9bc4940b2b1079cc130c0225b31d\nhttps://git.kernel.org/stable/c/92b5ce3ca5b7c641e2678f92419aa7833951bc9d\n",
+  "references": "https://git.kernel.org/stable/c/b717fd631b71a6d8c0c14c6782c5049c98144ebc\nhttps://git.kernel.org/stable/c/386c37542e07b5b0b1da06f025ae3c15a98dc72e\nhttps://git.kernel.org/stable/c/c6850945f8da9bc4940b2b1079cc130c0225b31d\nhttps://git.kernel.org/stable/c/92b5ce3ca5b7c641e2678f92419aa7833951bc9d\n",
   "aliases": "GHSA-59h6-j6xr-3pmp\nCVE-2026-143324\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.27,
   "enisaIdProduct": [
     {
       "id": "4fb30ee3-9c86-3111-b277-4d05055157a2",
@@ -19,6 +19,26 @@
         }
       },
       "product_version": "6.9"
+    },
+    {
+      "id": "4fbd8c17-dab4-3ad0-bbe3-2308cbf446f7",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "317460317a02a1af512697e6e964298dedd8a163 <b717fd631b71a6d8c0c14c6782c5049c98144ebc"
+    },
+    {
+      "id": "51020b4f-abb9-3c6b-a4ba-b5b95e112d77",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "317460317a02a1af512697e6e964298dedd8a163 <386c37542e07b5b0b1da06f025ae3c15a98dc72e"
     },
     {
       "id": "530a918c-15a5-37dd-8c5d-465190415fb8",
@@ -51,6 +71,16 @@
       "product_version": "patch: 7.3.7"
     },
     {
+      "id": "7953512b-0e81-32f2-ab46-4ef63ef2d276",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.122"
+    },
+    {
       "id": "7c9cacb5-16ad-3de2-a1d2-9350aeae06f2",
       "product": {
         "name": "Linux",
@@ -69,6 +99,16 @@
         }
       },
       "product_version": "patch: 7.4-rc2"
+    },
+    {
+      "id": "a6472f86-5f24-3120-b0b9-c75b0fa38804",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.18.68"
     }
   ],
   "enisaIdVendor": [

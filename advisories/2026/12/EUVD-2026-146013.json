@@ -3,15 +3,55 @@
   "enisaUuid": "362f15db-aac3-35e9-95ac-c48d02a092d2",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nriscv: mm: reserve the DTB before scanning reserved memory\n\nearly_init_fdt_scan_reserved_mem() allocates memory from memblock while\nit scans /reserved-memory: the reserved_mem array, and the regions that\nare placed dynamically by size. On RISC-V the DTB was only reserved\nafter that scan, so memblock could hand out the memory the DTB occupies\nwhile the DTB was still being parsed.\n\nReserve the DTB before the scan, so that memblock never allocates from\nit.",
   "datePublished": "Dec 7, 2026, 1:28:00 AM",
-  "dateUpdated": "Dec 7, 2026, 12:30:25 PM",
+  "dateUpdated": "Dec 14, 2026, 10:24:26 AM",
   "baseScore": 7.3,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:H",
-  "references": "https://git.kernel.org/stable/c/e846646f400ad0abac4232cca5c8812db8d020f6\nhttps://git.kernel.org/stable/c/7ef9a99128e820bfb525e94109d6bdb785d9506c\nhttps://git.kernel.org/stable/c/fc91dacd0c2b4f9ca7e0ce30016f5aee6256cba5\n",
+  "references": "https://git.kernel.org/stable/c/9dbaa3c3e38329eb4d49cb9b1c4f848973d5543a\nhttps://git.kernel.org/stable/c/217d8aca88330b7d0ec75e4aa3a096ace3d2bda2\nhttps://git.kernel.org/stable/c/1975dcde84d5a7c2724cb1f8d7be77757e4101cc\nhttps://git.kernel.org/stable/c/e846646f400ad0abac4232cca5c8812db8d020f6\nhttps://git.kernel.org/stable/c/7ef9a99128e820bfb525e94109d6bdb785d9506c\nhttps://git.kernel.org/stable/c/fc91dacd0c2b4f9ca7e0ce30016f5aee6256cba5\n",
   "aliases": "GHSA-2f87-pr8p-6hmg\nCVE-2026-143546\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.35,
   "enisaIdProduct": [
+    {
+      "id": "0134fee0-731f-30d2-817a-b56724fe7e80",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.165"
+    },
+    {
+      "id": "0e98e148-3664-37dc-bbd0-657e254ac71f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "ef69d2559fe91f23d27a3d6fd640b5641787d22e <1975dcde84d5a7c2724cb1f8d7be77757e4101cc"
+    },
+    {
+      "id": "1c8dcc2f-df7d-30c7-8024-5253ee168463",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.195"
+    },
+    {
+      "id": "1cbc646b-d6b8-36a6-b7c3-2694a98d7735",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "6.1.27 <6.1.195"
+    },
     {
       "id": "1d48bb93-5ce9-3a3f-90c2-a81bd139cca2",
       "product": {
@@ -31,16 +71,6 @@
         }
       },
       "product_version": "5.15.110 <5.16"
-    },
-    {
-      "id": "266250f5-e78b-3d31-b905-b55ffcb7201e",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "ed96b3143540966e1a730b2583f58779b2dbdbe3"
     },
     {
       "id": "465baf38-afee-36ec-bc46-ecd20c4d3219",
@@ -71,6 +101,16 @@
         }
       },
       "product_version": "patch: 7.3.8"
+    },
+    {
+      "id": "852e1c09-bfe9-3ace-8207-bf2ece6dfd76",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.122"
     },
     {
       "id": "8ef03f79-de20-389a-827a-0886abc1fc55",
@@ -113,16 +153,6 @@
       "product_version": "6.2.14 <6.3"
     },
     {
-      "id": "ee59cb7a-54fa-3e11-99d5-0342c9e5f56e",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "6.1.27 <6.2"
-    },
-    {
       "id": "f31872b9-c99c-30a4-9881-c4f867f499ad",
       "product": {
         "name": "Linux",
@@ -141,6 +171,26 @@
         }
       },
       "product_version": "6.3"
+    },
+    {
+      "id": "f3b6da77-d099-317e-af5c-c1f0d9e82c9d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "ef69d2559fe91f23d27a3d6fd640b5641787d22e <217d8aca88330b7d0ec75e4aa3a096ace3d2bda2"
+    },
+    {
+      "id": "f53bc203-79a7-3f49-be17-08ab65b938d0",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "ed96b3143540966e1a730b2583f58779b2dbdbe3 <9dbaa3c3e38329eb4d49cb9b1c4f848973d5543a"
     },
     {
       "id": "f5dc6738-dbef-3db7-8a69-ca0a565fd715",

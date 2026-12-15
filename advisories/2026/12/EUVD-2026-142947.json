@@ -3,12 +3,12 @@
   "enisaUuid": "fe3b7484-7931-324a-96f9-a5195db00c8d",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nblk-mq: reset queue state on scheduler teardown\n\nWe observed I/O timeouts with requests stalled in per-CPU software\nqueues.\n\nThe affected queue had no elevator, but QUEUE_FLAG_SQ_SCHED remained\nset. A failed elevator switch can leave this state when falling back to\nnone without clearing the flag. With empty hctx dispatch lists, a\nqueue-wide restart on CPU4 would skip requests pending in ctx5/ctx7:\n\nCPU4: blk_mq_run_hw_queues(q)\n  sq_hctx = hctx4\n  hctx4: no pending requests   -> selected\n  hctx5: 9 reads in ctx5       -> skipped\n  hctx7: 3 writes in ctx7      -> skipped\n\nThe pending requests may remain undispatched until another event runs\ntheir hardware queues.\n\nClear the flag and restore nr_requests and async_depth to the driver\nqueue depth in the common scheduler teardown path, covering both\nscheduler exit and failed initialization.",
   "datePublished": "Dec 3, 2026, 9:21:30 AM",
-  "dateUpdated": "Dec 3, 2026, 9:21:30 AM",
+  "dateUpdated": "Dec 14, 2026, 10:23:34 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/c1680f84fff9a0d4ca4ba8c459b3e14c46f1b016\nhttps://git.kernel.org/stable/c/98bf8743f89b64e90cf57f41339b704ce7196ccd\nhttps://git.kernel.org/stable/c/3a9892bca4dd0182db61702e131cad569b1d71e6\n",
+  "references": "https://git.kernel.org/stable/c/d2d05fc86d9a532a3e7a30fa5ff3a43034867f34\nhttps://git.kernel.org/stable/c/d58d34f1b8838c2b970cc64dab07b641014a0f94\nhttps://git.kernel.org/stable/c/840ce257be5312e0af13dc3b49493546be3c6780\nhttps://git.kernel.org/stable/c/c1680f84fff9a0d4ca4ba8c459b3e14c46f1b016\nhttps://git.kernel.org/stable/c/98bf8743f89b64e90cf57f41339b704ce7196ccd\nhttps://git.kernel.org/stable/c/3a9892bca4dd0182db61702e131cad569b1d71e6\n",
   "aliases": "GHSA-6hmr-qrr4-2663\nCVE-2026-143297\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "09a5ff07-0c5b-3fdc-af22-9c7c7ccd7651",
@@ -31,6 +31,36 @@
       "product_version": "patch: 7.3.7"
     },
     {
+      "id": "19cc2775-4830-3fad-a4f9-b4ab76854cad",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.195"
+    },
+    {
+      "id": "22503116-16d8-3106-a4d3-f35f91f02260",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "4d337cebcb1c27d9b48c48b9a98e939d4552d584 <d58d34f1b8838c2b970cc64dab07b641014a0f94"
+    },
+    {
+      "id": "29112791-94ba-30c0-a9cb-8b3d78283391",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "4d337cebcb1c27d9b48c48b9a98e939d4552d584 <d2d05fc86d9a532a3e7a30fa5ff3a43034867f34"
+    },
+    {
       "id": "39e38886-e8a4-3e59-b8a2-7184e772720e",
       "product": {
         "name": "Linux",
@@ -39,6 +69,16 @@
         }
       },
       "product_version": "5.19"
+    },
+    {
+      "id": "587d6a43-5976-34f7-a051-fd5cacb71327",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.122"
     },
     {
       "id": "6325b5e7-cbcd-32ce-80d8-f81e977c65a1",
@@ -61,6 +101,16 @@
       "product_version": "4d337cebcb1c27d9b48c48b9a98e939d4552d584 <3a9892bca4dd0182db61702e131cad569b1d71e6"
     },
     {
+      "id": "7434008a-f197-3fe8-bc92-62e17487c901",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.165"
+    },
+    {
       "id": "8d9e3e7a-9237-3237-aa55-cf3a5ed7e5b3",
       "product": {
         "name": "Linux",
@@ -69,6 +119,16 @@
         }
       },
       "product_version": "patch: 6.18.66"
+    },
+    {
+      "id": "94f9c148-6fdc-3097-aee7-57781a73c1d6",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "4d337cebcb1c27d9b48c48b9a98e939d4552d584 <840ce257be5312e0af13dc3b49493546be3c6780"
     },
     {
       "id": "a6eb553a-e2f4-3f06-8ada-fe7ba03fa600",

@@ -3,13 +3,43 @@
   "enisaUuid": "0617df86-d22c-3504-9232-81ee364b5db5",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nipvs: avoid stack overflow from recursive connection expiration\n\nWhen a controlled IPVS connection expires, its controller may be expired\nsynchronously if it has no remaining controlled connections. A chain of\ncontrolled connections can then recurse through ip_vs_conn_expire() and\nexhaust the kernel stack during namespace cleanup.\n\nContinue expiration with the controller after the current connection has\nbeen fully cleaned up instead of calling ip_vs_conn_del() recursively. Keep\nthe expiration walk under RCU, preserve the immediate-drop timeout for a\ncontroller with its own controller, and switch to deletion mode before the\nnext iteration.\n\nThis keeps controlled-connection cleanup synchronous while using one stack\nframe for the whole chain. The timer callback race during connection\ndeletion is handled by the preceding connection-deletion fix.\n\nThis patch depends on \"ipvs: fix problems during connection deletion\" to\nprotect the iterative controller cleanup from the timer callback race.",
   "datePublished": "Dec 7, 2026, 1:26:40 AM",
-  "dateUpdated": "Dec 7, 2026, 1:29:45 AM",
+  "dateUpdated": "Dec 14, 2026, 10:24:04 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/3fdd20c047683c46683163b7b5af0d4177a2918c\nhttps://git.kernel.org/stable/c/d4e4cd04de2c47ed05f837a26edd20c56be3f097\n",
+  "references": "https://git.kernel.org/stable/c/cdc25e9ac47c0157ad45de4b4abbf7855b06600a\nhttps://git.kernel.org/stable/c/a357034ed251691c2f2b1ed2918fc277d812eb08\nhttps://git.kernel.org/stable/c/1e655a289aaa81be320cc302197e14aa1ef6d08f\nhttps://git.kernel.org/stable/c/1124fbfc5670639ba22c8fb3010780c784ab2e4d\nhttps://git.kernel.org/stable/c/3fdd20c047683c46683163b7b5af0d4177a2918c\nhttps://git.kernel.org/stable/c/d4e4cd04de2c47ed05f837a26edd20c56be3f097\n",
   "aliases": "GHSA-pmq5-9xpf-p466\nCVE-2026-143470\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
+    {
+      "id": "14409052-47bc-3ddb-8cc1-af6d4e62d1f0",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "f9200a52eedfe96ae8d9cbf68a363f5409a46117 <a357034ed251691c2f2b1ed2918fc277d812eb08"
+    },
+    {
+      "id": "48875278-c0d6-3ea7-8188-d50fce5e0ffd",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.18.68"
+    },
+    {
+      "id": "4e065d6e-42f4-3ce1-b0a9-b67d7123df4c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.195"
+    },
     {
       "id": "64ef3109-c554-3054-b450-032027a1b6b8",
       "product": {
@@ -21,6 +51,26 @@
       "product_version": "5.9"
     },
     {
+      "id": "6ef49218-bb00-3264-9e90-99a87de2c64c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "f9200a52eedfe96ae8d9cbf68a363f5409a46117 <1e655a289aaa81be320cc302197e14aa1ef6d08f"
+    },
+    {
+      "id": "892970d7-f6dc-318c-917f-453d59e86449",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "f9200a52eedfe96ae8d9cbf68a363f5409a46117 <1124fbfc5670639ba22c8fb3010780c784ab2e4d"
+    },
+    {
       "id": "90229490-59a5-3afe-9f97-030514fa4a61",
       "product": {
         "name": "Linux",
@@ -29,6 +79,16 @@
         }
       },
       "product_version": "f9200a52eedfe96ae8d9cbf68a363f5409a46117 <3fdd20c047683c46683163b7b5af0d4177a2918c"
+    },
+    {
+      "id": "99b16782-0f70-3be5-88cb-219520492702",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.165"
     },
     {
       "id": "a7ec88e9-0e14-3e87-bf05-bdcb7aac98d0",
@@ -69,6 +129,26 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "f5f27cb4-0dc5-38a5-96f4-96eb8ca48408",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.122"
+    },
+    {
+      "id": "f99341fc-ca33-3fde-94d3-bbc49a53392c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "f9200a52eedfe96ae8d9cbf68a363f5409a46117 <cdc25e9ac47c0157ad45de4b4abbf7855b06600a"
     }
   ],
   "enisaIdVendor": [

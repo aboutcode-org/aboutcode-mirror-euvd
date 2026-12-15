@@ -3,12 +3,12 @@
   "enisaUuid": "8e4f7eaf-8ea3-360d-a0eb-38af2c348108",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Compare what a hook tells next to its prototype at tail calls\n\nHooks of one prototype differ in what the verifier assumes:\n\n- struct_ops: two structs can have the same index and prototype of\n  a member. Nullable and referenced arguments, filters of kfuncs and\n  the prologue belong to the struct.\n- tp_btf: which arguments can be NULL.\n- LSM and iterators: what is trusted, helpers, kfuncs, return values.\n- A tracer of a program: the context of the target.\n\nCompare that. Tracepoints that agree, and tracers of kernel functions,\nshare a prog array as before. Two LSM hooks cannot.",
   "datePublished": "Dec 7, 2026, 1:38:17 AM",
-  "dateUpdated": "Dec 7, 2026, 1:38:17 AM",
+  "dateUpdated": "Dec 14, 2026, 10:25:15 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/f68ee590c849cf18c03e69695d9cf41d60a08e60\nhttps://git.kernel.org/stable/c/98ff9cff0b94050d0404e1c5bee717ab3423a2d4\n",
+  "references": "https://git.kernel.org/stable/c/a667d8319eff03a59b226d06e756be7b2a693928\nhttps://git.kernel.org/stable/c/58914e9dfb9264992001cd3584e693858872d7fd\nhttps://git.kernel.org/stable/c/f68ee590c849cf18c03e69695d9cf41d60a08e60\nhttps://git.kernel.org/stable/c/98ff9cff0b94050d0404e1c5bee717ab3423a2d4\n",
   "aliases": "GHSA-4gg3-m86v-fgc2\nCVE-2026-143702\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.27,
   "enisaIdProduct": [
     {
       "id": "09c5ebba-d9b0-38da-a0d9-d254a8c72b29",
@@ -29,6 +29,16 @@
         }
       },
       "product_version": "28ead3eaabc16ecc907cfb71876da028080f6356 <98ff9cff0b94050d0404e1c5bee717ab3423a2d4"
+    },
+    {
+      "id": "387fdc0e-37cf-3cfd-99da-b746020f486b",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.18.68"
     },
     {
       "id": "402aac94-0481-39b1-a416-c00e7d30256a",
@@ -81,6 +91,26 @@
       "product_version": "6.11.4 <6.12"
     },
     {
+      "id": "a4a9f016-40bd-3f72-9881-c8a7aab68fbe",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "28ead3eaabc16ecc907cfb71876da028080f6356 <a667d8319eff03a59b226d06e756be7b2a693928"
+    },
+    {
+      "id": "c5ce47c2-1774-3a12-9e96-83d419105da8",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "28ead3eaabc16ecc907cfb71876da028080f6356 <58914e9dfb9264992001cd3584e693858872d7fd"
+    },
+    {
       "id": "cb9a1578-139b-39de-928c-02fd42e08671",
       "product": {
         "name": "Linux",
@@ -89,6 +119,16 @@
         }
       },
       "product_version": "5d5e3b4cbe8ee16b7bf96fd73a421c92a9da3ca1"
+    },
+    {
+      "id": "cd5047a5-723d-3bcf-b626-a69d3c27bc38",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.122"
     },
     {
       "id": "d376002f-137d-35d4-9695-e961255d3eaf",

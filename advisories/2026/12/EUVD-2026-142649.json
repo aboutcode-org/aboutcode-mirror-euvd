@@ -3,12 +3,12 @@
   "enisaUuid": "9e73fed6-4ec7-34d7-9fd9-c6b219f9a805",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: client: don't write back through O_DIRECT handles\n\nWriteback uses the first writable handle of the inode, which may have\nbeen opened with O_DIRECT.  Such handles are opened with\nFILE_NO_INTERMEDIATE_BUFFERING, for which Windows rejects any unaligned\nI/O with STATUS_INVALID_PARAMETER.  Writeback of partly dirty pages and\nof the unaligned tail of a file through one of them fails, so netfs ends\nit with the folios clean and the data never reaches the server.\n\nxfstests generic/051, where fsstress mixes both kinds of opens, loses\nabout 1% of its writes this way:\n\n  smb3_write_err: ... offset=0xde90d7 len=0xbd0b rc=-22\n\nAll the rejected writes in a network capture were unaligned writes on a\nno-buffering handle; none of the aligned ones, and none of the unaligned\nones on regular handles, were.\n\nPrefer a handle that was not opened with O_DIRECT, and use one that was\nonly if there is no other.",
   "datePublished": "Dec 3, 2026, 9:18:07 AM",
-  "dateUpdated": "Dec 6, 2026, 12:35:23 AM",
+  "dateUpdated": "Dec 14, 2026, 10:22:46 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/4cf799972cf910967eefbcde8940dd80781b0d7a\nhttps://git.kernel.org/stable/c/6ae0ff73bd269ba8d5b10adc74f75a9ab8b70abe\nhttps://git.kernel.org/stable/c/0c17b9275fa515e9a3348fbedfe722f4c8e0fdc9\nhttps://git.kernel.org/stable/c/0e85145af984f7cae2aadaa694cb8612009027ac\n",
+  "references": "https://git.kernel.org/stable/c/169c76afb1d283616ef3391fa843bc106f522780\nhttps://git.kernel.org/stable/c/e28560a1257a904282e35cca056f892c326e52e5\nhttps://git.kernel.org/stable/c/4cf799972cf910967eefbcde8940dd80781b0d7a\nhttps://git.kernel.org/stable/c/6ae0ff73bd269ba8d5b10adc74f75a9ab8b70abe\nhttps://git.kernel.org/stable/c/0c17b9275fa515e9a3348fbedfe722f4c8e0fdc9\nhttps://git.kernel.org/stable/c/0e85145af984f7cae2aadaa694cb8612009027ac\n",
   "aliases": "CVE-2026-143032\nGHSA-vvxg-7585-q9w4\n",
   "assigner": "Linux",
-  "epss": 0.33,
+  "epss": 0.35,
   "enisaIdProduct": [
     {
       "id": "04cdacb7-3a22-3645-ae27-646d0451f054",
@@ -29,6 +29,36 @@
         }
       },
       "product_version": "cc6985ec8f095aaa9b1b9f4bee1d292e772ca468"
+    },
+    {
+      "id": "1c6a186c-de04-33da-9785-0bd773453426",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "1013e760d10e614dc10b5624ce9fc41563ba2e65 <169c76afb1d283616ef3391fa843bc106f522780"
+    },
+    {
+      "id": "1eec123d-a76b-35a0-86fd-6ceb9a02bee8",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.165"
+    },
+    {
+      "id": "2e967f7b-f646-3cb3-939b-451a159db0d8",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "1013e760d10e614dc10b5624ce9fc41563ba2e65 <e28560a1257a904282e35cca056f892c326e52e5"
     },
     {
       "id": "32d8cc9b-f806-3044-ac06-dc5042f91952",
@@ -229,6 +259,16 @@
         }
       },
       "product_version": "patch: 6.18.67"
+    },
+    {
+      "id": "fd8e19e5-a86b-3ffc-a9eb-9fe4942bf72a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.195"
     }
   ],
   "enisaIdVendor": [

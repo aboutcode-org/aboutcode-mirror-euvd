@@ -3,12 +3,12 @@
   "enisaUuid": "816955e1-11c6-3b09-b484-bf6af4e2cec3",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ngpiolib: fix GPIO descriptor leak in gpiod_get_array()\n\nIn gpiod_get_array(), descs->ndescs is used as the loop induction\nvariable and is only incremented at the end of each iteration. When\nkrealloc() fails on the first iteration (when index is 0),\ndescs->desc[0] has already been acquired via gpiod_get_index(), but\ndescs->ndescs is still 0. Consequently, gpiod_put_array() frees descs\nwithout releasing descs->desc[0], leaking the descriptor.\n\nFix this by using a dedicated loop induction variable and incrementing\ndescs->ndescs immediately upon storing the retrieved descriptor.\nAdditionally, since the fast-path array_info setup only executes for the\nfirst element (index 0), simplify the bitmap_set() calls to start at bit\n0 for count bits instead of calculating offsets from the loop index.",
   "datePublished": "Dec 3, 2026, 9:20:56 AM",
-  "dateUpdated": "Dec 3, 2026, 9:20:56 AM",
+  "dateUpdated": "Dec 14, 2026, 10:23:21 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/5e22a760a23ee3298b525b1bc6b0647272d6bf4b\nhttps://git.kernel.org/stable/c/233b889db63c316ec558db34ae15dcb4784dc39f\nhttps://git.kernel.org/stable/c/b2a161687acdc297aa91fec7fa0966b5aecf0d16\n",
+  "references": "https://git.kernel.org/stable/c/510f248e29632bd78e19a6390e92ed40c781bb36\nhttps://git.kernel.org/stable/c/2eb6727fa39121e916163c4f80ecdb0d22490f9c\nhttps://git.kernel.org/stable/c/4959c450e7daa9c4585c6791867fe298df675c06\nhttps://git.kernel.org/stable/c/5e22a760a23ee3298b525b1bc6b0647272d6bf4b\nhttps://git.kernel.org/stable/c/233b889db63c316ec558db34ae15dcb4784dc39f\nhttps://git.kernel.org/stable/c/b2a161687acdc297aa91fec7fa0966b5aecf0d16\n",
   "aliases": "GHSA-999m-w9jw-h2j8\nCVE-2026-143246\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "0e00c4c4-b70b-3772-a819-ab61a8350257",
@@ -19,6 +19,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "2e954752-e7d4-36e0-b314-9071643f29ed",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.195"
     },
     {
       "id": "3ef3fd04-8559-35a5-b0f8-8cd5c85898c6",
@@ -41,6 +51,26 @@
       "product_version": "patch: 6.18.66"
     },
     {
+      "id": "72b9e50c-2a35-3d00-ad13-280fccd66ab3",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.165"
+    },
+    {
+      "id": "7e6ce894-3c72-3229-bc24-1dd618aa5c2e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "bf9346f5d47b4506aafbc384dfb5796b0adc3f8d <4959c450e7daa9c4585c6791867fe298df675c06"
+    },
+    {
       "id": "8fcbffa8-8a1f-32cf-9af5-4f6b3e25d767",
       "product": {
         "name": "Linux",
@@ -49,6 +79,16 @@
         }
       },
       "product_version": "patch: 7.4-rc3"
+    },
+    {
+      "id": "ba554e7d-8b9d-39db-a769-f4d69ef1b2ca",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "bf9346f5d47b4506aafbc384dfb5796b0adc3f8d <510f248e29632bd78e19a6390e92ed40c781bb36"
     },
     {
       "id": "c895e4d5-89ad-32fb-b167-6bbe923b6b00",
@@ -71,6 +111,16 @@
       "product_version": "patch: 7.3.7"
     },
     {
+      "id": "db94de58-2a63-3ebb-88b9-f276241dc1d9",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "bf9346f5d47b4506aafbc384dfb5796b0adc3f8d <2eb6727fa39121e916163c4f80ecdb0d22490f9c"
+    },
+    {
       "id": "eb3c085b-16bd-30f6-adeb-7944d1d33117",
       "product": {
         "name": "Linux",
@@ -79,6 +129,16 @@
         }
       },
       "product_version": "bf9346f5d47b4506aafbc384dfb5796b0adc3f8d <b2a161687acdc297aa91fec7fa0966b5aecf0d16"
+    },
+    {
+      "id": "f70e66fe-9249-3235-80c7-1583551ebabe",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.122"
     },
     {
       "id": "f9e8da4b-0c65-3239-9817-eb9f7ae54ed2",

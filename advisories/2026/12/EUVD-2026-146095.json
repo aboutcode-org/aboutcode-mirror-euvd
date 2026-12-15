@@ -3,12 +3,12 @@
   "enisaUuid": "499db68d-9652-397d-9c6e-96b26abce53e",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\narm64: cpufeature: Remove Cortex-X4 from the BBML3 allow list\n\nCortex-X4 erratum 3043263 can cause a load or store to livelock when\nmapping size changes without break-before-make or when contiguous hints\nare programmed inconsistently.\n\nThe erratum was previously reported as fixed in r0p3. On that basis,\ncommit 5aa4b625762e (\"arm64: Add BBM Level 2 cpu feature\") added\nCortex-X4 from r0p3.\n\nThe updated Cortex-X4 SDEN v13, dated 18 June 2026, lists r0p0, r0p1,\nr0p2 and r0p3 as affected and the erratum as open.\n\nRemove the entry so Cortex-X4 observes break-before-make, and record the\nworkaround in the silicon errata registry.",
   "datePublished": "Dec 7, 2026, 1:36:52 AM",
-  "dateUpdated": "Dec 7, 2026, 1:36:52 AM",
+  "dateUpdated": "Dec 14, 2026, 10:24:42 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/27efd000980472129b1152f0105249fbd3d4eced\nhttps://git.kernel.org/stable/c/c6ba16d8157b05e0a05b773422f5d3c5941e22de\n",
+  "references": "https://git.kernel.org/stable/c/cf933d4b007b963db62a2136cd54e5fed499b39b\nhttps://git.kernel.org/stable/c/27efd000980472129b1152f0105249fbd3d4eced\nhttps://git.kernel.org/stable/c/c6ba16d8157b05e0a05b773422f5d3c5941e22de\n",
   "aliases": "CVE-2026-143627\nGHSA-q82h-8qm7-4fhp\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
     {
       "id": "337cb0aa-27fe-3481-9aa4-edbde2908de3",
@@ -29,6 +29,16 @@
         }
       },
       "product_version": "5aa4b625762e5a1caf2e43aa52e55b7b507783e2 <27efd000980472129b1152f0105249fbd3d4eced"
+    },
+    {
+      "id": "409d3875-52fc-3bd6-bd63-ad4ef3b9060b",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "5aa4b625762e5a1caf2e43aa52e55b7b507783e2 <cf933d4b007b963db62a2136cd54e5fed499b39b"
     },
     {
       "id": "5c70c79f-0ff6-3cad-9da6-f84aa0159418",
@@ -59,6 +69,16 @@
         }
       },
       "product_version": "patch: 7.4-rc4"
+    },
+    {
+      "id": "e74f9dc4-8e71-3994-ab6d-663cd9c28521",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.18.68"
     },
     {
       "id": "f04ef5a9-69e2-3938-83ac-58e003b1f37d",

@@ -3,9 +3,9 @@
   "enisaUuid": "b5d21c73-24a8-30c5-aef0-cac6f2373cf2",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nusb: xhci: disable the correct slot on alloc_dev failure\n\nxhci_alloc_dev() stores the Slot ID returned by the Enable Slot command\nin the local slot_id variable.  udev->slot_id is updated only after\nxhci_alloc_virt_device() succeeds.\n\nIf endpoint resource reservation or virtual device allocation fails\nbefore that update, the error path passes udev->slot_id to\nxhci_disable_and_free_slot().  During initial enumeration this is slot 0.\nWhen reallocating a device whose virtual device is missing or belongs to\nanother usb_device, udev->slot_id may contain a stale Slot ID.\nThe newly enabled slot can therefore remain active, or the wrong slot can\nbe disabled.\n\nPass slot_id, which identifies the slot enabled by this invocation.\nxhci_disable_and_free_slot() already handles a missing xhci->devs entry.",
   "datePublished": "Dec 3, 2026, 9:17:19 AM",
-  "dateUpdated": "Dec 6, 2026, 12:34:26 AM",
+  "dateUpdated": "Dec 14, 2026, 10:22:45 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/e2434cb70d19d35365bd47bb5cdad1ba14482eb5\nhttps://git.kernel.org/stable/c/ef4d7c299e7c4d1e93df929a880d89f1e4e48db1\nhttps://git.kernel.org/stable/c/a9e44abc08f97c8239aa7145928954f4876353b8\nhttps://git.kernel.org/stable/c/d60e92dbea2b4b963e3c4a889eb4352a2679ecd5\nhttps://git.kernel.org/stable/c/2f2fe3201029ffc215b46ac40a0a9587715bc43a\n",
+  "references": "https://git.kernel.org/stable/c/dd93038f4724c56b0fcdf0bc40ffca5c8c5e6230\nhttps://git.kernel.org/stable/c/e2434cb70d19d35365bd47bb5cdad1ba14482eb5\nhttps://git.kernel.org/stable/c/ef4d7c299e7c4d1e93df929a880d89f1e4e48db1\nhttps://git.kernel.org/stable/c/a9e44abc08f97c8239aa7145928954f4876353b8\nhttps://git.kernel.org/stable/c/d60e92dbea2b4b963e3c4a889eb4352a2679ecd5\nhttps://git.kernel.org/stable/c/2f2fe3201029ffc215b46ac40a0a9587715bc43a\n",
   "aliases": "CVE-2026-142988\nGHSA-mpg2-9w2v-mxw6\n",
   "assigner": "Linux",
   "epss": 0.2,
@@ -19,6 +19,16 @@
         }
       },
       "product_version": "2.6.31"
+    },
+    {
+      "id": "0edbe0b5-50d9-308e-aaaa-5fc190b343a6",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.195"
     },
     {
       "id": "219dc738-7f90-3ca7-8ec1-13cc8160f4a0",
@@ -99,6 +109,16 @@
         }
       },
       "product_version": "3ffbba9511b4148cbe1f6b6238686adaeaca8feb <2f2fe3201029ffc215b46ac40a0a9587715bc43a"
+    },
+    {
+      "id": "b9d5acfc-5d61-3c77-9cb8-9e75332d7ebf",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "3ffbba9511b4148cbe1f6b6238686adaeaca8feb <dd93038f4724c56b0fcdf0bc40ffca5c8c5e6230"
     },
     {
       "id": "c4051298-e3ce-309c-81cc-fb019057c1ac",

@@ -3,12 +3,12 @@
   "enisaUuid": "898ec973-3b02-3c7b-b20b-f778c7427526",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbtrfs: fix bio counter and bioc leak when async checksumming fails\n\nA single failed checksum allocation can make a later device replace\nhang forever.  btrfs_submit_chunk() takes a dev-replace bio counter\nreference and a bioc before it hands a write to the checksum worker.\nIf the checksum fails there (e.g., its allocation fails),\nrun_one_async_done() ends the bio but drops neither.  The counter then\nnever gets back to zero and the next replace waits for it:\n\n  [ 8.369] BTRFS info (device ram0): dev_replace from /dev/ram0 (devid 1) to /dev/ram1 finished\n  [41.534] INFO: task btrfscsum:80 blocked for more than 20 seconds.\n  [41.534]  btrfs_rm_dev_replace_blocked+0x135/0x180\n  [41.534]  btrfs_dev_replace_finishing+0xefe/0x13b0\n\nThe worker is only used when CONFIG_BTRFS_EXPERIMENTAL is off and the\nchecksum isn't a fast one, e.g., sha256.  We hit it on a sha256\nfilesystem.\n\nWe put the bioc and drop the counter in that error branch.  We also\nput the bioc on the synchronous error path and on the btrfs_split_bio()\nerror path, which both only drop the counter.  With the fix, the\nreplace doesn't hang anymore.\n\nThis bug was identified and confirmed with the help of fault-injection\ntesting on a deterministic hypervisor currently under development.  Our\nC reproducer however hits it within about 35s.",
   "datePublished": "Dec 3, 2026, 9:20:03 AM",
-  "dateUpdated": "Dec 3, 2026, 9:20:03 AM",
+  "dateUpdated": "Dec 14, 2026, 10:22:58 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/b252abcdaf20a365a03a360356c9fe336116c228\nhttps://git.kernel.org/stable/c/d72253b60d43901c873f0ada101ff4474774eecc\nhttps://git.kernel.org/stable/c/d27d0039bc1334be8a72c769e14c0b0c3efc317d\n",
+  "references": "https://git.kernel.org/stable/c/577f5b177b96dc77736a30e4c5ac5899e86d2d89\nhttps://git.kernel.org/stable/c/d59b66d51eeb734a34c8fb5e7140a403a3c1304c\nhttps://git.kernel.org/stable/c/b252abcdaf20a365a03a360356c9fe336116c228\nhttps://git.kernel.org/stable/c/d72253b60d43901c873f0ada101ff4474774eecc\nhttps://git.kernel.org/stable/c/d27d0039bc1334be8a72c769e14c0b0c3efc317d\n",
   "aliases": "GHSA-v7hx-xcw5-q658\nCVE-2026-143166\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "2b521bc5-f4c8-3614-a987-435b1870eeae",
@@ -19,6 +19,36 @@
         }
       },
       "product_version": "f8a53bb58ec7e2150f9b03f210675ba3e6d8b919 <d27d0039bc1334be8a72c769e14c0b0c3efc317d"
+    },
+    {
+      "id": "2ca98cc0-aa3e-3bb0-9f54-756cb89a034e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.122"
+    },
+    {
+      "id": "448582b2-e738-3768-927b-fcbccf293d8a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.165"
+    },
+    {
+      "id": "569e8aa5-0277-329f-81b1-d318ae18d52c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "f8a53bb58ec7e2150f9b03f210675ba3e6d8b919 <d59b66d51eeb734a34c8fb5e7140a403a3c1304c"
     },
     {
       "id": "a729fdb1-e36b-37eb-8947-c5dc003bde58",
@@ -79,6 +109,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "f27b5b64-e54f-31dd-9281-e09f289b8b6b",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "f8a53bb58ec7e2150f9b03f210675ba3e6d8b919 <577f5b177b96dc77736a30e4c5ac5899e86d2d89"
     },
     {
       "id": "f8d0e093-bbfe-3130-b612-2a25b1c89f94",

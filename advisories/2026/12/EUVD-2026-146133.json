@@ -3,13 +3,23 @@
   "enisaUuid": "8cbb49df-7ffb-300d-afc3-6f606219b3c9",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nblock: fix BLKSECDISCARD zero-length range causing page cache invalidation\n\nCommit 697ba0b6ec4a (\"block: fix integer overflow in BLKSECDISCARD\") fixed\nthe start+len overflow via check_add_overflow() but did not handle the\nstart=0, len=0 case. There, start + len = 0, so end = 0 passes all checks,\nand truncate_bdev_range()->truncate_inode_pages_range() is then called with\nlend=UINT64_MAX, whitch is the \"truncate to the end of file\" sentinel, so\nthe entire page cache is invalidated.\n\nFix this by replacing the validation with blk_validate_byte_range(), which\nalready rejects a zero-length range and is what BLKDISCARD uses. This also\nswitches the alignment check from a hardcoded 512 to\nbdev_logical_block_size().",
   "datePublished": "Dec 7, 2026, 1:37:33 AM",
-  "dateUpdated": "Dec 7, 2026, 1:37:33 AM",
+  "dateUpdated": "Dec 14, 2026, 10:24:59 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/7c3f93b9670a20f3fc515a832240ec8f30c157e1\nhttps://git.kernel.org/stable/c/2ec1becad38600f0263b3d7eb507c84719d0bae9\nhttps://git.kernel.org/stable/c/d31d17df54f254b9f1303306524bf4f86f04f053\nhttps://git.kernel.org/stable/c/aea1c2ec03b399434ff1bafbb2f0d5076f74ce03\n",
+  "references": "https://git.kernel.org/stable/c/48aa8d2fb30d2a8734e6f33807c9c6011eae1f93\nhttps://git.kernel.org/stable/c/b75d1c43da47293fe5e604905c39b97cb3cc4420\nhttps://git.kernel.org/stable/c/7c3f93b9670a20f3fc515a832240ec8f30c157e1\nhttps://git.kernel.org/stable/c/2ec1becad38600f0263b3d7eb507c84719d0bae9\nhttps://git.kernel.org/stable/c/d31d17df54f254b9f1303306524bf4f86f04f053\nhttps://git.kernel.org/stable/c/aea1c2ec03b399434ff1bafbb2f0d5076f74ce03\n",
   "aliases": "CVE-2026-143665\nGHSA-p7c6-hvc4-h5hv\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
+    {
+      "id": "0bbce34c-8f2e-364d-932f-8c7ec57c8aba",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "0bd1ed4860d0f5f836aa8371797689a3779d1bf5 <b75d1c43da47293fe5e604905c39b97cb3cc4420"
+    },
     {
       "id": "192bd858-c70c-32f3-8926-dc9afddf839f",
       "product": {
@@ -19,6 +29,16 @@
         }
       },
       "product_version": "patch: 7.4-rc5"
+    },
+    {
+      "id": "2c8a7d76-18f3-3d07-81c7-36428cd95ce1",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "0bd1ed4860d0f5f836aa8371797689a3779d1bf5 <48aa8d2fb30d2a8734e6f33807c9c6011eae1f93"
     },
     {
       "id": "475a9340-f1de-34fb-9779-97549fad3391",
@@ -49,6 +69,26 @@
         }
       },
       "product_version": "0bd1ed4860d0f5f836aa8371797689a3779d1bf5 <d31d17df54f254b9f1303306524bf4f86f04f053"
+    },
+    {
+      "id": "674fa1ab-18c8-3222-8831-9af91ab7ba25",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.195"
+    },
+    {
+      "id": "6cb71ed1-7bfc-3cc5-8261-fc6f04e8c2ce",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.165"
     },
     {
       "id": "78e61107-4dbc-3c25-affb-154ffd8f170f",

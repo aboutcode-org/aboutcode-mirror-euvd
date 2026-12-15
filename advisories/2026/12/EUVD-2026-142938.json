@@ -3,12 +3,12 @@
   "enisaUuid": "7d76492c-3ef4-365d-9656-c845a7758aee",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvme-loop: delete the controller if a reset fails\n\nIf the reconnect of a reset fails, nvme_loop_reset_ctrl_work() tears the\ncontroller down by hand with nvme_uninit_ctrl(). Since that was split\nfrom nvme_stop_ctrl() it no longer removes the namespaces, which hold\nreferences to the controller. A reset while the target no longer accepts\nthe host (allow_any_host 0) is enough to get there: a sysfs reset hangs\nin kernfs_drain(), an ioctl reset leaves a controller stuck in\nCONNECTING with its block devices, the cntlid can't be reused, and\nmodule unload deletes the controller a second time and hits a\nuse-after-free.\n\nDo what the other fabrics drivers do and call nvme_delete_ctrl(). The\ndelete path quiesces the admin queue and only unquiesces it if the queue\nis live, which it isn't after a failed reset, so unquiesce it\nunconditionally before destroying it so a stuck request can't block the\nfreeze.",
   "datePublished": "Dec 3, 2026, 9:21:24 AM",
-  "dateUpdated": "Dec 3, 2026, 9:21:24 AM",
+  "dateUpdated": "Dec 14, 2026, 10:23:30 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/632b266fed6f3075aeb3d12758aaac6e89dcafa1\nhttps://git.kernel.org/stable/c/5a58596dddf0872e66646c0f8be95f0e6ea283a9\nhttps://git.kernel.org/stable/c/bc2170d365861d29dce20f982093873baad09804\n",
+  "references": "https://git.kernel.org/stable/c/c1d2a6a719bd2a9bca3b4fa56566365dc681d036\nhttps://git.kernel.org/stable/c/d5efce191c69659b229ce96e649fa640a685ea76\nhttps://git.kernel.org/stable/c/9c7c2780aae47159135480e66d31e477c00b3f8a\nhttps://git.kernel.org/stable/c/632b266fed6f3075aeb3d12758aaac6e89dcafa1\nhttps://git.kernel.org/stable/c/5a58596dddf0872e66646c0f8be95f0e6ea283a9\nhttps://git.kernel.org/stable/c/bc2170d365861d29dce20f982093873baad09804\n",
   "aliases": "GHSA-pphc-7jc4-hgvw\nCVE-2026-143288\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "0881955b-270f-391e-8c85-ca845bcebcd3",
@@ -19,6 +19,36 @@
         }
       },
       "product_version": "d09f2b45f346f0a9e5e1b5fcea531b1b393671dc <632b266fed6f3075aeb3d12758aaac6e89dcafa1"
+    },
+    {
+      "id": "1877a3c1-dfae-39d7-95d0-8371c519b288",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.122"
+    },
+    {
+      "id": "1a958bfa-407f-3b6a-abaf-88373dfc9e9c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.165"
+    },
+    {
+      "id": "2f0af015-bbee-352c-9c00-40f3d7817d9a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "d09f2b45f346f0a9e5e1b5fcea531b1b393671dc <9c7c2780aae47159135480e66d31e477c00b3f8a"
     },
     {
       "id": "64853aec-fd6c-3806-8d4d-6a1fac31d1dc",
@@ -39,6 +69,26 @@
         }
       },
       "product_version": "4.13"
+    },
+    {
+      "id": "8324d4e5-2b25-3c36-88e9-c83e891d988c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "d09f2b45f346f0a9e5e1b5fcea531b1b393671dc <c1d2a6a719bd2a9bca3b4fa56566365dc681d036"
+    },
+    {
+      "id": "89025584-c5fc-3663-916e-7aa7a6855fd5",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "d09f2b45f346f0a9e5e1b5fcea531b1b393671dc <d5efce191c69659b229ce96e649fa640a685ea76"
     },
     {
       "id": "8af8aa78-dede-3e0e-9b34-9acaf5634dbf",
@@ -79,6 +129,16 @@
         }
       },
       "product_version": "patch: 6.18.66"
+    },
+    {
+      "id": "facabba5-4384-3983-b272-a56f7e72755a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.195"
     },
     {
       "id": "ffc87fa4-9a40-3296-82e8-0fce1168c5e0",

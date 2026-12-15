@@ -3,12 +3,12 @@
   "enisaUuid": "0bce5276-1046-39d2-b37d-08fda707080f",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nipvs: wait grace period before reusing destinations\n\nAn IPVS destination can be removed from a service and immediately reused\nfrom dest_trash before an RCU grace period has elapsed. Reusing its n_list\nor d_list can make existing readers follow links into another service or\nreal-server hash chain.\n\nThe grace-period cookie is also saved when a live destination is unhashed\nfor an edit and consumed when it is rehashed. Describe rcu_state as the\ncookie for an unlink, covering both trash and rehash cases.\n\nWhen a destination is retrieved from dest_trash, ip_vs_add_dest() currently\nrestarts its estimator before waiting for the grace period.\nIf the estimator was on a tick chain, ip_vs_stop_estimator() removed\nest->list with hlist_del_rcu(), so an estimator kthread can still be\ntraversing that node.\nip_vs_start_estimator() rewrites the node on its temporary list on success,\nor initializes it on failure, before the current wait. A reader can then\nfollow the changed link or stop traversing the chain early.\n\nWait immediately after retrieving the destination, before starting its\nestimator. The conditional grace-period wait then covers the destination\nlist, real-server hash and estimator list on both estimator success and\nfailure paths.",
   "datePublished": "Dec 7, 2026, 1:28:31 AM",
-  "dateUpdated": "Dec 7, 2026, 1:35:11 AM",
+  "dateUpdated": "Dec 14, 2026, 10:24:31 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/23113263dce2fc08724ba19666c1fad0dfdbd291\nhttps://git.kernel.org/stable/c/5367e14e92bbb0779612d36cce7c6e95d3bc5e68\n",
+  "references": "https://git.kernel.org/stable/c/319f4e68843a1c8efb5955e9571d0c1fbb733736\nhttps://git.kernel.org/stable/c/23113263dce2fc08724ba19666c1fad0dfdbd291\nhttps://git.kernel.org/stable/c/5367e14e92bbb0779612d36cce7c6e95d3bc5e68\n",
   "aliases": "GHSA-j3jr-294x-8566\nCVE-2026-143574\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.36,
   "enisaIdProduct": [
     {
       "id": "2893b914-0027-3214-8efe-61b19b2f54ae",
@@ -19,6 +19,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "2c7cdb32-d6e6-3c2c-9aa9-98a356ea7870",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.18.68"
     },
     {
       "id": "ba5fca8b-6921-3acc-a8d4-c807e563506b",
@@ -49,6 +59,16 @@
         }
       },
       "product_version": "bcbde4c0a7556cca72874c5e1efa4dccb5198a2b <5367e14e92bbb0779612d36cce7c6e95d3bc5e68"
+    },
+    {
+      "id": "e9d711f5-8d31-344a-8e7d-f6a4bcc28303",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "bcbde4c0a7556cca72874c5e1efa4dccb5198a2b <319f4e68843a1c8efb5955e9571d0c1fbb733736"
     },
     {
       "id": "ed3e9bcb-d3bd-3868-9855-446aeda1123c",

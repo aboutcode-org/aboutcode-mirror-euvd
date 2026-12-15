@@ -3,9 +3,9 @@
   "enisaUuid": "28fd54be-4d42-394b-9ce4-8a1f962d7c3d",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm: fix deferred split queue races during migration\n\nmigrate_folio_move() records the deferred split queue state from src and\nreplays it on dst.  Replaying it after remove_migration_ptes(src, dst, 0)\nmakes dst visible before it is requeued, so a concurrent rmap-removal path\ncan mark dst partially mapped and trip the WARN in deferred_split_folio().\n\nMove the requeue before remove_migration_ptes() so dst is back on the\ndeferred split queue before it becomes visible again.\n\nBecause migration still holds dst locked at that point, teach\ndeferred_split_scan() to requeue a folio when folio_trylock() fails. \nOtherwise a fully mapped underused folio can be dequeued by the shrinker\nand silently lost from split_queue.\n\n[ziy@nvidia.com: move the comment]",
   "datePublished": "May 27, 2026, 12:56:18 PM",
-  "dateUpdated": "Nov 6, 2026, 4:13:32 PM",
+  "dateUpdated": "Dec 14, 2026, 10:25:53 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/cbf75cf212ee6e499abc1757fb4b5ae6d70ed0aa\nhttps://git.kernel.org/stable/c/3bac01168982ec3e3bf87efdc1807c7933590a85\n",
+  "references": "https://git.kernel.org/stable/c/53f7a0590b5567677d92b9d9682743fd1ae5936c\nhttps://git.kernel.org/stable/c/cbf75cf212ee6e499abc1757fb4b5ae6d70ed0aa\nhttps://git.kernel.org/stable/c/3bac01168982ec3e3bf87efdc1807c7933590a85\n",
   "aliases": "GHSA-88w3-x23r-c432\nCVE-2026-46017\n",
   "assigner": "Linux",
   "epss": 0.11,
@@ -51,6 +51,26 @@
       "product_version": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 <3bac01168982ec3e3bf87efdc1807c7933590a85"
     },
     {
+      "id": "c42091d3-c3af-3a3c-b2b3-13c4572deec5",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "0 <6.18.68"
+    },
+    {
+      "id": "ced004bd-e57e-3fa2-9d7f-b5f8200c53d8",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.18.68"
+    },
+    {
       "id": "e45eabc4-d29c-392d-a533-6866a44d7b3a",
       "product": {
         "name": "Linux",
@@ -59,6 +79,16 @@
         }
       },
       "product_version": "patch: 7.0.4"
+    },
+    {
+      "id": "f6f86503-bf04-3524-b6e4-2595f47b0612",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 <53f7a0590b5567677d92b9d9682743fd1ae5936c"
     }
   ],
   "enisaIdVendor": [

@@ -3,12 +3,12 @@
   "enisaUuid": "000b961d-40e9-3a61-a24f-bedc18e8c99a",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvmet-auth: keep the old keys if the new ones fail\n\nAUTH_Negotiate on the admin queue has nvmet_setup_auth() reload the\nhost's keys, and it frees the old host key first. If decoding the new\nsecret fails, or an allocation does, the controller is left without a\nhost key, which means no authentication at all: nvmet_check_auth_status()\npasses everything and I/O queue Connects no longer ask for it. configfs\naccepts any string starting with \"DHHC-1:\" and a digit, so one typo\nwhile changing a secret opens the namespaces to any connected admin\nqueue.\n\nDecode the new keys first and only then replace the old ones.",
   "datePublished": "Dec 3, 2026, 9:21:22 AM",
-  "dateUpdated": "Dec 3, 2026, 9:21:22 AM",
+  "dateUpdated": "Dec 14, 2026, 10:23:29 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/2ed9986acc34ff5c4ad1233f594e178e86d523fd\nhttps://git.kernel.org/stable/c/2c418b63b23b8c3c9fa55591814a31673556d0da\nhttps://git.kernel.org/stable/c/41ad4af45ac90259c652135b24539a08a92a7491\n",
+  "references": "https://git.kernel.org/stable/c/0256766bbb32e1c232b9c6a13d33b67442b5fe6c\nhttps://git.kernel.org/stable/c/6cf3bc1367bb01d45da36514107bfe5955ff1df5\nhttps://git.kernel.org/stable/c/dc4e8cd59ece314df0f21f6626aabf234c57e69a\nhttps://git.kernel.org/stable/c/2ed9986acc34ff5c4ad1233f594e178e86d523fd\nhttps://git.kernel.org/stable/c/2c418b63b23b8c3c9fa55591814a31673556d0da\nhttps://git.kernel.org/stable/c/41ad4af45ac90259c652135b24539a08a92a7491\n",
   "aliases": "CVE-2026-143286\nGHSA-q965-gh7x-m5cv\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.24,
   "enisaIdProduct": [
     {
       "id": "087df254-31ad-3739-8887-ae1552635bd6",
@@ -19,6 +19,36 @@
         }
       },
       "product_version": "patch: 7.4-rc2"
+    },
+    {
+      "id": "0e5a2aa4-49a5-3a4a-8f2e-e2935ec469d6",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.122"
+    },
+    {
+      "id": "32566a46-769a-362a-a4e6-212cd3ec232b",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "db1312dd95488b5e6ff362ff66fcf953a46b1821 <6cf3bc1367bb01d45da36514107bfe5955ff1df5"
+    },
+    {
+      "id": "36d647fa-952c-3204-affc-824bffc2d5fd",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.195"
     },
     {
       "id": "48dd7291-10bc-3382-8487-0770e4c3f780",
@@ -61,6 +91,16 @@
       "product_version": "patch: 0"
     },
     {
+      "id": "7695561a-a4d9-3eea-966f-ccb9da61491d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.165"
+    },
+    {
       "id": "82486fcd-3628-30bc-94af-561711df2eea",
       "product": {
         "name": "Linux",
@@ -69,6 +109,26 @@
         }
       },
       "product_version": "patch: 6.18.66"
+    },
+    {
+      "id": "adf86156-64ce-3012-9b58-131f9ff77885",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "db1312dd95488b5e6ff362ff66fcf953a46b1821 <0256766bbb32e1c232b9c6a13d33b67442b5fe6c"
+    },
+    {
+      "id": "be15ed6d-0010-32ff-8f95-37e1b0522701",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "db1312dd95488b5e6ff362ff66fcf953a46b1821 <dc4e8cd59ece314df0f21f6626aabf234c57e69a"
     },
     {
       "id": "df0d17e7-7c98-3920-8d9f-36e08434db67",

@@ -3,23 +3,13 @@
   "enisaUuid": "6b735316-a73e-33c0-9471-9a71adba6b2b",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: client: fix busy dentry and inode on unmount from late oplock break\n\nDuring unmount, cifs_kill_sb() flushes cifsoplockd_wq and deferredclose_wq\nbefore waiting on cifs_sb->outstanding_rreq for in-flight netfs I/O\nrequests to finish their cleanup_work in cifs_free_request().\n\nWhile cifs_kill_sb() is waiting on outstanding_rreq, any cifsFileInfo\nreferenced by an in-flight request (req->cfile) still has cfile->count >= 1\nand remains on tcon->openFileList. If the SMB server sends a lease or\noplock break for that file during this window, the demultiplex thread\n(cifsd) finds cfile on tcon->openFileList and calls\ncifs_queue_oplock_break(cfile), which takes a new reference on cfile and\nqueues cfile->oplock_break onto cifsoplockd_wq after cifsoplockd_wq was\nalready flushed:\n\n  Thread 1 (umount)      Thread 2 (cifsd)       Thread 3 (workers)\n  -----------------      ----------------       ------------------\n  cifs_kill_sb()\n  flush(cifsoplockd_wq)\n  flush(deferredclose_wq)\n  wait(outstanding_rreq)\n    [blocks: rreq == 1]\n                         SMB2 Lease Break\n                         finds cfile on list\n                         cifs_queue_oplock_break()\n                           queue(cifsoplockd_wq)\n                           cifsFileInfo_get(cfile)\n                           [cfile->count: 1 -> 2]\n                                                cifs_oplock_break()\n                                                  ihold(inode)\n                                                cifs_free_request()\n                                                  cifsFileInfo_put()\n                                                  [cfile->count: 2 -> 1]\n                                                  dec(outstanding_rreq)\n    [wakes: rreq == 0]\n  flush(serverclose_wq)\n  flush(fileinfo_put_wq)\n  kill_anon_super(sb)\n    -> generic_shutdown_super()\n       BUG: Dentry still in use (1)\n       VFS: Busy inodes after unmount!\n\nFurthermore, cifs_oplock_break() itself holds the inode via ihold() after\ndropping cfile and may initiate writeback via filemap_fdatawrite(),\nspawning new netfs I/O requests.\n\nFix this by counting queued oplock breaks in cifs_sb->outstanding_rreq\nfrom when cifs_queue_oplock_break() queues the work until\ncifs_oplock_break() finishes, so wait_var_event() in cifs_kill_sb() waits\nfor both in-flight I/O requests and any late oplock breaks to complete.",
   "datePublished": "Dec 7, 2026, 1:27:16 AM",
-  "dateUpdated": "Dec 7, 2026, 1:31:52 AM",
+  "dateUpdated": "Dec 14, 2026, 10:24:15 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/2cdde4edb301dc4e8dfd3e6b4ebb15ecb6c85f12\nhttps://git.kernel.org/stable/c/58441721c22999829ef24a43185d7d8008adc85e\nhttps://git.kernel.org/stable/c/a10ec8dba77799a0460a4b3dfcac040ac452a325\n",
+  "references": "https://git.kernel.org/stable/c/915b672c4770fcc48058eb85139857a3d376d1f3\nhttps://git.kernel.org/stable/c/c4b69bbe8bd16831b4c20f94bf1b8572ffac171a\nhttps://git.kernel.org/stable/c/2570204fc175ee613cb5b2c9b649a15fb0160326\nhttps://git.kernel.org/stable/c/2cdde4edb301dc4e8dfd3e6b4ebb15ecb6c85f12\nhttps://git.kernel.org/stable/c/58441721c22999829ef24a43185d7d8008adc85e\nhttps://git.kernel.org/stable/c/a10ec8dba77799a0460a4b3dfcac040ac452a325\n",
   "aliases": "CVE-2026-143503\nGHSA-8hj7-pwgc-4r85\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
-    {
-      "id": "029e03cc-ca66-3aaa-a05b-19abc75380e9",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "6.6.130 <6.7"
-    },
     {
       "id": "056550ee-2ccc-35a1-af8b-6683342fbe26",
       "product": {
@@ -29,6 +19,16 @@
         }
       },
       "product_version": "patch: 7.3.8"
+    },
+    {
+      "id": "0add3799-9770-394a-b3db-b7938e73def7",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.195"
     },
     {
       "id": "103c34b3-3f77-33e4-83a3-d06816883d81",
@@ -41,6 +41,36 @@
       "product_version": "7.0"
     },
     {
+      "id": "182fb513-d267-3b4a-b132-46b316100b5f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.122"
+    },
+    {
+      "id": "274f5bfa-b268-3893-a7f9-68ee114b1564",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "6.1.167 <6.1.195"
+    },
+    {
+      "id": "3cb0ffea-5390-3d23-8a84-b508de42c677",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "708c276f516d27beaded7f372ac8111cee43926c <915b672c4770fcc48058eb85139857a3d376d1f3"
+    },
+    {
       "id": "4506dfbe-bf81-3487-8cf0-88c17372c9ff",
       "product": {
         "name": "Linux",
@@ -51,24 +81,14 @@
       "product_version": "6.19.10 <6.20"
     },
     {
-      "id": "5529718e-742e-3768-8b63-52fee26aa2cc",
+      "id": "59c9bf98-2c95-3257-a6f6-097585f3184a",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "708c276f516d27beaded7f372ac8111cee43926c"
-    },
-    {
-      "id": "55992959-4e83-332a-9a12-ca6f57dc3a8d",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "0e4b8faaaebe3137bec5723ef2b3cb0437fb38fd"
+      "product_version": "0e4b8faaaebe3137bec5723ef2b3cb0437fb38fd <2570204fc175ee613cb5b2c9b649a15fb0160326"
     },
     {
       "id": "63dd7f9e-14f4-39bb-9043-2c61126ccd41",
@@ -81,24 +101,14 @@
       "product_version": "f655467a9973f964b267871e5fef533ad5014494 <2cdde4edb301dc4e8dfd3e6b4ebb15ecb6c85f12"
     },
     {
-      "id": "64aac5c0-754c-39bc-af73-b6ab0232e970",
+      "id": "73eb4900-f133-3899-81d4-1beb4f6765de",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "6.12.78 <6.13"
-    },
-    {
-      "id": "6b3fb3dc-cd4e-3d06-a881-74aec3cba281",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "6.1.167 <6.2"
+      "product_version": "patch: 6.6.165"
     },
     {
       "id": "78a7a57c-51a3-32e5-bc24-d2a23196ca10",
@@ -119,6 +129,16 @@
         }
       },
       "product_version": "6.18.20 <6.18.67"
+    },
+    {
+      "id": "973dc0a1-08fb-3230-940f-06d74d217c42",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "6.12.78 <6.12.122"
     },
     {
       "id": "9b5c7551-8e69-39d9-9856-8904068f1213",
@@ -161,14 +181,14 @@
       "product_version": "patch: 7.4-rc4"
     },
     {
-      "id": "d4ec264f-c739-3ffc-9d42-34497e840bd8",
+      "id": "e0f4ce68-9c0a-3c7c-9416-5c9015270097",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "0629a1a187e424373364d681b42b101894bdb548"
+      "product_version": "6.6.130 <6.6.165"
     },
     {
       "id": "e430e895-1b2e-38a2-a660-9aecc8f512fb",
@@ -179,6 +199,16 @@
         }
       },
       "product_version": "patch: 6.18.67"
+    },
+    {
+      "id": "f55b4a20-4bd9-39b4-9d9b-0b4558b75e38",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "0629a1a187e424373364d681b42b101894bdb548 <c4b69bbe8bd16831b4c20f94bf1b8572ffac171a"
     }
   ],
   "enisaIdVendor": [

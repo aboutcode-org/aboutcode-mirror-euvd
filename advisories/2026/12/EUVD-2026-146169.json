@@ -3,13 +3,23 @@
   "enisaUuid": "75296e2f-3902-310e-b179-7cea0cd86d4a",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Reserve cookie and ip in the trampoline for tail calls\n\nThe trampoline has a session cookie and the address of the function\nonly when the program that is attached asks for them. After a tail call\nbpf_get_func_ip() returns what is on the stack, and\nbpf_session_cookie() points to the first argument, which the trampoline\npasses to the function:\n\n  KASAN: maybe wild-memory-access in range [0x4141414141414148-0x414141414141414f]\n  RIP: 0010:vfs_truncate+0x32/0x450\n\nAsk for both when the program has a tail call.",
   "datePublished": "Dec 7, 2026, 1:38:16 AM",
-  "dateUpdated": "Dec 7, 2026, 1:38:16 AM",
+  "dateUpdated": "Dec 14, 2026, 10:25:14 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/b5af6856e317ce94b3097125b374372a7c427203\nhttps://git.kernel.org/stable/c/bf675c92165500367509fc126338ef3dea4611ed\n",
+  "references": "https://git.kernel.org/stable/c/7c91d0e30e6c4c7e76ae242358b7b57edee2387a\nhttps://git.kernel.org/stable/c/36256a8e6d0eb287950c18fbd3b1fa7467e87a90\nhttps://git.kernel.org/stable/c/8835464fa2120b3cd1b07f549a71617118836cf5\nhttps://git.kernel.org/stable/c/b3a22dd73525f60eea9fc6f164c143ccbc01b696\nhttps://git.kernel.org/stable/c/b5af6856e317ce94b3097125b374372a7c427203\nhttps://git.kernel.org/stable/c/bf675c92165500367509fc126338ef3dea4611ed\n",
   "aliases": "GHSA-jvp5-xj87-3242\nCVE-2026-143701\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.28,
   "enisaIdProduct": [
+    {
+      "id": "053422b2-ee6e-3de7-a022-7509f9c9cd29",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.18.68"
+    },
     {
       "id": "2a1c8cbd-3d1f-377a-ba4d-4a16529f6a8b",
       "product": {
@@ -29,6 +39,26 @@
         }
       },
       "product_version": "9b99edcae5c80c8fb9f8e7149bae528c9e610a72 <b5af6856e317ce94b3097125b374372a7c427203"
+    },
+    {
+      "id": "5291a522-663c-35e8-8308-0c0234a8c784",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.195"
+    },
+    {
+      "id": "5726eaa4-a100-3233-9b93-116acb9f6083",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.165"
     },
     {
       "id": "5b0ce814-74c0-3b6f-9af0-e54469ff1f4f",
@@ -51,6 +81,26 @@
       "product_version": "9b99edcae5c80c8fb9f8e7149bae528c9e610a72 <bf675c92165500367509fc126338ef3dea4611ed"
     },
     {
+      "id": "9e8cb74a-f7f9-3dd8-b793-59bd0a7acee8",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "9b99edcae5c80c8fb9f8e7149bae528c9e610a72 <36256a8e6d0eb287950c18fbd3b1fa7467e87a90"
+    },
+    {
+      "id": "a24c3194-732c-3b2f-871a-ac8b9a1ae879",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "9b99edcae5c80c8fb9f8e7149bae528c9e610a72 <b3a22dd73525f60eea9fc6f164c143ccbc01b696"
+    },
+    {
       "id": "c7cad079-526a-34cf-b527-f7be2d174bc1",
       "product": {
         "name": "Linux",
@@ -69,6 +119,36 @@
         }
       },
       "product_version": "patch: 7.3.8"
+    },
+    {
+      "id": "ce75cc3e-c85f-385e-9a8d-baaaf6bbf705",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.122"
+    },
+    {
+      "id": "d3ad8c20-4d4c-3416-9aea-1027212e4da8",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "9b99edcae5c80c8fb9f8e7149bae528c9e610a72 <8835464fa2120b3cd1b07f549a71617118836cf5"
+    },
+    {
+      "id": "d6a94d8a-f5e3-328e-bdf3-706df58b0f7f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "9b99edcae5c80c8fb9f8e7149bae528c9e610a72 <7c91d0e30e6c4c7e76ae242358b7b57edee2387a"
     }
   ],
   "enisaIdVendor": [

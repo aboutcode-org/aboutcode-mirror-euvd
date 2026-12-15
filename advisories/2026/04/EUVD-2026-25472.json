@@ -3,9 +3,9 @@
   "enisaUuid": "59c00de6-5067-383b-bf8e-447de6d4fea6",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwireguard: device: use exit_rtnl callback instead of manual rtnl_lock in pre_exit\n\nwg_netns_pre_exit() manually acquires rtnl_lock() inside the\npernet .pre_exit callback.  This causes a hung task when another\nthread holds rtnl_mutex - the cleanup_net workqueue (or the\nsetup_net failure rollback path) blocks indefinitely in\nwg_netns_pre_exit() waiting to acquire the lock.\n\nConvert to .exit_rtnl, introduced in commit 7a60d91c690b (\"net:\nAdd ->exit_rtnl() hook to struct pernet_operations.\"), where the\nframework already holds RTNL and batches all callbacks under a\nsingle rtnl_lock()/rtnl_unlock() pair, eliminating the contention\nwindow.\n\nThe rcu_assign_pointer(wg->creating_net, NULL) is safe to move\nfrom .pre_exit to .exit_rtnl (which runs after synchronize_rcu())\nbecause all RCU readers of creating_net either use maybe_get_net()\n- which returns NULL for a dying namespace with zero refcount - or\naccess net->user_ns which remains valid throughout the entire\nops_undo_list sequence.\n\n[ Jason: added __net_exit and __read_mostly annotations that were missing. ]",
   "datePublished": "Apr 24, 2026, 2:42:10 PM",
-  "dateUpdated": "Nov 5, 2026, 9:45:09 PM",
+  "dateUpdated": "Dec 14, 2026, 10:25:51 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/707607db2193591b68c0e70f814133472c185b1e\nhttps://git.kernel.org/stable/c/9a9e69155b2091b8297afaf1533b8d68a3096841\nhttps://git.kernel.org/stable/c/1c52ef00e391144334f10995985c2f256d4be982\nhttps://git.kernel.org/stable/c/a1d0f6cbb962af29586e3e65a4bced1a5e39221f\nhttps://git.kernel.org/stable/c/60a25ef8dacb3566b1a8c4de00572a498e2a3bf9\n",
+  "references": "https://git.kernel.org/stable/c/2c69ddd6fc1944ae088f35f3b61d24895d9193be\nhttps://git.kernel.org/stable/c/707607db2193591b68c0e70f814133472c185b1e\nhttps://git.kernel.org/stable/c/9a9e69155b2091b8297afaf1533b8d68a3096841\nhttps://git.kernel.org/stable/c/1c52ef00e391144334f10995985c2f256d4be982\nhttps://git.kernel.org/stable/c/a1d0f6cbb962af29586e3e65a4bced1a5e39221f\nhttps://git.kernel.org/stable/c/60a25ef8dacb3566b1a8c4de00572a498e2a3bf9\n",
   "aliases": "CVE-2026-31579\nGHSA-h53c-6597-vmfw\n",
   "assigner": "Linux",
   "epss": 0.16,
@@ -71,6 +71,16 @@
       "product_version": "patch: 0"
     },
     {
+      "id": "949bfa82-6436-3c78-9830-3f3165d519cd",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.165"
+    },
+    {
       "id": "976380f9-e100-33c2-bbe1-2fd642f6928a",
       "product": {
         "name": "Linux",
@@ -99,6 +109,16 @@
         }
       },
       "product_version": "patch: 7.1"
+    },
+    {
+      "id": "bbc41c2d-4d3e-3c60-b164-5fc5245d4275",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "900575aa33a3eaaef802b31de187a85c4a4b4bd0 <2c69ddd6fc1944ae088f35f3b61d24895d9193be"
     },
     {
       "id": "d81d7985-fd46-30ce-b99b-f333e95f154d",

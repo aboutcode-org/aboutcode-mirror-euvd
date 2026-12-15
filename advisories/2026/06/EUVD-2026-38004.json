@@ -3,15 +3,25 @@
   "enisaUuid": "28078d09-b830-36e5-877f-712283e81565",
   "description": "A use-after-free vulnerability was found in FFmpeg's RASC video decoder. The decode_move() function initializes a read pointer into a decompressed buffer, but a subsequent reallocation of that same buffer during move-table processing leaves the pointer dangling. An attacker could exploit this by providing a specially crafted AVI file containing a malicious RASC video stream. When a user opens or plays the file, the decoder reads from freed heap memory, which could lead to a denial of service (crash).",
   "datePublished": "Jun 19, 2026, 10:55:03 AM",
-  "dateUpdated": "Nov 25, 2026, 12:38:18 PM",
+  "dateUpdated": "Dec 14, 2026, 9:50:27 PM",
   "baseScore": 6.5,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
-  "references": "https://access.redhat.com/errata/RHSA-2026:103315\nhttps://access.redhat.com/errata/RHSA-2026:103421\nhttps://access.redhat.com/errata/RHSA-2026:103422\nhttps://access.redhat.com/errata/RHSA-2026:103423\nhttps://access.redhat.com/security/cve/CVE-2026-12706\nhttps://bugzilla.redhat.com/show_bug.cgi?id=2490710\nhttps://lists.ffmpeg.org/archives/list/ffmpeg-devel@ffmpeg.org/message/TTRIJZA7UL6KJTEDMMBGZPLLJERJ3EFX/\nhttps://patchwork.ffmpeg.org/project/ffmpeg/patch/177766314111.63.10674887811034989327@29965ddac10e/\n",
+  "references": "https://access.redhat.com/errata/RHSA-2026:103315\nhttps://access.redhat.com/errata/RHSA-2026:103421\nhttps://access.redhat.com/errata/RHSA-2026:103422\nhttps://access.redhat.com/errata/RHSA-2026:103423\nhttps://access.redhat.com/errata/RHSA-2026:114368\nhttps://access.redhat.com/security/cve/CVE-2026-12706\nhttps://bugzilla.redhat.com/show_bug.cgi?id=2490710\nhttps://lists.ffmpeg.org/archives/list/ffmpeg-devel@ffmpeg.org/message/TTRIJZA7UL6KJTEDMMBGZPLLJERJ3EFX/\nhttps://patchwork.ffmpeg.org/project/ffmpeg/patch/177766314111.63.10674887811034989327@29965ddac10e/\n",
   "aliases": "CVE-2026-12706\nGHSA-qh4m-69pj-9vc2\n",
   "assigner": "redhat",
-  "epss": 0.45,
+  "epss": 0.28,
   "enisaIdProduct": [
+    {
+      "id": "1c366d0e-7a1a-3ec5-b761-0a1b47e0b392",
+      "product": {
+        "name": "Red Hat Enterprise Linux AI 3.5",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1797255796"
+    },
     {
       "id": "52d09a75-7a68-3cbf-872c-57cbe1477cca",
       "product": {
@@ -41,6 +51,36 @@
         }
       },
       "product_version": "patch: 1795544069"
+    },
+    {
+      "id": "7e87727c-5460-3e64-a550-a8ca250514a2",
+      "product": {
+        "name": "Red Hat Enterprise Linux AI 3.5",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1797255936"
+    },
+    {
+      "id": "d203d524-714b-345b-8158-5f6350ca8b8c",
+      "product": {
+        "name": "Red Hat Enterprise Linux AI 3.5",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1797256886"
+    },
+    {
+      "id": "fe9cc2c0-eb09-3379-8545-523fa53cdf59",
+      "product": {
+        "name": "Red Hat Enterprise Linux AI 3.5",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1797243498"
     }
   ],
   "enisaIdVendor": [

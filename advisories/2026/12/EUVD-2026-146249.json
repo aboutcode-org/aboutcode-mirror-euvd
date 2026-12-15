@@ -3,12 +3,12 @@
   "enisaUuid": "a31c3718-9aca-3240-9ba0-9e7197874f1b",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: stmmac: drop the rest of the frame when napi_build_skb() fails\n\nIf napi_build_skb() fails on the first buffer of a frame that spans\nseveral descriptors, stmmac_rx() drops that buffer but goes on with the\nnext descriptor of the same frame as if a new frame started there. The\nrest of the frame is then passed up the stack as a frame of its own. A\nframe spans several descriptors when it does not fit in the RX buffers\nof one descriptor.\n\nMark the frame as errored instead, so that its remaining descriptors are\ndiscarded like those of a frame with a receive error. The frame is\ncounted once in rx_dropped and once against the NAPI budget.\n\nFound while working on the sun8i EMAC jumbo frame series, where frames\nover 2032 bytes span several descriptors. Tested on an Orange Pi Zero2\n(dwmac-sun8i, MTU 4070), w/ jumbo series and error injection.",
   "datePublished": "Dec 7, 2026, 1:27:34 AM",
-  "dateUpdated": "Dec 7, 2026, 1:32:28 AM",
+  "dateUpdated": "Dec 14, 2026, 10:24:19 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/edbbb228e04bb8fd1c800d809ae1101a48c5c7a7\nhttps://git.kernel.org/stable/c/fa13bfecfb4b254ee7d0bf1b342399356b3f63a4\nhttps://git.kernel.org/stable/c/ece404eac250fc4be7aa4cec82e8c248cca83c28\n",
+  "references": "https://git.kernel.org/stable/c/a0f7fe7b00e570f975de2a69b3608e03e060211c\nhttps://git.kernel.org/stable/c/7be12e8bc9cf3234382a28d4c400bb57feee0405\nhttps://git.kernel.org/stable/c/9be324e4584f340c0acc51fc7a1286c539b44311\nhttps://git.kernel.org/stable/c/edbbb228e04bb8fd1c800d809ae1101a48c5c7a7\nhttps://git.kernel.org/stable/c/fa13bfecfb4b254ee7d0bf1b342399356b3f63a4\nhttps://git.kernel.org/stable/c/ece404eac250fc4be7aa4cec82e8c248cca83c28\n",
   "aliases": "CVE-2026-143521\nGHSA-v2jf-x8gx-992m\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.4,
   "enisaIdProduct": [
     {
       "id": "009a400d-5d9c-3e2c-ae3d-a2996c1b6b6d",
@@ -31,6 +31,16 @@
       "product_version": "patch: 7.4-rc4"
     },
     {
+      "id": "4a7c90cf-153a-39d8-a3ac-dc0a6745ff17",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.165"
+    },
+    {
       "id": "57828eb4-26d0-31d1-8a7a-06e84a718f30",
       "product": {
         "name": "Linux",
@@ -51,6 +61,16 @@
       "product_version": "patch: 7.3.8"
     },
     {
+      "id": "74bc8b66-86c4-3f8a-ab0c-3d690487ee88",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "ec222003bd948de8f3ffbca522d328af1a8452ad <7be12e8bc9cf3234382a28d4c400bb57feee0405"
+    },
+    {
       "id": "a04b72a2-da84-30ab-965e-e69cba3b3a6a",
       "product": {
         "name": "Linux",
@@ -59,6 +79,16 @@
         }
       },
       "product_version": "patch: 6.18.67"
+    },
+    {
+      "id": "af161738-8271-3486-9498-9d4777cfb34c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "ec222003bd948de8f3ffbca522d328af1a8452ad <a0f7fe7b00e570f975de2a69b3608e03e060211c"
     },
     {
       "id": "b22c6789-f502-3fcd-ae1d-d4da69fcfc89",
@@ -71,6 +101,16 @@
       "product_version": "ec222003bd948de8f3ffbca522d328af1a8452ad <edbbb228e04bb8fd1c800d809ae1101a48c5c7a7"
     },
     {
+      "id": "b873a704-7315-332e-9216-7bd12e440747",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "ec222003bd948de8f3ffbca522d328af1a8452ad <9be324e4584f340c0acc51fc7a1286c539b44311"
+    },
+    {
       "id": "b9095d32-c0e8-304a-8b5c-e2b27a5463ba",
       "product": {
         "name": "Linux",
@@ -81,6 +121,16 @@
       "product_version": "5.4"
     },
     {
+      "id": "bba976c4-ecc1-3d2a-89ec-ab249bf2577f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.122"
+    },
+    {
       "id": "c035acf9-ea04-3689-b859-d88344d7526d",
       "product": {
         "name": "Linux",
@@ -89,6 +139,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "f3a7dd65-3886-3641-bc7c-07cd25ef30ce",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.195"
     }
   ],
   "enisaIdVendor": [

@@ -3,13 +3,23 @@
   "enisaUuid": "b068c476-0f2a-39e3-9ae3-8c9ae063bee3",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: dsa: felix: fix NULL pointer dereference in felix_port_enable()\n\nDSA registers the user ports in dsa_tree_setup_ports() before it sets\nconduit->dsa_ptr in dsa_tree_setup_conduit(). On teardown, it clears\nconduit->dsa_ptr in dsa_tree_teardown_conduit() before\ndsa_tree_teardown_ports() removes the user ports. RTNL is not held\nacross either pair of steps, so user space can open a user port while\nconduit->dsa_ptr is NULL.\n\nIn NPI mode, felix_port_enable() calls felix_cpu_port_for_conduit().\nFor a physical conduit, that function reads the CPU port index through\nconduit->dsa_ptr without checking for NULL. This caused an oops on an\nLS1028A RDB when systemd-networkd tried to open a user port while the\nswitch was being probed again at runtime:\n\n  [  166.722423] Unable to handle kernel access to user memory outside uaccess routines at virtual address 0000000000000028\n  [  166.816908] Internal error: Oops: 0000000096000004 [#1]  SMP\n  [  166.961766] pc : felix_cpu_port_for_conduit.isra.0+0x90/0xb8 [mscc_felix_dsa_lib]\n  [  166.969289] lr : felix_port_enable+0x120/0x1a0 [mscc_felix_dsa_lib]\n\nThe oops left RTNL locked. Later operations that waited for RTNL hung,\nand the board had to be power cycled.\n\nNPI mode uses one CPU port for the whole switch. Changing the conduit\nof a user port can move the NPI port to another CPU port, and the check\nin felix_port_enable() keeps user ports that still use the old CPU port\ndown.\n\nFor a physical conduit, compare dp->cpu_dp->index with the NPI port\ninstead. DSA sets dp->cpu_dp before it registers the user port and\nclears it only after it removes the user port, so the check keeps\nworking while conduit->dsa_ptr is NULL. As long as the physical\nconduit is set up, conduit->dsa_ptr and dp->cpu_dp point to the same\nCPU port, so the check gives the same result as before. LAG conduits\nkeep using felix_cpu_port_for_conduit(), which does not read dsa_ptr\nfor them.",
   "datePublished": "Dec 7, 2026, 1:38:22 AM",
-  "dateUpdated": "Dec 7, 2026, 1:38:22 AM",
+  "dateUpdated": "Dec 14, 2026, 10:25:17 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/eb82455d4e9fd565e3c5fd6ca4ca03c116ed9b5b\nhttps://git.kernel.org/stable/c/7ed4b0ae0b2345a1bcbadcd806c685ef586a4a39\nhttps://git.kernel.org/stable/c/bef8a579cfb341477b2eb594033cf91f4367fe1c\nhttps://git.kernel.org/stable/c/469b61e4be88bc671dabe802e11f706b1ea7aa15\n",
+  "references": "https://git.kernel.org/stable/c/a1411e79647ed0df17175acdffe27db4e09de8a0\nhttps://git.kernel.org/stable/c/a3e7806e76b88c0c6ae44a786e5c20904a765204\nhttps://git.kernel.org/stable/c/eb82455d4e9fd565e3c5fd6ca4ca03c116ed9b5b\nhttps://git.kernel.org/stable/c/7ed4b0ae0b2345a1bcbadcd806c685ef586a4a39\nhttps://git.kernel.org/stable/c/bef8a579cfb341477b2eb594033cf91f4367fe1c\nhttps://git.kernel.org/stable/c/469b61e4be88bc671dabe802e11f706b1ea7aa15\n",
   "aliases": "GHSA-g6p5-j8xg-w5rq\nCVE-2026-143707\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
+    {
+      "id": "077f91f4-129c-3715-b8b6-9e71a7cd663b",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.195"
+    },
     {
       "id": "1c341d51-008c-3c5d-8201-ab3a6f7be995",
       "product": {
@@ -31,6 +41,16 @@
       "product_version": "eca70102cfb19d783d30d3e9b13713d58581eb67 <bef8a579cfb341477b2eb594033cf91f4367fe1c"
     },
     {
+      "id": "3d214532-2b45-39d3-8b98-559d139a9078",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "eca70102cfb19d783d30d3e9b13713d58581eb67 <a3e7806e76b88c0c6ae44a786e5c20904a765204"
+    },
+    {
       "id": "6196599f-1385-3ef8-be1f-61548ae6e301",
       "product": {
         "name": "Linux",
@@ -39,6 +59,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "69ed3cde-d49e-324b-af84-e6c6276265fa",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.165"
     },
     {
       "id": "7ee64b35-3c98-346a-9d96-97355ca7e7b9",
@@ -109,6 +139,16 @@
         }
       },
       "product_version": "patch: 7.3.8"
+    },
+    {
+      "id": "fc7b8d33-94d6-377c-b55d-55aaeb55d306",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "eca70102cfb19d783d30d3e9b13713d58581eb67 <a1411e79647ed0df17175acdffe27db4e09de8a0"
     }
   ],
   "enisaIdVendor": [

@@ -3,12 +3,12 @@
   "enisaUuid": "5b5a19df-15f6-3ccb-ad7c-1db0c8b1192f",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/xe: Prevent VF memory IRQ from accessing a torn-down engine\n\nThe VF memory IRQ handler iterates over HW engines whose names are set.\nEngine teardown clears hwe->gt but leaves hwe->name set, so the handler\ncan select an engine whose GT has already been invalidated. This can\ncause a NULL pointer dereference in xe_hw_engine_handle_irq().\n\nInvalidate the engine name during teardown so subsequent engine scans\nskip it.\n\n(cherry picked from commit f88c6f2fa88bc5892b1e842972096613086c06b2)",
   "datePublished": "Dec 3, 2026, 9:21:00 AM",
-  "dateUpdated": "Dec 3, 2026, 9:21:00 AM",
+  "dateUpdated": "Dec 14, 2026, 10:23:23 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/42c5a5fd254bc9c2b4ac62d06d5927b57fdfadeb\nhttps://git.kernel.org/stable/c/44ec37a307ba1ae2505a239d5766daa95e58a7bf\nhttps://git.kernel.org/stable/c/db58638d5d0531beafafa498cffa516779876ee5\n",
+  "references": "https://git.kernel.org/stable/c/3f63511015175a9e2a5ecd50d0137386c84963fe\nhttps://git.kernel.org/stable/c/42c5a5fd254bc9c2b4ac62d06d5927b57fdfadeb\nhttps://git.kernel.org/stable/c/44ec37a307ba1ae2505a239d5766daa95e58a7bf\nhttps://git.kernel.org/stable/c/db58638d5d0531beafafa498cffa516779876ee5\n",
   "aliases": "CVE-2026-143251\nGHSA-8gwr-2w9m-ph74\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "2422b91d-61a0-33cf-92a5-3f8b9fe11694",
@@ -19,6 +19,26 @@
         }
       },
       "product_version": "patch: 7.3.7"
+    },
+    {
+      "id": "34e3588e-e0d0-3773-a4e0-3311f6ccf45f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.122"
+    },
+    {
+      "id": "3cf161b5-87b3-35c8-8253-b668e5571aea",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "6eb2aad402cc94ab4dd3780d8fd94c5c9bb7ed4a <3f63511015175a9e2a5ecd50d0137386c84963fe"
     },
     {
       "id": "4705e5bf-220d-36e3-8511-a5affb4cfa79",

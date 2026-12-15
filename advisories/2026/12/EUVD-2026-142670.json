@@ -3,13 +3,33 @@
   "enisaUuid": "b85d0e83-de91-384e-9760-7c6d7c26067b",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ngpiolib: synchronize updates of descriptor labels\n\ndesc_set_label() swaps desc->label with rcu_replace_pointer() but\nwithout any synchronization of concurrent updates. The swap is a plain\nread + write: two threads can observe the same old label and then call\ncall_scru() on the same SRCU head corrupting the state of the chain.\n\nAdd a spinlock to struct gpio_device - we're using a single spinlock for\nall descriptors as using a per-descriptor lock would unnecessarily bloat\nthe size of the desc array with very little chance and no consequences of\ncontention - and use it to serialize the pointer update.",
   "datePublished": "Dec 3, 2026, 9:18:30 AM",
-  "dateUpdated": "Dec 3, 2026, 9:18:30 AM",
+  "dateUpdated": "Dec 14, 2026, 10:22:49 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/d1c8e662cd14db2f3ae98fc224f64f3cc7adaa11\nhttps://git.kernel.org/stable/c/82028344caeed2ea3536708906adee02e472633d\n",
+  "references": "https://git.kernel.org/stable/c/04d02b89c4f6b0d6bbda2f2f67f47cdd1bd8aef0\nhttps://git.kernel.org/stable/c/c46217abaad021e90ed677673785ffc3c122637c\nhttps://git.kernel.org/stable/c/d1c8e662cd14db2f3ae98fc224f64f3cc7adaa11\nhttps://git.kernel.org/stable/c/82028344caeed2ea3536708906adee02e472633d\n",
   "aliases": "CVE-2026-143053\nGHSA-7wj5-r55g-27pc\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.27,
   "enisaIdProduct": [
+    {
+      "id": "0a33bb24-a453-3365-8a58-4f30503dc17d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "1f2bcb8c8ccdf9dc2e46f7986e1e22408506a6d6 <04d02b89c4f6b0d6bbda2f2f67f47cdd1bd8aef0"
+    },
+    {
+      "id": "2114c1bb-0b05-367e-864c-a36c7ae321d2",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.122"
+    },
     {
       "id": "38c2b71c-2d5b-34ab-8654-e6bd5716ce8f",
       "product": {
@@ -31,6 +51,16 @@
       "product_version": "1f2bcb8c8ccdf9dc2e46f7986e1e22408506a6d6 <82028344caeed2ea3536708906adee02e472633d"
     },
     {
+      "id": "4392812c-0636-3f69-a2ac-107aa0067f06",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "1f2bcb8c8ccdf9dc2e46f7986e1e22408506a6d6 <c46217abaad021e90ed677673785ffc3c122637c"
+    },
+    {
       "id": "86ee3f42-b126-3ec7-a5c7-f334cd491016",
       "product": {
         "name": "Linux",
@@ -39,6 +69,16 @@
         }
       },
       "product_version": "patch: 7.4-rc3"
+    },
+    {
+      "id": "8e1513f9-1610-3778-b169-9d8a69b7128b",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.18.68"
     },
     {
       "id": "95bd74b7-0d7e-3151-9a42-8fc84930607e",
