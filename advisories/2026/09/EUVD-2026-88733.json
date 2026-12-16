@@ -3,15 +3,25 @@
   "enisaUuid": "5829111e-ac79-3aa4-8e35-7625947306fc",
   "description": "A heap-based buffer overflow flaw was found in rpm. Parsing a symlink entry in an untrusted RPM package whose declared RPMTAG_LONGFILESIZES value is 0xFFFFFFFFFFFFFFFF causes an integer overflow in iterReadArchiveNext() that shrinks a buffer allocation to one byte, after which the payload's independently-controlled cpio filesize field is used to write attacker-controlled data past the end of that allocation. This is reachable via rpm2cpio, rpm2archive, and rpm -qlvp on an  untrusted package.",
   "datePublished": "Sep 29, 2026, 11:02:06 AM",
-  "dateUpdated": "Dec 11, 2026, 12:56:52 AM",
+  "dateUpdated": "Dec 15, 2026, 10:52:40 PM",
   "baseScore": 7.1,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:H",
-  "references": "https://access.redhat.com/errata/RHSA-2026:111400\nhttps://access.redhat.com/errata/RHSA-2026:112727\nhttps://access.redhat.com/errata/RHSA-2026:112781\nhttps://access.redhat.com/errata/RHSA-2026:98095\nhttps://access.redhat.com/security/cve/CVE-2026-95520\nhttps://bugzilla.redhat.com/show_bug.cgi?id=2537809\n",
+  "references": "https://access.redhat.com/errata/RHSA-2026:111400\nhttps://access.redhat.com/errata/RHSA-2026:112727\nhttps://access.redhat.com/errata/RHSA-2026:112781\nhttps://access.redhat.com/errata/RHSA-2026:113905\nhttps://access.redhat.com/errata/RHSA-2026:113906\nhttps://access.redhat.com/errata/RHSA-2026:113933\nhttps://access.redhat.com/errata/RHSA-2026:113934\nhttps://access.redhat.com/errata/RHSA-2026:113935\nhttps://access.redhat.com/errata/RHSA-2026:113937\nhttps://access.redhat.com/errata/RHSA-2026:113966\nhttps://access.redhat.com/errata/RHSA-2026:113969\nhttps://access.redhat.com/errata/RHSA-2026:113970\nhttps://access.redhat.com/errata/RHSA-2026:115664\nhttps://access.redhat.com/errata/RHSA-2026:115665\nhttps://access.redhat.com/errata/RHSA-2026:98095\nhttps://access.redhat.com/security/cve/CVE-2026-95520\nhttps://bugzilla.redhat.com/show_bug.cgi?id=2537809\n",
   "aliases": "GHSA-4hhr-mf67-g46r\nCVE-2026-95520\n",
   "assigner": "redhat",
   "epss": 0.18,
   "enisaIdProduct": [
+    {
+      "id": "00adfc39-7c38-3f6a-9111-a97e69687fc3",
+      "product": {
+        "name": "Red Hat Enterprise Linux 8.4 Extended Update Support Long-Life Add-On",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 0:4.14.3-14.el8_4.6"
+    },
     {
       "id": "051aabb5-be76-3dda-bd03-04b1d553f200",
       "product": {
@@ -21,6 +31,76 @@
         }
       },
       "product_version": "patch: 0:4.16.1.3-45.el9_9"
+    },
+    {
+      "id": "0e439b32-f2ca-3876-8e51-a2129e9cf265",
+      "product": {
+        "name": "Red Hat OpenShift GitOps 1.22",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1797230706"
+    },
+    {
+      "id": "104ac392-a04f-3cfd-ba1b-ecc331a17258",
+      "product": {
+        "name": "Red Hat OpenShift GitOps 1.21",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1797232339"
+    },
+    {
+      "id": "332fb541-c8a9-3994-9747-21f40585d6eb",
+      "product": {
+        "name": "Red Hat OpenShift GitOps 1.22",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1797230673"
+    },
+    {
+      "id": "34754e9a-f644-3edb-aa66-95b1cbff7207",
+      "product": {
+        "name": "Red Hat OpenShift GitOps 1.21",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1797230696"
+    },
+    {
+      "id": "37161efc-c3e8-3c5c-847c-8f4ab45696c7",
+      "product": {
+        "name": "Red Hat OpenShift GitOps 1.21",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1797230726"
+    },
+    {
+      "id": "3dcf536e-3c5b-3744-81c1-f0b9f5145db3",
+      "product": {
+        "name": "Red Hat Enterprise Linux 8",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 0:4.14.3-36.el8_10"
+    },
+    {
+      "id": "3f81589b-b3d1-319a-9872-1d02efb058f0",
+      "product": {
+        "name": "Red Hat Enterprise Linux 9.4 Update Services for SAP Solutions",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 0:4.16.1.3-29.el9_4.4"
     },
     {
       "id": "44e8f0ed-560d-3ac7-8a33-153348d68b8f",
@@ -33,6 +113,56 @@
       "product_version": "patch: 6.1.0-1.4.hum1"
     },
     {
+      "id": "4900b121-fb68-3f84-aae6-d68445108518",
+      "product": {
+        "name": "Red Hat OpenShift GitOps 1.22",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1797230712"
+    },
+    {
+      "id": "4dd41088-fe76-38d5-9786-86227395d19c",
+      "product": {
+        "name": "Red Hat Enterprise Linux 9.8 Extended Update Support",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 0:4.16.1.3-40.el9_8.5"
+    },
+    {
+      "id": "5032cd6d-2798-3445-a5e6-cb97ca1d6689",
+      "product": {
+        "name": "Red Hat OpenShift GitOps 1.22",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1797230739"
+    },
+    {
+      "id": "69763642-a590-3af7-8897-a59dbc803453",
+      "product": {
+        "name": "Red Hat OpenShift GitOps 1.22",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1797230724"
+    },
+    {
+      "id": "7f51601b-dbcf-3dfe-9b52-6c550c6483e3",
+      "product": {
+        "name": "Red Hat OpenShift GitOps 1.21",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1797230725"
+    },
+    {
       "id": "808293a6-ff12-311d-9e74-e3d5b35bb01b",
       "product": {
         "name": "Red Hat Enterprise Linux 10",
@@ -43,6 +173,186 @@
       "product_version": "patch: 0:4.19.1.1-31.el10_3"
     },
     {
+      "id": "818ac778-6529-3522-9440-c683612256e8",
+      "product": {
+        "name": "Red Hat OpenShift GitOps 1.22",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1797230735"
+    },
+    {
+      "id": "829164f1-f9d5-365e-a70f-b28e41831e00",
+      "product": {
+        "name": "Red Hat OpenShift GitOps 1.22",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1797230757"
+    },
+    {
+      "id": "866c6dfb-a20b-3136-825f-4ed0a4799ac8",
+      "product": {
+        "name": "Red Hat OpenShift GitOps 1.21",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1797230799"
+    },
+    {
+      "id": "89526bbc-ea42-3437-a447-112e11319374",
+      "product": {
+        "name": "Red Hat OpenShift GitOps 1.21",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1797230707"
+    },
+    {
+      "id": "8b162c7a-cfcd-3a6a-8511-884e714f676c",
+      "product": {
+        "name": "Red Hat OpenShift GitOps 1.22",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1797230742"
+    },
+    {
+      "id": "90836992-9918-3135-816e-9ea38e1ce6c6",
+      "product": {
+        "name": "Red Hat OpenShift GitOps 1.22",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1797230910"
+    },
+    {
+      "id": "950813f1-0255-3fc9-bc02-78c216aa1cc0",
+      "product": {
+        "name": "Red Hat OpenShift GitOps 1.22",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1797230728"
+    },
+    {
+      "id": "b352e17d-85d4-3665-830b-7f57a1239438",
+      "product": {
+        "name": "Red Hat Enterprise Linux 10.0 Extended Update Support",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 0:4.19.1.1-12.el10_0.4"
+    },
+    {
+      "id": "b4659651-d76c-3b73-a3f6-ed395de3454a",
+      "product": {
+        "name": "Red Hat Enterprise Linux 8.6 Advanced Mission Critical Update Support",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 0:4.14.3-26.el8_6.3"
+    },
+    {
+      "id": "c04908f3-4b2c-3a10-b8f1-c9387d0f4c8e",
+      "product": {
+        "name": "Red Hat Enterprise Linux 8.6 Extended Update Support Long-Life Add-On",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 0:4.14.3-26.el8_6.3"
+    },
+    {
+      "id": "cd500a51-b4d8-3648-837a-1394b7241edd",
+      "product": {
+        "name": "Red Hat Enterprise Linux 8.8 Telecommunications Update Service",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 0:4.14.3-28.el8_8.3"
+    },
+    {
+      "id": "cf4b8b14-38d1-3b04-86d4-ef8055aa93e9",
+      "product": {
+        "name": "Red Hat Enterprise Linux 8.8 Update Services for SAP Solutions",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 0:4.14.3-28.el8_8.3"
+    },
+    {
+      "id": "d3aa24c6-ccdf-36ed-9b70-1f1ce84d83d5",
+      "product": {
+        "name": "Red Hat OpenShift GitOps 1.22",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1797230727"
+    },
+    {
+      "id": "d56d27f3-4637-33b3-9a8d-c4b656dc67cf",
+      "product": {
+        "name": "Red Hat Enterprise Linux 9.2 Update Services for SAP Solutions",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 0:4.16.1.3-24.el9_2.5"
+    },
+    {
+      "id": "db5fe3b2-e786-3b46-886a-1b3b492f1ebe",
+      "product": {
+        "name": "Red Hat OpenShift GitOps 1.21",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1797230708"
+    },
+    {
+      "id": "dd58d753-78e3-3c3b-947b-9027a872cf46",
+      "product": {
+        "name": "Red Hat OpenShift GitOps 1.22",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1797230716"
+    },
+    {
+      "id": "e348bbf3-2311-3dd5-8989-2774b3302f88",
+      "product": {
+        "name": "Red Hat Enterprise Linux 9.6 Extended Update Support",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 0:4.16.1.3-37.el9_6.4"
+    },
+    {
+      "id": "e50b7407-d382-3d7c-9a8a-f37f5f48e7b6",
+      "product": {
+        "name": "Red Hat OpenShift GitOps 1.21",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1797230658"
+    },
+    {
       "id": "e867938e-3b4f-37b0-9cfd-6d8f38ad675b",
       "product": {
         "name": "Red Hat Enterprise Linux 10.2 Extended Update Support",
@@ -51,6 +361,16 @@
         }
       },
       "product_version": "patch: 0:4.19.1.1-23.el10_2.5"
+    },
+    {
+      "id": "fb00780a-29fd-38f4-8384-43c9682ae7f4",
+      "product": {
+        "name": "Red Hat Enterprise Linux 8.4 Advanced Mission Critical Update Support",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 0:4.14.3-14.el8_4.6"
     }
   ],
   "enisaIdVendor": [

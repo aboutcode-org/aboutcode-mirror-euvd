@@ -3,12 +3,14 @@
   "enisaUuid": "5d5a225d-d797-3ecc-9d3b-1d9f8f63afd7",
   "description": "Out-of-bounds write in the compact serializer of orjson. In affected releases through 3.11.9 the flaw is in Formatter::end_array; in versions 3.12.0 and 3.13.0 it is in CompactFormatter::array_close. Affected versions include orjson 3.10.6 through 3.13.0 on all platforms, together with certain 3.8.x wheels published on PyPI: 3.8.4 through 3.8.9 on macOS and glibc-based Linux (manylinux), 3.8.4 through 3.8.6 on musl-based Linux (musllinux), and 3.8.4 and 3.8.6 on Windows. In versions 3.10.6 through 3.13.0 the buffer-capacity checks performed before writing each closing ] are implemented as debug_assert! calls, which are compiled out in release builds and provide no protection; the affected 3.8.x wheels omit the capacity check entirely. When nested JSON arrays are serialized, they can consume the pre-reserved buffer space, causing closing brackets to be written beyond the allocated buffer boundary and producing a heap buffer overflow.",
   "datePublished": "Dec 8, 2026, 5:17:03 PM",
-  "dateUpdated": "Dec 8, 2026, 5:35:49 PM",
-  "baseScore": 0.0,
+  "dateUpdated": "Dec 15, 2026, 10:21:25 PM",
+  "baseScore": 9.8,
+  "baseScoreVersion": "3.1",
+  "baseScoreVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
   "references": "https://github.com/ijl/orjson\nhttps://codeberg.org/ijl/orjson\nhttps://pypi.org/project/orjson/\nhttps://kb.cert.org/vuls/id/691395\n",
-  "aliases": "GHSA-x24x-6cph-g679\nCVE-2026-120506\n",
+  "aliases": "PYSEC-2026-4406\nGHSA-x24x-6cph-g679\nCVE-2026-120506\n",
   "assigner": "certcc",
-  "epss": 0.0,
+  "epss": 0.53,
   "enisaIdProduct": [
     {
       "id": "25616367-a160-3b0b-a2f6-2ec0f004b323",
