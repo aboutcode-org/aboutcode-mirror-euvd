@@ -3,12 +3,14 @@
   "enisaUuid": "1d7931b7-41ce-3d53-8b33-78873c79bc98",
   "description": "Mojo::OAuth2::Metadata versions before 0.002 for Perl stop refreshing the JSON Web Key Set after one failed fetch, so signing keys the provider removed stay trusted.\n\nMojo::OAuth2::Metadata holds the metadata of an OAuth2 service, including the keys that validate its tokens.\n\nThe refresh timer re-arms itself in a catch handler declared with an empty signature. Mojo::Promise passes the rejection reason to that handler, so it dies before re-arming, and a single connection error, timeout or TLS failure ends refresh for the life of the process. validate_token keeps using the last key set fetched.\n\nAn attacker holding a signing key the provider removed, for example after a compromise, can keep forging tokens that validate.",
   "datePublished": "Dec 9, 2026, 5:57:08 PM",
-  "dateUpdated": "Dec 9, 2026, 5:57:08 PM",
-  "baseScore": 0.0,
+  "dateUpdated": "Dec 16, 2026, 3:25:29 PM",
+  "baseScore": 9.1,
+  "baseScoreVersion": "3.1",
+  "baseScoreVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
   "references": "https://metacpan.org/release/LEONT/Mojo-OAuth2-0.002/changes\n",
   "aliases": "GHSA-hmrr-2f7p-hrc6\nCVE-2026-145689\n",
   "assigner": "CPANSec",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [],
   "enisaIdVendor": []
 }

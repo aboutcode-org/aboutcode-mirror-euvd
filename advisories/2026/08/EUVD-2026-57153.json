@@ -3,14 +3,42 @@
   "enisaUuid": "cc52430c-8c89-33f4-bc2e-d483ce7ae6a5",
   "description": "A flaw was found in 389-ds-base. The get_ldapmessage_controls_ext() function frees the parsed controls array on the Session Tracking critical-control rejection path without clearing the SLAPI_REQCONTROLS pblock slot. Operation teardown then frees the same pointer again, causing a double-free. An unauthenticated remote attacker can trigger this with a single BIND request carrying a critical Session Tracking control, resulting in heap corruption and potential denial of service.",
   "datePublished": "Aug 12, 2026, 9:35:26 AM",
-  "dateUpdated": "Dec 7, 2026, 3:10:14 PM",
+  "dateUpdated": "Dec 16, 2026, 11:09:16 AM",
   "baseScore": 7.5,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-  "references": "https://access.redhat.com/security/cve/CVE-2026-18663\nhttps://bugzilla.redhat.com/show_bug.cgi?id=2510631\n",
+  "references": "https://access.redhat.com/errata/RHSA-2026:116551\nhttps://access.redhat.com/errata/RHSA-2026:116552\nhttps://access.redhat.com/security/cve/CVE-2026-18663\nhttps://bugzilla.redhat.com/show_bug.cgi?id=2510631\n",
   "aliases": "CVE-2026-18663\nGHSA-m545-9vp4-qjrp\n",
   "assigner": "redhat",
-  "epss": 0.55,
-  "enisaIdProduct": [],
-  "enisaIdVendor": []
+  "epss": 0.63,
+  "enisaIdProduct": [
+    {
+      "id": "5274bc88-6948-38fe-9954-75d654c8d743",
+      "product": {
+        "name": "Red Hat Enterprise Linux 10",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 0:3.3.0-7.el10_3"
+    },
+    {
+      "id": "b33a73a1-4f70-3624-884b-c06ec35be4ce",
+      "product": {
+        "name": "Red Hat Enterprise Linux 10.2 Extended Update Support",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 0:3.2.0-15.el10_2"
+    }
+  ],
+  "enisaIdVendor": [
+    {
+      "id": "2dab09a5-0200-3894-99be-e04be5f2700a",
+      "vendor": {
+        "name": "Red Hat"
+      }
+    }
+  ]
 }

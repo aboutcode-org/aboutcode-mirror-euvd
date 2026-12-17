@@ -1,21 +1,21 @@
 {
   "id": "EUVD-2026-66771",
   "enisaUuid": "647ccdf6-c903-3b98-bcf4-307455d88258",
-  "description": "LimeSurvey Community Edition 7.0.5 contains a stored cross-site scripting vulnerability in the survey quota creation workflow. An authenticated low-privileged user who can create and manage their own survey can store malicious JavaScript in a quota message.\n\nThis issue affects LimeSurvey: 7.0.5.",
+  "description": "LimeSurvey Community Edition 7.0.5 contains stored cross-site scripting in the survey quota creation workflow. An authenticated user with permission to create a survey can store JavaScript in a quota message. Quotas::saveNewQuota() persists quotals_message with validation disabled and validates only afterward, leaving the stored value unsanitized. When a respondent reaches the matching quota, the public quota page renders the message as active HTML. The script runs in the visitor's LimeSurvey origin and can perform actions available to an authenticated administrator who reaches that page.",
   "datePublished": "Aug 26, 2026, 9:39:12 PM",
-  "dateUpdated": "Aug 27, 2026, 6:30:59 PM",
+  "dateUpdated": "Dec 16, 2026, 5:05:48 AM",
   "baseScore": 7.2,
   "baseScoreVersion": "4.0",
   "baseScoreVector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:A/VC:H/VI:H/VA:N/SC:L/SI:L/SA:N",
-  "references": "https://fluidattacks.com/es/advisories/wellerman\nhttps://github.com/LimeSurvey/LimeSurvey\n",
+  "references": "https://fluidattacks.com/advisories/wellerman\nhttps://github.com/LimeSurvey/LimeSurvey\nhttps://github.com/LimeSurvey/LimeSurvey/commit/6d2f05316d6a580ba299a07939e59da2a0951b75\nhttps://github.com/LimeSurvey/LimeSurvey/commit/b043e8268542630dd5bb13c3cb1f8e1baf7f25a2\n",
   "aliases": "CVE-2026-16809\nGHSA-qv5f-f9jj-q6qc\n",
   "assigner": "Fluid Attacks",
-  "epss": 0.0,
+  "epss": 0.24,
   "enisaIdProduct": [
     {
-      "id": "03c78fba-b33b-3309-a395-d4c95e4b5c1b",
+      "id": "bdb9cb70-9158-3ed7-b88a-632d2d4c62a7",
       "product": {
-        "name": "LimeSurvey",
+        "name": "LimeSurvey Community Edition",
         "vendor": {
           "name": "LimeSurvey"
         }
