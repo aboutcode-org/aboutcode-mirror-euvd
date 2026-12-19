@@ -1,16 +1,16 @@
 {
   "id": "EUVD-2026-124601",
   "enisaUuid": "8acd9e85-07d9-3355-8d61-658671d42b2f",
-  "description": "A flaw was found in SSSD's PAM responder. A local attacker can send an authentication request without first negotiating the client protocol version. The responder dereferences a NULL protocol-version pointer and crashes, disrupting SSSD-backed authentication. Repeated crafted requests can sustain the denial of service.",
+  "description": "A flaw was found in SSSD. Command handlers in SSSD responders dereference the negotiated client protocol version pointer without first verifying that protocol version negotiation (SSS_GET_VERSION) completed. In the PAM responder, whose socket is accessible to any local user, a local attacker can send an authentication request without first negotiating the protocol version, causing a NULL pointer dereference that terminates sssd_pam and disrupts SSSD-backed authentication. Repeated crafted requests can sustain the denial of service. The sudo responder contains the same unguarded dereference, but its socket is accessible only to privileged clients, so it is not exploitable by unprivileged users.",
   "datePublished": "Nov 12, 2026, 5:55:02 PM",
-  "dateUpdated": "Nov 24, 2026, 11:35:13 AM",
+  "dateUpdated": "Dec 18, 2026, 5:36:24 PM",
   "baseScore": 5.5,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
-  "references": "https://access.redhat.com/security/cve/CVE-2026-127101\nhttps://bugzilla.redhat.com/show_bug.cgi?id=2572592\n",
+  "references": "https://access.redhat.com/security/cve/CVE-2026-127101\nhttps://bugzilla.redhat.com/show_bug.cgi?id=2572592\nhttps://github.com/SSSD/sssd/pull/9812\n",
   "aliases": "CVE-2026-127101\nGHSA-9jhh-xxq5-xmxj\n",
   "assigner": "redhat",
-  "epss": 0.11,
+  "epss": 0.14,
   "enisaIdProduct": [],
   "enisaIdVendor": []
 }

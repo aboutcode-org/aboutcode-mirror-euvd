@@ -3,14 +3,32 @@
   "enisaUuid": "780566ac-3703-3049-868f-c198c2cd24c5",
   "description": "A potential privilege-escalation flaw was identified in the Kiali Operator when namespaced Kiali custom resources are writable by namespace administrators or editors through OLM-generated aggregate roles or other delegation. The operator can create a ClusterRoleBinding to a Kiali ServiceAccount in the custom resource's namespace. In the supported anonymous-auth configuration with view-only mode disabled, the bound ClusterRole permits workload patching across namespaces. A user able to run workloads using ServiceAccounts in that namespace could obtain those permissions and act outside their namespace. This is a source-assessed finding; no exploit or cluster-based reproduction was performed.",
   "datePublished": "Dec 14, 2026, 5:12:17 PM",
-  "dateUpdated": "Dec 15, 2026, 11:46:15 AM",
+  "dateUpdated": "Dec 18, 2026, 4:01:01 AM",
   "baseScore": 8.8,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-  "references": "https://access.redhat.com/security/cve/CVE-2026-151693\nhttps://bugzilla.redhat.com/show_bug.cgi?id=2596986\n",
+  "references": "https://access.redhat.com/errata/RHSA-2026:118292\nhttps://access.redhat.com/security/cve/CVE-2026-151693\nhttps://bugzilla.redhat.com/show_bug.cgi?id=2596986\n",
   "aliases": "GHSA-vvxc-jmpc-g2v8\nCVE-2026-151693\n",
   "assigner": "redhat",
-  "epss": 0.0,
-  "enisaIdProduct": [],
-  "enisaIdVendor": []
+  "epss": 0.57,
+  "enisaIdProduct": [
+    {
+      "id": "ad788e44-1fdb-3264-aae8-d0cc2e05ccc4",
+      "product": {
+        "name": "Red Hat OpenShift Service Mesh 3.5",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1797121095"
+    }
+  ],
+  "enisaIdVendor": [
+    {
+      "id": "4d7aca5f-8a7f-350b-83f6-dca773f57db0",
+      "vendor": {
+        "name": "Red Hat"
+      }
+    }
+  ]
 }
