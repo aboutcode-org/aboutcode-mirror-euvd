@@ -3,11 +3,11 @@
   "enisaUuid": "52f62b66-3095-3c05-b547-30d6e4105c6c",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsctp: validate cookie AUTH state before use\n\nWhen cookie authentication is disabled, COOKIE_ECHO restores fixed-size\nAUTH fields directly from peer-controlled cookie bytes.  A forged RANDOM\nlength, HMAC list, or CHUNKS list can then reach association consumers\nwith lengths or identifiers that were never validated against the local\nbacking arrays.\n\nA forged RANDOM length can cause out-of-bounds reads during key-vector\nconstruction.  A forged HMAC identifier also caused a 32-byte write past\na zero-length AUTH chunk, providing a primitive for a local privilege\nescalation chain.\n\nValidate the cookie's RANDOM, HMACS, and CHUNKS parameters at the cookie\ntrust boundary before copying them into the association.  Reject invalid\ntypes, malformed lengths, unsupported HMAC identifiers, HMAC lists\nwithout SHA1, and forbidden chunk ids.",
   "datePublished": "Aug 26, 2026, 2:36:59 PM",
-  "dateUpdated": "Dec 6, 2026, 12:42:42 AM",
+  "dateUpdated": "Dec 19, 2026, 1:00:22 PM",
   "baseScore": 9.8,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-  "references": "https://git.kernel.org/stable/c/4a4410de8dc6903d859c9e1731fc6dcee28bd072\nhttps://git.kernel.org/stable/c/7f17984cfa697613800eb693e183b06884129bd3\nhttps://git.kernel.org/stable/c/7f2d730c8c353b78415a1ec10b2c9504da13721a\nhttps://git.kernel.org/stable/c/88619b117be1daf633ce32210570ce35a0bd1c98\nhttps://git.kernel.org/stable/c/3dbb44d88b1e94dd31fe43588af7437b34b44d56\n",
+  "references": "https://git.kernel.org/stable/c/48cd9ebe7f02d34f59cd4189d3ff14f867526539\nhttps://git.kernel.org/stable/c/4a4410de8dc6903d859c9e1731fc6dcee28bd072\nhttps://git.kernel.org/stable/c/7f17984cfa697613800eb693e183b06884129bd3\nhttps://git.kernel.org/stable/c/7f2d730c8c353b78415a1ec10b2c9504da13721a\nhttps://git.kernel.org/stable/c/88619b117be1daf633ce32210570ce35a0bd1c98\nhttps://git.kernel.org/stable/c/3dbb44d88b1e94dd31fe43588af7437b34b44d56\n",
   "aliases": "CVE-2026-74752\nGHSA-3494-mfxc-798j\n",
   "assigner": "Linux",
   "epss": 0.52,
@@ -83,6 +83,16 @@
       "product_version": "1f485649f52929d9937b346a920a522a7363e202 <7f2d730c8c353b78415a1ec10b2c9504da13721a"
     },
     {
+      "id": "7e5549a6-31b7-331a-b8e3-18af386af312",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "1f485649f52929d9937b346a920a522a7363e202 <48cd9ebe7f02d34f59cd4189d3ff14f867526539"
+    },
+    {
       "id": "821cc406-3153-3592-9ce4-787d87e8ea8d",
       "product": {
         "name": "Linux",
@@ -91,6 +101,16 @@
         }
       },
       "product_version": "patch: 6.6.160"
+    },
+    {
+      "id": "b738f7fb-58fa-33d4-825a-e4a0818e9d7a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.196"
     },
     {
       "id": "bb4716bc-8c66-383c-979d-85b24857199f",

@@ -3,13 +3,23 @@
   "enisaUuid": "c674c843-909b-3cb4-b4c1-70d352e16dd6",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet/mlx5e: Avoid WARN_ON when configuring MQPRIO with HTB offload enabled\n\nWhen attempting to enable MQPRIO while HTB offload is already\nconfigured, the driver currently returns `-EINVAL` and triggers a\n`WARN_ON`, leading to an unnecessary call trace.\n\nUpdate the code to handle this case more gracefully by returning\n`-EOPNOTSUPP` instead, while also providing a helpful user message.",
   "datePublished": "Jun 18, 2025, 9:33:25 AM",
-  "dateUpdated": "Nov 5, 2026, 8:52:13 PM",
+  "dateUpdated": "Dec 19, 2026, 12:57:04 PM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/090c0ba179eaf7b670e720aa054533756a43d565\nhttps://git.kernel.org/stable/c/b82e496531c571caf8a2ef247f51c160bab2162e\nhttps://git.kernel.org/stable/c/9e2bac6835f73895598df5a3a125a19497fad46b\nhttps://git.kernel.org/stable/c/689805dcc474c2accb5cffbbcea1c06ee4a54570\n",
+  "references": "https://git.kernel.org/stable/c/373700f2942635ffe98105b1696f455f0756540b\nhttps://git.kernel.org/stable/c/090c0ba179eaf7b670e720aa054533756a43d565\nhttps://git.kernel.org/stable/c/b82e496531c571caf8a2ef247f51c160bab2162e\nhttps://git.kernel.org/stable/c/9e2bac6835f73895598df5a3a125a19497fad46b\nhttps://git.kernel.org/stable/c/689805dcc474c2accb5cffbbcea1c06ee4a54570\n",
   "aliases": "GHSA-q6gm-wm39-84ch\nCVE-2025-38039\n",
   "assigner": "Linux",
-  "epss": 0.19,
+  "epss": 0.2,
   "enisaIdProduct": [
+    {
+      "id": "0482fc51-2f00-3fc9-a033-96d538073241",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.196"
+    },
     {
       "id": "058324bf-d17c-303a-8d5d-37f6ed4ce7fc",
       "product": {
@@ -89,6 +99,16 @@
         }
       },
       "product_version": "5.12"
+    },
+    {
+      "id": "c170bdba-e660-3e5f-9d75-c01c85d6c586",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "214baf22870cfa437522f3bd4fbae56338674b04 <373700f2942635ffe98105b1696f455f0756540b"
     },
     {
       "id": "d05a5b77-06ba-3740-b44a-7920a58f86aa",

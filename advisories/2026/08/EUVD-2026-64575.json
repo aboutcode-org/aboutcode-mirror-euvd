@@ -3,9 +3,9 @@
   "enisaUuid": "9aecee3d-a133-3aad-8bff-da10ab39feb9",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/v3d: Serialize the scheduler timeout handlers\n\nV3D exposes several independent hardware queues (BIN, RENDER, TFU and\nCSD) but has only a single, global reset. A timeout on any one queue\ntherefore has to stop, reset and restart the schedulers of every other\nqueue as well. That makes concurrent timeout handlers unsafe.\n\n`reset_lock` was never able to make them safe, as a driver-side lock can\nonly cover the driver's &drm_sched_backend_ops.timedout_job callback.\nThe scheduler handles the timed out job and its pending list around that\ncallback, outside of the driver's control, so a global reset triggered\nby one queue can still interfere with another queue that is in the\nmiddle of handling a timeout of its own.\n\nConsequently, if a reset happens in the CSD queue while a CL-intensive\napplication is running, the global reset stops and restarts the CL\nqueue's scheduler while that queue is handling a timeout of its own. As\ndrm_sched_stop() and drm_sched_start() subtract and add the credits of\nevery job sitting on the pending list of the scheduler they are called\non, and as the CL queue's handler concurrently takes its job off that\nsame list and puts it back, the stop and the start no longer see the\nsame set of jobs. The CL queue is left with more credits in flight than\nits limit:\n\n[  327.302739] ------------[ cut here ]------------\n[  327.302744] WARNING: CPU: 2 PID: 43 at drivers/gpu/drm/scheduler/sched_main.c:102 drm_sched_run_job_work+0x238/0x4d0 [gpu_sched]\n[  327.302884] CPU: 2 UID: 0 PID: 43 Comm: kworker/u16:1 Not tainted 6.18.39-v8-16k+ #3 PREEMPT\n[  327.302889] Hardware name: Raspberry Pi 5 Model B Rev 1.0 (DT)\n[  327.302893] Workqueue: v3d_bin drm_sched_run_job_work [gpu_sched]\n[  327.302984] Call trace:\n[  327.302987]  drm_sched_run_job_work+0x238/0x4d0 [gpu_sched] (P)\n[  327.302997]  process_scheduled_works+0x180/0x3d0\n[  327.303010]  worker_thread+0x268/0x3e8\n[  327.303016]  kthread+0x140/0x250\n[  327.303022]  ret_from_fork+0x10/0x20\n[  327.303031] ---[ end trace 0000000000000000 ]---\n\nFrom that point on, the credit count of the CL queue is broken, causing\na complete GPU hang and UI freeze.\n\nThe DRM scheduler already provides a mechanism to serialize the timeout\nhandlers of different schedulers: an ordered workqueue passed as\ndrm_sched_init()'s @timeout_wq parameter. By default, each scheduler\nqueues its timeout work on the system workqueue, which runs the handlers\nconcurrently. Give all of the queues a shared ordered workqueue instead,\nas recommended by the DRM scheduler documentation for hardware that has\ndistinct queues but resets globally.",
   "datePublished": "Aug 22, 2026, 3:32:17 PM",
-  "dateUpdated": "Aug 25, 2026, 5:23:13 AM",
+  "dateUpdated": "Dec 19, 2026, 1:00:19 PM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/5884851a096d8afcdf91f0e542bac193035183a6\nhttps://git.kernel.org/stable/c/c22a45817b9c92aa0391db60e2ed467c7e6027d7\nhttps://git.kernel.org/stable/c/4da94744707b27a3ae1197bdd7127da4505dc5b1\n",
+  "references": "https://git.kernel.org/stable/c/e7cdbfc54e56be4175ecc921c49f295faf8fb325\nhttps://git.kernel.org/stable/c/5884851a096d8afcdf91f0e542bac193035183a6\nhttps://git.kernel.org/stable/c/c22a45817b9c92aa0391db60e2ed467c7e6027d7\nhttps://git.kernel.org/stable/c/4da94744707b27a3ae1197bdd7127da4505dc5b1\n",
   "aliases": "CVE-2026-74638\nGHSA-g887-j6m8-c6gc\n",
   "assigner": "Linux",
   "epss": 0.17,
@@ -41,16 +41,6 @@
       "product_version": "6.14.7 <6.15"
     },
     {
-      "id": "317b8ed7-13f4-3f89-aba6-0b1ad28ce0dd",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "6.12.29 <6.13"
-    },
-    {
       "id": "35bd8c68-9c84-38f8-8488-9029c40b47e7",
       "product": {
         "name": "Linux",
@@ -71,16 +61,6 @@
       "product_version": "6.15"
     },
     {
-      "id": "6255933f-0c6f-3168-8a19-f0376ca6b9e7",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "a5f162727b91e480656da1876247a91f651f76de"
-    },
-    {
       "id": "689fa25a-9a98-32d9-8257-afb6ebd3251e",
       "product": {
         "name": "Linux",
@@ -89,6 +69,16 @@
         }
       },
       "product_version": "35e4079bf1a2570abffce6ababa631afcf8ea0e5 <5884851a096d8afcdf91f0e542bac193035183a6"
+    },
+    {
+      "id": "6bc51197-6981-39cf-8fde-187e7f298ac1",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "a5f162727b91e480656da1876247a91f651f76de <e7cdbfc54e56be4175ecc921c49f295faf8fb325"
     },
     {
       "id": "736be19e-be18-32d7-a0bd-4668dcef5f0a",
@@ -119,6 +109,16 @@
         }
       },
       "product_version": "5235b56b7e5449d990d21d78723b1a5e7bb5738e"
+    },
+    {
+      "id": "8fa75e1d-605d-3bbc-a000-4a0eeb8c0ae8",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "6.12.29 <6.12.123"
     },
     {
       "id": "a1fc2e8a-fc4b-3f19-b875-92085259f197",
@@ -169,6 +169,16 @@
         }
       },
       "product_version": "422a8b10ba42097a704d6909ada2956f880246f2"
+    },
+    {
+      "id": "f44a4782-a1ed-30e7-b1b7-96d0b4e9a44f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.123"
     }
   ],
   "enisaIdVendor": [

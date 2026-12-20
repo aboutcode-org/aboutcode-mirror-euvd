@@ -3,12 +3,12 @@
   "enisaUuid": "c418793a-7b1a-3e67-8f6b-d4bc723c543d",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: bridge: vlan: fix bugs caused by switchdev deletion errors\n\nAllowing switchdev to prevent vlan deletion and error out in __vlan_del\ncould cause multiple different issues - inconsistent state, memory leaks\nwhen flushing, NULL pointer dereference on bridge error when flushing.\nIt doesn't make sense to allow it to stop __vlan_del, so log the error\nand continue with software vlan deletion. This is also consistent with\n8021q behaviour.",
   "datePublished": "Oct 6, 2026, 8:45:46 AM",
-  "dateUpdated": "Nov 30, 2026, 12:08:37 PM",
+  "dateUpdated": "Dec 19, 2026, 1:00:48 PM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/eed532b874790f5555e56a461477f33dac4c514f\nhttps://git.kernel.org/stable/c/ed3ea86db736a30bebf49b947c42730e8451bcd2\nhttps://git.kernel.org/stable/c/2842ce397dd09882530b42f7fdb0c855767eb24e\n",
+  "references": "https://git.kernel.org/stable/c/7b167958ade818e3c36917f6a7d3b3e6adfcef7b\nhttps://git.kernel.org/stable/c/eed532b874790f5555e56a461477f33dac4c514f\nhttps://git.kernel.org/stable/c/ed3ea86db736a30bebf49b947c42730e8451bcd2\nhttps://git.kernel.org/stable/c/2842ce397dd09882530b42f7fdb0c855767eb24e\n",
   "aliases": "GHSA-9v49-jvp7-mg86\nCVE-2026-98285\n",
   "assigner": "Linux",
-  "epss": 0.2,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "6131fba3-d803-399a-a270-c13272fb2694",
@@ -69,6 +69,26 @@
         }
       },
       "product_version": "patch: 7.3"
+    },
+    {
+      "id": "b6084237-6030-3d52-8ffc-60a5f69e1cbf",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "bf361ad38165939049a2649b1a0078f3268d4bd1 <7b167958ade818e3c36917f6a7d3b3e6adfcef7b"
+    },
+    {
+      "id": "b9e6a9ec-1272-3d36-b40f-f0e49761ff6d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.123"
     },
     {
       "id": "d9062e30-22cf-39af-89cb-a89d61c06087",

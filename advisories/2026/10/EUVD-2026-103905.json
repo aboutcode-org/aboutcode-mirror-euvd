@@ -3,12 +3,12 @@
   "enisaUuid": "34390794-d818-3001-b5c7-1a11cf89f1d7",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nblk-mq: set RQF_USE_SCHED when the operation is known\n\nThe cached requests are allocated for one operation but can be handed\nout for another. A passthrough command has RQF_USE_SCHED cleared, so\nusing those flags for a subsequent read/write bio will insert it into\nthe scheduler without ->prepare_request() and frees it without\n->finish_request(). For kyber, this leaks the domain token acquired at\ndispatch and stalls the queue.\n\nDon't set RQF_USE_SCHED based on the first operation the batch happened\nto be allocated for. Instead, set it after the request is claimed by an\noperation. Introduce a helper function, blk_mq_rq_late_init() for this,\nand absorb blk_mq_rq_time_init() since the two run together.",
   "datePublished": "Oct 18, 2026, 3:49:12 PM",
-  "dateUpdated": "Oct 19, 2026, 9:26:13 AM",
+  "dateUpdated": "Dec 19, 2026, 1:01:19 PM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/790730e4d95de8356a573d4b4864486bba731863\nhttps://git.kernel.org/stable/c/2c47ebc27fa72078e26177cd458cdaf3006a9685\nhttps://git.kernel.org/stable/c/ab6c756f28c741d704a7c3e04814bfc3adf6f818\n",
+  "references": "https://git.kernel.org/stable/c/2b27fef1e0e973ea01fc5dfd4bf4f7731a129aae\nhttps://git.kernel.org/stable/c/790730e4d95de8356a573d4b4864486bba731863\nhttps://git.kernel.org/stable/c/2c47ebc27fa72078e26177cd458cdaf3006a9685\nhttps://git.kernel.org/stable/c/ab6c756f28c741d704a7c3e04814bfc3adf6f818\n",
   "aliases": "CVE-2026-98820\nGHSA-95f6-3pp2-9382\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "04592733-b2b7-3640-afa6-6116ab4f9120",
@@ -51,6 +51,16 @@
       "product_version": "6.1"
     },
     {
+      "id": "557a456c-809d-3c58-981c-727c643cb985",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "4b6a5d9cea911424e84107df8c4eb8317938d2cd <2b27fef1e0e973ea01fc5dfd4bf4f7731a129aae"
+    },
+    {
       "id": "6594872a-f03c-39dc-83f8-a329d7248758",
       "product": {
         "name": "Linux",
@@ -79,6 +89,16 @@
         }
       },
       "product_version": "patch: 7.2.10"
+    },
+    {
+      "id": "8fb7a5ce-9b91-33ac-8743-3006aec943ea",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.123"
     },
     {
       "id": "ff4a5c39-ae7c-34fe-bf34-54630c7f4bc1",

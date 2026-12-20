@@ -3,13 +3,23 @@
   "enisaUuid": "e82478a0-15a3-390b-bc07-7ec57ff187de",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncgroup/cpuset: Don't access cpuset_cgrp_subsys.root in is_in_v2_mode()\n\nAfter seeing the patch [1] to guard is_in_v2_mode() with RCU, it makes\nme realize that is_in_v2_mode() may be called in a context where a new\ncgroup filesystem is being rebound with stale cpuset_cgrp_subsys.root\npointer. Avoid this potential UaF situation by adding a new cpuset_v2_mode\nflag which is set when the cpuset_v2_mode mount option is used. This\nflag is written into only when cpuset_bind() is being called with a\nstable cpuset_cgrp_subsys.root value. The is_in_v2_mode() helper is\nmodified to read the new cpuset_v2_mode flag instead of accessing\ncpuset_cgrp_subsys.root directly.\n\n[1] https://lore.kernel.org/lkml/20260929084124.626693-2-arighi@nvidia.com",
   "datePublished": "Oct 23, 2026, 12:19:45 PM",
-  "dateUpdated": "Oct 23, 2026, 12:19:45 PM",
+  "dateUpdated": "Dec 19, 2026, 1:01:25 PM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/988bf67a13890a37a33201f95947095ca9bec856\nhttps://git.kernel.org/stable/c/e06b678e3b4e12fdaa0b51a7a5a54abc5dbd6469\n",
+  "references": "https://git.kernel.org/stable/c/e822bf74a5a6fccd859134f2ee378f86103c9a52\nhttps://git.kernel.org/stable/c/988bf67a13890a37a33201f95947095ca9bec856\nhttps://git.kernel.org/stable/c/e06b678e3b4e12fdaa0b51a7a5a54abc5dbd6469\n",
   "aliases": "GHSA-pv9v-q67q-mhqc\nCVE-2026-98972\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.16,
   "enisaIdProduct": [
+    {
+      "id": "4e6e2294-852f-3f69-ae71-ed91edb72bfd",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "b8d1b8ee93df8ffbabbeadd65d39853cfad6d698 <e822bf74a5a6fccd859134f2ee378f86103c9a52"
+    },
     {
       "id": "4ef06e37-d282-3ec3-a05a-a66cd892ec68",
       "product": {
@@ -69,6 +79,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "ea3cb0f2-dc31-3f90-95a5-9c6fc56f4d65",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.18.69"
     }
   ],
   "enisaIdVendor": [

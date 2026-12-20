@@ -3,12 +3,12 @@
   "enisaUuid": "e8484149-509d-3783-a8cc-675f5d2215fc",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbtrfs: don't stash io_uring encoded data across -EAGAIN\n\nReturning -EAGAIN while leaving btrfs_uring_encoded_data in the cmd PDU\nleaks if the request is cancelled or the ring exits before reissue.\nio_uring does not free driver PDU allocations on cleanup.\n\nWrite: io_queue_sqe() always issues with IO_URING_F_NONBLOCK first, so\nreturn -EAGAIN before allocating and free data on every exit.\n\nRead: free on nowait -EAGAIN too; only -EIOCBQUEUED keeps the allocation\nfor btrfs_uring_read_finished().",
   "datePublished": "Oct 23, 2026, 12:19:28 PM",
-  "dateUpdated": "Oct 23, 2026, 12:19:28 PM",
+  "dateUpdated": "Dec 19, 2026, 1:01:23 PM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/4d9c1e0a7fb2cfb1cc924acafc194d2c15c3e83e\nhttps://git.kernel.org/stable/c/51562a8cb11628d3a5e105b4c347ec5473e5745f\n",
+  "references": "https://git.kernel.org/stable/c/49b11d2d328987cce28129d516a27978f0b791ca\nhttps://git.kernel.org/stable/c/4d9c1e0a7fb2cfb1cc924acafc194d2c15c3e83e\nhttps://git.kernel.org/stable/c/51562a8cb11628d3a5e105b4c347ec5473e5745f\n",
   "aliases": "GHSA-wr36-cvhp-r8q2\nCVE-2026-98960\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.16,
   "enisaIdProduct": [
     {
       "id": "3077ab50-7234-360a-bd53-84ff0b353902",
@@ -51,6 +51,16 @@
       "product_version": "34310c442e175f286b4c06ab5caa4e0b267ea31c <51562a8cb11628d3a5e105b4c347ec5473e5745f"
     },
     {
+      "id": "8e43617b-1852-3ea1-85a7-eef7a57f32e2",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.18.69"
+    },
+    {
       "id": "abeadc6d-bb25-3aaf-9989-cd2a28aad00c",
       "product": {
         "name": "Linux",
@@ -59,6 +69,16 @@
         }
       },
       "product_version": "patch: 7.3"
+    },
+    {
+      "id": "b1b2fe8d-be1f-3a92-8f0f-5470f0d8af3e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "34310c442e175f286b4c06ab5caa4e0b267ea31c <49b11d2d328987cce28129d516a27978f0b791ca"
     },
     {
       "id": "d0999c5b-51dd-3577-9f53-84044e2d1c6b",

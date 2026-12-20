@@ -3,13 +3,33 @@
   "enisaUuid": "dd567a43-e908-3757-995f-f5155cf5de9b",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvme: fix command effects log lifetime for multipath heads\n\nKASAN reported a use-after-free when an I/O passthrough command was sent\nthrough a multipath namespace head after the controller path that first\ncreated the head had been removed:\n\n  BUG: KASAN: slab-use-after-free in nvme_command_effects+0x192/0x200 [nvme_core]\n  Read of size 4 at addr ffff888141b14400 by task nvme/19811\n  nvme_command_effects+0x192/0x200 [nvme_core]\n  nvme_cmd_allowed+0x7e/0x1b0 [nvme_core]\n  nvme_user_cmd.constprop.0+0x1b5/0x450 [nvme_core]\n  nvme_ns_head_chr_ioctl+0xf4/0x2a0 [nvme_core]\n\nMove the log cache to the subsystem, with one entry per command set. Both\ncontrollers and namespace heads hold subsystem references, keeping their\nlog pointers valid until subsystem release.",
   "datePublished": "Oct 18, 2026, 3:49:01 PM",
-  "dateUpdated": "Oct 19, 2026, 9:26:07 AM",
+  "dateUpdated": "Dec 19, 2026, 1:01:16 PM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/351d1c47e45b2b35780d0548b1012d7242ba298d\nhttps://git.kernel.org/stable/c/72ece656abd4de8645a421fb482d7a11e6533a45\n",
+  "references": "https://git.kernel.org/stable/c/cb55f2b93ed86d3e75d6abb0637561bbc93a57c9\nhttps://git.kernel.org/stable/c/21a06e8f98b26fa889b51b964d93fd023d1e69a3\nhttps://git.kernel.org/stable/c/d7d2da42beeaf8252ec0331db416d3716f9357b6\nhttps://git.kernel.org/stable/c/351d1c47e45b2b35780d0548b1012d7242ba298d\nhttps://git.kernel.org/stable/c/72ece656abd4de8645a421fb482d7a11e6533a45\n",
   "aliases": "GHSA-pjx2-xpm7-hwm6\nCVE-2026-98814\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.16,
   "enisaIdProduct": [
+    {
+      "id": "0aa855ef-11ee-304a-af6d-3051eac80367",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.166"
+    },
+    {
+      "id": "1650d972-4a24-33c2-958f-0baf84fa4749",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "be93e87e780253780df9bb6ecc9bc1199b0d94c3 <d7d2da42beeaf8252ec0331db416d3716f9357b6"
+    },
     {
       "id": "1c648a96-93b0-349c-8950-b1cdaaab750e",
       "product": {
@@ -41,6 +61,16 @@
       "product_version": "patch: 7.3"
     },
     {
+      "id": "3b6f5df7-d58f-370d-ac52-f2184b032719",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "be93e87e780253780df9bb6ecc9bc1199b0d94c3 <cb55f2b93ed86d3e75d6abb0637561bbc93a57c9"
+    },
+    {
       "id": "7615b808-3d75-3be5-9a76-ee2dff4e5597",
       "product": {
         "name": "Linux",
@@ -49,6 +79,26 @@
         }
       },
       "product_version": "patch: 7.2.10"
+    },
+    {
+      "id": "944a0055-154b-33e8-bab1-554abb553f89",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "be93e87e780253780df9bb6ecc9bc1199b0d94c3 <21a06e8f98b26fa889b51b964d93fd023d1e69a3"
+    },
+    {
+      "id": "a7303af5-3294-3245-bd56-256d4c9e1361",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.123"
     },
     {
       "id": "ac314b44-3814-38cd-8923-576e357f8052",
@@ -69,6 +119,16 @@
         }
       },
       "product_version": "be93e87e780253780df9bb6ecc9bc1199b0d94c3 <351d1c47e45b2b35780d0548b1012d7242ba298d"
+    },
+    {
+      "id": "ae41e5eb-4cd3-3c66-a6c7-59211e49c418",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.18.69"
     }
   ],
   "enisaIdVendor": [

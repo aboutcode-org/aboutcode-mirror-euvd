@@ -3,13 +3,23 @@
   "enisaUuid": "b5f2935b-2c2b-3730-ae3d-4897b21771dd",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nfbdev: serialize mode sysfs access with lock_fb_info()\n\nshow_mode(), show_modes(), and store_mode() access fb_info->modelist\nand fb_info->mode without holding lock_fb_info(). store_modes() takes\nlock_fb_info() while replacing the modelist and freeing the old one.\n\nA concurrent reader or writer can load a pointer to an old modelist\nentry before store_modes() frees it, then dereference freed memory or\nstore a stale freed pointer in fb_info->mode.\n\nTake lock_fb_info() in show_mode(), show_modes(), and store_mode() to\nserialize with store_modes(). In show_mode(), copy the mode to the\nstack and format after dropping the lock. In store_mode(), split\nactivate() into a _locked variant to avoid double-locking, and hold\nthe locks for the modelist walk, mode conversion, activation, and\nfb_info->mode assignment together.",
   "datePublished": "Sep 4, 2026, 3:12:57 PM",
-  "dateUpdated": "Nov 30, 2026, 12:08:34 PM",
+  "dateUpdated": "Dec 19, 2026, 1:00:26 PM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/1e907f2cfa8716109a9f71814a435f32b6e1ed9c\nhttps://git.kernel.org/stable/c/26135631ed8e487bc6aef70cc41934e258d09bbe\nhttps://git.kernel.org/stable/c/061db6b7a910b8378f3b2df64f8c0a3ddc6e85f2\n",
+  "references": "https://git.kernel.org/stable/c/59fc85309a6492b6310b3b14e29a02d0f2e67240\nhttps://git.kernel.org/stable/c/1e907f2cfa8716109a9f71814a435f32b6e1ed9c\nhttps://git.kernel.org/stable/c/26135631ed8e487bc6aef70cc41934e258d09bbe\nhttps://git.kernel.org/stable/c/061db6b7a910b8378f3b2df64f8c0a3ddc6e85f2\n",
   "aliases": "GHSA-9wwr-625v-fr4h\nCVE-2026-80785\n",
   "assigner": "Linux",
-  "epss": 0.2,
+  "epss": 0.17,
   "enisaIdProduct": [
+    {
+      "id": "00e28e7b-86f2-36e3-b31b-5b8530a927bf",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 <59fc85309a6492b6310b3b14e29a02d0f2e67240"
+    },
     {
       "id": "069de767-18bd-3795-a946-eae2aca6f21c",
       "product": {
@@ -49,6 +59,16 @@
         }
       },
       "product_version": "2.6.12"
+    },
+    {
+      "id": "7d7fa626-67e7-3e3d-90d1-58d08e660688",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.123"
     },
     {
       "id": "8a080fe0-53d9-30f7-8de9-c2760a42b055",

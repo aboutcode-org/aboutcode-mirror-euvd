@@ -3,12 +3,12 @@
   "enisaUuid": "0ea3f1a5-f6d5-39d2-aab3-c8a44f2844c1",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\naf_unix: Return immediately when manage_oob() returns NULL for 0-length buffer.\n\nFahad Alharbi reported that recv(0, MSG_PEEK) triggers busy-wait\nin unix_stream_read_generic() if recv() is blocking and the last\nskb in the queue is MSG_OOB skb.\n\nIn such a situation, TCP returns 0 immediately regardless of\nblocking or non-blocking.\n\nLet's follow the behaviour.",
   "datePublished": "Oct 14, 2026, 1:25:57 PM",
-  "dateUpdated": "Oct 19, 2026, 9:18:47 AM",
+  "dateUpdated": "Dec 19, 2026, 1:01:01 PM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/3d3c7a3df66b2ca3d2cd1a2a0c37eb701feba713\nhttps://git.kernel.org/stable/c/d5dd55b316ca229a4cbf11729483ba5bb57233e7\nhttps://git.kernel.org/stable/c/c81c5be3826c8467945b964d0cf7f7b3d65461db\nhttps://git.kernel.org/stable/c/6e5ee08eb5858d175da6768d75d163817b6a9d4a\n",
+  "references": "https://git.kernel.org/stable/c/a429f771afed91029a5aff17ecfd7bbebc0dad5b\nhttps://git.kernel.org/stable/c/3d3c7a3df66b2ca3d2cd1a2a0c37eb701feba713\nhttps://git.kernel.org/stable/c/d5dd55b316ca229a4cbf11729483ba5bb57233e7\nhttps://git.kernel.org/stable/c/c81c5be3826c8467945b964d0cf7f7b3d65461db\nhttps://git.kernel.org/stable/c/6e5ee08eb5858d175da6768d75d163817b6a9d4a\n",
   "aliases": "GHSA-78rw-466c-3p7p\nCVE-2026-98394\n",
   "assigner": "Linux",
-  "epss": 0.21,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "0bb37237-6cfe-35e2-ace7-f44b3e64749a",
@@ -49,6 +49,26 @@
         }
       },
       "product_version": "314001f0bf927015e459c9d387d62a231fe93af3 <6e5ee08eb5858d175da6768d75d163817b6a9d4a"
+    },
+    {
+      "id": "389809dd-440d-3d23-82aa-128af6d6052f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.166"
+    },
+    {
+      "id": "7f2e75f6-0ac2-38d5-90af-bfcba79977b9",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "314001f0bf927015e459c9d387d62a231fe93af3 <a429f771afed91029a5aff17ecfd7bbebc0dad5b"
     },
     {
       "id": "9e0773a1-5e95-335a-87e9-6a00eb942626",
