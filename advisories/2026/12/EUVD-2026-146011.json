@@ -3,12 +3,12 @@
   "enisaUuid": "aa2794ea-ddd0-36c1-9412-d8208bb8bd92",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ns390/appldata: Fix error handling in appldata_generic_handler()\n\nappldata_generic_handler() always returns 0 after starting or stopping\nmonitor recording.\n\nSo \"echo {0,1} > /proc/sys/appldata/{os,mem,net_sum}\" returns success even\nwhen DIAG 0xDC failed. A failed start would keep ops->active as 0, so\nreading the sysctl later would correctly reflect this.\n\nA failed stop would falsely set ops->active to 0 and decrement module\nrefcount. This would allow the data gathering module to be removed, and\nthe data buffer to be freed, while z/VM monitor service is still collecting\ndata from that buffer.\n\nFix this by returning -EIO when appldata_diag() failed, and only set\nops->active to 0 and decrement module refcount when it succeeded on stop\npath.",
   "datePublished": "Dec 7, 2026, 1:27:58 AM",
-  "dateUpdated": "Dec 8, 2026, 12:08:18 AM",
+  "dateUpdated": "Dec 21, 2026, 8:40:22 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/b2bad67b463b34ac8dfdd3198d5d291286369db3\nhttps://git.kernel.org/stable/c/2bc32dddf763da3f1f1f9432663f4909d62661c4\nhttps://git.kernel.org/stable/c/8112b8c7e1afa33856fc838fcfb2abe87b27adc3\nhttps://git.kernel.org/stable/c/d04ce488a34e7e5de2e6dbd4737d684abc4d30e3\nhttps://git.kernel.org/stable/c/71d24fd877bc55ce1cd1a60eff11e6685c6fec82\nhttps://git.kernel.org/stable/c/0f01f3156f260a5fbce3b4017e1f1ff93cb29465\n",
   "aliases": "CVE-2026-143544\nGHSA-wjxr-qqx6-gvcv\n",
   "assigner": "Linux",
-  "epss": 0.39,
+  "epss": 0.4,
   "enisaIdProduct": [
     {
       "id": "0dfae15c-ec40-38fb-b297-d5df2ec4255a",
@@ -41,16 +41,6 @@
       "product_version": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 <b2bad67b463b34ac8dfdd3198d5d291286369db3"
     },
     {
-      "id": "7253a213-51f6-3666-9dae-9d3b65c31371",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
-    },
-    {
       "id": "7d182930-4dc8-300c-98f9-cfa4fb473714",
       "product": {
         "name": "Linux",
@@ -79,6 +69,16 @@
         }
       },
       "product_version": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 <2bc32dddf763da3f1f1f9432663f4909d62661c4"
+    },
+    {
+      "id": "8df35ec2-44f6-376d-b17b-ebd82829523d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "b06a81b2-e794-34b0-b786-ba45bd7414a4",

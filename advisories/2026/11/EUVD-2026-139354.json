@@ -3,12 +3,12 @@
   "enisaUuid": "531c08a8-8f40-304d-b0fe-5199fb453dd5",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncrypto: asymmetric_keys/pkcs7 - Check all signers before waiving authattrs rejection\n\npkcs7_check_authattrs() only looks at the first SignerInfo when deciding\nwhether rejection of authenticated attributes may be waived.  For the\nremaining signers it checks only that authenticated attributes are either\npresent on all signers or absent from all of them.\n\nThis means an unmatched ML-DSA signer can be placed first, followed by a\ntrusted RSA, ECDSA, or ECRDSA signer.  Verification skips the unmatched\nsignature and accepts the later trusted signer.  The first signer still\nleaves the waiver enabled for the whole message, so the non-ML-DSA signer\ncan use an exception intended only for ML-DSA.\n\nCheck each SignerInfo's public-key algorithm before leaving the waiver\nenabled.",
   "datePublished": "Nov 30, 2026, 1:36:41 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:41 PM",
+  "dateUpdated": "Dec 21, 2026, 8:25:37 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/58f4a4d9a6663df4a1c8f2ceb7f046dd21471cda\nhttps://git.kernel.org/stable/c/553c623a12f4928a2889cf1bba0bd8885f0bdd4f\n",
   "aliases": "GHSA-8865-3wcp-2j25\nCVE-2026-139648\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
     {
       "id": "0a4a9cc8-3d1f-3415-814b-7128d7514310",
@@ -51,16 +51,6 @@
       "product_version": "91db696adea4d76017b1e1f45915a5cbf04e8da3 <58f4a4d9a6663df4a1c8f2ceb7f046dd21471cda"
     },
     {
-      "id": "d2437c9e-44a2-3719-8532-7cae628991a7",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "dfb8187f-3d85-3285-a47d-3efd126be89a",
       "product": {
         "name": "Linux",
@@ -69,6 +59,16 @@
         }
       },
       "product_version": "patch: 7.3.6"
+    },
+    {
+      "id": "f0c3f9e5-ff41-3b01-856b-ceb5600add82",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

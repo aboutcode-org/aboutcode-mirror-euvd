@@ -3,12 +3,12 @@
   "enisaUuid": "00da7c8d-53b3-37dc-97a4-82046a6343ac",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nf2fs: force out-place update for all writes on compressed file\n\nFor compressed file, compressed write may fail and fall back to raw\nwrite.\n\n-Thread A                                         - Thread B\n  - f2fs_write_multi_pages                          - f2fs_down_write(&sbi->cp_rwsem);\n   - f2fs_write_compressed_pages                    - ...\n    - f2fs_trylock_op                               - ...\n     - f2fs_down_read_trylock(&sbi->cp_rwsem);      - ...\n   - f2fs_write_raw_pages                           - ...\n\nThread B acquires the lock first, which causes Thread A to fail lock\nacquisition and fall back to raw-data write.\nIPU_FORCE is enabled on small-capacity storage devices (< 16GB),\nso f2fs_write_raw_pages() overwrites the original compressed data\nin-place.\n\nThe in-memory node has been updated with raw-data addresses, while the\nnode metadata stored on eMMC still remains in compressed state.\nIf a power-cut occurs before the node is flushed to disk, on-disk\ninconsistency arises: disk data is raw, yet metadata treats it as a\ncompressed cluster, leading to decompression failure.\n\nTo eliminate this risk completely, force out-place update for all\nwrite operations on compressed file.",
   "datePublished": "Nov 30, 2026, 1:27:03 PM",
-  "dateUpdated": "Nov 30, 2026, 1:27:03 PM",
+  "dateUpdated": "Dec 21, 2026, 8:15:24 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/43a79e633e5376d5dd98b3eb8f6f5afec8187794\nhttps://git.kernel.org/stable/c/c716b708c3a085d409f5f4d06e7b27f0061de81c\nhttps://git.kernel.org/stable/c/10b703b2815fc6026cab082578e8d14ad90099db\nhttps://git.kernel.org/stable/c/7000891d025ba0b632955febc74256fb03acf7fa\nhttps://git.kernel.org/stable/c/49d7e920a2098fa6763b111924d99630d366af39\nhttps://git.kernel.org/stable/c/241fcc1d7f9868992510a41fb0427c593440805c\nhttps://git.kernel.org/stable/c/1af1d75f3cf0aa8c7d4a3536e6053f1c4f49c31b\nhttps://git.kernel.org/stable/c/a64a3fec11e77a3a0dc0009bdc58b925e45a1bb4\n",
   "aliases": "GHSA-q789-7c66-fwfr\nCVE-2026-139013\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "1143f033-758c-3d0d-ba56-940933e80350",
@@ -81,16 +81,6 @@
       "product_version": "patch: 5.15.226"
     },
     {
-      "id": "7b4cf2e5-24a0-3f7e-a5c8-aa28bf7b2be6",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "97b13d58-77d7-313b-8201-c68bec1f648a",
       "product": {
         "name": "Linux",
@@ -159,6 +149,16 @@
         }
       },
       "product_version": "patch: 6.1.193"
+    },
+    {
+      "id": "eef9cf00-60b0-356e-970e-6cb7207c646a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "f20362f0-bea9-3984-8520-14451d5dd54a",

@@ -3,12 +3,12 @@
   "enisaUuid": "b3077fe8-c035-3799-a454-ff41f4218dbd",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Let bpf_dynptr_write() mark a global function\n\nThe caller of a global function loses its packet pointers if the function\nmay change packet data. That is found out by a scan for calls of the\nhelpers which bpf_helper_changes_pkt_data() lists.\n\nbpf_dynptr_write() is not on the list, because it depends on the type of\nthe dynptr: check_helper_call() looks at it. The scan cannot do that, and\nso a global function which makes a dynptr from the skb, or gets one as an\nargument, and writes through it counts as harmless. The write can\nreallocate the head of the skb, and the caller goes on with pointers into\nthe old one, which has been freed.\n\nLet every call of bpf_dynptr_write() mark the function, as a tail call\ndoes. The same mark decides whether a program may replace a function.",
   "datePublished": "Nov 30, 2026, 1:33:24 PM",
-  "dateUpdated": "Dec 6, 2026, 12:30:44 AM",
+  "dateUpdated": "Dec 21, 2026, 8:19:54 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/305c3e38bc52bc14d67b670b2c2e42d11ef49bf8\nhttps://git.kernel.org/stable/c/8310beed4f3a8eaa9df17bac8897866a925d37cd\nhttps://git.kernel.org/stable/c/30c3198b5751f53a867ee34e25beb1522e78f142\nhttps://git.kernel.org/stable/c/61726cccceda5b8e36ae912eb1d2109ea122b49c\nhttps://git.kernel.org/stable/c/589998616e0f9190ba6f6644a19532c5b2ba66d0\n",
   "aliases": "CVE-2026-139292\nGHSA-m47v-9x8q-xx8j\n",
   "assigner": "Linux",
-  "epss": 0.21,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "3cf3e582-65e8-3409-8fcb-b66a9446cbfe",
@@ -111,6 +111,16 @@
       "product_version": "1d572c60488b52882b719ed273767ee3b280413d <8310beed4f3a8eaa9df17bac8897866a925d37cd"
     },
     {
+      "id": "c3c92819-a3cd-3041-a25e-2ed3ad9baaae",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "c5c3eafd-5c6f-3876-9335-217a18c620c3",
       "product": {
         "name": "Linux",
@@ -119,16 +129,6 @@
         }
       },
       "product_version": "6.12.25 <6.12.120"
-    },
-    {
-      "id": "d4adbf71-60ac-3d3b-805f-5ff8012a38f9",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "d933cfa0-da5a-33ca-aa62-d02ffb6e5548",

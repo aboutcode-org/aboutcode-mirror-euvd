@@ -3,23 +3,13 @@
   "enisaUuid": "91bd8f33-7a17-3c30-b815-e73677d47a1a",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: ath11k: unregister PM notifier on QMI init failure path\n\nath11k_core_init() registers a PM notifier before the QMI server\nbecomes available. If the QMI server never arrives, the device remove()\npath can take the early-exit path introduced for QMI initialization\nfailures, skipping ath11k_core_deinit().\n\nAs a result, the PM notifier remains registered after the ath11k base\nobject has been freed. A subsequent suspend or resume event may invoke\nthe stale notifier and trigger a use-after-free.\n\nFix this by explicitly unregistering the PM notifier in the QMI failure\ncleanup path before releasing ath11k resources.\n\nTested-on: WCN6750 hw1.0 AHB WLAN.MSL.2.0.c2-00204-QCAMSLSWPLZ-1",
   "datePublished": "Nov 30, 2026, 1:37:43 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:43 PM",
+  "dateUpdated": "Dec 21, 2026, 8:27:26 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/e5db4a056855d09df9e73d4d1b5818e1e0d43828\nhttps://git.kernel.org/stable/c/ff47a322f7fd34c2c2f2fa9b9b2843215c648e5a\nhttps://git.kernel.org/stable/c/1d8e73163ef933624341075f576e2f36ef9133f7\n",
   "aliases": "CVE-2026-139761\nGHSA-8r5v-cqgx-fgp6\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.36,
   "enisaIdProduct": [
-    {
-      "id": "01c64656-0ddf-314c-ab4b-196751f1e713",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
     {
       "id": "49ee2ba3-edc6-32fd-b186-052adc88308e",
       "product": {
@@ -39,6 +29,16 @@
         }
       },
       "product_version": "patch: 7.3.6"
+    },
+    {
+      "id": "7baf3323-67ef-3bb5-82af-608fd08a7cf8",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "a7425176-640a-3f09-ad9a-8f593087dad8",

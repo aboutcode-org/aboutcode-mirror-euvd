@@ -3,13 +3,23 @@
   "enisaUuid": "20d547e8-5ce1-3e2d-a5c7-cd27d212aca6",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndma: swiotlb: Round restricted DMA pool size down to IO_TLB_SEGSIZE\n\nAll other paths creating a swiotlb pool ensure that nslabs is a multiple\nof IO_TLB_SEGSIZE, and the swiotlb code relies on that. Since commit\n0b84e4f8b793 (\"swiotlb: Add restricted DMA pool initialization\") a\nrestricted pool can have an arbitrary size taken from the device tree.\n\nIf the pool size is not a multiple of IO_TLB_SEGSIZE, the last segment is\npartial and swiotlb_release_slots() reads mem->slots[index + nslabs],\nwhich is one past the end of the slots array when the freed buffer ends\nat the end of the pool:\n\n BUG: KASAN: slab-out-of-bounds in swiotlb_release_slots\n Read of size 2\n\nRound the pool size down to a multiple of IO_TLB_SEGSIZE, wasting a bit\nof memory, and warn about it.",
   "datePublished": "Dec 7, 2026, 1:36:37 AM",
-  "dateUpdated": "Dec 14, 2026, 10:24:39 AM",
+  "dateUpdated": "Dec 21, 2026, 8:41:29 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/84bc15cf978d9cd4057c9ba53af447aa6ddf39fd\nhttps://git.kernel.org/stable/c/05d65ac3d5021c6adcdcb2715d1b69043e113ad4\nhttps://git.kernel.org/stable/c/dec2835911d4bd457d87b21ffb1071ab8f7922a4\nhttps://git.kernel.org/stable/c/bfc6a656a0cd93852e6036d28cce3122625bb46a\nhttps://git.kernel.org/stable/c/a3e4f06c394bc7a4dc7b004ae5b79d674c6a220f\nhttps://git.kernel.org/stable/c/5b4b87935bf9c6c81b603558c2e167fc27c22a1b\n",
   "aliases": "CVE-2026-143614\nGHSA-hc8w-rjpw-rc49\n",
   "assigner": "Linux",
-  "epss": 0.2,
+  "epss": 0.23,
   "enisaIdProduct": [
+    {
+      "id": "0ef096d4-b16d-3b77-8bb0-aab061b4f30c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "1d3db09a-ab65-3b6f-b05f-56e172486ab2",
       "product": {
@@ -119,16 +129,6 @@
         }
       },
       "product_version": "patch: 6.12.122"
-    },
-    {
-      "id": "d02656ab-8a54-328a-b743-33fafc32291c",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
     },
     {
       "id": "f50a3499-2d0e-3892-8cfa-a2cb66a22332",

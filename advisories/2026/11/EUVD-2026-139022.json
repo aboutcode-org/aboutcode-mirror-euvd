@@ -3,12 +3,12 @@
   "enisaUuid": "5b4c3909-0887-3ced-86a3-f241cc7b8e3e",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Don't saturate owner_refcnt on the last unpin\n\nbpf_local_storage_map_free() pins the owner with refcount_inc_not_zero()\nwhile it uncharges an element.  The pin counts when\nbpf_local_storage_destroy() could not get local_storage->lock: destroy()\nthen goes on, drops the owner's reference and spins until the count is\nzero.  So the pin is the last reference whenever it is needed, and\nrefcount_dec() takes that for a bug: it warns \"decrement hit 0; leaking\nmemory\" and saturates the count.  Unless destroy() happens to read the\ncount between the two stores it spins for ever, under rcu_read_lock().\n\nDrop the pin with refcount_dec_and_test().",
   "datePublished": "Nov 30, 2026, 1:33:38 PM",
-  "dateUpdated": "Nov 30, 2026, 1:33:38 PM",
+  "dateUpdated": "Dec 21, 2026, 8:20:18 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/f2c55a9b936da22525988d9040f528d6feb78359\nhttps://git.kernel.org/stable/c/30a140c9d479974021f5c3eecb64415c96419c3f\n",
   "aliases": "CVE-2026-139317\nGHSA-c3rw-f82g-955x\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
     {
       "id": "0f1f63ae-b696-3f6d-be10-4b39344e014d",
@@ -21,16 +21,6 @@
       "product_version": "5d800f87d0a5ea1b156c47a4b9fd128479335153 <f2c55a9b936da22525988d9040f528d6feb78359"
     },
     {
-      "id": "59025b94-6748-3fdb-b25b-d74c8560d8e9",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "5f378ffe-1367-3e98-96be-8524fff127fe",
       "product": {
         "name": "Linux",
@@ -39,6 +29,16 @@
         }
       },
       "product_version": "patch: 7.3.6"
+    },
+    {
+      "id": "83927f72-9bcc-37d2-b45a-0b2fb8e15043",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "8d590e83-bc8e-3f6a-bc4b-4376733b22cb",

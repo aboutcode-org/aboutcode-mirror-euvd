@@ -3,13 +3,23 @@
   "enisaUuid": "1838549b-870f-349b-956d-524bdf08d221",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nRDMA/rxe: Use validated num_sge in local buffer\n\nFor both SRQ and non-SRQ receive paths, the WQE is copied into a local\nbuffer to provide a kernel-owned, validated copy. While calculating the\nmemcpy size from the validated num_sge prevents overflow during the\ncopy, memcpy() itself still copies num_sge from shared memory.\n\nA concurrent userspace modification before or during memcpy() leaves\nan unvalidated num_sge in the local buffer, leading to potential\nout-of-bounds reads in rxe_resp_check_length() and copy_data() causing:\n\n  BUG: KASAN: slab-out-of-bounds in rxe_receiver+0x8109/0x9ec0 [rdma_rxe]\n  Read of size 4 at addr ffff88812c4867f8 by task kworker/u9:6/361\n  Workqueue: rxe_wq do_work [rdma_rxe]\n  Call Trace:\n   rxe_receiver+0x8109/0x9ec0 [rdma_rxe]\n   do_work+0x149/0x610 [rdma_rxe]\n   process_one_work+0x726/0x10a0\n\n  The buggy address belongs to the object at ffff88812c486000\n   which belongs to the cache kmalloc-part-13-2k of size 2048\n  The buggy address is located 0 bytes to the right of\n   allocated 2040-byte region [ffff88812c486000, ffff88812c4867f8)\n\nExplicitly assign the validated num_sge to the local buffer after the\ncopy to prevent this race.",
   "datePublished": "Nov 30, 2026, 1:37:05 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:05 PM",
+  "dateUpdated": "Dec 21, 2026, 8:26:19 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/bbadac94c3d51400182f6604e8cb721490713490\nhttps://git.kernel.org/stable/c/036a24afc6bd194cfbbe506ac6f4b6d11810192f\nhttps://git.kernel.org/stable/c/d5f9a0ad940f1d7eb55e1397e668f8efb5c66f2a\nhttps://git.kernel.org/stable/c/718fe137c0057c7a56204e3a677de4f9dbacdd1d\nhttps://git.kernel.org/stable/c/d53a8bf76833bdd93f643b0a715eb5b2b4ff06d6\nhttps://git.kernel.org/stable/c/a4368022a3ac5324356ae8d88e3a42d115956fd6\n",
   "aliases": "GHSA-2h77-4w9w-jwxj\nCVE-2026-139691\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
+    {
+      "id": "16ee16b4-7c15-3dbd-bfd4-44786d9a867d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "229502a0-736c-3a71-b6cc-ab94fddffee3",
       "product": {
@@ -289,16 +299,6 @@
         }
       },
       "product_version": "e48daa94ad2d406225b73491fc935064716f0ec7"
-    },
-    {
-      "id": "fcbb742c-124e-32b5-addd-193661673b5c",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     }
   ],
   "enisaIdVendor": [

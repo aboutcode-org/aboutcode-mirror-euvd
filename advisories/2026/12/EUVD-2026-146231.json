@@ -3,12 +3,12 @@
   "enisaUuid": "6b735316-a73e-33c0-9471-9a71adba6b2b",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: client: fix busy dentry and inode on unmount from late oplock break\n\nDuring unmount, cifs_kill_sb() flushes cifsoplockd_wq and deferredclose_wq\nbefore waiting on cifs_sb->outstanding_rreq for in-flight netfs I/O\nrequests to finish their cleanup_work in cifs_free_request().\n\nWhile cifs_kill_sb() is waiting on outstanding_rreq, any cifsFileInfo\nreferenced by an in-flight request (req->cfile) still has cfile->count >= 1\nand remains on tcon->openFileList. If the SMB server sends a lease or\noplock break for that file during this window, the demultiplex thread\n(cifsd) finds cfile on tcon->openFileList and calls\ncifs_queue_oplock_break(cfile), which takes a new reference on cfile and\nqueues cfile->oplock_break onto cifsoplockd_wq after cifsoplockd_wq was\nalready flushed:\n\n  Thread 1 (umount)      Thread 2 (cifsd)       Thread 3 (workers)\n  -----------------      ----------------       ------------------\n  cifs_kill_sb()\n  flush(cifsoplockd_wq)\n  flush(deferredclose_wq)\n  wait(outstanding_rreq)\n    [blocks: rreq == 1]\n                         SMB2 Lease Break\n                         finds cfile on list\n                         cifs_queue_oplock_break()\n                           queue(cifsoplockd_wq)\n                           cifsFileInfo_get(cfile)\n                           [cfile->count: 1 -> 2]\n                                                cifs_oplock_break()\n                                                  ihold(inode)\n                                                cifs_free_request()\n                                                  cifsFileInfo_put()\n                                                  [cfile->count: 2 -> 1]\n                                                  dec(outstanding_rreq)\n    [wakes: rreq == 0]\n  flush(serverclose_wq)\n  flush(fileinfo_put_wq)\n  kill_anon_super(sb)\n    -> generic_shutdown_super()\n       BUG: Dentry still in use (1)\n       VFS: Busy inodes after unmount!\n\nFurthermore, cifs_oplock_break() itself holds the inode via ihold() after\ndropping cfile and may initiate writeback via filemap_fdatawrite(),\nspawning new netfs I/O requests.\n\nFix this by counting queued oplock breaks in cifs_sb->outstanding_rreq\nfrom when cifs_queue_oplock_break() queues the work until\ncifs_oplock_break() finishes, so wait_var_event() in cifs_kill_sb() waits\nfor both in-flight I/O requests and any late oplock breaks to complete.",
   "datePublished": "Dec 7, 2026, 1:27:16 AM",
-  "dateUpdated": "Dec 14, 2026, 10:24:15 AM",
+  "dateUpdated": "Dec 21, 2026, 8:39:42 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/915b672c4770fcc48058eb85139857a3d376d1f3\nhttps://git.kernel.org/stable/c/c4b69bbe8bd16831b4c20f94bf1b8572ffac171a\nhttps://git.kernel.org/stable/c/2570204fc175ee613cb5b2c9b649a15fb0160326\nhttps://git.kernel.org/stable/c/2cdde4edb301dc4e8dfd3e6b4ebb15ecb6c85f12\nhttps://git.kernel.org/stable/c/58441721c22999829ef24a43185d7d8008adc85e\nhttps://git.kernel.org/stable/c/a10ec8dba77799a0460a4b3dfcac040ac452a325\n",
   "aliases": "CVE-2026-143503\nGHSA-8hj7-pwgc-4r85\n",
   "assigner": "Linux",
-  "epss": 0.21,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "056550ee-2ccc-35a1-af8b-6683342fbe26",
@@ -59,6 +59,16 @@
         }
       },
       "product_version": "6.1.167 <6.1.195"
+    },
+    {
+      "id": "39fde321-4c1f-3b6f-bb45-b18093546c87",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "3cb0ffea-5390-3d23-8a84-b508de42c677",
@@ -169,16 +179,6 @@
         }
       },
       "product_version": "patch: 0"
-    },
-    {
-      "id": "c5a398f6-b6e7-3e50-9cb9-ca857470df69",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
     },
     {
       "id": "e0f4ce68-9c0a-3c7c-9416-5c9015270097",

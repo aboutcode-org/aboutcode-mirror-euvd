@@ -3,12 +3,12 @@
   "enisaUuid": "166238c2-982a-35c8-b299-7c3f18a0ddbe",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/mediatek: mtk_hdmi_common: Fix clock reference leaks\n\nmtk_hdmi_get_all_clk() acquires clock references using\nof_clk_get_by_name(), but these references are never released.\nThey leak when a later clock lookup or subsequent probe step\nfails, as well as on driver unbind.\n\nUse devm_clk_get() to automatically release each successfully acquired\nclock reference on probe failure or driver unbind. Remove the now\nunused device-node parameter from mtk_hdmi_get_all_clk() and update\nits caller.",
   "datePublished": "Dec 16, 2026, 4:02:22 PM",
-  "dateUpdated": "Dec 19, 2026, 12:58:12 PM",
+  "dateUpdated": "Dec 21, 2026, 8:47:10 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/6b8f7a9d1d47309811dd2f7436602f3ceedd094a\nhttps://git.kernel.org/stable/c/c41f784a384d83c43bd86bc39e34035d5db796c2\nhttps://git.kernel.org/stable/c/1d97ec2a1f29594749730d8dc467d81c46b3af48\nhttps://git.kernel.org/stable/c/d02651029237022945bf0321f859a289bd88415e\nhttps://git.kernel.org/stable/c/ad7f5684d80ed5728c28f70e95a2aa5d5e90302c\nhttps://git.kernel.org/stable/c/0743a8f035c5c4a043712d1e0e34776e7e41bc71\n",
   "aliases": "CVE-2026-146076\nGHSA-4cqc-g3x2-2hw8\n",
   "assigner": "Linux",
-  "epss": 0.2,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "13ffdb86-e473-340c-8334-e89c980ad71d",
@@ -29,16 +29,6 @@
         }
       },
       "product_version": "patch: 6.1.196"
-    },
-    {
-      "id": "3daa804f-c10e-3eb3-a639-c1841ca2bd66",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
     },
     {
       "id": "3e24a01d-ec77-3ac7-887d-bff46e5849c8",
@@ -119,6 +109,16 @@
         }
       },
       "product_version": "8f83f26891e12570780dcfc8ae376b655915ff6d <0743a8f035c5c4a043712d1e0e34776e7e41bc71"
+    },
+    {
+      "id": "8c1e0f06-3852-3b77-a6b2-09797d09e337",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "94da7b99-6574-3717-9dac-cb8285984c14",

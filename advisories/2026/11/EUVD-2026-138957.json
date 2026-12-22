@@ -3,12 +3,12 @@
   "enisaUuid": "49cb78e4-a862-3ba7-ac45-493bbc4966d6",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nvhost: vringh: use get_user()/put_user() for IOTLB 16-bit accesses\n\ngetu16_iotlb() and putu16_iotlb() use __get_user() and __put_user() when\nthe IOTLB maps to user virtual addresses.  Nothing nearby checks the\ntranslated address: that relies on the mapping having been validated\nagainst the user's VMAs when it was set up.\n\nUse get_user() and put_user(), which do the same single, untorn access\nand also check the address.  The only atomic-context use, the vdpa\nsimulators' notification check, now disables page faults around it, so\nthe might_fault() in the checked accessors stays quiet there.\n\nThis is part of getting rid of __get_user() and __put_user() entirely.",
   "datePublished": "Nov 30, 2026, 1:33:01 PM",
-  "dateUpdated": "Nov 30, 2026, 1:33:01 PM",
+  "dateUpdated": "Dec 21, 2026, 8:19:16 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/d51b9229bc5b99e68ddd8ab947ae9e427a9a0105\nhttps://git.kernel.org/stable/c/8f6d3def34b1acb44d929fadc49f476e04ee39ee\nhttps://git.kernel.org/stable/c/34b8059176e87ec8d07236e8f321ea8302eb2f57\nhttps://git.kernel.org/stable/c/ec8543658d33cbe854f75a6396265d0b41cf94a7\nhttps://git.kernel.org/stable/c/95a214f31a3b1ef40034f1e1cb3b9d758a374f01\n",
   "aliases": "GHSA-vrpq-q3q6-5352\nCVE-2026-139252\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "115b1b1f-f3b2-3c88-8aea-fa163f9d8ce4",
@@ -61,6 +61,16 @@
       "product_version": "42823a871fd4e17b34034f43b36ae57bd2ed8a67 <34b8059176e87ec8d07236e8f321ea8302eb2f57"
     },
     {
+      "id": "88906147-3a15-30db-ac2f-652d4f5347b4",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "8d73a253-25c1-3735-9d7d-efac15bad742",
       "product": {
         "name": "Linux",
@@ -79,16 +89,6 @@
         }
       },
       "product_version": "42823a871fd4e17b34034f43b36ae57bd2ed8a67 <8f6d3def34b1acb44d929fadc49f476e04ee39ee"
-    },
-    {
-      "id": "bccbf37d-d087-32dd-a23b-083573dfaefd",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "bd3753c6-fa2e-3a92-9d9a-0543a453e0e4",

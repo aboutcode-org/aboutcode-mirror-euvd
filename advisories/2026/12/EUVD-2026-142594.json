@@ -3,7 +3,7 @@
   "enisaUuid": "dd0ee334-7497-30ee-b24e-58f639721dd6",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nw1: ds28e04: use the bus mutex to talk on the bus\n\nSince commit b02f8bede217 (\"W1: split master mutex to avoid deadlocks.\")\nthe slave drivers serialise their accesses to the bus with bus_mutex.\nThis driver, which was merged shortly afterwards, takes the mutex of the\nmaster in the callbacks of its eeprom and pio files instead.\n\nThat mutex is held while a slave which has disappeared from the bus is\nremoved, which waits for the sysfs callbacks of the slave to return.  A\ncallback which is waiting for the mutex at that moment never does: both\ntasks are stuck, and with them the thread of the bus master.\n\nBesides, it does not keep the other slave drivers off the bus, so that two\ntransactions can get mixed up on the wire.",
   "datePublished": "Dec 3, 2026, 9:17:08 AM",
-  "dateUpdated": "Dec 6, 2026, 12:34:10 AM",
+  "dateUpdated": "Dec 21, 2026, 8:31:17 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/1a19a2fb4a37e427062f1a67647f236919aae096\nhttps://git.kernel.org/stable/c/aac3a44c3fba9e2851d82ecc591dc9c789626b33\nhttps://git.kernel.org/stable/c/2c48a98abcf2f879b475296ea9f8ad3ccc86fcc2\nhttps://git.kernel.org/stable/c/d8e87c9245b059e09ba251536b9b28077730218e\nhttps://git.kernel.org/stable/c/80cc9955c6cd67fa90761b6a2774e6716ddd5791\nhttps://git.kernel.org/stable/c/afa720aeb9329b10f973ab396e5ad802f7650ccd\nhttps://git.kernel.org/stable/c/7b0171379709997b83f907b9554b96d007709cdd\nhttps://git.kernel.org/stable/c/5bc51235d0ad4a4991e38f4e9dc3440738296850\n",
   "aliases": "GHSA-64gw-3vr4-xx97\nCVE-2026-142978\n",
@@ -101,16 +101,6 @@
       "product_version": "patch: 7.3.7"
     },
     {
-      "id": "5726e2a4-0b70-381e-82a4-c41a2f2bfb17",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
-    },
-    {
       "id": "5f690766-39bb-3502-afbf-22966e368904",
       "product": {
         "name": "Linux",
@@ -189,6 +179,16 @@
         }
       },
       "product_version": "patch: 6.1.194"
+    },
+    {
+      "id": "f6b55cb8-d3e6-3fc9-be8d-a0a0e39acdeb",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

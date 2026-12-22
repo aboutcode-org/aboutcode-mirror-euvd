@@ -3,7 +3,7 @@
   "enisaUuid": "a8b1ae95-4ddd-33a4-808d-e266051ba8fc",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: raw: fix ICMP unreachable sent when receive queue is full\n\nIt's found in a raw socket application. When the application doesn't\nread packets in time, the client receives ICMP Protocol Unreachable,\nwhich makes the client abort the session.\n\nThe reason is that the server hits the sk_rcvbuf limit, and\nraw_v4_input() skips the socket before setting 'delivered', so it\nreturns 0. Then ip_protocol_deliver_rcu() sees 'raw' is 0, thinks no one\nhandles this protocol and calls icmp_send() to send ICMP Protocol\nUnreachable.\n\nIPv6 has the same issue, ip6_protocol_deliver_rcu() sends ICMPv6\nParameter Problem instead.\n\nAlso, we'd better run icmp_filter() and ip_mc_sf_allow() (icmpv6_filter()\nfor IPv6) before we check sk_rcvbuf, otherwise packets rejected by\nICMP_FILTER/ICMPV6_FILTER or the multicast filter are counted in\nsk_drops. So move the check right before skb_clone().",
   "datePublished": "Dec 3, 2026, 9:20:41 AM",
-  "dateUpdated": "Dec 14, 2026, 10:23:10 AM",
+  "dateUpdated": "Dec 21, 2026, 8:35:16 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/b57ec76e9b2fa6b989fcc3b546747ec257e3bc0b\nhttps://git.kernel.org/stable/c/3c375c11b9b1ec1d539d80632652e835aa6ec36e\nhttps://git.kernel.org/stable/c/943450de8fc7679859dbdaa201b46b2f7ebfb019\nhttps://git.kernel.org/stable/c/45441a94d50200f1478c52857725e6df624bf2ad\n",
   "aliases": "CVE-2026-143225\nGHSA-2ph4-hf3h-fjjm\n",
@@ -31,14 +31,14 @@
       "product_version": "026763ece881b4c636173c25d012cde085689027 <b57ec76e9b2fa6b989fcc3b546747ec257e3bc0b"
     },
     {
-      "id": "470634cb-c7b2-3b30-96e2-47ee4d480e37",
+      "id": "5c59bca1-8aa6-31c6-a743-94937c2d16cc",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc3"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "7ab55fbe-d715-367d-b0db-4f062ba67f42",

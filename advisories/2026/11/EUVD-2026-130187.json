@@ -3,12 +3,12 @@
   "enisaUuid": "9177ec4d-81f5-3cbe-9622-edab44617a5b",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: imon: fix use-after-free in display_close via dev_dbg\n\nictx->dev is a raw pointer to the usb_interface's embedded device.\nOn disconnect, usb_disconnect() can drop the last reference on the\ninterface and free it while a userspace fd for /dev/lcd0 is still\nopen. When that fd is later closed, display_close() dereferences\nthe now-freed ictx->dev via dev_dbg(), causing a use-after-free.\n\nRemove the dev_dbg() calls that dereference ictx->dev in\ndisplay_close() and free_imon_context(), rather than taking a\nreference on the device.",
   "datePublished": "Nov 19, 2026, 2:44:05 PM",
-  "dateUpdated": "Nov 23, 2026, 8:03:41 AM",
+  "dateUpdated": "Dec 21, 2026, 8:54:04 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/4ffdd654d17d122478ea55a26021826cbc2ae1d6\nhttps://git.kernel.org/stable/c/ae80707ed44f31a61ea5d7af8c2cd81385227065\nhttps://git.kernel.org/stable/c/041e6e8db5ae45e6dd6da5932a96496a7dc7fa12\nhttps://git.kernel.org/stable/c/5f86ad5e7412190c2f799362962bc028ab6ef06b\nhttps://git.kernel.org/stable/c/883eee3a9e66add5dc93455dfca5b0ba5294c2d4\nhttps://git.kernel.org/stable/c/c33165bb785cb0b496a196a5ca50b9d725bb7f82\nhttps://git.kernel.org/stable/c/a7962198ab367f732a8ced1682f2738d712ad473\nhttps://git.kernel.org/stable/c/118a3590a4080c71c565265b05b3f92e814d7647\n",
   "aliases": "CVE-2026-99509\nGHSA-6pq4-247f-7j96\n",
   "assigner": "Linux",
-  "epss": 0.21,
+  "epss": 0.24,
   "enisaIdProduct": [
     {
       "id": "0111a715-e0af-3f4c-a30d-e8548c19de33",
@@ -111,6 +111,16 @@
       "product_version": "21677cfc562a27e099719d413287bc8d1d24deb7 <4ffdd654d17d122478ea55a26021826cbc2ae1d6"
     },
     {
+      "id": "83327d29-e230-33b4-bffd-d3c2440b04ad",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "8d5a0d3b-c3c6-319f-bd94-fe260051d167",
       "product": {
         "name": "Linux",
@@ -129,16 +139,6 @@
         }
       },
       "product_version": "patch: 6.18.61"
-    },
-    {
-      "id": "b7b4ed66-9aac-36f1-86e5-97ada59a350d",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "b99bfc22-1871-366d-a98a-5ba3ed870f28",

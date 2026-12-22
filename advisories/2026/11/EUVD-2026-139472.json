@@ -3,12 +3,12 @@
   "enisaUuid": "645144a4-58de-3b10-b15e-8f36727bd95c",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nPCI: endpoint: pci-epf-vntb: Pass PF/VF number when BAR programming\n\nvntb_epf_mw_set_trans() programs the memory-window BAR through\npci_epc_set_bar() with hardcoded function numbers (0, 0), so the BAR\nlands on the wrong function whenever the vNTB EPF is bound to anything\nbut PF0. The other BAR programming sites in the vNTB driver already pass\nthe EPF's own numbers.\n\nPass the EPF's own func_no/vfunc_no here as well.",
   "datePublished": "Nov 30, 2026, 1:37:46 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:46 PM",
+  "dateUpdated": "Dec 21, 2026, 8:27:31 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/a3260653f7d521475c15e3a4415d57fbd63df732\nhttps://git.kernel.org/stable/c/f61dd09ed2caf5a69a4c7a88ed67f0f52c7302dc\nhttps://git.kernel.org/stable/c/f417262f78ed47a61c4ec35a1894e0ee81b05d63\nhttps://git.kernel.org/stable/c/de1e611db63762006f345fc8634b0f13c3805ec7\nhttps://git.kernel.org/stable/c/9a74787f681ba38e7fac71c3e038892c85c2f308\nhttps://git.kernel.org/stable/c/200ceb1683465eacc8f3bb3f7218f4a15215ad41\nhttps://git.kernel.org/stable/c/afe2aa9dc93d904730bab63f5ccb514a318e6464\n",
   "aliases": "CVE-2026-139766\nGHSA-pw4q-3m94-x3fp\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.38,
   "enisaIdProduct": [
     {
       "id": "055177b3-ac8a-3100-b4fe-accbd5832b2d",
@@ -91,6 +91,16 @@
       "product_version": "patch: 7.3.6"
     },
     {
+      "id": "6e98ce40-40bb-3e88-97cc-e87565a98dd2",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "98eef14c-0dd8-305b-8b79-55a377407b3d",
       "product": {
         "name": "Linux",
@@ -139,16 +149,6 @@
         }
       },
       "product_version": "5.15.153 <5.15.226"
-    },
-    {
-      "id": "e3e0da2b-7185-3589-a113-4b7fe2b5dfa7",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "ee1dc042-f055-3693-b2c5-5106d761e6a6",

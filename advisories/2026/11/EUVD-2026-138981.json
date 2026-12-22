@@ -3,12 +3,12 @@
   "enisaUuid": "e8457223-8014-375f-ba88-c45707ce1971",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nf2fs: refresh pinned allocation boundary after resize\n\nOnline shrink updates MAIN_SECS() but leaves resizable_tail_secno and\npinned_area_max_secno unchanged. The pinned allocation limit can exceed\nthe new main area when shrinking beyond the reserved tail.\n\nConsume the reserved tail by the number of removed sections, clamping\nit to zero, before refreshing the shared pinned allocation boundary.\nThis preserves the boundary while shrinking within the reservation and\nlimits it to the new main area otherwise, retaining the zoned limit.\n\nSave the old tail count and restore it before rolling back the geometry\nif the final checkpoint fails.\n\nAlso bound pinned section allocation by the current MAIN_SECS(). Range\nevacuation temporarily reduces it before moving cursegs, while the\ncached pinned boundary still describes the old geometry. Otherwise, a\npinned curseg can be reallocated into the range being removed.",
   "datePublished": "Nov 30, 2026, 1:33:15 PM",
-  "dateUpdated": "Nov 30, 2026, 1:33:15 PM",
+  "dateUpdated": "Dec 21, 2026, 8:19:39 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/86485225ddfcec0f904e20383f33625ac2d5088e\nhttps://git.kernel.org/stable/c/e4df12e37300d4e181ae76746ae0fd7f7b92aa36\n",
   "aliases": "GHSA-gmpf-4r42-px4m\nCVE-2026-139276\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
     {
       "id": "18642c26-5da1-3c4b-818e-418cc89ee695",
@@ -19,6 +19,16 @@
         }
       },
       "product_version": "7.3"
+    },
+    {
+      "id": "231dcf0c-ca23-3aed-a54a-7f8938a5d0f4",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "70fdc4d9-b89d-3efc-9ab9-ba2fe5b3ba2f",
@@ -39,16 +49,6 @@
         }
       },
       "product_version": "patch: 7.3.6"
-    },
-    {
-      "id": "b6a79455-f8e1-325f-9d7b-0f30cc9c12db",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "df044121-a405-34fe-98d8-40b2e0e7980c",

@@ -3,12 +3,12 @@
   "enisaUuid": "72f58d94-f98d-34d2-a9d2-a1b43f4c03e2",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: ipu6: Fix firmware config leak on stream start\n\nipu6_isys_fwcom_cfg_init() runs on every first stream start and allocates\nthe firmware config and queue configs with devm, so each STREAMON/STREAMOFF\ncycle leaks them. They are only needed until ipu6_fw_com_prepare() has\ncopied them, so free them right after. Also check the return value, an\nallocation failure would otherwise make ipu6_fw_com_prepare() dereference\na NULL queue config.",
   "datePublished": "Dec 3, 2026, 3:23:39 AM",
-  "dateUpdated": "Dec 3, 2026, 3:23:39 AM",
+  "dateUpdated": "Dec 21, 2026, 8:29:49 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/5bd3fc9175353b15594fb894bf342501fc0e6a47\nhttps://git.kernel.org/stable/c/ae75dadf1fe6b9c2962778a7476bc48bba622e05\nhttps://git.kernel.org/stable/c/0a91cc374314ad2edae8e86650e4bd6c43c1d27b\nhttps://git.kernel.org/stable/c/d3d9bc694fe087c672c3ad5871984dc45cd9f425\n",
   "aliases": "CVE-2026-142886\nGHSA-77wr-qx3q-mfpj\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.33,
   "enisaIdProduct": [
     {
       "id": "07ce8d3c-ffb7-3908-98e1-7c179ef57f87",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "patch: 0"
-    },
-    {
-      "id": "0efe64fd-fefa-39c1-b0d5-e4e2eb42e5df",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "12545cce-8d1d-39a1-aa0a-aa4c575c89ed",
@@ -69,6 +59,16 @@
         }
       },
       "product_version": "patch: 6.12.118"
+    },
+    {
+      "id": "690e637c-b715-3c3c-844f-c46f4886c01e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "6c6d53a8-6b0b-3a72-b8e3-703c57bf80d1",

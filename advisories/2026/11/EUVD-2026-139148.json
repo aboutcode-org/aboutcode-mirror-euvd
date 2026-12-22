@@ -3,12 +3,12 @@
   "enisaUuid": "181b0384-0f8d-301d-a4fc-cdd9a59d8af7",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nALSA: control_led: Fix deadlock between sysfs writes and card disconnect\n\nsnd_ctl_led_disconnect() removes the ctl-led sysfs files while\nholding card->controls_rwsem. device_unregister() waits for running\nsysfs callbacks which can deadlock when a concurrent write causes\nthe attach or detach callback to wait for controls_rwsem.\n\nBreak kernfs active protection in the attach, detach and list\ncallbacks and hold a module reference instead.",
   "datePublished": "Nov 30, 2026, 1:34:47 PM",
-  "dateUpdated": "Dec 6, 2026, 12:31:33 AM",
+  "dateUpdated": "Dec 21, 2026, 8:22:19 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/e55b37d249764a0aa1419d47ac28bb096b7b48fb\nhttps://git.kernel.org/stable/c/85b3df9fba753e518495f8789135d7981780a96c\nhttps://git.kernel.org/stable/c/3e1da5d7bef835477fc3d15d89893cebcc5c0eef\nhttps://git.kernel.org/stable/c/c29206e976952edd82e266f6e49c2b0553f36d46\nhttps://git.kernel.org/stable/c/be872c62298583595baa91506100af4a03013f8d\nhttps://git.kernel.org/stable/c/682d6bb5f783adea7fa2a5b05166bff01b338081\n",
   "aliases": "CVE-2026-139442\nGHSA-vv2f-w553-vgcg\n",
   "assigner": "Linux",
-  "epss": 0.2,
+  "epss": 0.23,
   "enisaIdProduct": [
     {
       "id": "1dcb0803-44f7-3895-8fe9-585fd6906206",
@@ -29,16 +29,6 @@
         }
       },
       "product_version": "a135dfb5de1501327895729b4f513370d2555b4d <85b3df9fba753e518495f8789135d7981780a96c"
-    },
-    {
-      "id": "25b5d00a-a22a-30b3-8ff5-8446c676b98c",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "2d32adfd-5abb-3bee-ace9-dffdd1a36654",
@@ -69,6 +59,16 @@
         }
       },
       "product_version": "5.13"
+    },
+    {
+      "id": "6057ec26-9417-3af6-8f90-02b3d2af11a0",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "61587ed9-738c-3652-81fd-5abe498906c7",

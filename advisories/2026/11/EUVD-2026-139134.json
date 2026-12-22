@@ -3,12 +3,12 @@
   "enisaUuid": "24dae421-1e7b-31c0-83e5-1112d3748487",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\naccel/rocket: Don't tear down the scheduler when drm_sched_init() fails\n\ndrm_sched_init() cleans up after itself when it fails, but\nrocket_job_init() then calls drm_sched_fini() on the same scheduler.\nThat wakes a wait queue that was never initialised, dereferencing a\nNULL pointer, and can destroy the submit workqueue a second time.\n\nOnly destroy the reset workqueue on this path.",
   "datePublished": "Nov 30, 2026, 1:34:39 PM",
-  "dateUpdated": "Nov 30, 2026, 1:34:39 PM",
+  "dateUpdated": "Dec 21, 2026, 8:22:06 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/d2e536d08fd0f0ff9b1354e8cccbb487f39f08d4\nhttps://git.kernel.org/stable/c/67d59fad73e580d0f427cbca217077562bc19fcf\nhttps://git.kernel.org/stable/c/a6709a58a01c8fc357e316bee31f369c2ea56235\n",
   "aliases": "GHSA-9c99-f259-9qmq\nCVE-2026-139428\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "13161d51-aa44-33eb-8c0a-a1108404a143",
@@ -31,14 +31,14 @@
       "product_version": "0810d5ad88a18f1e6d549853a388ad0316f74e36 <67d59fad73e580d0f427cbca217077562bc19fcf"
     },
     {
-      "id": "42c67c98-ac1d-34f8-8d70-17b67d6242a0",
+      "id": "85f17bbb-8fc2-31de-8bc7-af4179331278",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "8ec6fdce-bd35-3bef-8bd3-ae58cf35db01",

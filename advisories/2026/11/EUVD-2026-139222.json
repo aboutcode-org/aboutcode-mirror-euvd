@@ -3,13 +3,23 @@
   "enisaUuid": "fa10eca7-7caf-397a-8a69-0e8eff96be7d",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: ath12k: Reserve space for a string terminator\n\nath12k_write_htt_stats_type() accepts count == size, which fills the\nzero-initialized buffer without a terminating NUL. sscanf() then reads\nbeyond the buffer.\n\nReject input that leaves no room for the trailing NUL.",
   "datePublished": "Nov 30, 2026, 1:35:28 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:28 PM",
+  "dateUpdated": "Dec 21, 2026, 8:23:30 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/823ebb7e6f808af32121babc447b6996b9982e0d\nhttps://git.kernel.org/stable/c/c73014148f3e30c03ba1c6012fe8bca55b41bdfa\nhttps://git.kernel.org/stable/c/962306ab3a2c21a60d3c72641f9deaf9222619a7\nhttps://git.kernel.org/stable/c/13b15eabe2c541b80406166964cdc8ccb5e9c32a\n",
   "aliases": "GHSA-ghr2-8qvj-cg75\nCVE-2026-139516\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
+    {
+      "id": "011fbd4d-9b9b-3836-bf01-880180d8e01d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "03a72b09-f9f8-342b-9425-94b63417354c",
       "product": {
@@ -59,16 +69,6 @@
         }
       },
       "product_version": "6.12.34 <6.12.119"
-    },
-    {
-      "id": "a53ed652-0041-33f8-b20b-4987241588b1",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "b66ba4b4-ee32-345f-b19e-a4f17329aff9",

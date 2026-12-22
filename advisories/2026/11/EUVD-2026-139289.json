@@ -3,12 +3,12 @@
   "enisaUuid": "f4e3ae63-caa3-3f78-a43d-bd4c05ac0b5d",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nclk: ti: adpll: unregister OF clock provider on remove\n\nti_adpll_probe() registers the driver's onecell clock provider with\nof_clk_add_provider().  The remove path only frees the clock resources,\nleaving the provider registered after the backing data has been torn\ndown.\n\nUnregister the OF clock provider before freeing the ADPLL resources so\nthe provider no longer points at released driver data after device\nremoval.",
   "datePublished": "Nov 30, 2026, 1:36:05 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:05 PM",
+  "dateUpdated": "Dec 21, 2026, 8:24:35 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/d54e61110cb1de77eb46c841010ad38400ba8049\nhttps://git.kernel.org/stable/c/cf022956e9dc79ba393df6f2a2e7db9c5983c514\nhttps://git.kernel.org/stable/c/e932839cab9fe9689a3ea8796ab3aec35389b82f\nhttps://git.kernel.org/stable/c/2cbce67e1ce979e7d5ee12562f84266dbe843f1f\nhttps://git.kernel.org/stable/c/32793f428aad8ee9f5f4228621431236268cdc18\nhttps://git.kernel.org/stable/c/21b7a461c03c60c307220c93a9938e91ba1e8247\nhttps://git.kernel.org/stable/c/38a56ba5b95b775690746255f85c75d2705b9ba4\nhttps://git.kernel.org/stable/c/4c943ddfc24340f1b899762b1ff35c38306b7a35\n",
   "aliases": "GHSA-p6mm-qm8x-fwmh\nCVE-2026-139583\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.18,
   "enisaIdProduct": [
     {
       "id": "062e3e76-acc0-30cb-8c12-59ff27533501",
@@ -141,6 +141,16 @@
       "product_version": "21330497f303c55fd6a34d511a98eb0a31aa1bd7 <38a56ba5b95b775690746255f85c75d2705b9ba4"
     },
     {
+      "id": "beaba649-d547-3e0f-bf0e-0aa1b9e32828",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "c9365a1b-e5be-3532-93ae-3fa68234819c",
       "product": {
         "name": "Linux",
@@ -149,16 +159,6 @@
         }
       },
       "product_version": "21330497f303c55fd6a34d511a98eb0a31aa1bd7 <4c943ddfc24340f1b899762b1ff35c38306b7a35"
-    },
-    {
-      "id": "cb2e9e88-1559-3890-b787-e6b4fe365623",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "d0e46b27-6ca0-3cc1-9b8f-450767eb4ce2",

@@ -3,12 +3,12 @@
   "enisaUuid": "62887e5e-954f-39eb-9dfc-82ba95188c4a",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbatman-adv: avoid WARN_ON for orig_ifinfo allocation failure\n\nbatadv_orig_ifinfo_new() returns NULL only when its GFP_ATOMIC\nallocation fails, which is a normal runtime condition and not a bug.\nbatadv_v_ogm_forward() already handles this the same way, simply\nchecking for NULL without a WARN_ON.\n\nDo the same in batadv_iv_ogm_update_seqnos() to avoid a spurious\nWARN_ON splat when the allocation fails (e.g. under fault injection).",
   "datePublished": "Dec 16, 2026, 3:17:53 PM",
-  "dateUpdated": "Dec 16, 2026, 3:17:53 PM",
+  "dateUpdated": "Dec 21, 2026, 8:45:23 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/865debae335a43c8d174b23b64896055c0cf8a66\nhttps://git.kernel.org/stable/c/0cdc7767e9714e644366a82e6db3845f4851ab8c\nhttps://git.kernel.org/stable/c/158e1b75c5870ec842596ef8592850284117d911\nhttps://git.kernel.org/stable/c/30c0ce4304e8c4391d77c64f2b590b26c22b0f7b\nhttps://git.kernel.org/stable/c/4d6e082cec61d21abd946a9f0bcf43244bd5136e\nhttps://git.kernel.org/stable/c/c48abd3aaaf95223be0b2a0990a37515d0e4b35e\nhttps://git.kernel.org/stable/c/3fb765116c09040fab08b2b829b45069467d3a70\nhttps://git.kernel.org/stable/c/dfa953ba5366b0a80c303700dab2bbcbdc5c27e9\n",
   "aliases": "GHSA-6qfr-23mv-wr6c\nCVE-2026-145965\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.4,
   "enisaIdProduct": [
     {
       "id": "0298fcb1-064c-36cd-b9fe-6eeb3d98926b",
@@ -61,6 +61,16 @@
       "product_version": "7351a4822d42827ba0110677c0cbad88a3d52585 <dfa953ba5366b0a80c303700dab2bbcbdc5c27e9"
     },
     {
+      "id": "1610530c-1d62-3ddc-a3f5-7f1fb4140ec0",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "169fb2da-0dc7-3541-8f95-73328c32eaf4",
       "product": {
         "name": "Linux",
@@ -109,16 +119,6 @@
         }
       },
       "product_version": "patch: 0"
-    },
-    {
-      "id": "68297b4b-6da0-307a-9896-a67de3c0afcf",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
     },
     {
       "id": "788cd545-5fa3-32bd-afb7-4d98bd46f5bc",

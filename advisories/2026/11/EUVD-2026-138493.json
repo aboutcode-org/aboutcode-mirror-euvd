@@ -3,7 +3,7 @@
   "enisaUuid": "960347f9-6307-3eca-9a1e-06f1a42b8fc6",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nKVM: arm64: Move IN_GUEST_MODE ahead of state being loaded\n\nIN_GUEST_MODE is advertised too late, when state has already been moved\nonto CPU registers and cannot be observed by another CPU anymore.\n\nMove the IN_GUEST_MODE publication ahead of the state being loaded, and\nimmediately check for pending request. This ensures that there is no\nwindow of opportunity for another CPU to observe OUTSIDE_GUEST_MODE and\nyet for state to be loaded.\n\nThis also simplifies the \"state rollback\", which solely amounts to\nsynchronising the timer when no irqchip is present.",
   "datePublished": "Nov 30, 2026, 1:23:33 PM",
-  "dateUpdated": "Dec 2, 2026, 9:21:22 AM",
+  "dateUpdated": "Dec 21, 2026, 8:11:45 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/26bc56b6558489891549b7a5c2a51fbfd102dc70\nhttps://git.kernel.org/stable/c/ad3402197df6da2241a581b822329d3c98905e62\nhttps://git.kernel.org/stable/c/d04412a2387fe5ea9e8f73c864487bde0a35bf91\nhttps://git.kernel.org/stable/c/f8f2aa545c0273800fa24bfdab33684d0f1fadeb\nhttps://git.kernel.org/stable/c/1df93e75cd401254d291fd47e5a1b14e1bb0fd01\nhttps://git.kernel.org/stable/c/cbf52d6ce1d9861b15adc8a5aca90791361c6415\nhttps://git.kernel.org/stable/c/38f27e0f70f8676ab1ed05c89de61c7d0cdcf52a\nhttps://git.kernel.org/stable/c/22b6557ad05bf05c73246f62c19af3e04017270e\n",
   "aliases": "CVE-2026-100065\nGHSA-gr6v-2pfc-fm79\n",
@@ -61,6 +61,16 @@
       "product_version": "1a89dd9113badd7487313410a5f2e09b2944f92b <cbf52d6ce1d9861b15adc8a5aca90791361c6415"
     },
     {
+      "id": "57001c61-9699-3eff-9bb3-fd330d6b1956",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "81853d90-ec2c-3f94-8a50-7bc9f0fbc3ab",
       "product": {
         "name": "Linux",
@@ -89,16 +99,6 @@
         }
       },
       "product_version": "3.9"
-    },
-    {
-      "id": "99e1d4a7-ccbb-3d9f-8946-0ce717443160",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "9d1f3202-e603-3182-bd41-3daff753522c",

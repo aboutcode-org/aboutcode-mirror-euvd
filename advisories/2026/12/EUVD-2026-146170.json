@@ -3,22 +3,22 @@
   "enisaUuid": "8e4f7eaf-8ea3-360d-a0eb-38af2c348108",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Compare what a hook tells next to its prototype at tail calls\n\nHooks of one prototype differ in what the verifier assumes:\n\n- struct_ops: two structs can have the same index and prototype of\n  a member. Nullable and referenced arguments, filters of kfuncs and\n  the prologue belong to the struct.\n- tp_btf: which arguments can be NULL.\n- LSM and iterators: what is trusted, helpers, kfuncs, return values.\n- A tracer of a program: the context of the target.\n\nCompare that. Tracepoints that agree, and tracers of kernel functions,\nshare a prog array as before. Two LSM hooks cannot.",
   "datePublished": "Dec 7, 2026, 1:38:17 AM",
-  "dateUpdated": "Dec 14, 2026, 10:25:15 AM",
+  "dateUpdated": "Dec 21, 2026, 8:42:55 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/a667d8319eff03a59b226d06e756be7b2a693928\nhttps://git.kernel.org/stable/c/58914e9dfb9264992001cd3584e693858872d7fd\nhttps://git.kernel.org/stable/c/f68ee590c849cf18c03e69695d9cf41d60a08e60\nhttps://git.kernel.org/stable/c/98ff9cff0b94050d0404e1c5bee717ab3423a2d4\n",
   "aliases": "GHSA-4gg3-m86v-fgc2\nCVE-2026-143702\n",
   "assigner": "Linux",
-  "epss": 0.27,
+  "epss": 0.3,
   "enisaIdProduct": [
     {
-      "id": "09c5ebba-d9b0-38da-a0d9-d254a8c72b29",
+      "id": "02459f73-d60a-335a-b068-e24439a2d648",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc5"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "2f3a2371-348c-3da0-bfe4-7038c7a3f913",

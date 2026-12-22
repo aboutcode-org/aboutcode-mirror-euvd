@@ -3,12 +3,12 @@
   "enisaUuid": "45e38bc7-762d-3c23-a380-09ca97f99760",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nksmbd: validate security descriptor offsets before pointer arithmetic\n\nparse_sec_desc() constructs SID and DACL pointers by adding untrusted\n32-bit offsets to the security descriptor before checking their bounds.\nThe existing checks reject offsets into the descriptor header, but do\nnot reject offsets beyond the descriptor's length.\n\nOn a 32-bit kernel, a large offset can wrap the pointer before the\ndescriptor. The end-only checks in parse_sid() and parse_dacl() can then\naccept it, allowing an authenticated SMB2 SET_INFO request to access\nmemory outside the security descriptor and fault the kernel.\n\nCheck each nonzero offset against acl_len before constructing its\npointer. Initialize the optional owner and group SID pointers to NULL\nso an omitted SID remains absent when parsing the DACL.",
   "datePublished": "Nov 19, 2026, 2:44:44 PM",
-  "dateUpdated": "Nov 23, 2026, 8:03:56 AM",
+  "dateUpdated": "Dec 21, 2026, 8:54:26 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/6d9bd792f0aedef467fe76430a2c5b8d19de5a0d\nhttps://git.kernel.org/stable/c/a20f213f0bac5b911268ec2c3b932ee85e05c87d\nhttps://git.kernel.org/stable/c/1e1bf8ea2768f8b32fc280308a96f1dcbd5cf24c\nhttps://git.kernel.org/stable/c/f2eca58cf5de3554f7083c0ae5f78a93e2fe88c3\nhttps://git.kernel.org/stable/c/e8aa0ac634f0d30a5df8106791ba67b17f71e2ae\nhttps://git.kernel.org/stable/c/e14b640498c4c5dae35ee1c605a76527f01fdc8b\nhttps://git.kernel.org/stable/c/3474e1a304fbf9f7c996b24adcd519e031227a90\n",
   "aliases": "GHSA-qmf7-2p7x-853c\nCVE-2026-99532\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "0861459e-87fb-3414-9867-bf86efd41870",
@@ -111,6 +111,16 @@
       "product_version": "0626e6641f6b467447c81dd7678a69c66f7746cf <1e1bf8ea2768f8b32fc280308a96f1dcbd5cf24c"
     },
     {
+      "id": "93b0d7b0-480d-31ab-bb62-8386b41b7a68",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "95b61b2f-faac-37d4-92b3-f41be0eb8640",
       "product": {
         "name": "Linux",
@@ -139,16 +149,6 @@
         }
       },
       "product_version": "0626e6641f6b467447c81dd7678a69c66f7746cf <3474e1a304fbf9f7c996b24adcd519e031227a90"
-    },
-    {
-      "id": "d1d1acbf-782b-3a6d-b1d6-14bcd2a595eb",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "db9c8946-d072-3055-8833-cc59e49c512b",

@@ -3,12 +3,12 @@
   "enisaUuid": "1030e96a-014d-36b1-8e3b-c5ba984ab8a8",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nusbnet: fix smp_processor_id() use in preemptible context\n\ntx_complete() calls this_cpu_ptr() before disabling preemption, which\ntriggers a BUG when running with CONFIG_DEBUG_PREEMPT:\n\n  BUG: using smp_processor_id() in preemptible code in tx_complete\n\nFix by using get_cpu_ptr()/put_cpu_ptr() which disable preemption and\nreturn the per-CPU pointer atomically. The usbnet_skb_return() hunk\nis a hardening change: that path runs in softirq context so no warning\nfires there, but the same fix is applied for consistency.",
   "datePublished": "Nov 30, 2026, 1:33:49 PM",
-  "dateUpdated": "Nov 30, 2026, 1:33:49 PM",
+  "dateUpdated": "Dec 21, 2026, 8:20:37 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/67b0c6f098c56e16e19dde053cd260d95074bbd3\nhttps://git.kernel.org/stable/c/482046984d01ca3accd69512950939635d574123\nhttps://git.kernel.org/stable/c/689e513591d1f59676be1fcb2e34c7e4d37aa52d\nhttps://git.kernel.org/stable/c/ff881a3b779034822c317ce30765adba729cc051\nhttps://git.kernel.org/stable/c/12868c6617ecdb8efa9987a0ff192ec6e4814813\nhttps://git.kernel.org/stable/c/e892f7cabe1931f30e4edd53c5149ddf40b261ce\nhttps://git.kernel.org/stable/c/3da6b10b71c840e22ef08e60a897b839b564cf4a\nhttps://git.kernel.org/stable/c/95a5c641fc7becab441bf244baa73b0b0f8b7dea\n",
   "aliases": "GHSA-w277-cw8v-j242\nCVE-2026-139336\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "0d528e92-0199-3742-bf16-2d32c9d7eac1",
@@ -41,6 +41,16 @@
       "product_version": "patch: 6.12.119"
     },
     {
+      "id": "36292617-cc95-351d-af91-1146f09679fc",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "4c9848f0-fe47-358c-9913-1a8ae9b9f37a",
       "product": {
         "name": "Linux",
@@ -59,16 +69,6 @@
         }
       },
       "product_version": "ed194d1367698a0872a2b75bbe06b3932ce9df3a <95a5c641fc7becab441bf244baa73b0b0f8b7dea"
-    },
-    {
-      "id": "5a6797bd-3d53-3916-87f1-7cb0df360093",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "66bdaa9e-fdc2-38e8-8eb1-2b1c972f58e5",

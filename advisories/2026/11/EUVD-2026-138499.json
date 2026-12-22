@@ -3,12 +3,12 @@
   "enisaUuid": "41d3a1cb-4c3f-3b44-8d5c-84995e42ff86",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvme: make the DH-HMAC-CHAP secret attributes readable by root only\n\nThe dhchap_secret and dhchap_ctrl_secret sysfs attributes have mode\n0644. Their show functions return the secret, so any local user can\nread the DH-HMAC-CHAP secrets of a connected controller.\n\nDefine them with DEVICE_ATTR_ADMIN_RW(), which sets mode 0600. The\nmacro takes the show and store functions from the attribute name, so\nrename them. Writing the attributes was already limited to root and is\nnot changed.",
   "datePublished": "Nov 30, 2026, 1:23:37 PM",
-  "dateUpdated": "Nov 30, 2026, 1:23:37 PM",
+  "dateUpdated": "Dec 21, 2026, 8:11:54 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/27e435a96478ed724bffbbbeab7dea541f4253af\nhttps://git.kernel.org/stable/c/dc4486e79b8fb1376b3deb078acd04152c06d1b2\nhttps://git.kernel.org/stable/c/7b889c448fa5777bdc10f2bcf72a4b1d6caa3ed9\nhttps://git.kernel.org/stable/c/1927f66f8ca6fbf1ff06e7af1dd5098e2ae69e43\nhttps://git.kernel.org/stable/c/d13aa384a56ed261d9ffa713e4e7a3085a0deac4\nhttps://git.kernel.org/stable/c/bbca7c312ab25efd0024eb87545c51a76ab2ea39\n",
   "aliases": "GHSA-9859-r529-w862\nCVE-2026-100084\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "03b6ded7-3a4b-356a-bc1c-44ded938a0d3",
@@ -49,16 +49,6 @@
         }
       },
       "product_version": "patch: 7.3.4"
-    },
-    {
-      "id": "53cc3c2d-3d78-3e30-860a-114475162954",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "5c736a7e-ed63-3509-b2ff-c5fa27721b00",
@@ -109,6 +99,16 @@
         }
       },
       "product_version": "f50fff73d620cd6e8f48bc58d4f1c944615a3fea <bbca7c312ab25efd0024eb87545c51a76ab2ea39"
+    },
+    {
+      "id": "b54368b1-545b-31bf-a4f1-f421a77a6226",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "c24661ac-faa6-3df0-b23f-e2de5ac3d9ca",

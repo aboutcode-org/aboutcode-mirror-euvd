@@ -3,12 +3,12 @@
   "enisaUuid": "7bd9bda8-6495-300c-9ab7-0aa8798c8dd5",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nRDMA/hfi1: quiesce SDMA asynchronous cleanup on exit\n\nThe SDMA state reference and completion cover the software cleanup\ntasklet, but not the hardware cleanup tasklet, err_halt_worker, or\nflush_worker. Queued instances can therefore access an SDMA engine after\nper_sdma is released.\n\nAfter the state machine has stopped, cancel err_halt_worker first\nbecause it can publish the hardware cleanup tasklet. Then kill that\ntasklet and drain the remaining flush work.",
   "datePublished": "Nov 30, 2026, 1:35:58 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:58 PM",
+  "dateUpdated": "Dec 21, 2026, 8:24:22 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/282f78dd148cfde38af525c82faf32a18fa565e3\nhttps://git.kernel.org/stable/c/ceb008814681931093fb2a52e60dc646974ae903\nhttps://git.kernel.org/stable/c/4ee2792525f6f1a7e09921b1c460c0a2a7162842\nhttps://git.kernel.org/stable/c/2d00d87638a2ecfbe43b05604e49a8be9eae8f68\nhttps://git.kernel.org/stable/c/be76293ecef8e59d0530af2dadcc621771d44ba9\nhttps://git.kernel.org/stable/c/cd9a53f5b6c253382d14e2aca38e2d445a7d98c0\nhttps://git.kernel.org/stable/c/a0eab0771433f9bb79cfbfaefeb129a4892d16c4\nhttps://git.kernel.org/stable/c/e95d076bc1fca7cc36fc8f2f0e9687f79fd314bd\n",
   "aliases": "CVE-2026-139570\nGHSA-hhvj-v3m8-2g97\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "0e8ac113-01bc-36e7-b639-9fe22e4d76dc",
@@ -111,6 +111,16 @@
       "product_version": "7724105686e718ac476a6ad3304fea2fbcfcffde <be76293ecef8e59d0530af2dadcc621771d44ba9"
     },
     {
+      "id": "95e4c620-457c-362a-9ce4-29ab9fe0a58f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "a12c5f4f-4079-32b8-be3c-edcacc5c7a95",
       "product": {
         "name": "Linux",
@@ -119,16 +129,6 @@
         }
       },
       "product_version": "4.3"
-    },
-    {
-      "id": "a706bd1a-4f53-3335-a6ec-06d3cd4b3964",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "d188d05e-b94c-38cf-8fac-a712d0ddafa5",

@@ -3,12 +3,12 @@
   "enisaUuid": "eee137ea-ba43-3952-8aaa-8df5b3cdac04",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ngpio: pxa: Publish the legacy IRQ domain after GPIO setup succeeds\n\nProbe errors and manual unbind can leave the legacy IRQ domain pointing\nto the old GPIO controller.\n\nAvoid leaving the IRQ domain behind on probe errors by creating it after\nthe last fallible GPIO setup step. Defer GPIO-to-IRQ lookups until then\nand keep the built-in system GPIO controller bound once its IRQ and\nsyscore users are active.",
   "datePublished": "Dec 16, 2026, 4:02:20 PM",
-  "dateUpdated": "Dec 19, 2026, 12:58:09 PM",
+  "dateUpdated": "Dec 21, 2026, 8:47:05 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/d0ad99f96e870c358b6a9bf88e7354cc959dc003\nhttps://git.kernel.org/stable/c/91dd55f232cd57e5c5deb6edc58d8a779244f4dd\nhttps://git.kernel.org/stable/c/60105f199b04f6bb68a00a8c827bcd71dce4f756\nhttps://git.kernel.org/stable/c/4cd3a5f1a097c3519283ff6f677caad732048de6\nhttps://git.kernel.org/stable/c/fd7e5f579f1d4bda76db419e94e39e9cf44a143c\nhttps://git.kernel.org/stable/c/f4379936003e4a233ed8d7b8ab299630bae85fec\n",
   "aliases": "GHSA-pvc5-6fpf-fwch\nCVE-2026-146071\n",
   "assigner": "Linux",
-  "epss": 0.2,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "17c69fbf-709a-3bb2-821f-0177f9b5ac8d",
@@ -51,16 +51,6 @@
       "product_version": "patch: 6.1.196"
     },
     {
-      "id": "3c3affac-3a47-3c71-8329-84c179078b10",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
-    },
-    {
       "id": "47173255-b090-33b3-8d89-a7eab49184c2",
       "product": {
         "name": "Linux",
@@ -99,6 +89,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "a9182d62-dfa0-3a0b-9c3c-719b76cec324",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "ab016d6f-c502-3777-b9a2-b9f7e3d923e4",

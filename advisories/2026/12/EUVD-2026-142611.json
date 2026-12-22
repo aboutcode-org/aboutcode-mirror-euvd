@@ -3,12 +3,12 @@
   "enisaUuid": "2d227faf-e6a6-37ab-8bc7-a00b03bb7e70",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nserial: samsung: put the previous baud clock\n\ns3c24xx_serial_getclk() returns the best baud clock with the reference\nwhich clk_get() has taken.  s3c24xx_serial_set_termios() stores it in\nourport->baudclk and disables the clock which was there before, but does\nnot put it.\n\nclk_get() hands out a new handle on every call, so the new clock never\nequals the old one, and every call of ->set_termios() leaks a handle: a\nstruct clk and a copy of the connection name.  Whoever has the port open\ncan repeat that at will with tcsetattr().\n\nPut the old clock when it is replaced, and the new one in case it is not\nstored.",
   "datePublished": "Dec 3, 2026, 9:17:27 AM",
-  "dateUpdated": "Dec 6, 2026, 12:34:36 AM",
+  "dateUpdated": "Dec 21, 2026, 8:31:34 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/484bb3c78f471ba6d5fa57ea69bf7695a0fbdc6c\nhttps://git.kernel.org/stable/c/746f359b7f8488508c0e3a8be0b051356060f681\nhttps://git.kernel.org/stable/c/88926f25d42086a1e5e39becf2f9cffd0e7e2d29\nhttps://git.kernel.org/stable/c/6b84b0af6d533ead280672cc29e426c98a6b9f9a\nhttps://git.kernel.org/stable/c/40ea55b20970ed2117b89efcb13f22ec4fe04a97\nhttps://git.kernel.org/stable/c/1a8f4be899b6aa990dbcfd58a7ea9c3600e48592\nhttps://git.kernel.org/stable/c/290582b73e3ac10ac413b25f5a6275207bfd1fe7\nhttps://git.kernel.org/stable/c/eedf2cf3505c1562a2fb24f8b997056f023d242b\n",
   "aliases": "GHSA-rcj3-wx2j-j75x\nCVE-2026-142995\n",
   "assigner": "Linux",
-  "epss": 0.21,
+  "epss": 0.23,
   "enisaIdProduct": [
     {
       "id": "016eb380-7fd9-3565-99ec-a50119c44805",
@@ -121,16 +121,6 @@
       "product_version": "5f5a7a5578c5885201cf9c85856f023fe8b81765 <eedf2cf3505c1562a2fb24f8b997056f023d242b"
     },
     {
-      "id": "89c16a25-c799-38cb-a7ef-dbdce8b0cdb7",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
-    },
-    {
       "id": "9d729529-75dd-3ec7-8e5d-6186a3a6f14f",
       "product": {
         "name": "Linux",
@@ -179,6 +169,16 @@
         }
       },
       "product_version": "patch: 6.18.66"
+    },
+    {
+      "id": "e86e4e8e-4643-3f7e-8d5d-a72fb10b6840",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "f33c4a95-735d-3ebb-b8ff-bbef22c44a75",

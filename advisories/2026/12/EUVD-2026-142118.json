@@ -3,12 +3,12 @@
   "enisaUuid": "bc3d97c5-468e-3948-b075-3b1686868000",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\naio: prevent eventfd/epoll recursion on poll\n\naio_poll_wake() can complete a keyed poll request inline while the\nprovider waitqueue lock is held.  If the polled file is an epoll instance\nand the AIO result eventfd is watched by that same instance, signaling the\nresult can feed back into epoll and try to take the provider waitqueue lock\nagain.\n\nFor example, a timerfd wake can follow this path:\n\n  timerfd -> ep_poll_callback -> aio_poll_wake -> aio_complete\n          -> eventfd_signal -> ep_poll_callback -> ep_poll_safewake\n\nThe second ep_poll_safewake() recursively acquires ep->poll_wait.lock.\neventfd_signal_allowed() does not prevent this because the wake chain did\nnot begin in eventfd, so the task's eventfd recursion bit is still clear\nwhen aio_poll_wake() decides to complete inline.\n\nAn unprivileged process can construct this graph and make a CPU spin on the\nrecursive lock.  DEBUG_SPINLOCK reports \"BUG: spinlock recursion\", and\nlockdep reports the same epoll waitqueue lock as both held and requested.\n\nAlways defer eventfd-backed poll completions through the existing\naio_poll_put_work() path.  At this point the request has already been\ndetached from the waitqueue and active request list, so the work item can\npublish the completion after the provider callback releases its lock.\nPoll completions without a result eventfd remain inline.",
   "datePublished": "Dec 3, 2026, 3:21:07 AM",
-  "dateUpdated": "Dec 3, 2026, 3:21:07 AM",
+  "dateUpdated": "Dec 21, 2026, 8:29:33 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/7ed7db5b108d3e84755652c607c38329d30eb566\nhttps://git.kernel.org/stable/c/397f351f79f90fffdb5843e1fb998d799a11cbd1\nhttps://git.kernel.org/stable/c/3452c46499c4e60087f907c91637eb325d541753\nhttps://git.kernel.org/stable/c/3ab92a6d711792c3c86b428dfb658151e0ff7c5c\nhttps://git.kernel.org/stable/c/17dd102dcaab51ea9323ede174978ab6fe4a62eb\nhttps://git.kernel.org/stable/c/96540793dd7e55b81e0724e9efa024bbd26dbfaa\nhttps://git.kernel.org/stable/c/75484c58a1b75518f405e61cd20bf67afc245a7d\nhttps://git.kernel.org/stable/c/398e3fa789aa5ffddc8689d8cbc7b31e1824130c\n",
   "aliases": "GHSA-43cj-37h4-x3qg\nCVE-2026-142868\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.37,
   "enisaIdProduct": [
     {
       "id": "048ce0cf-09bd-393b-af73-0a0270bcb290",
@@ -39,16 +39,6 @@
         }
       },
       "product_version": "patch: 5.10.275"
-    },
-    {
-      "id": "22f633b7-780e-33f9-b173-433a63368809",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "2cf3b56b-4340-3bbe-bd9f-40f10bf379d4",
@@ -189,6 +179,16 @@
         }
       },
       "product_version": "patch: 6.1.193"
+    },
+    {
+      "id": "f183d857-5a98-3437-946c-21fb92ada968",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

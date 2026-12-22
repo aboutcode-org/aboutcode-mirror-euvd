@@ -3,12 +3,12 @@
   "enisaUuid": "34553d1b-9836-390f-b076-45badeb83bcd",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: microchip-isc: synchronize the IRQ before disabling clocks on stop\n\nisc_stop_streaming() masks the DMA interrupt and then drops the runtime\nPM reference, which disables the ISC clocks. microchip_isc_interrupt()\nmay still be executing on another CPU at that point; it reads ISC_INTSR\nover regmap, and touching the unclocked registers triggers an external\nabort.\n\nStore the IRQ number at probe and call synchronize_irq() after masking\nthe interrupt, before dropping the PM reference.",
   "datePublished": "Nov 30, 2026, 1:27:18 PM",
-  "dateUpdated": "Nov 30, 2026, 1:27:18 PM",
+  "dateUpdated": "Dec 21, 2026, 8:15:52 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/23e340c0f48eccb32dbce3710ed7544af2bf7908\nhttps://git.kernel.org/stable/c/f3b855a571a990392154f174f72027a20cb5c1fd\nhttps://git.kernel.org/stable/c/d6839aaf64691fb778e6f9785253c901d7606102\nhttps://git.kernel.org/stable/c/475abe363de5aa91a34d4e29f9f8e033984e3742\nhttps://git.kernel.org/stable/c/d5596198234d79e02648f8fbec8dd677a40e87d8\nhttps://git.kernel.org/stable/c/d1d04f10ad77feb94f7b85be27b355727c5b0c45\nhttps://git.kernel.org/stable/c/040debc495399a102bf5b4c4386c56bcfccddfd8\nhttps://git.kernel.org/stable/c/19fa5407da5ef3e605cacfcd90f70d8b2c121cd7\n",
   "aliases": "GHSA-7pcp-8c8q-3xjh\nCVE-2026-139039\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.37,
   "enisaIdProduct": [
     {
       "id": "05ffb5bf-0a12-351a-97d1-a6570c68947e",
@@ -71,6 +71,16 @@
       "product_version": "patch: 0"
     },
     {
+      "id": "65cfa556-e27d-39dd-83f0-b6e38c43b7bd",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "77145d17-2ba7-3544-b4bf-2df09c97e1ae",
       "product": {
         "name": "Linux",
@@ -99,16 +109,6 @@
         }
       },
       "product_version": "106267444f12fde77f5aee92ca862a7138a88508 <f3b855a571a990392154f174f72027a20cb5c1fd"
-    },
-    {
-      "id": "913d6184-38fe-3839-bf00-1bed61b191d5",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "a1bf40b8-c2fe-3d98-9db4-385398bd0b2f",

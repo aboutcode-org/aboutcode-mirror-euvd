@@ -3,12 +3,12 @@
   "enisaUuid": "c32cc823-1143-3db4-8c30-210aeb93bd2c",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf, sockmap: Hold the psock of the work in sk_psock_backlog()\n\nThe socket can leave its map and come back after the test of\nSK_PSOCK_TX_ENABLED. sk_psock_get() takes a reference to the new psock\nthen, and the work puts the old one that has none left. The new one and\nits socket are never freed.\n\nTake the reference that is put.",
   "datePublished": "Dec 7, 2026, 1:37:47 AM",
-  "dateUpdated": "Dec 7, 2026, 1:37:47 AM",
+  "dateUpdated": "Dec 21, 2026, 8:42:31 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/0e4d42997eea18157d313d61310ae05619522e9b\nhttps://git.kernel.org/stable/c/a77a82a8a559423ffcf4b2777aff0c11ae29cfd3\nhttps://git.kernel.org/stable/c/3e70c80a19be651e3035c11b0aefa52392de9872\nhttps://git.kernel.org/stable/c/9100ddb8bec38b6197e544327c6eb0c0c5c144fe\nhttps://git.kernel.org/stable/c/7bb07f4f1cd5778c5aae3bbf241f75013b87a207\nhttps://git.kernel.org/stable/c/9abfa0ad4f7606619586187152a0479efd306b13\n",
   "aliases": "GHSA-xxr5-v238-5q9j\nCVE-2026-143678\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "1f4a0aac-b175-3024-9cc6-48344ac6eee9",
@@ -121,6 +121,16 @@
       "product_version": "patch: 6.18.67"
     },
     {
+      "id": "a98f57d6-a05b-3fd1-a418-d03c969b7cae",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "b3d014c2-ea26-3dc8-9039-a2790bf1257b",
       "product": {
         "name": "Linux",
@@ -199,16 +209,6 @@
         }
       },
       "product_version": "patch: 7.3.8"
-    },
-    {
-      "id": "f9756c01-9445-311a-83ce-cea0f516a49a",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
     },
     {
       "id": "fcad9072-a720-345e-a4ed-ea003722e228",

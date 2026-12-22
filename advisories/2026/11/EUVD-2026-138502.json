@@ -3,22 +3,22 @@
   "enisaUuid": "5620b452-06dc-3b7f-90c2-37b817c40eac",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nplatform/x86: hp-bioscfg: fix OOB reads in hp_get_string_from_buffer()\n\nThe escape prescan loop uses 'size' as both its bound and its\naccumulator, so each escape character found extends the loop and\nreads past the end of src[].\n\nUse the original u16 count as the loop bound. Also include the 2-byte\nlength prefix in the bounds check, pass the u16 count instead of the\nbyte count to utf16s_to_utf8s(), and advance the buffer by the bytes\nactually consumed instead of the escape-inflated count.\n\nTested on HP EliteBook 840 G2 (Fedora 44, Linux 7.2.7).",
   "datePublished": "Nov 30, 2026, 1:23:39 PM",
-  "dateUpdated": "Nov 30, 2026, 1:23:39 PM",
+  "dateUpdated": "Dec 21, 2026, 8:11:57 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/b2039a10cf7578f89c3c24fdb7f94252ef471c27\nhttps://git.kernel.org/stable/c/f3236f00b8fbdef61c2fa482e06c8fcc6599002d\nhttps://git.kernel.org/stable/c/e7e97446125b7990055a60fe3584996f7579d75c\nhttps://git.kernel.org/stable/c/c32fadf0c7b371fc9874f4799e0787a948b94288\nhttps://git.kernel.org/stable/c/176b38b84ae5e075850b3ebb25f906d66f95a46d\n",
   "aliases": "GHSA-47cj-vqxj-8m29\nCVE-2026-100087\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
-      "id": "1893ba04-4fe7-370a-9843-e879f95da6d4",
+      "id": "14d02f13-00e7-3eb3-9d11-27696b551e11",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "205e8637-18fa-33eb-aa3d-8020f35871ed",

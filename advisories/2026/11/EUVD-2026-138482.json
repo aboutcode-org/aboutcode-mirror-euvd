@@ -3,12 +3,12 @@
   "enisaUuid": "ad106957-cb0f-3a1f-873b-a78bb003294b",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nfsverity: Explicitly require FMODE_READ to retrieve hashes\n\nThe comment in fsverity_ioctl_read_metadata(), which justifies not\nchecking for FMODE_READ, doesn't consider that the nonstandard access\nmode 3 (ioctl-only) exists.\n\nOpening an ioctl-only fd generally requires read (and write) permission.\nHowever, there are gaps with certain LSMs: an ioctl-only fd requests\nread (and write) permission via security_inode_permission, but not\nsecurity_file_open.  With certain LSMs relying on the latter, such as\nLandlock and AppArmor, an ioctl-only fd can be opened without the LSM\ngranting read (and write) permission.\n\nSince FS_IOC_READ_VERITY_METADATA returns hashes of file contents\nblocks, it should require read permission.  This also applies to\nFS_IOC_MEASURE_VERITY, which returns a hash for the whole file.\n\nMeanwhile, ioctl-only fds are a rarely-used feature, not known to be\nused with either ioctl.\n\nTherefore, just disallow these ioctls on ioctl-only file descriptors,\nsimilar to what was already done with FS_IOC_ENABLE_VERITY.\n\nMore specifically, explicitly check for FMODE_READ.  This also covers\nwrite-only fds to non-verity files which otherwise would have failed\nwith ENODATA.  This change in error code for write-only fds should be\nfine too, as these ioctls cannot be usefully used with write-only fds\nanyway, but it's worth noting as another technicality.",
   "datePublished": "Nov 30, 2026, 1:17:38 PM",
-  "dateUpdated": "Nov 30, 2026, 1:17:38 PM",
+  "dateUpdated": "Dec 21, 2026, 8:59:45 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/bcb5330153a89af3170a18fb887f3b37305c2cbd\nhttps://git.kernel.org/stable/c/666a39fcb5c9bcb600877480b121a91f59f3744e\nhttps://git.kernel.org/stable/c/f1f23cb28ae75284453d3947fb97d66b7fb85d6b\nhttps://git.kernel.org/stable/c/054901c3a5c0c5be4ac4f5889a1f31133701fb2e\nhttps://git.kernel.org/stable/c/9fe2f9b04681b2a1e3b516395ec3631967c77114\nhttps://git.kernel.org/stable/c/02c8f665755b1f43a82b333f04e7f7c52cce9865\nhttps://git.kernel.org/stable/c/c4b9b5e0cac400c13d02ea71b44525d68170e7bc\nhttps://git.kernel.org/stable/c/1acb4fd2d011c4bd6cc961095ae17361c71ff61a\n",
   "aliases": "GHSA-7mhm-xjfh-x982\nCVE-2026-99850\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "126ee1c1-27e9-3dea-a657-e89b5c680577",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "patch: 6.6.163"
-    },
-    {
-      "id": "23d6fba1-1ff6-3027-9e00-1057e39b164d",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "30685627-4100-3812-a209-16b72a8d1d5e",
@@ -179,6 +169,16 @@
         }
       },
       "product_version": "patch: 5.10.275"
+    },
+    {
+      "id": "c55bf49e-8a17-3e28-a93a-197301f037b7",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "e8cd5b93-5960-3dac-88df-f2acdda8e72e",

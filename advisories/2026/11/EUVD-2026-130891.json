@@ -3,12 +3,12 @@
   "enisaUuid": "a91f749a-c947-3043-98c0-1bd314d46895",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nxfrm: espintcp: reorder operations within espintcp_init_sk\n\nWhen enabled on a socket, espintcp sets the socket callbacks to its\nown before it has finished setting up its context and published it as\nicsk_ulp_data. Any one of those callbacks that gets called before will\ndereference a NULL icsk_ulp_data.\n\nFix this by reording the operations, and add memory barriers to ensure\ncallers will have a struct espintcp_ctx available. Add a few\nWRITE_ONCE/READ_ONCE too while we're there.",
   "datePublished": "Nov 20, 2026, 5:51:38 AM",
-  "dateUpdated": "Nov 23, 2026, 8:07:18 AM",
+  "dateUpdated": "Dec 21, 2026, 8:58:27 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/b3db5d2f73f3246bf42865f317727338586bf9e7\nhttps://git.kernel.org/stable/c/fc33bc17ec5c127d0b80b2650c4e83ef64079368\nhttps://git.kernel.org/stable/c/ccee76927f45868e9abe318b95cadae728834ccd\nhttps://git.kernel.org/stable/c/505e5d5bf1248fc011523bbe7feb5ace3cda5d62\nhttps://git.kernel.org/stable/c/6653f281a84dfc050042b837fbf0a1ab87f8f645\nhttps://git.kernel.org/stable/c/d50065a04b8b2edd9215a1960a48c4a4667a5b8c\nhttps://git.kernel.org/stable/c/3eac7cf352cedd05215bdc7e9786c3ee4b4b43b2\nhttps://git.kernel.org/stable/c/f9a11716c8445b496e9fafeec7e8412d384d02e2\n",
   "aliases": "CVE-2026-99774\nGHSA-mxcj-c8qw-5hhm\n",
   "assigner": "Linux",
-  "epss": 0.16,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "055268c0-16e3-32ad-bbc0-cbccc7112fc1",
@@ -111,16 +111,6 @@
       "product_version": "patch: 6.12.118"
     },
     {
-      "id": "98dde308-9a19-30c2-bfe4-63fe3596f290",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
-    },
-    {
       "id": "b6c92a3a-d0db-3e7c-b3b8-655743ce8763",
       "product": {
         "name": "Linux",
@@ -189,6 +179,16 @@
         }
       },
       "product_version": "patch: 7.3.5"
+    },
+    {
+      "id": "faadcd30-0c4a-3b0b-a7dd-7de1822b0b72",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

@@ -3,7 +3,7 @@
   "enisaUuid": "84cbd4f3-a2de-398d-ba81-3c8710fad539",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncxl/hdm: Reject switch decoder interleave ways that overflow targets\n\nSwitch decoder enumeration validates that the interleave ways encoding\nis legal, but not that the resulting number of ways fits the available\ntargets. This can overrun the target array (target_list.target_id[])\nduring enumeration of 12 or 16 way interleaves.\n\nBound the target count where it is established rather than at each use.\nReject an HDM capability whose reported target count is zero or exceeds\nthe target list register capacity, and reject a zero target switch\ndecoder allocation in cxl_switch_decoder_init(). Enumeration is then\nleft with a single check: reject a decoder whose interleave ways exceed\nthe targets it has.\n\nAdd a clarifying comment that target_count is a direct count, not\n0-based like decoder_count.",
   "datePublished": "Nov 30, 2026, 1:37:03 PM",
-  "dateUpdated": "Dec 6, 2026, 12:32:38 AM",
+  "dateUpdated": "Dec 21, 2026, 8:26:15 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/3741419986003f4bb6775698d23bfb54d3e52cfb\nhttps://git.kernel.org/stable/c/b877b56f723509f6ee427f16f468e71ffd0ae8b7\nhttps://git.kernel.org/stable/c/2bd35f247569de9f5158d89a8ef755ac48d91b00\nhttps://git.kernel.org/stable/c/d78f2bbb536a6c813bcc61b03ebb634afa061e71\nhttps://git.kernel.org/stable/c/32833685fe18f9de96bf3ae674a5123c750245f8\nhttps://git.kernel.org/stable/c/3696326ca14cf018788d64232a068fdf26b1ff31\n",
   "aliases": "GHSA-v4p7-cc4m-9vg5\nCVE-2026-139687\n",
@@ -81,6 +81,16 @@
       "product_version": "d17d0540a0dbf109210f7b57a37571e2978da0fa <32833685fe18f9de96bf3ae674a5123c750245f8"
     },
     {
+      "id": "62e0289b-7072-3860-bdb1-2f59cd0683aa",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "656fbab6-3acb-394d-8ec5-efbf0c892eee",
       "product": {
         "name": "Linux",
@@ -109,16 +119,6 @@
         }
       },
       "product_version": "5.18"
-    },
-    {
-      "id": "91b61842-bef4-39dd-830c-9e050665a8c7",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "9625bd19-24d3-3f72-a15a-52331f88c8c2",

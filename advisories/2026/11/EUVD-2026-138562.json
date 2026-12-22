@@ -3,12 +3,12 @@
   "enisaUuid": "0ab70e7d-61b2-30f2-8e04-3f993e753988",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsoc: fsl: dpio: Fix cleanup on IRQ registration failure\n\nIRQ registration happens after dpaa2_io_create(), but its failure path\nonly releases the IRQ resources and the MC portal. The I/O object stays\nallocated and published in the service list and per-CPU lookup table,\nwhile devres unmaps its portal registers after probe fails.\n\nCall dpaa2_io_down() on IRQ registration failure to remove the object\nfrom those lookup structures and free it. Reorder the error labels so\nthat a failed dpaa2_io_create() still skips this cleanup.\n\nRemove unregister_dpio_irq_handlers() from the probe error path, since\nno IRQ handler or affinity hint has been installed when registration\nfails.\n\nThis issue was identified during our ongoing static-analysis research\nwhile reviewing kernel code.",
   "datePublished": "Nov 30, 2026, 1:25:39 PM",
-  "dateUpdated": "Nov 30, 2026, 1:25:39 PM",
+  "dateUpdated": "Dec 21, 2026, 8:12:55 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/7aa60cbcb05e5f2dec025713aee25b7052a9d92e\nhttps://git.kernel.org/stable/c/238578499dc0585ff948158350e715e86b9bfde0\nhttps://git.kernel.org/stable/c/fc0d0436059b9beccb2b45710c4642feb86bdc5b\nhttps://git.kernel.org/stable/c/3410f2493c4be8d617f8196a0d84a4517ed333e7\nhttps://git.kernel.org/stable/c/227c101eb5fe1ed1c2df5a6812f1150997c909e1\nhttps://git.kernel.org/stable/c/e3b89306967275b927d7812cd9ab5bd6bc0e189e\nhttps://git.kernel.org/stable/c/49ae55c52765cd38c08964e144bd99ced978f35f\nhttps://git.kernel.org/stable/c/45ecea8c55521d424513178fb612cefffb09a9f5\n",
   "aliases": "GHSA-g968-9vqr-39f9\nCVE-2026-138859\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
     {
       "id": "19a7a6e0-3f3a-3b7d-9db2-c9c2f4b35e33",
@@ -79,16 +79,6 @@
         }
       },
       "product_version": "5.4.33 <5.5"
-    },
-    {
-      "id": "7532efca-f5c3-3bc4-8863-e124c5e840a8",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "7bbd4218-9739-3153-8dec-93d30eb9005d",
@@ -219,6 +209,16 @@
         }
       },
       "product_version": "patch: 7.3.4"
+    },
+    {
+      "id": "f57cbf17-08ec-3c0c-bd30-f90e79b42aba",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "fade7b2f-e0da-3fde-9f3c-f2f7a143fb61",

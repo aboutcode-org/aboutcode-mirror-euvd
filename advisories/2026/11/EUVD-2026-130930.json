@@ -3,12 +3,12 @@
   "enisaUuid": "d196b5d8-da4d-3597-8cf0-bd0faf8f73ab",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\novl: inherit FMODE_NONOTIFY when opening directory realfiles\n\nWhen fanotify hands a listener an fd for a permission event on an\noverlay directory, ovl_dir_open_realfile() opens the real directory via\ndentry_open(), not backing_file_open(), so the lower open could still\nraise FS_OPEN_PERM and deadlock a listener that also marks the backing\nfilesystem.\n\nExport dentry_open_nonotify() and call it from ovl_path_open_realfile()\nwhen the overlay user file must not generate events.  Ordinary\novl_path_open() callers are unchanged.",
   "datePublished": "Nov 20, 2026, 5:49:53 AM",
-  "dateUpdated": "Nov 23, 2026, 8:05:25 AM",
+  "dateUpdated": "Dec 21, 2026, 8:56:07 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/09eb00634387f24d42f96dcb5a2f9b566185d68c\nhttps://git.kernel.org/stable/c/f9589ab7e895998c6e3b4a2b71acebdc3156c329\nhttps://git.kernel.org/stable/c/3d9763c9de7871372d8eb3bad2f852574bda8f9f\nhttps://git.kernel.org/stable/c/628e3fb65f8bed95638c9359f280c57a1ce15200\nhttps://git.kernel.org/stable/c/96e109ae697eb1b14e5f28ecc00312e023ae5775\nhttps://git.kernel.org/stable/c/59290a9eb2988bea24cc18ace316ee28c9f51138\nhttps://git.kernel.org/stable/c/c3ccfbb2acb259b5d3d030fdb63d3cf96de33330\nhttps://git.kernel.org/stable/c/323899b4ed233d5b6e2fc160c16fbf39cf0317da\n",
   "aliases": "CVE-2026-99637\nGHSA-6f6f-qwwc-j3v9\n",
   "assigner": "Linux",
-  "epss": 0.16,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "01d444f0-d3e0-37c3-a128-7393e0a50fda",
@@ -121,6 +121,16 @@
       "product_version": "patch: 7.3.5"
     },
     {
+      "id": "ab54c357-3a8c-3808-9149-37d41d80c3ba",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "be2511fd-0897-3e1a-8b8a-6a05698ea0b3",
       "product": {
         "name": "Linux",
@@ -169,16 +179,6 @@
         }
       },
       "product_version": "patch: 0"
-    },
-    {
-      "id": "fe6d58d0-7a75-348b-8719-d5cfdc4ba90c",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
     },
     {
       "id": "ff0b9854-27eb-3ae6-b2fa-0a25d3bef223",

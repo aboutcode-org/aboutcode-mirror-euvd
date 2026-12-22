@@ -3,13 +3,23 @@
   "enisaUuid": "d1376663-0b35-304b-a141-bfa6d350e306",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nksmbd: grant a POSIX ACL group entry only to the group's members\n\nWhen no ACE of the DACL matches the caller, Everyone or Authenticated\nUsers, smb_check_perm_dacl() falls back to the file's POSIX ACL. It\ntakes the first ACL_USER or ACL_GROUP entry whose id equals the\ncaller's uid. For ACL_GROUP, this compares a gid with the caller's uid.\nA numerical match grants the group's permissions even when the caller\nis not a member.\n\nMatch a group entry only when the caller is also in the group.",
   "datePublished": "Nov 20, 2026, 5:51:15 AM",
-  "dateUpdated": "Nov 23, 2026, 8:06:50 AM",
+  "dateUpdated": "Dec 21, 2026, 8:57:51 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/9abbe237d22e3616e40c1cb545c526844cf434e5\nhttps://git.kernel.org/stable/c/2ccb2c015cdd76a3673e152ff0b6104ba7408a32\nhttps://git.kernel.org/stable/c/95d5a1e0cb15def64b7e3eef7ca3b29cac2ca757\nhttps://git.kernel.org/stable/c/cc25a25f20bffce7f138e50d257d0fd23a92c061\nhttps://git.kernel.org/stable/c/629dc60f4c9de7044e6c91832b63e1b78e486635\nhttps://git.kernel.org/stable/c/92b4dc36ccab59999857a4181284859e5e3fb67b\nhttps://git.kernel.org/stable/c/c00ec7ad449b68c291a4986e481941302ed399c5\n",
   "aliases": "CVE-2026-99743\nGHSA-rww3-6mjx-q399\n",
   "assigner": "Linux",
   "epss": 0.17,
   "enisaIdProduct": [
+    {
+      "id": "0d522980-70da-305a-9659-662a4de3b9bf",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "0e11ad7e-8659-361f-85ee-08d8d1b1de0f",
       "product": {
@@ -99,16 +109,6 @@
         }
       },
       "product_version": "patch: 5.15.226"
-    },
-    {
-      "id": "82dbea4f-dab4-321f-acdf-18f1850541f6",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
     },
     {
       "id": "9a580099-a977-3302-9b88-d5c1bc9854aa",

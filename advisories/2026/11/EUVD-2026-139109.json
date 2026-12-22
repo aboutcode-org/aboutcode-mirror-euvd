@@ -3,12 +3,12 @@
   "enisaUuid": "e5490cf1-1d6c-3bfd-9952-226b1883cfcc",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nRDMA/bnxt_re: Unpublish QP table before freeing it\n\nbnxt_re_dev_uninit() frees the QP table before the RCFW channel is\ndisabled, so the CREQ tasklet can still look up rcfw->qp_tbl while it\nis being freed.\n\nClear rcfw->qp_tbl under tbl_lock before freeing it, and have the QP\nerror notification handler bail out if the table is gone.",
   "datePublished": "Nov 30, 2026, 1:34:26 PM",
-  "dateUpdated": "Nov 30, 2026, 1:34:26 PM",
+  "dateUpdated": "Dec 21, 2026, 8:21:43 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/7cbb88f601c26aa5391ee4989c6595961f731559\nhttps://git.kernel.org/stable/c/c1ed6580a96291e8ae72759ca7c01cb4f3c2d9cc\nhttps://git.kernel.org/stable/c/978361dd2ccff357d4fe6aac6ce057d1bfae8312\n",
   "aliases": "GHSA-hcgx-86g6-9jcj\nCVE-2026-139404\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "024e4dc2-5f80-3998-8f5f-a7c85264040c",
@@ -41,14 +41,14 @@
       "product_version": "82f1f575aa13a66906aff05ab05ffe757227b95f <7cbb88f601c26aa5391ee4989c6595961f731559"
     },
     {
-      "id": "682c762f-e944-389f-a9c0-a750285623dc",
+      "id": "8e7b024e-5b1d-3ba6-8ee5-c8fefd78116e",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "a17dcda5-f8e0-396c-b214-276eb89b7dfd",

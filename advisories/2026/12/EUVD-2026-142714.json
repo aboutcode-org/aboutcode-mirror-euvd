@@ -3,12 +3,12 @@
   "enisaUuid": "c2ceaa53-f395-3327-9a1e-e62e606fa4e8",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ntpm: flush timeout work outside buffer_mutex to avoid deadlock\n\ntpm_common_read() calls flush_work(&priv->timeout_work) under\npriv->buffer_mutex, but tpm_timeout_work() also takes buffer_mutex, so a\nrunning timeout work deadlocks the flush. Flush after unlocking; the timer\nis deleted under the lock, so no new work can be queued.",
   "datePublished": "Dec 3, 2026, 9:19:17 AM",
-  "dateUpdated": "Dec 6, 2026, 12:36:48 AM",
+  "dateUpdated": "Dec 21, 2026, 8:33:13 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/5ce69bee089e0bf5a03b35950b71757d393311cf\nhttps://git.kernel.org/stable/c/fe8b6c219766f905ffbda715cfde5b4fa8a281e1\nhttps://git.kernel.org/stable/c/8af5330ce2be6f9ddd1243ebe72f83d94c95c150\nhttps://git.kernel.org/stable/c/d40fe462791411c471021a29385868446f29f6b3\nhttps://git.kernel.org/stable/c/3a1797aa79023d44c7c7a4d8c62264e4f1cda215\nhttps://git.kernel.org/stable/c/c22052a012698ce56d599d75b669d55778521c7c\n",
   "aliases": "CVE-2026-143097\nGHSA-p3qx-437x-rxph\n",
   "assigner": "Linux",
-  "epss": 0.35,
+  "epss": 0.39,
   "enisaIdProduct": [
     {
       "id": "1a059baa-4976-3168-abd4-563a88fea941",
@@ -81,16 +81,6 @@
       "product_version": "patch: 6.12.121"
     },
     {
-      "id": "9f644cc3-ad45-39f8-a703-6029ad3d8175",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
-    },
-    {
       "id": "a3c72ecf-acf1-366a-985a-bc0b68e372bd",
       "product": {
         "name": "Linux",
@@ -119,6 +109,16 @@
         }
       },
       "product_version": "9488585b21bef0df1217e510c7134905d1d376a7 <3a1797aa79023d44c7c7a4d8c62264e4f1cda215"
+    },
+    {
+      "id": "d8ffa227-0780-3f25-9b2e-fc31f7b9009c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "da19a99e-700f-3fb7-9d6a-3cb075e3f189",

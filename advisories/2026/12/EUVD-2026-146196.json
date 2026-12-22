@@ -3,12 +3,12 @@
   "enisaUuid": "eff12578-8aa3-3154-9a5c-b989d2a8c660",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: usb: lan78xx: let unregister_netdev() stop phylink\n\nlan78xx_disconnect() stops phylink before unregistering the net device.\nphylink_start() is only called from lan78xx_open(), so when the device is\nunplugged before the interface has been brought up, the attached PHY is\nstill in PHY_READY and phy_stop() reports:\n\n  called from state READY\n  WARNING: drivers/net/phy/phy.c:1670 at phy_stop+0xad/0x380\n\nThe same warning is emitted after an ifup/ifdown cycle, where the PHY is\nalready in PHY_HALTED.\n\nunregister_netdev() already closes a running device, which calls\nlan78xx_stop() and phylink_stop() with dev->dev_mutex held and after the\nURBs have been terminated. Unregister first and disconnect the PHY\nafterwards, so the interface is stopped exactly once and only while it is\nrunning, and the net device can no longer be opened while its phylink\ninstance has no PHY attached.",
   "datePublished": "Dec 7, 2026, 1:19:59 AM",
-  "dateUpdated": "Dec 7, 2026, 1:19:59 AM",
+  "dateUpdated": "Dec 21, 2026, 8:39:09 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/fbaa4b7774bb079f004dd5d7cefb8ae946b69db9\nhttps://git.kernel.org/stable/c/804e9f713633e25d903690fa712d7dc995d370bf\nhttps://git.kernel.org/stable/c/9280128245612b30ca4a238daa6a777b0f4e583e\n",
   "aliases": "GHSA-9rmq-vj96-rx77\nCVE-2026-143468\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "28af1e19-3443-3420-a0f4-a871fd542621",
@@ -51,14 +51,14 @@
       "product_version": "e110bc82589752909e283ba5cbc160e0ab56c085 <804e9f713633e25d903690fa712d7dc995d370bf"
     },
     {
-      "id": "8b6c882b-9264-37ba-928e-1d4589ee7e4d",
+      "id": "9439185e-5f97-39b7-a829-74d33ebf705a",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc3"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "aa33ce19-5367-3b61-a574-743baa59aab4",

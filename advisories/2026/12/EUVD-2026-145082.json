@@ -3,12 +3,12 @@
   "enisaUuid": "628392f8-0027-3f12-8e3e-0099ecbefdf7",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nserial: sifive: fix off-by-one in console port bounds check\n\nsifive_serial_console_ports[] is sized SIFIVE_SERIAL_MAX_PORTS (8), so\nvalid indices are 0..7. The bounds check in sifive_serial_probe() uses\n\"id > SIFIVE_SERIAL_MAX_PORTS\", which lets id == 8 pass and causes an\nout-of-bounds write in __ssp_add_console_port() through\nsifive_serial_console_ports[ssp->port.line].\n\nFix the check to use >= instead, matching the check already used in\nsifive_serial_console_setup().",
   "datePublished": "Dec 5, 2026, 1:41:32 AM",
-  "dateUpdated": "Dec 5, 2026, 1:41:32 AM",
+  "dateUpdated": "Dec 21, 2026, 8:38:56 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/0988d793cbf0005df77db8dfca1f212fa021d018\nhttps://git.kernel.org/stable/c/e01942c60e50f2c8344e8d7baedc6591444ab7fc\nhttps://git.kernel.org/stable/c/8190354ecb49c643e31265f0aef8cc0b9f869f77\nhttps://git.kernel.org/stable/c/d3156724b2f2ded36ab8af9a6dc9cd6ee1e3fa7b\nhttps://git.kernel.org/stable/c/5ab93776d4d7b9a4cfcbc63e3a249439deac45b6\nhttps://git.kernel.org/stable/c/4f23351fbbc90a1f0a299074f8b0dbf2d5ad94e4\nhttps://git.kernel.org/stable/c/5c455251ccab8abc7f66f9b54c0491a63fb8b94f\nhttps://git.kernel.org/stable/c/bf961847813d9edcb5a9c089714069428d141fa9\n",
   "aliases": "CVE-2026-143453\nGHSA-qfj2-g85x-8w22\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.29,
   "enisaIdProduct": [
     {
       "id": "0b17392c-523e-3455-8fe4-e7c72d5ff40d",
@@ -41,6 +41,16 @@
       "product_version": "45c054d0815b1530d7c7ff8441389a0421dd05e7 <e01942c60e50f2c8344e8d7baedc6591444ab7fc"
     },
     {
+      "id": "35ad5154-f382-382c-b294-1f64754c44c1",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "3dca9c4a-2794-38bd-a395-8e6e7ba104c1",
       "product": {
         "name": "Linux",
@@ -49,16 +59,6 @@
         }
       },
       "product_version": "patch: 0"
-    },
-    {
-      "id": "4aeadded-c130-3b47-bd4b-e44df3697f5c",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "5e3790fc-326b-3291-ab49-326cfe2121cf",

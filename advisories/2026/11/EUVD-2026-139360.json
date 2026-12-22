@@ -3,12 +3,12 @@
   "enisaUuid": "59c06344-eedc-3323-8a42-509b502ad59a",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: rtl8xxxu: free RX skb when URB submission fails\n\nWhen usb_submit_urb() fails, rtl8xxxu_submit_rx_urb() unanchors the URB\nbut leaves the newly allocated skb in urb.context. For ENOMEM/EAGAIN,\nthe RX worker puts the request back on the pending list. The next\nsubmission allocates another skb and overwrites that pointer, leaking\nthe previous buffer. Stopping before the retry also leaks it, because\npending-list cleanup frees only the URB.\n\nFree the skb and clear urb.context in rtl8xxxu_submit_rx_urb() when\nsubmission fails. This keeps buffer allocation and failure cleanup in\nthe same function, so a request returned for retry or teardown no longer\nowns an skb. Remove the corresponding cleanup from start and the RX\nworker; they only need to decide whether to retry or free the URB.",
   "datePublished": "Nov 30, 2026, 1:36:45 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:45 PM",
+  "dateUpdated": "Dec 21, 2026, 8:25:43 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/0d6b73c669d1369fe2912edd044b458a3bdcb5dd\nhttps://git.kernel.org/stable/c/b0885d221d89d5f3d580d048f61ba35683ec3c25\nhttps://git.kernel.org/stable/c/a9eae58bff7be0b9c77d85cc796920a0d2964616\nhttps://git.kernel.org/stable/c/a43bf4fac3bc22483c4f0069d5f017ee641f5bf3\nhttps://git.kernel.org/stable/c/2f27788dbb64ea0203fab966c84d8863c613c442\nhttps://git.kernel.org/stable/c/1d88864ddccac9153b9584d0e132c8e4efff3120\nhttps://git.kernel.org/stable/c/d3aee1acbf10dad42246c194cc192ede6b562bf7\nhttps://git.kernel.org/stable/c/9f7edf4e8584c87e3c478c6dd87c08d51b5157c2\n",
   "aliases": "GHSA-3r34-mjv8-5vch\nCVE-2026-139654\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.18,
   "enisaIdProduct": [
     {
       "id": "05c5d2e1-ec58-3949-8117-208696a396a8",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "26f1fad29ad973b0fb26a9ca3dcb2a73dde781aa <9f7edf4e8584c87e3c478c6dd87c08d51b5157c2"
-    },
-    {
-      "id": "167f34d9-05ac-3989-932b-027ed4c35e26",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "3610a428-6a70-3ede-a4d0-e4c1fd627faf",
@@ -119,6 +109,16 @@
         }
       },
       "product_version": "patch: 6.1.193"
+    },
+    {
+      "id": "91ddceea-2352-38b2-a9fc-117803dc2adb",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "a7e6ef70-0b4e-3688-a160-233e3d22db69",

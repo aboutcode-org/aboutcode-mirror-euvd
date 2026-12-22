@@ -3,12 +3,12 @@
   "enisaUuid": "93aaff05-0e79-3cab-af89-a8b60c4bcab8",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: rtw88: sdio: zero the padding added to a TX transfer\n\nrtw_sdio_write_port() rounds the transfer up with sdio_align_size() and\nthen hands that length to sdio_memcpy_toio() while the skb still only\nholds skb->len bytes. The difference, between one and 511 bytes, is read\nfrom beyond the end of the frame and transmitted. Whether it stays\ninside the skb's allocation depends on how much tailroom the skb happens\nto have, so this is at best sending uninitialised memory over the air.\n\nPad the skb up to the transfer size first. __skb_pad() zeroes the added\nbytes, reallocates a cloned skb rather than writing into a buffer a\nclone still shares, and leaves skb->len alone, so nothing else in the\ntransmit path has to change.\n\nIt must not free the skb on failure: rtw_sdio_write_data() frees the skb\nitself and rtw_sdio_process_tx_queue() requeues it, so both callers\nstill own it and would double free.\n\nFound while reworking this path for the RTL8723BS. Measured on RTL8723BS\nhardware, padding the transfer costs about 2% observable over transfer:\nuplink is 19.5 to 19.8 Mbit/s padded against 20.9 to 21.1 Mbit/s unpadded\nin an interleaved A/B, with scans, reconnection and a UDP flood clean in\nboth. The other SDIO parts sharing this path are untested; I have only the\nRTL8723BS.",
   "datePublished": "Nov 30, 2026, 1:37:03 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:03 PM",
+  "dateUpdated": "Dec 21, 2026, 8:26:16 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/8146f118b6d3f573d946dca012a2d666e8b3ddae\nhttps://git.kernel.org/stable/c/fba1a6719db6452493578728a07bb42b1f64b44e\nhttps://git.kernel.org/stable/c/12564b689ddec554135833e2627691571d326007\nhttps://git.kernel.org/stable/c/3c4b0c3f8cb95dff1366a215172670623e2e60e4\nhttps://git.kernel.org/stable/c/b81ead28aeb1fd9bc3b0de4e20342b6b538ac658\n",
   "aliases": "CVE-2026-139688\nGHSA-rw28-xpph-r8r2\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "1f2d231f-463c-3cee-bd15-996c1db31285",
@@ -41,6 +41,16 @@
       "product_version": "patch: 6.18.65"
     },
     {
+      "id": "5c5eeba7-be02-3354-b829-b39e57da9338",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "6a5e26ea-6181-3fae-97bc-f7afc16fef02",
       "product": {
         "name": "Linux",
@@ -69,16 +79,6 @@
         }
       },
       "product_version": "65371a3f14e73979958aea0db1e3bb456a296149 <8146f118b6d3f573d946dca012a2d666e8b3ddae"
-    },
-    {
-      "id": "a4c97b0d-d718-3597-adc9-9ccdecfb4fc6",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "b95dc1d6-7ef4-36ea-aff7-84e3453d547b",

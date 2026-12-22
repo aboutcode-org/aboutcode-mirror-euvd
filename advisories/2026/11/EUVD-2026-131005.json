@@ -3,12 +3,12 @@
   "enisaUuid": "83500dd4-c4f1-305f-958f-0f2f0a34b88e",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nKVM: x86: Conditionally resched when restarting REP string emulation\n\nWhen restarting emulation, e.g. of a REP-prefixed string instruction,\nconditionally reschedule as emulating guest writes can be deceptively slow\nand expensive, e.g. when shadow paging is in use and each write can trigger\nwrite tracking.\n\nIn a perfect world, restarting emulation (or not) would be less arbitrary,\ne.g. would honor not only host events (NEED_RESCHED, signals, etc.) but\nalso guest events (e.g. by checking kvm_vcpu_has_events()).  Unfortunately,\nas pointed out by Sashiko, pio_in_emulated()'s read-ahead logic is baked\ninto the restart logic, as KVM relies on restarting emulation to drain the\ncache and avoid duplicate reads from the I/O port.  I.e. re-entering the\nguest on kvm_vcpu_has_events() or __xfer_to_guest_mode_work_pending() would\nintroduce architecturally-incorrect, guest-visible changes.",
   "datePublished": "Nov 20, 2026, 5:50:51 AM",
-  "dateUpdated": "Nov 23, 2026, 8:06:24 AM",
+  "dateUpdated": "Dec 21, 2026, 8:57:19 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/3ad58cb4ec32dea14c915916c7298bf6c7903695\nhttps://git.kernel.org/stable/c/8871ec66b296bf14f0c096efee42c65990a30b7f\nhttps://git.kernel.org/stable/c/2b1c87db0a2950fd63d62e33570910d3063e1b6c\nhttps://git.kernel.org/stable/c/e74913838f4b93b5e23731cdcc09356d9697ec5b\nhttps://git.kernel.org/stable/c/c1293d2134c2d63741b197a1e5a6363894ed4bce\nhttps://git.kernel.org/stable/c/41a43510f77298d147a098eb182695d0001593c8\nhttps://git.kernel.org/stable/c/5a5f9853a78c45927cd0814ae67c5ad8b5021bcc\nhttps://git.kernel.org/stable/c/ae85ac25eb671d174811cc3101549448671fd505\n",
   "aliases": "GHSA-3w5c-468g-wm9v\nCVE-2026-99712\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.18,
   "enisaIdProduct": [
     {
       "id": "052c5e70-f940-33b1-8c29-2770a46b746c",
@@ -89,6 +89,16 @@
         }
       },
       "product_version": "patch: 6.6.163"
+    },
+    {
+      "id": "40c0fa0c-baa4-3386-b86b-1cc8adb2cbd5",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "4426fd6e-2226-3225-8a95-f3b512c63d61",
@@ -179,16 +189,6 @@
         }
       },
       "product_version": "patch: 5.10.275"
-    },
-    {
-      "id": "df4a711e-dfb0-3aaf-9131-ba4e9207a460",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
     }
   ],
   "enisaIdVendor": [

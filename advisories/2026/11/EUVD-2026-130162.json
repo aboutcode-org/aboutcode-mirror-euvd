@@ -3,12 +3,12 @@
   "enisaUuid": "9a313fd6-668b-3b84-b181-f9936e3f1605",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nrust: bug: pass TAINT_WARN to warn_slowpath_fmt() on UML\n\nOn UML, `warn_flags!` calls `warn_slowpath_fmt()` directly. Its third\nargument is a taint number, but `warn_on!` passes its bug flags there.\n\nAs a result, `add_taint()` gets 2304 instead of 9 (`TAINT_WARN`). The\nwarning is not recorded: `/proc/sys/kernel/tainted` stays 0 after\n`warn_on!` fires, where it should be 512. It also causes an\nout-of-bounds write in `add_taint()`.\n\nPass `TAINT_WARN` directly, as C does on UML.",
   "datePublished": "Nov 19, 2026, 2:43:26 PM",
-  "dateUpdated": "Nov 19, 2026, 2:43:26 PM",
+  "dateUpdated": "Dec 21, 2026, 8:53:43 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/8a16e766cf58c26d5aa5e41cc88e649e9cd97157\nhttps://git.kernel.org/stable/c/e05c740e7536fbd5dd85b437eea50f39e45fc87d\nhttps://git.kernel.org/stable/c/951d09ca450ca76a695016ea76c3fa653bd20439\n",
   "aliases": "GHSA-3xfj-g4c3-8vqx\nCVE-2026-99487\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "03b09662-2dfb-36a6-b90a-4a3087d35fa7",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "6.17"
-    },
-    {
-      "id": "112ff6da-a063-379e-b1a2-380d97fee348",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "6ad9d08f-76d6-32eb-afc4-ae4a3b1fb12f",
@@ -59,6 +49,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "d7c96b51-6176-327c-bc21-99171aa78f07",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "e8123bea-3915-32c6-91a2-464ff67dfc7a",

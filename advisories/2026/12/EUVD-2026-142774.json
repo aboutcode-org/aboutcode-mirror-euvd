@@ -3,22 +3,22 @@
   "enisaUuid": "71af8d53-39cd-351d-ad4e-35ee3cbae088",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: netns: fix INT_MAX nsid cleanup\n\nA syzkaller reproducer assigning INT_MAX as a peer nsid triggers an\nidr_get_next() warning during netns cleanup. With panic_on_warn, this\npanics the kernel.\n\nalloc_netid() also overflows reqid + 1 for this nsid. Use\nidr_alloc_u32() for requested IDs and idr_get_next_ul() for cleanup so\nthe cursor can advance past INT_MAX.\n\nQEMU/KVM reproduced the warning without kernel changes or fault\ninjection. The same reproducer ran without warnings after this change.\nKernel selftests were not run.",
   "datePublished": "Dec 3, 2026, 9:19:57 AM",
-  "dateUpdated": "Dec 3, 2026, 9:19:57 AM",
+  "dateUpdated": "Dec 21, 2026, 8:34:11 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/25de7edc0c032bc0b8fc9a6061e4092c2140a20f\nhttps://git.kernel.org/stable/c/dd6f1e7582f0f7f12c2d620cf50446aa987d7327\n",
   "aliases": "CVE-2026-143157\nGHSA-hg8p-prqp-gq7v\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
-      "id": "38581e84-cfc9-3e62-9712-7ad753814148",
+      "id": "314d745a-2992-3a74-8d3f-669b465f237b",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc3"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "3f200d1a-0e56-306f-913e-3032be6db927",

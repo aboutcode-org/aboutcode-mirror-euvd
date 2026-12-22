@@ -3,12 +3,12 @@
   "enisaUuid": "ac08807b-3f84-3d84-b98b-eea67a98d81b",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\npnfs/blocklayout: Complete a device upcall when the pipe is closed\n\nOnce blkmapd has read a whole upcall, rpc_pipe_read() unlinks the\nmessage from every pipe list, so the purges in rpc_pipe_release()\nand rpc_close_pipes() no longer reach it. bl_upcall_ops supplies no\n.release_pipe callback, and bl_pipe_destroy_msg() returns without\ncompleting the upcall because a downcall is expected to follow. A\ndaemon that exits between the read and the write therefore strands\nits waiter: bl_resolve_deviceid() sleeps in wait_for_completion()\nand never returns, and it holds nn->bl_mutex across that wait, so\nevery later device resolution in the net namespace blocks behind\nit.\n\nAdd a .release_pipe that completes an upcall blkmapd has consumed\nand left unanswered. Completing an upcall retires it, so a message\nthe framework has already purged is no longer in flight and is not\ncompleted a second time here.",
   "datePublished": "Nov 19, 2026, 2:23:18 PM",
-  "dateUpdated": "Nov 23, 2026, 8:02:08 AM",
+  "dateUpdated": "Dec 21, 2026, 8:51:55 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/8ae8e20e8114979b7e4ad2c489450d1ad7c36def\nhttps://git.kernel.org/stable/c/ca46d7173b4d8cf2e5de3720e79208dad3008293\nhttps://git.kernel.org/stable/c/828c73249ca40c86307326202f123f672892128a\nhttps://git.kernel.org/stable/c/a8daef6eb70993690441dbf749d5c96685b6efcc\nhttps://git.kernel.org/stable/c/e4db79581b42ced776b726587571969aac162c74\nhttps://git.kernel.org/stable/c/9b89bd161183277fe08077f7877b495ec53a2440\nhttps://git.kernel.org/stable/c/1c46038a0117c4495783edc8a7532dbda7828e49\nhttps://git.kernel.org/stable/c/2a25cc8e984610828a526086313b8a7aeefe507d\n",
   "aliases": "GHSA-q4q6-p2r2-gp99\nCVE-2026-99378\n",
   "assigner": "Linux",
-  "epss": 0.22,
+  "epss": 0.24,
   "enisaIdProduct": [
     {
       "id": "001507ae-884a-3477-8cda-5e1fa5052b6d",
@@ -101,16 +101,6 @@
       "product_version": "3.1"
     },
     {
-      "id": "9eb35194-39eb-3e36-9ead-da742090f493",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "a9daeddd-a4b9-309b-b09e-3474f040584d",
       "product": {
         "name": "Linux",
@@ -119,6 +109,16 @@
         }
       },
       "product_version": "patch: 5.15.226"
+    },
+    {
+      "id": "af84496b-ffa9-3f21-a098-a9204e12949c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "b1c6bd1f-183a-32c6-add1-482fcee8eec3",

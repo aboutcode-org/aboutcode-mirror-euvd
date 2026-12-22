@@ -3,12 +3,12 @@
   "enisaUuid": "aeb32338-18b1-355f-88a8-815d8bc8f7e6",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nxfrm: interface: validate the IP header on xmit\n\nPackets injected into an xfrm interface (e.g. AF_PACKET on an xfrmi\ndevice) reach the xfrm output path without IP header validation, but\nxfrm4_transport_output() uses iph->ihl for __skb_pull() and memmove()\nand expects the header to be valid.\n\nvti_tunnel_xmit() already calls pskb_inet_may_pull() before handing\npackets to the xfrm output path.  Do the same in xfrmi_xmit() and\nperform the header checks ip_rcv_core()/ip6_rcv_core() do on entry\nto the IP stack: reject wrong IP versions and malformed IPv4 header\nlengths.",
   "datePublished": "Nov 20, 2026, 5:51:39 AM",
-  "dateUpdated": "Nov 23, 2026, 8:07:20 AM",
+  "dateUpdated": "Dec 21, 2026, 8:58:28 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/11c2ece8914c2c4b76b86517a8500eb0885ec1b4\nhttps://git.kernel.org/stable/c/7d38336911bbcc4818de93c5f1afb5cfed68f1ce\nhttps://git.kernel.org/stable/c/0fd4866adfeca8e120637044f76948c38541ed64\nhttps://git.kernel.org/stable/c/54bfe04a3c0a98c69fb500b717ea680ea597e88d\nhttps://git.kernel.org/stable/c/289423502470ec7377efeae20fa802523f336356\nhttps://git.kernel.org/stable/c/2b1e92bd69d0fbb2e1d974e7b57d07429ee902bb\nhttps://git.kernel.org/stable/c/56f9254cb83d93033e449f70cd9b896bbc3c191f\nhttps://git.kernel.org/stable/c/86de3a1118a16dbbbe5fabe9aa20ffb93c072ed5\n",
   "aliases": "CVE-2026-99775\nGHSA-p4jx-7488-xvrv\n",
   "assigner": "Linux",
-  "epss": 0.16,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "03e12489-e88c-3b34-9c7e-9473c9f41c55",
@@ -51,16 +51,6 @@
       "product_version": "f203b76d78092faf248db3f851840fbecf80b40e <56f9254cb83d93033e449f70cd9b896bbc3c191f"
     },
     {
-      "id": "407965b6-9072-3eff-8d31-a4223c25876a",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
-    },
-    {
       "id": "4d6f9b10-4dac-32b1-96bd-e6fa9d5a88ed",
       "product": {
         "name": "Linux",
@@ -79,6 +69,16 @@
         }
       },
       "product_version": "f203b76d78092faf248db3f851840fbecf80b40e <0fd4866adfeca8e120637044f76948c38541ed64"
+    },
+    {
+      "id": "68a54ade-2f00-3817-974a-998a051e4da3",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "7719dbc8-ada9-3619-b746-e4ebf97e468b",

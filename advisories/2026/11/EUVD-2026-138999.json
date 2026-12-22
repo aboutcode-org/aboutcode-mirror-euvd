@@ -3,12 +3,12 @@
   "enisaUuid": "00dad434-dab7-384a-9832-de25cf9a444a",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Use the socket of a sk_lookup test run under RCU\n\nbpf_sk_lookup_assign() accepts only sockets which are freed by RCU, and\ntakes no reference. bpf_prog_test_run_sk_lookup() looks at sk_reuseport of\nthe selected socket and generates its cookie, which is a write, behind\nbpf_test_timer_leave(), that is outside of the RCU read side critical\nsection in which the program ran. If the socket is closed in the meantime\nit may be gone.\n\nDo both before the section ends.",
   "datePublished": "Nov 30, 2026, 1:33:25 PM",
-  "dateUpdated": "Nov 30, 2026, 1:33:25 PM",
+  "dateUpdated": "Dec 21, 2026, 8:19:56 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/e1d83cf6d3fcc70189a82be21e68b8164660670c\nhttps://git.kernel.org/stable/c/4588284c6c25732e2411e0630c42cbbedfbb866b\nhttps://git.kernel.org/stable/c/ccf05077a60dbadd2947084b2d97289a1fb18a65\nhttps://git.kernel.org/stable/c/8b460e65da1f63423a8e96ae5831dca448c13d89\nhttps://git.kernel.org/stable/c/8b71f8bf8e26e244e3a83d0822b3901f8e083353\nhttps://git.kernel.org/stable/c/6aff0129f327b159c86a54e6bea64a027630ff6b\n",
   "aliases": "GHSA-8v2q-8cgm-v2c6\nCVE-2026-139294\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "00f066d7-bf51-3024-846f-40106def6383",
@@ -51,16 +51,6 @@
       "product_version": "patch: 7.3.6"
     },
     {
-      "id": "2d48d5b0-f0b7-3ef5-929f-938b7f0f4302",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "34a93b1f-ae79-3a6f-97db-c89a71d29937",
       "product": {
         "name": "Linux",
@@ -89,6 +79,16 @@
         }
       },
       "product_version": "7c32e8f8bc33a5f4b113a630857e46634e3e143b <ccf05077a60dbadd2947084b2d97289a1fb18a65"
+    },
+    {
+      "id": "71700974-cb68-3cf3-838d-cfc2a9b40723",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "90da84ff-0fc1-3e7f-820f-8f363d877fa2",

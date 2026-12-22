@@ -3,12 +3,12 @@
   "enisaUuid": "5da1ccad-90f6-36d0-9c77-66256012ff3a",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvme-pci: handle the missed doorbell write due to passthrough req\n\nCommit 1cc4cdae2a3b (\"nvme-pci: fix missed admin queue sq doorbell\nwrite\") lets blk-mq invoke ->commit_rqs when nvme_queue_rq returns\nfailure or there are still pending requests in the dispatch list.\nHowever, it doesn't handle the case when only passthrough reqs are\nqueued after the req initiated from nvme_init_ctrl_finish().\nnvme_queue_rq() will return BLK_STS_OK for these passthrough reqs due to\nREQ_FAILFAST_DRIVER flag, and the controller reset will fail.\n\nFix it by invoking nvme_commit_rqs when nvme_queue_rq() returns\nBLK_STS_OK and bd->last is true.",
   "datePublished": "Dec 16, 2026, 4:03:01 PM",
-  "dateUpdated": "Dec 16, 2026, 4:03:01 PM",
+  "dateUpdated": "Dec 21, 2026, 8:48:17 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/2be387e7a73dfb497e1538c5973051a332217c18\nhttps://git.kernel.org/stable/c/7d1f8368fd8fdb171163e6eb303dbd2daf1023a7\nhttps://git.kernel.org/stable/c/86835ad76d3610dd1f09b51ea450f15547c9ab2d\nhttps://git.kernel.org/stable/c/a3812e87db6da353f8d020a56651492fb1e7bf2d\nhttps://git.kernel.org/stable/c/32cde43001ae2316b9eec81cc4b7d484cc7c419d\nhttps://git.kernel.org/stable/c/4af3ea9d8049d883a912a5fab5eeb483982ad9a9\n",
   "aliases": "GHSA-5p34-5w97-ghg3\nCVE-2026-146146\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "01d371f5-8751-3f37-9aaa-e6870b1715ec",
@@ -131,16 +131,6 @@
       "product_version": "6.6.141 <6.6.165"
     },
     {
-      "id": "6cbd6ef5-68ba-3c6a-a680-f8012dd347cb",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
-    },
-    {
       "id": "70468e59-68b5-3a86-8d99-a81f0ab210b9",
       "product": {
         "name": "Linux",
@@ -199,6 +189,16 @@
         }
       },
       "product_version": "388c3704a9063baa4fe4ed4d88b979a83f3c9709 <2be387e7a73dfb497e1538c5973051a332217c18"
+    },
+    {
+      "id": "eca893a0-f9d1-30d3-b058-bda42d0d07dc",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "ef1950e1-fdfa-3231-a8e2-f45933dabb49",

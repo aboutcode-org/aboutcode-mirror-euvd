@@ -3,12 +3,12 @@
   "enisaUuid": "9b9c9519-bc87-3333-888d-c490e2b50a68",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/shmem: fix truncate loop after boundary swapin failure\n\nIf swapping in a large entry at the new EOF fails, shmem_undo_range()\nleaves the entry in place. Its final scan skips the entry, then restarts\nfrom the same start index and finds it again. Truncation can loop forever\nwhile holding i_rwsem.\n\nAdvance start past the skipped entry so that a restarted scan can finish,\nas we already do for folios that cannot be split.\n\nNote that this does not fix the missing zeroing when boundary swapin fails,\nit merely prevents the endless loop.",
   "datePublished": "Nov 20, 2026, 5:51:10 AM",
-  "dateUpdated": "Nov 20, 2026, 5:51:10 AM",
+  "dateUpdated": "Dec 21, 2026, 8:57:43 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/7f1bbb9c6a8ed3fed72bf7efc906ebe31e92feeb\nhttps://git.kernel.org/stable/c/d4d46430852caf5e7dbca1386fc6621ecf8fe2b0\nhttps://git.kernel.org/stable/c/e6e9ba49679e5f33f62615fb57ec103045fbc8f9\nhttps://git.kernel.org/stable/c/5f1ec2cf92a7d655a8eb39711987822f9b1f9d67\n",
   "aliases": "CVE-2026-99737\nGHSA-j6fj-j9mc-x39x\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "01235ce3-2b30-3afa-9bda-be46f628307b",
@@ -39,16 +39,6 @@
         }
       },
       "product_version": "patch: 6.18.64"
-    },
-    {
-      "id": "4c1c4eff-b8ac-379b-a35a-66f9d453c2af",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
     },
     {
       "id": "57787c9b-b21e-30af-b870-34af63b96c30",
@@ -129,6 +119,16 @@
         }
       },
       "product_version": "6.12.69 <6.12.118"
+    },
+    {
+      "id": "f854d966-cdd8-3c37-bfd6-e23a7c4d88b4",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

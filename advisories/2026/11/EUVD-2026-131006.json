@@ -3,12 +3,12 @@
   "enisaUuid": "43546355-d1f0-31d4-80d2-15abe159a4c8",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nKVM: x86/mmu: Conditionally resched when retrying gPTE walk on A/D update failure\n\nConditionally reschedule when retrying a guest PTE walk because the CMPXCHG\nto update A/D bits failed, e.g. because a different task/vCPU modified the\nrelevant gPTEs.  On kernels without involuntary preemption of some kind, a\nmisbehaving guest can \"capture\" a pCPU effectively indefinitely and trigger\nsoft lockups by continuously modifying its gPTEs such that the result of\nthe walk is remains valid.",
   "datePublished": "Nov 20, 2026, 5:50:52 AM",
-  "dateUpdated": "Nov 23, 2026, 8:06:25 AM",
+  "dateUpdated": "Dec 21, 2026, 8:57:20 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/6374dbc5021c175a8d6eeaf87564199992f053cf\nhttps://git.kernel.org/stable/c/a5ecd3828a1a2f222555abeb7abc49a2740fbcf3\nhttps://git.kernel.org/stable/c/608b381b7af197a8d2a84d4a108afb72209904fd\nhttps://git.kernel.org/stable/c/0b869cd9fef56cff6faa00fa1fe967fd2b0fc8cc\nhttps://git.kernel.org/stable/c/399c8c1e2ea42018960a31ef3a2e93554e50f606\nhttps://git.kernel.org/stable/c/9c24e8e00238d7fd12808dcddb41b264f7e4918b\nhttps://git.kernel.org/stable/c/193bfab2791eedc1dbe2d61755211a2973d79138\nhttps://git.kernel.org/stable/c/b2691b3a6cd230209736c89684dab90d939aa56b\n",
   "aliases": "GHSA-8q67-8c7p-fmmc\nCVE-2026-99713\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.18,
   "enisaIdProduct": [
     {
       "id": "28882eb2-bccc-3849-84bb-6bc1c6c1fc69",
@@ -141,16 +141,6 @@
       "product_version": "b3e4e63fd9ee8cd5d9047b89e0d463d5c48ee5b5 <b2691b3a6cd230209736c89684dab90d939aa56b"
     },
     {
-      "id": "ba8a89e9-5789-311f-91fd-c1cbfc547a0d",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
-    },
-    {
       "id": "bdf5c263-cd7d-3636-acf4-cb5559be2379",
       "product": {
         "name": "Linux",
@@ -159,6 +149,16 @@
         }
       },
       "product_version": "b3e4e63fd9ee8cd5d9047b89e0d463d5c48ee5b5 <608b381b7af197a8d2a84d4a108afb72209904fd"
+    },
+    {
+      "id": "c07167f7-7d92-3bba-8ec4-f6c83c02dd2f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "d265368e-9c92-3c38-a125-5580ab5e77f2",

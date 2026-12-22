@@ -3,23 +3,13 @@
   "enisaUuid": "580d0c36-85c3-3838-b40e-811cff1c9055",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ni3c: mipi-i3c-hci-pci: Set drvdata before creating LTR sysfs attribute\n\nintel_i3c_init() creates the pm_qos_latency_tolerance_us sysfs attribute\nbefore probe calls pci_set_drvdata().  A userspace write to the attribute\ncan therefore invoke intel_ltr_set(), which uses pci_get_drvdata(),\nbefore drvdata has been initialized.\n\nMove pci_set_drvdata() before hci->info->init() so drvdata is available\nbefore the sysfs attribute becomes accessible.",
   "datePublished": "Nov 30, 2026, 1:26:55 PM",
-  "dateUpdated": "Nov 30, 2026, 1:26:55 PM",
+  "dateUpdated": "Dec 21, 2026, 8:15:10 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/d68766d1592ec2eaf99f16879137bca1919c2bc5\nhttps://git.kernel.org/stable/c/2bc2b1b89f65b5b75ffae0cf3d67d2415611004c\n",
   "aliases": "CVE-2026-138998\nGHSA-2gmx-h273-f3q9\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
-    {
-      "id": "292e3524-f6e5-3935-a528-5c1da222c026",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
     {
       "id": "295dd31b-a9e3-33ac-ab16-e441d2749cc1",
       "product": {
@@ -39,6 +29,16 @@
         }
       },
       "product_version": "884a33131f2a7c398daadcffae92384ed7f84b15 <d68766d1592ec2eaf99f16879137bca1919c2bc5"
+    },
+    {
+      "id": "aee10d36-c226-378f-87d8-16fcf9f47a0c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "bf58dfc0-9d70-3d70-8c61-403d97c5a848",

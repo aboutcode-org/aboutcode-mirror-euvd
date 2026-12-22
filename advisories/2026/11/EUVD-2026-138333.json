@@ -3,12 +3,12 @@
   "enisaUuid": "4ff0d66b-6317-3a21-b518-dd4ddbf6f5a1",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nRDS/IB: validate receive fragment completions\n\nrds_ib_process_recv() accounts every receive fragment as contributing\nmin(i_recv_data_rem, RDS_FRAG_SIZE) bytes, regardless of the completion\nlength. When a completion is shorter than the header-declared amount,\nreceive accounting can advance beyond the payload supplied by the\ncompletion.\n\nOnly an IB_WC_RECV completion has the buffer layout expected by this\nreceive path. Other successful completion opcodes must not be interpreted\nas ordinary receive completions.\n\nReject successful completions with any other opcode before processing\ntheir length. For ordinary receive completions, require enough payload\nto cover the amount accounted to the fragment before linking its page\ninto the incoming message.\n\nThis is compatible with the current transmit paths. MSG_ZEROCOPY is\nrestricted to RDS/TCP, while RDS/IB copied and page-vector messages use\nfull-sized non-final scatterlist entries.\n\nFound during an LLM-assisted source audit and validated under KMSAN with\na malformed short receive completion.",
   "datePublished": "Nov 30, 2026, 1:23:24 PM",
-  "dateUpdated": "Nov 30, 2026, 1:23:24 PM",
+  "dateUpdated": "Dec 21, 2026, 8:11:30 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/d968885693074d458d3cac46319bcda9b5c1f8ed\nhttps://git.kernel.org/stable/c/6981ae0240261d1e7fcf7fcd908e60817bf5131f\nhttps://git.kernel.org/stable/c/58c52d9721f717601a6c81873a7cb874ce823697\nhttps://git.kernel.org/stable/c/72f19e8e0ca567c049b12b0e6555bbcd21381f32\nhttps://git.kernel.org/stable/c/a677ab813e65019351c45641f6cafbee6e9cb491\nhttps://git.kernel.org/stable/c/4980879032bbc2d63f976f5b7f222105cea20ecb\nhttps://git.kernel.org/stable/c/c6adad6d0e4daed47728e1e683122833ef476c67\nhttps://git.kernel.org/stable/c/65cf6863606b0507a7c3bd1711317e4f5d6b8b7e\n",
   "aliases": "CVE-2026-100049\nGHSA-r88h-wgg3-5rgc\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.18,
   "enisaIdProduct": [
     {
       "id": "0641838d-e537-33d4-82f7-898b979ee7f3",
@@ -121,16 +121,6 @@
       "product_version": "1e23b3ee0e943060a2e677cd20ed666b6060e12d <72f19e8e0ca567c049b12b0e6555bbcd21381f32"
     },
     {
-      "id": "b60915b7-3d32-3725-8fb2-bf49d84c5402",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "bdc62f28-7731-37df-87df-8d8cf8512d05",
       "product": {
         "name": "Linux",
@@ -189,6 +179,16 @@
         }
       },
       "product_version": "1e23b3ee0e943060a2e677cd20ed666b6060e12d <c6adad6d0e4daed47728e1e683122833ef476c67"
+    },
+    {
+      "id": "f459fc35-cd6c-3d9c-8ac8-74d7a3ab6183",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

@@ -3,23 +3,13 @@
   "enisaUuid": "06e87f53-222d-3301-8df8-598fd1f02965",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nfsnotify: preserve 64-bit pre-content ranges\n\nvfs_fallocate() and remap_verify_area() pass 64-bit lengths to\nfsnotify_file_area_perm(), which truncates them to size_t on\n32-bit systems.\n\nUse 64 bit (unsigned) types throughout the entire pre-content\nnotification chain to keep the full range. The userspace range\nfield is already 64-bits.",
   "datePublished": "Dec 3, 2026, 9:22:34 AM",
-  "dateUpdated": "Dec 3, 2026, 9:22:34 AM",
+  "dateUpdated": "Dec 21, 2026, 8:37:56 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/1eec43b76ce4ba351b5cd0ce5b74a8f934d61193\nhttps://git.kernel.org/stable/c/b0a876de69f8d9c7398ef8eb2b833c63f4d29133\nhttps://git.kernel.org/stable/c/1dcf2be94b9be2d366a0d2b70c2b1c7ebccf1443\n",
   "aliases": "CVE-2026-143391\nGHSA-jmc5-29fr-5q8c\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.29,
   "enisaIdProduct": [
-    {
-      "id": "3747d1eb-ecd2-3182-89d1-0f87d8e633f0",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
-    },
     {
       "id": "594d51cb-fcbb-3052-ae07-ec834539f9a9",
       "product": {
@@ -29,6 +19,16 @@
         }
       },
       "product_version": "9740d17162deca7138fad7dcf3ef52324832c32b <1eec43b76ce4ba351b5cd0ce5b74a8f934d61193"
+    },
+    {
+      "id": "7d161fc9-1181-36a7-aa20-1f82b958ed46",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "84284046-cf56-3e01-8668-ccc7ce29b875",

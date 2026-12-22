@@ -3,12 +3,12 @@
   "enisaUuid": "73822336-e601-3ac2-81e1-41157251ce8f",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nphy: rockchip: usbdp: Avoid xHCI SErrors\n\nThe USBDP PHY provides the PIPE clock to the USB3 controller, which\nmeans the PHY must be fully running when anything tries to access\nthe xHCI registers.\n\nWhen switching between USB3-only, USB3 + DP and DP-only mode, the\nPHY must be re-initialized resulting in a short period of the PHY\nbeing disabled. If the DWC3 driver decides to access the xHCI at\nthis point the system will fail with an SError.\n\nThis patch avoids the problems by disabling the USB3 port before\nre-initializing it. This does a couple of things:\n\n- forces phystatus to 0 from GRF (not from PHY)\n- switches PIPE clock source from PHY to UTMI (safe fallback clock)\n- num_u3_port=0\n\nThe last part will be ignored, as DWC3 already probed, but the\nclock re-routing will avoid the SError. There is a small delay\nafterwards to make sure the mux happened. The datasheet gives\nno hints how long it takes, so delay time is a guess.",
   "datePublished": "Nov 30, 2026, 1:35:45 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:45 PM",
+  "dateUpdated": "Dec 21, 2026, 8:23:58 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/4eb37296ea6455442fe4f3d31f37cffe52976ff1\nhttps://git.kernel.org/stable/c/2a6efc3640a0ef7815e89ba0d1eb1190e8a0271f\nhttps://git.kernel.org/stable/c/93a4209b472a359d860e2d20964b7701ef2d623a\nhttps://git.kernel.org/stable/c/cf3aa34e6f0798544c26ad93a6c3c2231ab09738\n",
   "aliases": "GHSA-vh4v-mpgm-wqxw\nCVE-2026-139545\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "3a33ebd2-bfed-3698-b49c-1f42f8cb4894",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "2f70bbddeb457580cef3ceb574506083b9272188 <93a4209b472a359d860e2d20964b7701ef2d623a"
-    },
-    {
-      "id": "5c9d4ea8-ac6b-389e-96fa-968c02be5f9d",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "63c9d1df-5543-392f-ad22-4dbf7a5d1366",
@@ -59,6 +49,16 @@
         }
       },
       "product_version": "2f70bbddeb457580cef3ceb574506083b9272188 <cf3aa34e6f0798544c26ad93a6c3c2231ab09738"
+    },
+    {
+      "id": "85181248-3f9b-3d92-aa78-d4766c750191",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "935b7f67-c01a-3202-b735-d2185ec5077b",

@@ -3,12 +3,12 @@
   "enisaUuid": "f02592b5-6610-3f00-b8fc-92daafeb0fd0",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nHID: magicmouse: disable the multitouch work on removal\n\nDuring USB runtime reset-resume, usbhid can call magicmouse_reset_resume()\nwithout serialization against HID driver unbind. The USB interface\nremains bound to usbhid, so this callback can queue msc->work after\nmagicmouse_remove() cancels it. The delayed work can then run after\ndevres frees msc.\n\nUse disable_delayed_work_sync() to drain the work and reject later\nqueueing. Probe initializes fresh work on rebind.\n\nFound by a static analysis tool under development.",
   "datePublished": "Dec 7, 2026, 1:39:25 AM",
-  "dateUpdated": "Dec 7, 2026, 1:39:25 AM",
+  "dateUpdated": "Dec 21, 2026, 8:43:52 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/270bb8c3f413ef1aee3cee268583569a6d59491f\nhttps://git.kernel.org/stable/c/fb69065c3ad3699cded500f51b1d60954107aca9\nhttps://git.kernel.org/stable/c/20267b6492234ce3557a0bc4db6b25d3cc888b23\nhttps://git.kernel.org/stable/c/348597b22005a8f20d267cdcc503a41dcc658acf\n",
   "aliases": "GHSA-gv3c-mwjv-2mx7\nCVE-2026-143761\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.3,
   "enisaIdProduct": [
     {
       "id": "00793150-bef6-3215-8227-d2fd4e276ac3",
@@ -41,16 +41,6 @@
       "product_version": "a8bdd9e22a84f6a2feac89059d89788d69c17d10"
     },
     {
-      "id": "2bf4a435-779c-37ae-8eda-f29a41bad1cd",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
-    },
-    {
       "id": "4c31a1f2-744e-37bb-b782-4659c91a209d",
       "product": {
         "name": "Linux",
@@ -79,6 +69,16 @@
         }
       },
       "product_version": "patch: 7.3.8"
+    },
+    {
+      "id": "5608408d-3a6f-30a2-beee-7a02b68be315",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "6585d9ac-0207-37a4-bb06-7d56581c93e9",

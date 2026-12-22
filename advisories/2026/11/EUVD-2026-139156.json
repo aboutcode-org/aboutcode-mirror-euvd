@@ -3,12 +3,12 @@
   "enisaUuid": "724a619a-ca91-3b67-9554-7e40b3941ac6",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nerofs: fix xattrs handling when metadata compression is used\n\nerofs_bread() reuses a cached folio on page index match without\nchecking folio->mapping.\n\nxattr.c calls erofs_init_metabuf() twice on the same buffer without\nerofs_put_metabuf(); the two in_metabox sources differ, so buf->mapping\ncan switch while buf->page still belongs to the old address_space.\nThe next erofs_bread() then reads the wrong mapping, dropping shared\nxattrs with METABOX.\n\nWe require folio->mapping == buf->mapping in the reuse check; otherwise\ndrop the cached folio and re-read via the slow path.",
   "datePublished": "Nov 30, 2026, 1:34:52 PM",
-  "dateUpdated": "Nov 30, 2026, 1:34:52 PM",
+  "dateUpdated": "Dec 21, 2026, 8:22:27 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/b2edc050fc202119dca082b987b257cb7277e1c1\nhttps://git.kernel.org/stable/c/92bc0e5851fb7d575765b5100b0bab6b57357c75\nhttps://git.kernel.org/stable/c/6b722cefbf83558af07586ca94cdb4b370d5a82d\n",
   "aliases": "GHSA-cvfm-h977-298p\nCVE-2026-139450\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "29604858-06ee-30c7-95b0-ef9e6a50a2ea",
@@ -51,14 +51,14 @@
       "product_version": "414091322c6363c9283aeb177101e4d7a3819ccd <b2edc050fc202119dca082b987b257cb7277e1c1"
     },
     {
-      "id": "a4d4a71a-074f-3b83-a124-e6d2153e40c8",
+      "id": "a854fa8f-7376-3930-ab9e-5d3c2131148e",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "b474ef69-20b4-32a9-aa25-7304d28ce6b9",

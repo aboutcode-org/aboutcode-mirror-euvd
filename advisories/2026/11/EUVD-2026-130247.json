@@ -3,12 +3,12 @@
   "enisaUuid": "aa2471db-b6bc-30fd-b68b-7562d548d7ce",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: client: fix use-after-free in cifs_ses_add_channel()\n\nThe error path of cifs_ses_add_channel() calls cifs_put_tcp_session()\nbefore cifs_chan_clear_need_reconnect().  The latter reaches\ncifs_ses_get_chan_index(), which dereferences server->terminate; if\nthe put was the final reference, TCP_Server_Info is already freed and\nthis is a use-after-free.  Same put-then-use pattern as the recently\nfixed sibling in commit 717e0a25036b (\"cifs: Fix server use-after-free\nin cifs_chan_skip_or_disable()\").\n\nMove the put last, but do not read chan->server after dropping\nchan_lock: chan points into ses->chans[], and once chan_count is\ndecremented a concurrent add_channel can reuse the slot and overwrite\nthe pointer, so the put would act on the new channel's server.  Cache\nthe pointer under chan_lock, clear the reconnect bit and decrement\nchan_count while still holding the reference, and release it after\nthe unlock.\n\nThis issue was discovered by Tencent CodeBuddy Security.",
   "datePublished": "Nov 19, 2026, 2:44:37 PM",
-  "dateUpdated": "Nov 23, 2026, 8:03:50 AM",
+  "dateUpdated": "Dec 21, 2026, 8:54:20 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/093a42a31ae8bb26da7f4a358f83300d76d0c46b\nhttps://git.kernel.org/stable/c/4bc20a4ccdbdbe14e8628073109c52a22d7512d1\nhttps://git.kernel.org/stable/c/d88e3e844fad0f6b9fbeb8c8862f9272a7c26a99\nhttps://git.kernel.org/stable/c/8069935474b1502459ab50f75a67d7394a93cd5d\nhttps://git.kernel.org/stable/c/72367dacb5c9d8bd486b2fcaf56b6d3086d57250\nhttps://git.kernel.org/stable/c/031278577380e7875d95aed81a2b2bcac39be923\n",
   "aliases": "CVE-2026-99525\nGHSA-qh6g-qxvv-cw7g\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "054f3e4f-2916-3784-ac94-b4ef79bf27bf",
@@ -19,6 +19,16 @@
         }
       },
       "product_version": "patch: 6.1.193"
+    },
+    {
+      "id": "1370b28d-1de8-35e0-b8f8-c0d93879b9b7",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "1df8360e-42c1-32db-9807-c55d7108fbb4",
@@ -129,16 +139,6 @@
         }
       },
       "product_version": "patch: 6.12.117"
-    },
-    {
-      "id": "cd18f079-2ec0-368e-af90-177e66c18773",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "cfb3e8fe-9856-35c2-af27-766dd4c9bf1a",

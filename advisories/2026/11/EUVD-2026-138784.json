@@ -3,12 +3,12 @@
   "enisaUuid": "25c25cac-5dda-315d-bfc4-546f192a9ba7",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: stv0900: bound DiSEqC reply length to msg[] size\n\nThe FIFO_BYTENBR field is 4 bits (mask 0x0f), giving a length of 0..15\nbut reply->msg is __u8[4] in struct dvb_diseqc_slave_reply.  A faulty or\nmalicious device reporting more than 4 bytes will the array and clobber\nthe stack.\n\nThe stb0899, tda10071, and s5h1420 drivers all properly bound the FIFO\ncount against sizeof(reply->msg) before the read loop, so do the same\nthing in this driver.",
   "datePublished": "Nov 30, 2026, 1:27:14 PM",
-  "dateUpdated": "Nov 30, 2026, 1:27:14 PM",
+  "dateUpdated": "Dec 21, 2026, 8:15:45 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/f48c6fc2481c507d84278e781f279deacac0b91c\nhttps://git.kernel.org/stable/c/2ff8c697358649f6795305ffdd3e763f4f24abc7\nhttps://git.kernel.org/stable/c/afc9cc35ed214391e03c1cfa44d85574a95f80a3\nhttps://git.kernel.org/stable/c/cac52936e3564d081f1e3fdf2b20924f0495f6e7\nhttps://git.kernel.org/stable/c/8d1cf1a3de3647565d2ce60daf1448defe6cc7ce\nhttps://git.kernel.org/stable/c/8018d370be35e9f9ad9193a785b44179d4d55251\nhttps://git.kernel.org/stable/c/d8dbd8de9334c079c90cfdc2bac081e3b62c0d8d\nhttps://git.kernel.org/stable/c/6d7e70111b9c80a9e4cb17fe6a6c4f5470847722\n",
   "aliases": "CVE-2026-139032\nGHSA-5ch5-8fv3-wp3j\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "07d821be-35b7-389a-96ce-d99cc5ea7c9d",
@@ -41,16 +41,6 @@
       "product_version": "99277b3824e4bfd290c30e8981929373c9a9e6a4 <cac52936e3564d081f1e3fdf2b20924f0495f6e7"
     },
     {
-      "id": "22810532-d7ac-3558-b6e7-79ee5b7b9276",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "2ed15a9c-de1d-3bc2-b74b-d7924b935f34",
       "product": {
         "name": "Linux",
@@ -59,6 +49,16 @@
         }
       },
       "product_version": "2.6.30"
+    },
+    {
+      "id": "3661a154-93b8-343a-8af2-cbbe58dc8496",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "38a8761a-1266-3a88-be71-3e961445b164",

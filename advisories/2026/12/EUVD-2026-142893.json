@@ -3,12 +3,12 @@
   "enisaUuid": "e639eeb8-9a86-395a-b001-b1b2c7ae8711",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbtrfs: zoned: only change active zone counter on successful (de)activation\n\nbtrfs_zone_activate() unconditionally decrements the reserved_active_zones\ncounter regardless if btrfs_dev_set_active_zone() fails to set the zone\nactive, i.e. because it raced with another call that already set the bit\nin the bitmask, or not.\n\nThis can lead to a double decrement of the counter in case the bit has\nalready been set.\n\nOnly decrement the counter *iff* btrfs_dev_set_active_zone() successfully\nmarked the zone in the bitmap.\n\nMirror this behaviour when clearing the bit again.",
   "datePublished": "Dec 3, 2026, 9:20:54 AM",
-  "dateUpdated": "Dec 14, 2026, 10:23:19 AM",
+  "dateUpdated": "Dec 21, 2026, 8:35:34 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/b895b08c7f95b4edf8060fd121ffaee6e647ddb1\nhttps://git.kernel.org/stable/c/aba46638426ee1739e86db61e4cc94559b5fb312\nhttps://git.kernel.org/stable/c/a5639ba463867ad47bfab44e36c74cff0510d024\nhttps://git.kernel.org/stable/c/46a94be3ce1600b7dca4be4eee32aaa0d8ea17e3\nhttps://git.kernel.org/stable/c/5e79f39fbeea78703ac389c67a810406fa09bc94\n",
   "aliases": "GHSA-jhj9-hfvr-xcp6\nCVE-2026-143243\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "155fe854-beff-3c70-b7d5-7eac149a1905",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "6.6"
-    },
-    {
-      "id": "4887c15c-6a30-3859-9472-84241039b23b",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
     },
     {
       "id": "709c0b57-e220-326e-b1d9-5e1ccfe4e4c5",
@@ -89,6 +79,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "d3f3b0a2-1344-3426-a973-cc17c4df0acd",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "d78ae6e0-ee2d-361c-8176-8c64fab76549",

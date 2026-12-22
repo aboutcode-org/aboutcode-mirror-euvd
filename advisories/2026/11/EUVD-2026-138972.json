@@ -3,12 +3,12 @@
   "enisaUuid": "6067b07c-d679-35a4-a12f-1151bc2c805f",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nRDMA/mlx5: Validate priority in STEERING_ANCHOR_CREATE handler\n\nIn MLX5_IB_METHOD_STEERING_ANCHOR_CREATE, the user-supplied u16 priority\nis passed directly to _get_flow_table() without an upper bound check.\nThis can lead to out-of-bounds array accesses on dev->flow_db priority\ntables.\n\nCheck that priority does not exceed MLX5_IB_FLOW_LAST_PRIO before calling\n_get_flow_table(), matching the existing validation in raw_fs_rule_add()\nand mlx5_ib_create_flow().",
   "datePublished": "Nov 30, 2026, 1:33:09 PM",
-  "dateUpdated": "Dec 6, 2026, 12:30:35 AM",
+  "dateUpdated": "Dec 21, 2026, 8:19:30 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/83d85b0eb5f4c6341f3146a2fc704977c7932b9e\nhttps://git.kernel.org/stable/c/7132a01fa67fdcde58bad68433b1c384eb697285\nhttps://git.kernel.org/stable/c/357fb1ceda23d7c2edcfeed65f27f3047c29c970\nhttps://git.kernel.org/stable/c/c0c910987bef7c332cc7ee2004605e390122b802\nhttps://git.kernel.org/stable/c/1659d8362cd29c6ae962628f7438a8eb3def2302\nhttps://git.kernel.org/stable/c/bb75e5580b15cd23ededf15683a5ad67d7b61aab\n",
   "aliases": "GHSA-gfr2-9453-75xq\nCVE-2026-139267\n",
   "assigner": "Linux",
-  "epss": 0.21,
+  "epss": 0.24,
   "enisaIdProduct": [
     {
       "id": "05dfd036-4ea3-3691-9d5f-7cfc2c19d40f",
@@ -19,6 +19,16 @@
         }
       },
       "product_version": "0c6ab0ca9a662d4ca9742d97156bac0d3067d72d <1659d8362cd29c6ae962628f7438a8eb3def2302"
+    },
+    {
+      "id": "07c07830-b505-3b7b-9ac6-a6af38b23553",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "1d76a7c3-bc20-3d10-b428-f3e8a9d282f7",
@@ -59,16 +69,6 @@
         }
       },
       "product_version": "patch: 6.1.194"
-    },
-    {
-      "id": "5f31fe3f-697c-35bf-9451-1536b77b4f4f",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "75a8efc7-bbf4-3020-ac14-8a041643a8dd",

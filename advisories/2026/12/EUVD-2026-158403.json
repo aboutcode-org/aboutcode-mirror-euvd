@@ -3,12 +3,12 @@
   "enisaUuid": "bd25d106-4818-382f-b8e7-ddd5cd4e57ad",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nkprobes: Fix double free and NULL deref in unregister_kretprobes()\n\nIn unregister_kretprobes(), if __unregister_kprobe_top() returns an error\n(e.g., if the kretprobe was not registered or was already unregistered),\nrethook_free(rps[i]->rh) or rcu_assign_pointer(rps[i]->rph->rp, NULL) is\nstill executed. For rethook-based kretprobes, calling rethook_free() on an\nalready-freed rethook causes a double-free / list corruption in RCU. For\nlegacy kretprobes, rps[i]->rph is NULL after previous cleanup, resulting\nin a NULL pointer dereference.\n\nSkip rethook_free() and rph cleanup if __unregister_kprobe_top() fails,\nand clear rps[i]->rh after synchronize_rcu() has waited for in-flight\npre_handler_kretprobe() invocations to complete.",
   "datePublished": "Dec 16, 2026, 3:17:42 PM",
-  "dateUpdated": "Dec 16, 2026, 3:17:42 PM",
+  "dateUpdated": "Dec 21, 2026, 8:45:06 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/5af1ada2af699b433920c347399e3394805d2090\nhttps://git.kernel.org/stable/c/52193ce61f172f50a984cc7b0e2068790ded373a\nhttps://git.kernel.org/stable/c/57b255ad59beb6acc972d188ec81c43479eeff8b\nhttps://git.kernel.org/stable/c/3c04c042d10736b58ac3c8f52eb5b964d3f509c3\nhttps://git.kernel.org/stable/c/df4d20bd67eb1b594856b80b42dd2061af40fb73\nhttps://git.kernel.org/stable/c/2053bac1d6e47b33fa2e570c87518395e64f7da0\n",
   "aliases": "GHSA-wxx9-56r2-3m67\nCVE-2026-145947\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.37,
   "enisaIdProduct": [
     {
       "id": "172bfa48-06fd-3383-b13e-27f65d8b4049",
@@ -29,6 +29,16 @@
         }
       },
       "product_version": "73f9b911faa74ac5107879de05c9489c419f41bb <57b255ad59beb6acc972d188ec81c43479eeff8b"
+    },
+    {
+      "id": "2a2f777d-9b37-3d85-a1e4-5fe981444a2e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "35150e0b-8c5c-3a6f-9555-2027f711f0ed",
@@ -79,16 +89,6 @@
         }
       },
       "product_version": "73f9b911faa74ac5107879de05c9489c419f41bb <df4d20bd67eb1b594856b80b42dd2061af40fb73"
-    },
-    {
-      "id": "8d6801f2-c758-34ae-9d19-785d26e2c4bf",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
     },
     {
       "id": "b6b592a0-19b4-333a-a740-bb32e79f5a50",

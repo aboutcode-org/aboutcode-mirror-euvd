@@ -3,12 +3,12 @@
   "enisaUuid": "fcb5575f-dfca-3e03-9147-5d6d7aaecb72",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: staging/ipu7: release ISYS firmware resources on remove\n\nisys_remove() tears down the registered ISYS devices but does not call\nipu7_fw_isys_release() after a successful probe. The probe error path\nalready uses this helper after ipu7_fw_isys_init() succeeds.\n\nWithout the matching release, resources initialized by\nipu7_fw_isys_init() remain allocated on normal device removal.\n\nCall ipu7_fw_isys_release() after unregistering the ISYS devices to match\nthe cleanup performed by the probe error path.",
   "datePublished": "Nov 30, 2026, 1:36:38 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:38 PM",
+  "dateUpdated": "Dec 21, 2026, 8:25:30 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/c96e672a5fc6158e5f5a4b1ba09d6049114a8f94\nhttps://git.kernel.org/stable/c/07941e3d31c2c61b8368a5e97f05ffe525fa24e8\nhttps://git.kernel.org/stable/c/628a575c99e767d6fac81215fca1190b61867148\n",
   "aliases": "CVE-2026-139641\nGHSA-fqm5-56cc-9w8v\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "0f77dd5c-a254-3078-8623-ed6dd7511112",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "6.17"
-    },
-    {
-      "id": "184c28f2-2528-3c46-884c-4e2920e36e40",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "21562107-02b0-3311-961d-6b89239614a5",
@@ -79,6 +69,16 @@
         }
       },
       "product_version": "patch: 7.3.6"
+    },
+    {
+      "id": "604c1532-04b9-38c2-a290-3d0502c19cb2",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "93f8fb1c-8aee-37b5-83c7-1755cd6b6b9a",

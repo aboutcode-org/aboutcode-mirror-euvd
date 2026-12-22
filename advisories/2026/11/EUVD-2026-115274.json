@@ -3,12 +3,12 @@
   "enisaUuid": "475815fc-0cc5-3a9b-ab13-dcea1be66628",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ntracing/syscalls: Use copy_from_user for the faultable syscall buffer\n\nsyscall_copy_user_array() copies the buffer argument of faultable\nsyscalls (write, pwrite64, ...) with __copy_from_user(), which skips\naccess_ok(). Use copy_from_user() instead so a non-user address is\nrejected and the entry is recorded as faulted.\n\nIt could be a security concern for machines that trust perf a bit too\nmuch.",
   "datePublished": "Nov 2, 2026, 4:06:39 PM",
-  "dateUpdated": "Nov 3, 2026, 7:13:01 PM",
+  "dateUpdated": "Dec 21, 2026, 8:50:02 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/e33e2718c62a602001ab549642a1aed0be797105\nhttps://git.kernel.org/stable/c/041d1a568a11a7ed7415ef1408d0c65041c1ad69\nhttps://git.kernel.org/stable/c/097fd0050089df17b032f2b852b9b65e548e342a\n",
   "aliases": "GHSA-2w2h-c9pf-xxjf\nCVE-2026-99232\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
     {
       "id": "11c0518e-9c66-379d-a673-51710b92bc03",
@@ -51,6 +51,16 @@
       "product_version": "patch: 7.3.1"
     },
     {
+      "id": "782c37b8-b2be-31a9-86b1-a506083a53c1",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "7c119e79-57df-3d35-bf43-10e077c75f55",
       "product": {
         "name": "Linux",
@@ -79,16 +89,6 @@
         }
       },
       "product_version": "baa031b7bd2ce7502339174a42974321859ecd6a <097fd0050089df17b032f2b852b9b65e548e342a"
-    },
-    {
-      "id": "dae8b59f-60b7-3eba-a49b-7ed1ebe2135b",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     }
   ],
   "enisaIdVendor": [

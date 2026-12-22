@@ -3,12 +3,12 @@
   "enisaUuid": "2988dbd9-9479-3bb1-8d01-9ea335732f96",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nACPI: extlog: Validate PCIe error section length before payload access\n\nextlog_print_pcie() reads pcie_err->validation_bits and device_id and\ncopies the 96-byte aer_info buffer without checking that\ngdata->error_data_length is big enough for a struct cper_sec_pcie. The\ncper_estatus_check() call added earlier keeps the read inside the estatus\nblock, but a short section still gets stale adjacent bytes treated as PCIe\nerror data.\n\nReject a section too small to hold the record before touching any field,\nand warn: a truncated section means firmware is emitting malformed records.",
   "datePublished": "Dec 5, 2026, 1:41:38 AM",
-  "dateUpdated": "Dec 5, 2026, 1:41:38 AM",
+  "dateUpdated": "Dec 21, 2026, 8:39:02 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/4cd50b8bce63eb71f4fe648bee5e5e2276e90ecf\nhttps://git.kernel.org/stable/c/37133859331b67bea6cf23c8b6bf55968d8c9f85\nhttps://git.kernel.org/stable/c/5eefd849e26506170552e614496d094230650e78\n",
   "aliases": "GHSA-h7p8-2v95-4qgr\nCVE-2026-143459\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.27,
   "enisaIdProduct": [
     {
       "id": "17c6f059-8143-397a-a33c-d37b28702316",
@@ -21,14 +21,14 @@
       "product_version": "7.0"
     },
     {
-      "id": "1c96e9d2-f82d-3749-bc1c-6b880e24a54f",
+      "id": "640cdd73-4f1d-372f-a3fd-e553e1674533",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "8364a2ce-536b-330d-a0a7-c8526e32a129",

@@ -3,7 +3,7 @@
   "enisaUuid": "d79c1f6c-1fd4-38f1-8922-c669b354f528",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nblk-cgroup: don't free a blkg with its punt work queued\n\nblkg_async_bio_workfn() relies on the bios on the list pinning the blkg.\nBut blkcg_punt_bio_submit() can call queue_work() after a running\ninstance already took and completed the bio, and queue_work() succeeds\non an empty list for the same reason. Nothing holds the blkg then, and\nfree_work shares its memory with async_bio_work on top of that.\n\nHold a reference across blkcg_punt_bio_submit(), give the two works\nmemory of their own, and cancel async_bio_work in blkg_free_workfn().",
   "datePublished": "Nov 30, 2026, 1:31:59 PM",
-  "dateUpdated": "Dec 6, 2026, 12:30:04 AM",
+  "dateUpdated": "Dec 21, 2026, 8:17:33 AM",
   "baseScore": 7.0,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
@@ -73,14 +73,14 @@
       "product_version": "d3f77dfdc71835f8db71ca57d272b1fbec9dfc18 <e01205c30385f5f2c69df9fd05a34a486a725dd9"
     },
     {
-      "id": "6d0ac0f2-c218-34b0-ac6a-ac9070ec4a48",
+      "id": "48050859-8654-3334-9b28-ccba66b83672",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "6dc6582f-1b59-36c8-936b-932382abaab1",

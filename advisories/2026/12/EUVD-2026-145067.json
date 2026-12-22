@@ -3,12 +3,12 @@
   "enisaUuid": "01507f42-ebc2-3e5d-b18b-2e42ae9f6ab6",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmailbox: pcc: Free the channel before unmapping the shared memory\n\nI am seeing a crash on PCC that is related to a an shared memory being\nunmapped before the IRQ is disabled, and the IRQ kicks in and hits the\nunmapped (NULL) address. This is a summary of what I see on my box:\n\n\tscmi_protocol scmi_dev.1: Message for 1 type 0 is not expected!\n\tUnable to handle kernel NULL pointer dereference at virtual address 0000000000000004\n\t __handle_irq_event_percpu+0x1c4/0x9e0\n\t handle_irq_event+0x98/0x218\n\t handle_fasteoi_irq+0x230/0x750\n\t generic_handle_domain_irq+0xac/0x138\n\t gic_handle_irq+0x344/0x740\n\t call_on_irq_stack+0x30/0x48\n\nThe trapping store is iowrite32(SCMI_SHMEM_FLAG_INTR_ENABLED,\n&shmem->header.flags), a write of 1 at offset 4 of a NULL base.\n\nBut, back to the problem, pcc_mbox_free_channel() unmaps the shared\nmemory and clears pchan->chan.shmem *before* freeing the IRQ (aka\ncalling mbox_free_channel()).\n\nThe interrupt is still live when the mapping goes away.\n\nFree the channel first, before the memory unmap. mbox_free_channel()\ncalls pcc_shutdown(), which frees the platform interrupt, and then unmap\nshared memory.",
   "datePublished": "Dec 5, 2026, 1:41:18 AM",
-  "dateUpdated": "Dec 5, 2026, 1:41:18 AM",
+  "dateUpdated": "Dec 21, 2026, 8:38:41 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/4c0413dedc2f3b625c1e38322652bbcc1e319232\nhttps://git.kernel.org/stable/c/15e85e98f4e8ecd179fb1d8281c13ee475dcb6d1\nhttps://git.kernel.org/stable/c/0a4bff7d04987cbe7e83f53a93581540ebab2624\nhttps://git.kernel.org/stable/c/6e76b5ad75e38fdc6f4c7f0b7b50b19c18a1b827\nhttps://git.kernel.org/stable/c/8825d6836bfc56ef8651829cc2eb1255c7b33f1a\nhttps://git.kernel.org/stable/c/4ac21f3fac3e8584fd395c59044a8e99ac618572\n",
   "aliases": "GHSA-9hqq-pjmm-3vg4\nCVE-2026-143438\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
     {
       "id": "2a9f9ae3-0906-3903-a4d6-79aa677315c9",
@@ -101,6 +101,16 @@
       "product_version": "patch: 6.18.65"
     },
     {
+      "id": "8b32d466-95dd-306a-8228-6b6a95ba048f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "99fa8f39-7b52-3164-a223-11ae697a1f08",
       "product": {
         "name": "Linux",
@@ -139,16 +149,6 @@
         }
       },
       "product_version": "7f9e19f207be0c534d517d65e01417ba968cdd34 <4ac21f3fac3e8584fd395c59044a8e99ac618572"
-    },
-    {
-      "id": "f15f84f2-cf65-3037-ba22-6d4880e8b0cd",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "fb746a12-97f8-3eae-afd2-a7c9fd692744",

@@ -3,12 +3,12 @@
   "enisaUuid": "74783eaf-cc20-3d98-8d13-84cc1f6638a8",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvdimm/pmem: Release gendisk on probe failure\n\npmem_attach_disk() allocates the gendisk with blk_alloc_disk() and hands\nit to devres only once device_add_disk() has succeeded.  Until that\npoint the probe path owns the disk itself, which is why every failure\nafter the allocation jumps to the out: label and puts it there.\n\nThe devm_init_badblocks() failure returns directly instead, so the disk\nallocated a few lines earlier is never released.  Nothing releases it\nafterwards either: the devres action that would have done so has not\nbeen registered yet, so unbinding the namespace or destroying it does\nnot reach the disk, and it stays allocated along with its queue and its\nbdev inode until the machine is rebooted.\n\ndevm_init_badblocks() only fails when a single page allocation fails, so\nreaching this at all needs memory exhaustion during namespace probe, and\nbecause device_add_disk() has not run there is nothing user visible left\nbehind: no device node, no sysfs entry, only the leaked memory.\n\nRelease the gendisk through the existing cleanup path on this failure.",
   "datePublished": "Nov 30, 2026, 1:35:47 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:47 PM",
+  "dateUpdated": "Dec 21, 2026, 8:24:02 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/9713540fd6aab75eca911ae33e59a67d9b9df245\nhttps://git.kernel.org/stable/c/acfdb9495320f17cf67a15c863ee152d53d02081\nhttps://git.kernel.org/stable/c/02f73f2baa2374326636feda7767b2c97a241864\nhttps://git.kernel.org/stable/c/5372a7979cc68eec28cb074ee386df681928c03a\nhttps://git.kernel.org/stable/c/e3581fa72dc6ca5340945228f60efed34afaa515\nhttps://git.kernel.org/stable/c/f666e1db6026e2f492ad5f4a45782443798fb920\nhttps://git.kernel.org/stable/c/855a46681e0ba601952c346e5b62d867e51ecb23\n",
   "aliases": "GHSA-wp7p-ph75-jmjv\nCVE-2026-139549\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "0da20951-02a9-36a7-9674-d388b68814ee",
@@ -81,6 +81,16 @@
       "product_version": "patch: 0"
     },
     {
+      "id": "5d594357-6cb8-378f-bb90-1736222fbab3",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "620c9425-902e-32ad-a838-2b37eb69bec2",
       "product": {
         "name": "Linux",
@@ -129,16 +139,6 @@
         }
       },
       "product_version": "3dd60fb9d95db9c78fec86ba4df20852a7b974ba <855a46681e0ba601952c346e5b62d867e51ecb23"
-    },
-    {
-      "id": "b718f828-807f-35e8-aff8-f8369c38b01e",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "cb5f674d-be4a-3b43-aeea-6e9f8d541aab",

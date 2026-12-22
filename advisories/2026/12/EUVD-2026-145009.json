@@ -3,12 +3,12 @@
   "enisaUuid": "53eb7b78-bb88-32a2-aa32-0b9e6f77a1d3",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmailbox: bcm74110: Cap rx_svc_init_list growth to prevent PMC-induced OOM\n\nbcm74110_rx_push_init_msg() allocates a GFP_ATOMIC struct for every\nBCM_MSG_SVC_INIT word received from the PMC co-processor and appends it\nto rx_svc_init_list with no cap on list length.  The only consumers of\nthis list (bcm74110_rx_pop_init_msg_block / bcm74110_rx_flush_msg) are\ncalled only during probe and at shutdown respectively; after probe\ncompletes, PMC firmware can continuously inject BCM_MSG_SVC_INIT words,\nexhausting GFP_ATOMIC reserves and causing a whole-device denial of\nservice.\n\nAdd BCM74110_INIT_MSG_MAX (16 entries) as the maximum list depth.\nbcm74110_rx_push_init_msg() now checks the count under the existing\nrx_svc_list_lock before allocating; if the cap is reached the message is\ndropped and a rate-limited warning is emitted.  The new rx_svc_init_count\nfield is decremented by bcm74110_rx_pop_init_msg() on successful dequeue\nand reset to zero by bcm74110_rx_flush_msg() on shutdown.",
   "datePublished": "Dec 5, 2026, 1:20:37 AM",
-  "dateUpdated": "Dec 5, 2026, 1:20:37 AM",
+  "dateUpdated": "Dec 21, 2026, 8:38:16 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/9db206e80d084988ff5c58ebd74a26b98335fc85\nhttps://git.kernel.org/stable/c/a0fff512d8fceed8274d526837eda2e2e90aa271\nhttps://git.kernel.org/stable/c/eb2ee504757674450a5e03e36e6b9340f064e599\n",
   "aliases": "CVE-2026-143412\nGHSA-69qv-3r2f-7h84\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.29,
   "enisaIdProduct": [
     {
       "id": "4798350d-2ee5-32c0-bfa1-00fdd21e1fd3",
@@ -61,16 +61,6 @@
       "product_version": "52436007b862a90348ac8efc3a89eaceb2234f53 <9db206e80d084988ff5c58ebd74a26b98335fc85"
     },
     {
-      "id": "c996f16c-13dd-3ac4-ad96-e8bb877ac0f1",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "dd813231-9b62-3434-a323-7badf9c164cb",
       "product": {
         "name": "Linux",
@@ -79,6 +69,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "ebee6ff5-1b2f-39d6-9353-fadffc486ced",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "f80d76bf-df9d-3571-ab44-4a6554c0317e",

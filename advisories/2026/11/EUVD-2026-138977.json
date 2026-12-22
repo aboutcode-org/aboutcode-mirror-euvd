@@ -3,12 +3,12 @@
   "enisaUuid": "375086c3-37dd-3be0-8e7e-bf3acb9d4e9b",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nALSA: aloop: Keep the timer source alive until card release\n\nThe timer_source string must remain valid while PCM opens can select\nand parse it. loopback_set_timer_source() allocates the string with\nparent-device devres, which can release it while the card is still\nregistered.\n\nA successful nonempty proc replacement after snd_card_register() adds\nthe string allocation after trigger_card_free. Unbinding the platform\ndevice while snd_aloop remains loaded releases devres in reverse order.\nAn open for an unused cable can run after the string is freed and before\nthe card-free action disconnects the card:\n\n  Device unbind                      PCM open\n  devres_release_all()\n    free replacement string\n                                     snd_pcm_open()\n                                       snd_card_file_add()\n                                       loopback_open()\n                                         loopback_snd_timer_open()\n                                           loopback_parse_timer_id()\n    trigger_card_free()\n      snd_card_free()\n        snd_card_disconnect()\n\nThe parser can then read freed memory. KASAN has reported a one-byte\nuse-after-free read in strchr() from loopback_snd_timer_open(). The\ncable_lock mutex serializes explicit replacements with opens, but\nimplicit devres release does not take it. The card and module references\nheld by PCM open do not retain this separate devres allocation.\n\nUse kstrdup() and release the current string from card->private_free.\nPCM admission already retains the card until each file is removed, and\ncard disconnect drains proc callbacks before final card release. This\nkeeps the string alive across admitted PCM opens and preserves the\ncable_lock serialization of replacements. Install the callback before\nthe initial allocation so probe failures also release the string.",
   "datePublished": "Nov 30, 2026, 1:33:13 PM",
-  "dateUpdated": "Nov 30, 2026, 1:33:13 PM",
+  "dateUpdated": "Dec 21, 2026, 8:19:35 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/8f57c5ab66c0f49e59d6f16faec8de0a26593703\nhttps://git.kernel.org/stable/c/bd0ab355e4392b2e3b4a06d8fde9134a0d564ea0\nhttps://git.kernel.org/stable/c/50e96965800a02b8cc4c2e258d0fa567f8af9d9e\nhttps://git.kernel.org/stable/c/d73a508a2b63d354c85b1dd6db9c24671486908d\nhttps://git.kernel.org/stable/c/197566fbd8aac63a8df8aa6d7b213471de05f57f\nhttps://git.kernel.org/stable/c/1cd36f545a9195280662feb245b50f2f2bda9b76\nhttps://git.kernel.org/stable/c/762ef425cf0ac9c4b9e9e61e0da0950e16e6fbea\n",
   "aliases": "GHSA-qmjg-6949-xfcv\nCVE-2026-139272\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "10b14b35-002b-3cb5-b73d-b29ce05a359d",
@@ -161,14 +161,14 @@
       "product_version": "patch: 6.18.65"
     },
     {
-      "id": "e9a1f460-f367-3325-beb5-86e4a4f94f3a",
+      "id": "d823da00-febf-3cac-92cb-c99b034bd8fc",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

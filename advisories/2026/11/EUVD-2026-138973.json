@@ -3,23 +3,13 @@
   "enisaUuid": "8ad4b3e4-accb-3607-9518-cff536ec745f",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet/sched: act_api: reject duplicate actions in a batch\n\ntca_action_gd() builds actions[] with one tcf_action_get_1() per nested\nTCA_ACT_TAB entry.  Each successful lookup takes its own reference to the\nresolved action, so repeated TCA_ACT_INDEX entries in one request yield\nthe same pointer in multiple slots.\n\nFor RTM_DELACTION, tcf_action_delete() then consumes two references per\nslot: one in tcf_action_put() and one in tcf_idr_delete_index().  A\nduplicate therefore drives the refcount to zero mid-walk -- the delete\nfrees the action and removes its IDR slot -- and the next slot calls\ntcf_action_put() on the freed action:\n\n  refcount_t: underflow; use-after-free.\n  WARNING: lib/refcount.c:87 at refcount_dec_not_one\n   refcount_dec_and_mutex_lock\n   __tcf_action_put\n   tca_action_gd\n\nThree duplicate entries are enough.  Reject a repeated action while a\ndelete batch is built, dropping the reference the extra lookup took, and\nreturn -EINVAL.  RTM_GETACTION balances its own references and keeps\naccepting duplicate entries.\n\nConditions to recreate the bug:\n  tc actions add action gact index 100\n  tc actions delete action gact index 100 action gact index 100 \\\n                     action gact index 100",
   "datePublished": "Nov 30, 2026, 1:33:10 PM",
-  "dateUpdated": "Nov 30, 2026, 1:33:10 PM",
+  "dateUpdated": "Dec 21, 2026, 8:19:31 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/d4229acd7c22f6af52db2a32f8e3f47b4376f68c\nhttps://git.kernel.org/stable/c/ecdf29d27ba4748dcae391c4db4f78cde4c8e341\nhttps://git.kernel.org/stable/c/2e60fc3160988f22a91284d0c06c2a98034d50bf\nhttps://git.kernel.org/stable/c/713558512bd62c262c8bfb410e9f7232b2e7efc3\nhttps://git.kernel.org/stable/c/4ba345f48749f1994a66a4e74a5f6e27a261c928\nhttps://git.kernel.org/stable/c/729549dcf46800fd8a1810fb0021bdc46e3e7554\nhttps://git.kernel.org/stable/c/d6c2174294977869c8e8534a21d5667befd59cd8\nhttps://git.kernel.org/stable/c/f67b3ed1308d7a282e2d6202d61af052ab0da39e\n",
   "aliases": "CVE-2026-139268\nGHSA-6mrc-7252-2m77\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
-    {
-      "id": "01805581-acc9-3f9c-a6da-d11dc3c4c4dd",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
     {
       "id": "12f5ad15-e4d3-3a52-a80e-b78cdfcd18f7",
       "product": {
@@ -59,6 +49,16 @@
         }
       },
       "product_version": "patch: 6.18.65"
+    },
+    {
+      "id": "601d6440-47df-3743-8eae-82d8a4ad60fd",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "64107c89-e6de-3df7-8174-55eac234aba1",

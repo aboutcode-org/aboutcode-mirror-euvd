@@ -3,12 +3,12 @@
   "enisaUuid": "879bf6a4-738e-3bb4-8814-8a1b972d44ae",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nARM: 9491/1: alignment: restore uaccess state on emulation fault\n\nThe alignment handlers enable access to user memory while emulating\nunaligned instructions. If a checked access faults, its exception table\nfixup jumps to the handler's fault label and bypasses uaccess_restore().\nThis leaves DOMAIN_USER as DOMAIN_CLIENT with SW domain PAN, or leaves\nTTBR0 page table walks enabled with TTBR0 PAN, while the fault is handled.\n\nAn ARM926 QEMU test using LDMIA across an unmapped page boundary reports\nDOMAIN_USER=1 at TYPE_FAULT before this change and DOMAIN_USER=0 after it.\nSW domain PAN is the default on ARMv5, ARMv6, and non-LPAE ARMv7 builds.\n\nKeep the saved uaccess state at function scope and track whether it was\nsaved. Restore it at the fault label only when needed. Paths that did not\nenable user access continue to skip the restore.",
   "datePublished": "Nov 30, 2026, 1:23:36 PM",
-  "dateUpdated": "Nov 30, 2026, 1:23:36 PM",
+  "dateUpdated": "Dec 21, 2026, 8:11:49 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/69e837526d62c738290d624c79c8ee11cd4d8459\nhttps://git.kernel.org/stable/c/30b6f208dca0dc55bfdf160dca7555507470df55\nhttps://git.kernel.org/stable/c/44d29cd88e81ac4a972913dc660bc93671574a2f\nhttps://git.kernel.org/stable/c/00ff2aeae91f74559a5464a0ae26b4b3fc2f8e54\nhttps://git.kernel.org/stable/c/5928e61bc92140d235fe531b5d9554397b90bd84\nhttps://git.kernel.org/stable/c/06d167658ab538cfc9653fda92405b651e1c095c\nhttps://git.kernel.org/stable/c/20b0685790775cd5152288405226bc8282a5f756\nhttps://git.kernel.org/stable/c/80dafbcb705cead6d25cb821cf29c47da8860c8c\n",
   "aliases": "CVE-2026-100069\nGHSA-hcp5-x7r6-cjp7\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
     {
       "id": "295417da-6343-3808-8893-1a27878f59ee",
@@ -29,6 +29,16 @@
         }
       },
       "product_version": "4.3"
+    },
+    {
+      "id": "5f511dbd-9442-3d1a-8e14-35b4c24f2318",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "7f7eec24-77ad-364f-a6a1-6a8555fca026",
@@ -69,16 +79,6 @@
         }
       },
       "product_version": "patch: 5.15.226"
-    },
-    {
-      "id": "ad4f0be3-d795-3656-8166-9a1b06ebb974",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "b3421938-847f-3746-8ffe-a64ed5093265",

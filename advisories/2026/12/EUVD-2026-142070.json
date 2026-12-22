@@ -3,12 +3,12 @@
   "enisaUuid": "b812dcc7-215d-371b-8e43-eb10b085c429",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nkgdb: Fix buffer overflow in the 'm' packet handler\n\ngdb_cmd_memread() passes the length of the 'm' packet straight to\nkgdb_mem2hex(), which hex-encodes the reply into\nremcom_out_buffer[BUFMAX] without checking that the reply fits. A\nclient on the KGDB I/O console can ask for a read of any size, and\nthe hex encoding runs off the end of the buffer. kgdb_mem2hex() takes\nthat length as an int count, so 2^31 truncates to a negative value\nand copy_from_kernel_nofault() is handed buf + count as its\ndestination.\n\nOn x86 BUFMAX is 1024, so a read of 512 bytes overruns by the single\nbyte that terminates the hex string:\n\n  BUG: KASAN: global-out-of-bounds in kgdb_mem2hex+0x1dd/0x230\n  Write of size 1 at addr ffffffff87651780 by task sh/1\n  ...\n  The buggy address belongs to the variable:\n   remcom_out_buffer+0x400/0x420\n\nBounds check the length before the hex encoding:\n\n\t\tif (length > (BUFMAX - 1) / 2) {\n\t\t\terror_packet(remcom_out_buffer, -EINVAL);\n\t\t\treturn;\n\t\t}\n\ngdbstub_msg_write() already bounds the count it hex-encodes\nagainst BUFMAX. Reads over the limit never returned valid data,\nso an error reply loses nothing.",
   "datePublished": "Dec 3, 2026, 3:20:39 AM",
-  "dateUpdated": "Dec 3, 2026, 3:20:39 AM",
+  "dateUpdated": "Dec 21, 2026, 8:28:47 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/45713e6218a0ae6e64a098593abaeab330ed476a\nhttps://git.kernel.org/stable/c/b6ee49b448b539bbf09f638b57bbfb76da343764\nhttps://git.kernel.org/stable/c/e4eb329621b594a18e53f40c4021a0e18492dadb\nhttps://git.kernel.org/stable/c/17e89acda585072f5bce5852f16ddf5063c83819\nhttps://git.kernel.org/stable/c/1397005178f69365f94457f1a402835f5e498008\nhttps://git.kernel.org/stable/c/129119bb1c3dba3c47bc620a831355dbd1451c7b\nhttps://git.kernel.org/stable/c/61485a6e004eaf84d5ee4d7eb27501247ce77524\nhttps://git.kernel.org/stable/c/ac0159129e2cb99a70c4b80cfbf58d03e092dc7b\n",
   "aliases": "CVE-2026-142820\nGHSA-pw3c-89q6-h4m9\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.34,
   "enisaIdProduct": [
     {
       "id": "1c391f84-bd07-3f75-95f7-5e782e8a9fb4",
@@ -29,6 +29,16 @@
         }
       },
       "product_version": "patch: 6.6.163"
+    },
+    {
+      "id": "3489d1f1-3719-3057-a79c-d1e4027f0572",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "448cb5a3-9f76-3518-8beb-1a44ebab2758",
@@ -99,16 +109,6 @@
         }
       },
       "product_version": "dc7d552705215ac50a0617fcf51bb9c736255b8e <e4eb329621b594a18e53f40c4021a0e18492dadb"
-    },
-    {
-      "id": "b91c24e5-9a3f-38be-8632-93d0cd1a821d",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "c8e7665a-3083-3a38-b05c-7cc4b4b61c01",

@@ -3,12 +3,12 @@
   "enisaUuid": "26ae456a-bfbc-32b3-adc8-adf00a13c4fe",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nHID: roccat: pyra: reject short button reports\n\nThe raw event callback runs before HID core validates and zero-pads the\nreport.  It passes the buffer to helpers which inspect data[0] and read a\ncomplete struct pyra_mouse_event_button for button reports.  A truncated\nreport can therefore cause an out-of-bounds read.\n\nRequire enough data for the button report before calling either helper.\nCommit 47669bec44fe (\"HID: asus: refactor the two workqueues and init\nsequence\") added the same kind of raw-event length validation to hid-asus.",
   "datePublished": "Dec 3, 2026, 3:11:19 AM",
-  "dateUpdated": "Dec 3, 2026, 3:11:19 AM",
+  "dateUpdated": "Dec 21, 2026, 8:28:08 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/7f61340b75b5a3ffb5fcb6676bee110327776f72\nhttps://git.kernel.org/stable/c/2b02fc4e5e4a3c6e58d8d9848c72f8773f15ebf8\nhttps://git.kernel.org/stable/c/d88711ae10676145268bb280d6ad07c8d714d2f9\nhttps://git.kernel.org/stable/c/215ea32439ad7a8ebee1515929af90d09fa6d47a\nhttps://git.kernel.org/stable/c/c40fc6d690a1dfcf7a53496b7d15110cbed242a9\nhttps://git.kernel.org/stable/c/08a4c26838f185f42cb80e5c50826e57c1e18e88\nhttps://git.kernel.org/stable/c/1e190aef086106e76c0e01cf9d9bbc2f0f32db7f\nhttps://git.kernel.org/stable/c/493268f459bb6aeeecbc77f2204c11ad74d05213\n",
   "aliases": "GHSA-pxr7-hwr8-r9x7\nCVE-2026-139804\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.18,
   "enisaIdProduct": [
     {
       "id": "012521f4-43d5-3f79-9dc6-ae3adc01c1f4",
@@ -91,6 +91,16 @@
       "product_version": "patch: 6.12.117"
     },
     {
+      "id": "694f8a0b-ef74-341c-9f05-df80ca5dd0fc",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "764560d6-f86c-3da3-8efe-23cf5324636e",
       "product": {
         "name": "Linux",
@@ -99,16 +109,6 @@
         }
       },
       "product_version": "cb7cf3da0daa9830e00640da8f7d2380f4b4de42 <215ea32439ad7a8ebee1515929af90d09fa6d47a"
-    },
-    {
-      "id": "812a8ad0-593b-3b61-9a93-8f81d3f64d2b",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "9605c46a-c755-3362-9da0-1d52357417ea",

@@ -3,12 +3,12 @@
   "enisaUuid": "4026718f-d8c8-3d27-8937-2c1c285ce52f",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\niio: adc: ad7606: reject devices without match data\n\nSPI driver_override allows a device to bind to this driver without\nmatching either the OF or SPI device ID table. In that case,\nspi_get_device_match_data() returns NULL.\n\nad7606_spi_probe() dereferences the returned bus information to pass\nthe chip information and bus operations to the core, causing a NULL\npointer dereference.\n\nCommit 572a00852635 (\"iio: dac: ad5686: missing NULL check on match\ndata\") fixed the same driver_override issue in another SPI driver.\nReject devices without match data before entering the core.",
   "datePublished": "Nov 30, 2026, 1:26:34 PM",
-  "dateUpdated": "Nov 30, 2026, 1:26:34 PM",
+  "dateUpdated": "Dec 21, 2026, 8:14:32 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/f4ca846273cfe403f2907215e85c4db21b00ffbd\nhttps://git.kernel.org/stable/c/864f9a04801aa997ca170384f8ef9690128a665a\nhttps://git.kernel.org/stable/c/7830650d5293a0f412a869225262ca51b661e49f\n",
   "aliases": "GHSA-64ww-pcfr-3frp\nCVE-2026-138959\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "0c7e5f24-5c8e-3301-9d7c-e06d7c0b71e3",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "bc69e9fffde41cbb865c4f22aef9aee58f82d61a <7830650d5293a0f412a869225262ca51b661e49f"
-    },
-    {
-      "id": "35c3d5ed-3dcb-3ea9-b2b3-84c4ff2f8b4c",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "4193dbc2-e9db-3aee-9c9b-24eff3c7eef0",
@@ -49,6 +39,16 @@
         }
       },
       "product_version": "patch: 7.3.4"
+    },
+    {
+      "id": "47188053-3f6d-3a8a-8704-0b8f46183283",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "535eda75-9617-3058-90e4-67192666fa4f",

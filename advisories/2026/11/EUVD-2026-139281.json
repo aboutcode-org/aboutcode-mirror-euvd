@@ -3,12 +3,12 @@
   "enisaUuid": "01fd3632-7ec5-3519-b919-d3815aaad04e",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nRDMA/cxgb4: Do not allow userspace to write the status page\n\nThe device status page is shared by all userspace contexts and contains\ndb_off, which the driver updates to control doorbell flow. The rdma-core\nprovider maps it with PROT_READ, but c4iw_mmap() passes the requested page\nprotection through when handling CXGB4_MMAP_CONTIG.\n\nA process can therefore request PROT_WRITE directly or later upgrade a\nread-only mapping with mprotect() because VM_MAYWRITE remains set. This\nlets userspace alter device-wide flow-control state seen by the kernel and\nother contexts.\n\nReject initially writable mappings and clear VM_MAYWRITE before mapping the\npage. This preserves the existing read-only userspace ABI.",
   "datePublished": "Nov 30, 2026, 1:36:01 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:01 PM",
+  "dateUpdated": "Dec 21, 2026, 8:24:27 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/806eb9ea6cd6f69908b97bdda32ff56927e5592b\nhttps://git.kernel.org/stable/c/d323b6ad4c6971ee927229f94043af3900dfe621\nhttps://git.kernel.org/stable/c/8e6f5df89225d914faca3273696fcacc94862576\nhttps://git.kernel.org/stable/c/349902957e61e73c5955568cf61a055ee5a72edb\nhttps://git.kernel.org/stable/c/1c5335a6902639596a795705349da7f76027e103\n",
   "aliases": "CVE-2026-139575\nGHSA-qv3w-xrr2-pp23\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "1c2c3d1f-9cb7-3ef9-af76-ca6857107f5c",
@@ -19,6 +19,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "1dc5fbac-cba0-35de-a56c-e2068cd1b470",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "1e7274a0-e6cb-34aa-985a-ae9e0e0b6eec",
@@ -119,16 +129,6 @@
         }
       },
       "product_version": "patch: 6.18.65"
-    },
-    {
-      "id": "eccdec7c-6da4-3f6e-b111-24c6400738a6",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     }
   ],
   "enisaIdVendor": [

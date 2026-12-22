@@ -3,23 +3,13 @@
   "enisaUuid": "c5638edb-08c4-31a1-90ca-147ae54a893b",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvmet: use the enabled transport when disabling a port\n\nnvmet_disable_port() looks up the transport from the current\ndisc_addr.trtype, while nvmet_enable_port() records the transport in\nport->tr_ops.  If trtype is changed while a port is being enabled, the\nport can be removed through a different transport, passing the private\ndata of the original transport to the wrong ->remove_port().\n\nThe same mismatch is reachable with loop and RDMA: loop add_port()\nleaves port->priv NULL, and RDMA remove_port() dereferences it.\n\nUse port->tr_ops for removal and serialize trtype changes with\nnvmet_config_sem in nvmet_addr_trtype_store(), so the transport that\nadded the port is also the one that removes it.",
   "datePublished": "Nov 30, 2026, 1:32:06 PM",
-  "dateUpdated": "Nov 30, 2026, 1:32:06 PM",
+  "dateUpdated": "Dec 21, 2026, 8:17:45 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/7ed6f416744f98e25c43c5a81daa5581637001b7\nhttps://git.kernel.org/stable/c/7d1118f62d0c7bfb46300257a2fae9a61a8e090c\nhttps://git.kernel.org/stable/c/ce42d3a48d5c280449476ea005e04854af3fa718\nhttps://git.kernel.org/stable/c/929e8db88a87e4cd119809acee455816605e3e3e\nhttps://git.kernel.org/stable/c/0becb7856d419c9fafcae3ad0182b2398f924f29\nhttps://git.kernel.org/stable/c/8c17a634a1485d2450cb998d18d9a54bf1021565\nhttps://git.kernel.org/stable/c/0c9d85e54196fd69810017a2624614fb6619cb8d\nhttps://git.kernel.org/stable/c/60385038754ed9fb05dab127b35f88c702252505\n",
   "aliases": "GHSA-4px5-2528-qq72\nCVE-2026-139157\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
-    {
-      "id": "148b4f89-8e9a-3c54-a858-ff2912dcb72f",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
     {
       "id": "1b83515f-e8f8-3034-8980-90597cc4cd43",
       "product": {
@@ -59,6 +49,16 @@
         }
       },
       "product_version": "patch: 6.18.65"
+    },
+    {
+      "id": "46858752-242e-3a03-89de-2b6904546e78",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "49a93fc6-4458-3dc3-b98f-492d9dfbcbd7",

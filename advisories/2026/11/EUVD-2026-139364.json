@@ -3,12 +3,12 @@
   "enisaUuid": "7ae6a78e-d85d-3206-bb42-400da8e581f7",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\npstore: reject persistent RAM zones too small for the buffer header\n\npersistent_ram_buffer_map() computes\n\n\tprz->buffer_size = size - sizeof(struct persistent_ram_buffer);\n\nwithout checking that size is large enough to hold the header.  A\nramoops zone configured with a tiny size (e.g. ramoops.pmsg_size=1)\nunderflows buffer_size to a huge value, which defeats every bounds\ncheck in persistent_ram_write() and persistent_ram_write_user(); a\nwrite to /dev/pmsg0 then copies user data far past the end of the zone\nand corrupts kernel memory.\n\nReject zones that are not larger than the buffer header.",
   "datePublished": "Nov 30, 2026, 1:36:47 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:47 PM",
+  "dateUpdated": "Dec 21, 2026, 8:25:47 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/184af306c66bc32f95222fc20b9801425913da7a\nhttps://git.kernel.org/stable/c/981d4e280d946bb9bb44d83a9dcfc349e94c7b00\nhttps://git.kernel.org/stable/c/b26d807702eadb46be730f5e96bfe7df0e656259\nhttps://git.kernel.org/stable/c/b1e677c18ba6c194fa247ac0f095417cf492a0eb\nhttps://git.kernel.org/stable/c/1edcca0c7aed5dea45d625f1ef66e94d824b27db\nhttps://git.kernel.org/stable/c/ae15c01c2f7211eb475e2d376c5a8434937133c1\nhttps://git.kernel.org/stable/c/34fd79e5551c756443a13a6dcd1b9eb5de012d1f\nhttps://git.kernel.org/stable/c/1b30df8662ac85a6759be4332f3bec7e3cb28efc\n",
   "aliases": "CVE-2026-139658\nGHSA-qvq6-7p29-fmc2\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.18,
   "enisaIdProduct": [
     {
       "id": "08ff40d6-9401-34c4-aa3f-400dc4b2e9a9",
@@ -39,6 +39,16 @@
         }
       },
       "product_version": "404a6043385de17273624b076599669db5ad891f <34fd79e5551c756443a13a6dcd1b9eb5de012d1f"
+    },
+    {
+      "id": "34019298-94a8-3e60-a403-2829cbba46cf",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "419586a8-9067-39a9-a6f9-f5cd800e2793",
@@ -149,16 +159,6 @@
         }
       },
       "product_version": "404a6043385de17273624b076599669db5ad891f <981d4e280d946bb9bb44d83a9dcfc349e94c7b00"
-    },
-    {
-      "id": "bc81d191-b9c1-35e4-80e3-f665c7ebd6c7",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "c29255dc-88a3-30a3-9510-6eaebcd1ae69",

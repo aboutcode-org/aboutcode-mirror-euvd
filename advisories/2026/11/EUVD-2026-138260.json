@@ -3,12 +3,12 @@
   "enisaUuid": "55e43e2c-3c25-353f-ab77-2ea03955f77f",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nexfat: advance valid_size to EOF for append writes\n\nFor an append write, the write position is recalculated by\ngeneric_write_checks(). Therefore, the write position must be obtained\nafter generic_write_checks() returns.\n\nUsing the original write position to advance valid_size may cause the\nvalid_size update to be skipped, potentially exposing stale data.\n\nAlso move the truncate_pagecache() check below the recalculated\nposition, so that pos is never read before it is assigned.",
   "datePublished": "Nov 30, 2026, 1:18:46 PM",
-  "dateUpdated": "Nov 30, 2026, 1:18:46 PM",
+  "dateUpdated": "Dec 21, 2026, 9:01:53 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/b639601d0f26653f7686e2326efe969b60900961\nhttps://git.kernel.org/stable/c/71a855eb0d8ace4236c6462f47d9b205b92b222e\nhttps://git.kernel.org/stable/c/8aecb67c8a89f68bb49dc8407b5d932ee36a565b\nhttps://git.kernel.org/stable/c/b70ab407503706289163dd59f1ac3e942bacc37d\n",
   "aliases": "CVE-2026-99972\nGHSA-ggww-rfv7-m496\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
     {
       "id": "07586d5b-7e83-3a0b-9cb1-8c822c9a1a64",
@@ -31,6 +31,16 @@
       "product_version": "patch: 6.18.64"
     },
     {
+      "id": "38217ad4-9f11-3b21-8aa0-79357cf915e5",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "52850850-88f7-3136-b1cc-e7f8ebcb3d3c",
       "product": {
         "name": "Linux",
@@ -39,16 +49,6 @@
         }
       },
       "product_version": "11a347fb6cef62ce47e84b97c45f2b2497c7593b <b70ab407503706289163dd59f1ac3e942bacc37d"
-    },
-    {
-      "id": "8a7ce891-a49b-3f69-8eb1-340c82b9d810",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "93824c9f-475b-3ade-b803-58c2ba890599",

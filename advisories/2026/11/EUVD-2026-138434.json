@@ -3,13 +3,23 @@
   "enisaUuid": "18539334-4ffd-3be9-b71c-aeb275f2ab40",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ntpm: tpm_nsc: stop using the cleanup callback as dev.release\n\ntpm_nsc_remove() is called explicitly from cleanup_nsc() and also\nruns as the platform device release callback on the final\nplatform_device_put(), so the cleanup executes twice on module\nexit; the second invocation operates on a chip that has already\nbeen freed by the devm cleanup, and the I/O region is released\ntwice.\n\nOverwriting the release callback installed by\nplatform_device_alloc() also keeps platform_device_release() from\nrunning, leaking the platform object allocation.\n\nLeave the default release callback in place; the explicit call in\ncleanup_nsc() remains the single cleanup point.",
   "datePublished": "Nov 30, 2026, 1:18:31 PM",
-  "dateUpdated": "Nov 30, 2026, 1:18:31 PM",
+  "dateUpdated": "Dec 21, 2026, 9:01:27 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/6ae5aa53dec1ec37733174257ee5dd7af38cdd19\nhttps://git.kernel.org/stable/c/2ae4858a549dbde68b776259f03aed44eb943f50\nhttps://git.kernel.org/stable/c/a716a4f7f7929b0da4be532fdf7d96d58a2ce496\nhttps://git.kernel.org/stable/c/023113932477a4ad1bcd2f014246d90471966fdf\nhttps://git.kernel.org/stable/c/9729fafb8354dea035b8a412800885e754294dba\nhttps://git.kernel.org/stable/c/160acc23dea8d3b5acae35e1effb32788a9aebd1\nhttps://git.kernel.org/stable/c/d94fa66c1b9f0885abe3557f323ee7e2aa6695c8\nhttps://git.kernel.org/stable/c/df0ef271087623439a1e900f323ed2a57204706d\n",
   "aliases": "GHSA-6wx2-pf6m-3fv6\nCVE-2026-99946\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.33,
   "enisaIdProduct": [
+    {
+      "id": "09cf6673-65e8-3bcd-b7fd-65c4fb20795d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "0d32547a-780c-347d-836f-1e6b02a8a905",
       "product": {
@@ -179,16 +189,6 @@
         }
       },
       "product_version": "570302a31149083b0ac8b2f08c195e9211c2c0c6 <6ae5aa53dec1ec37733174257ee5dd7af38cdd19"
-    },
-    {
-      "id": "f914154e-812d-3166-bdcb-5a857fcc96fd",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     }
   ],
   "enisaIdVendor": [

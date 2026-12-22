@@ -3,12 +3,12 @@
   "enisaUuid": "2bfa4b15-ea95-39b2-aaba-82de29ae0bdd",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nusb: host: oxu210hp-hcd: fix oxu_qh_alloc() deadlock\n\noxu_qh_alloc() calls ehci_qtd_alloc() with mem_lock held, and that\nfunction takes the same spinlock.\n\nAllocate the dummy qtd before taking the lock, and give it back, without\nthe lock, if there is no free queue head.",
   "datePublished": "Dec 16, 2026, 4:01:38 PM",
-  "dateUpdated": "Dec 16, 2026, 4:01:38 PM",
+  "dateUpdated": "Dec 21, 2026, 8:45:51 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/1b7f44d5fb4a3eefd47abf96e1fca20cd4831caa\nhttps://git.kernel.org/stable/c/1254e78aa148cad026782dcc092de7052f96ddff\nhttps://git.kernel.org/stable/c/df2a8dc2adcf3a20084c4f2004c5bd6fb435193d\nhttps://git.kernel.org/stable/c/b89c50f8187ddcd8df7e05f0d8b01013349047c0\nhttps://git.kernel.org/stable/c/68004b9c406dd89ca9fc4d0f39921c226365baba\nhttps://git.kernel.org/stable/c/97002d33afe7c66aea1c76c783fbb2e8712a9564\n",
   "aliases": "CVE-2026-145994\nGHSA-2fwh-94ff-qjp2\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "02440d97-660f-38f9-b62e-7d87e575951e",
@@ -29,6 +29,16 @@
         }
       },
       "product_version": "patch: 7.3.9"
+    },
+    {
+      "id": "12810ab1-57d5-3748-9919-b51e295bf984",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "17fb53ed-b455-3b40-b635-54833781832a",
@@ -79,16 +89,6 @@
         }
       },
       "product_version": "b92a78e582b1a45649143dc86e526f5824092478 <df2a8dc2adcf3a20084c4f2004c5bd6fb435193d"
-    },
-    {
-      "id": "b946b384-b919-374b-a9b8-e6bdf0ea5ec3",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
     },
     {
       "id": "c267eb85-61ae-3874-8841-923f49111fd0",

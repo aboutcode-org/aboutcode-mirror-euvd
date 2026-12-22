@@ -3,13 +3,23 @@
   "enisaUuid": "cfabcc8a-19d8-39c3-a5bb-b369c714a681",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: cfg80211: release rejected nontransmitted BSS reference\n\nRepeated MBSSID reports without an SSID can leak BSS entries outside the\nscan cache, where the BSS entry limit cannot account for them.\n\n__cfg80211_bss_update() returns a referenced BSS. If adding it to the\ntransmitting BSS list fails, unlinking drops the cache reference, but the\ncaller reference is lost when res is cleared.\n\nRelease the caller reference before discarding the unlinked BSS.\n\nLLM assistance was used to find the bug and review.",
   "datePublished": "Dec 3, 2026, 9:18:51 AM",
-  "dateUpdated": "Dec 6, 2026, 12:36:13 AM",
+  "dateUpdated": "Dec 21, 2026, 8:32:48 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/d9f0057321727bd43d1c2778b2aa769e019da9ac\nhttps://git.kernel.org/stable/c/13cde871322fdb73ed8973c80d0b1e5191c65866\nhttps://git.kernel.org/stable/c/e9010964fa11efd4ae74aa0caa1de688a7730971\nhttps://git.kernel.org/stable/c/4187d3972ae02cbd6f6a6fa87512b116fb019e18\nhttps://git.kernel.org/stable/c/4d3bd838a5c1ea4d62d0ad43af2eea56b9814dfd\nhttps://git.kernel.org/stable/c/92270d2baaa6f9dac253c4ba0866103a99c7a683\nhttps://git.kernel.org/stable/c/342e2daafbdad3016e730ed1979c000a66138635\nhttps://git.kernel.org/stable/c/f3c45d5b741a7d7586e639c2f55d2557029f2e1a\n",
   "aliases": "GHSA-qwqq-4pf9-6c7q\nCVE-2026-143071\n",
   "assigner": "Linux",
-  "epss": 0.36,
+  "epss": 0.4,
   "enisaIdProduct": [
+    {
+      "id": "034b6864-9539-3227-83fd-1d718e85fd7a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "0ed3633d-35c7-3fc2-8080-789af8239c58",
       "product": {
@@ -69,16 +79,6 @@
         }
       },
       "product_version": "6b944845031356f3e0c0f6695f9252a8ddc8b02f <d9f0057321727bd43d1c2778b2aa769e019da9ac"
-    },
-    {
-      "id": "5fc0d6b8-327c-3fac-a98f-acbd0cc9fd52",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
     },
     {
       "id": "62d4990f-cd5c-39f9-8455-77bbb8127420",

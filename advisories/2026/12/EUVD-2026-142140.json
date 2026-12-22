@@ -3,12 +3,12 @@
   "enisaUuid": "7319bab6-dc7c-3e13-bae3-0d5edc39025b",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nNFSD: Complete a cld upcall when the daemon closes the pipe\n\nOnce nfsdcld has read a whole upcall, rpc_pipe_read() unlinks the\nmessage from every pipe list, so the purges in rpc_pipe_release()\nand rpc_close_pipes() no longer reach it. cld_upcall_ops supplies no\n.release_pipe callback, and cld_pipe_destroy_msg() returns without\ncompleting the upcall because a downcall is expected to follow. A\ndaemon that exits between the read and the write therefore strands\nits waiter: the nfsd thread sleeps in TASK_UNINTERRUPTIBLE in\n__cld_pipe_upcall() and never returns, hung task warnings follow,\nand the server cannot be shut down.\n\nAdd a .release_pipe that completes every upcall the daemon has\nconsumed. cu_inflight distinguishes those from upcalls still queued\non the pipe, which the framework purges before it calls this\ncallback; cld_pipe_downcall() removes an upcall it accepts from\ncn_list under the same lock. Neither can be completed twice.\n\nFail the stranded upcall with -EPIPE rather than the -EAGAIN that\nmakes cld_pipe_upcall() retry. The daemon consumed the request, so\nwhether it acted on it before exiting is unknown.",
   "datePublished": "Dec 3, 2026, 3:23:38 AM",
-  "dateUpdated": "Dec 3, 2026, 3:23:38 AM",
+  "dateUpdated": "Dec 21, 2026, 8:29:47 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/80833ea9970a7f05ea2dcb69b66930aad3acf4cf\nhttps://git.kernel.org/stable/c/6cfab37aca4570642d90470baaf3c05958cb764c\nhttps://git.kernel.org/stable/c/8a69b607434503c8c5a59d05fcd9e53f2d4fabf3\nhttps://git.kernel.org/stable/c/23961f907e16df5f0681979e03b2a266f8f741e9\nhttps://git.kernel.org/stable/c/5be823bedc67f9babb856d24c3370b23bc9b1f6b\nhttps://git.kernel.org/stable/c/51ad0a04107f509cbc640564e0075cbed4ff9f71\nhttps://git.kernel.org/stable/c/5c9944dc69356a8fa4dcad0254fa62e488e950b3\nhttps://git.kernel.org/stable/c/2a83fcb50f3c25c493cc4389619340fefe9d6ac4\n",
   "aliases": "CVE-2026-142884\nGHSA-wg8c-7wcw-5vr4\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.35,
   "enisaIdProduct": [
     {
       "id": "02348006-4c40-31c8-9cc8-392c6e1cddad",
@@ -151,14 +151,14 @@
       "product_version": "patch: 6.1.193"
     },
     {
-      "id": "c4dbb342-a0cb-3668-b045-3c89f04e924e",
+      "id": "d2367208-da10-34c5-bcc5-07175c9fdfad",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "d7d47955-978b-3780-8a15-f2212e60d5cd",

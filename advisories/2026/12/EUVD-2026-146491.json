@@ -3,12 +3,12 @@
   "enisaUuid": "284508af-16df-3659-bc0a-5089140a6184",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nirqchip/gic-v4: Unwind what its_alloc_vcpu_irqs() allocated on failure\n\nA failure in the its_alloc_vcpu_sgis() loop leaves behind both the SGI\ndomains created for the vPEs below the failing index and the vPE irqs\nallocated before the loop, since irq_domain_remove() frees neither. Each\nleaked vPE takes its ITS state with it, a vpe_id and an LPI pending\ntable.\n\nFree both from a second label before the existing unwind. With the\nfreed pointers now cleared, its_free_sgi_irqs() can skip a vPE with no\nSGI domain and be reused there. The check has to precede the lookup:\nirq_find_mapping(NULL, 0) falls back to irq_default_domain, and the\nlive irq it returns would then be freed.",
   "datePublished": "Dec 7, 2026, 1:40:02 AM",
-  "dateUpdated": "Dec 7, 2026, 1:40:02 AM",
+  "dateUpdated": "Dec 21, 2026, 8:44:25 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/7c3fc5dae2b6a112b376cc018b123c43c5a68cb6\nhttps://git.kernel.org/stable/c/3e7ec6653afc6e7f166c20459260e670aa452b6e\nhttps://git.kernel.org/stable/c/bc6ada40e4742be533039dd2cd7bd8f9cae7a7f4\nhttps://git.kernel.org/stable/c/b83afe1065213d9d49e99d876b68172f7413d66f\nhttps://git.kernel.org/stable/c/648c086473f0db4a40b4a584b1f55e818a32b733\nhttps://git.kernel.org/stable/c/fd86d69c951765e24e89a162c53dfe33a8aba976\n",
   "aliases": "CVE-2026-145902\nGHSA-r889-966c-vx2v\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.32,
   "enisaIdProduct": [
     {
       "id": "0665df9d-165d-3b7a-a948-7647ca97f531",
@@ -81,16 +81,6 @@
       "product_version": "patch: 6.18.67"
     },
     {
-      "id": "b079171a-7a60-38c2-bc7b-c770c915a7d4",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
-    },
-    {
       "id": "c591c829-2f73-33d4-a77f-fe391e9c10d3",
       "product": {
         "name": "Linux",
@@ -109,6 +99,16 @@
         }
       },
       "product_version": "patch: 6.12.121"
+    },
+    {
+      "id": "cb0501b8-61bc-3d37-985a-4b2cb46b5c40",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "cb286187-335b-3930-8210-a6f8b8e7d50e",

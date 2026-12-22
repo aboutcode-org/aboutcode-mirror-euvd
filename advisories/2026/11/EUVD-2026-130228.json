@@ -3,7 +3,7 @@
   "enisaUuid": "018b04e3-9e44-3dd0-beaa-ce5d4de8fdbe",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nHID: mcp2200: validate READ_ALL response length\n\nThe HID core invokes raw_event callbacks before validating the report\nlength.  mcp2200_raw_event() casts a READ_ALL response to struct\nmcp_read_all_resp and reads fields through offset ten without checking that\nthe response contains the structure.\n\nA one-byte READ_ALL response reproduced the issue under KASAN:\n\n  BUG: KASAN: slab-out-of-bounds in mcp2200_raw_event+0x24b/0x3a0\n  Read of size 1 by task hidtrigger/89\n  Call Trace:\n   mcp2200_raw_event+0x24b/0x3a0\n   kasan_report+0x139/0x170\n\nReject an incomplete READ_ALL response with a protocol error before reading\nits fields.  The common completion path then wakes the command waiter with\nthe error instead of leaving it to time out.\n\nCommit 47669bec44fe (\"HID: asus: refactor the two workqueues and init\nsequence\") added the same kind of raw_event length validation to hid-asus.",
   "datePublished": "Nov 19, 2026, 2:21:37 PM",
-  "dateUpdated": "Nov 23, 2026, 8:01:30 AM",
+  "dateUpdated": "Dec 21, 2026, 8:51:09 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/591352a66dab5d55ae30721500e82472268ea99b\nhttps://git.kernel.org/stable/c/0210fd34232c8450fcaa5a68ff4360f275c755f2\nhttps://git.kernel.org/stable/c/47f50fbfd664ceede78f502950eb5638b537ed74\nhttps://git.kernel.org/stable/c/6ee339f14d81da30909075f2dc88926dd317591a\nhttps://git.kernel.org/stable/c/26ce0e6bf0b27fc6a2f490f38555dfd0a27c9605\n",
   "aliases": "GHSA-wgp2-2m67-c26j\nCVE-2026-99330\n",
@@ -39,16 +39,6 @@
         }
       },
       "product_version": "6.8"
-    },
-    {
-      "id": "1a3a7ae3-1fa8-32bf-a271-58426fadeda1",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "1b3bacb1-f175-3b52-a1ac-467cfb8d7360",
@@ -139,6 +129,16 @@
         }
       },
       "product_version": "patch: 6.18.61"
+    },
+    {
+      "id": "f50b536b-e948-3785-be2b-2756be7492bf",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

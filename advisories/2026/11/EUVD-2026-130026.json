@@ -3,12 +3,12 @@
   "enisaUuid": "04219e76-e9db-3905-b891-d42d7a4c20ca",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nNFSD: Do not send CB_RECALL_ANY to NFSv4.0 clients\n\ndeleg_reaper() sends CB_RECALL_ANY to every ACTIVE client holding\ndelegations, but CB_RECALL_ANY is an NFSv4.1 operation. An NFSv4.0\nclient's callback service accepts only CB_GETATTR and CB_RECALL, so it\nreplies OP_ILLEGAL. The decoder maps the unexpected opnum to -EIO, and\nnfsd4_cb_done() marks the client's callback channel down.\n\nNothing brings the channel back. nfsd4_run_cb_work() sets NFSD4_CB_UP\nonly for a minor version above zero, and the only nfsd4_probe_callback()\ncall site an NFSv4.0 client reaches is nfsd4_setclientid_confirm(). One\nvisit from the reaper therefore leaves the channel marked down until the\nclient re-establishes its clientid. RENEW then returns\nNFS4ERR_CB_PATH_DOWN for as long as the client holds delegations.\nnfsd4_cb_channel_good() stops returning true, so the client is granted\nno further delegations.\n\nSkip clients at minor version zero.",
   "datePublished": "Nov 19, 2026, 2:22:59 PM",
-  "dateUpdated": "Nov 23, 2026, 8:02:01 AM",
+  "dateUpdated": "Dec 21, 2026, 8:51:45 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/5fd9411300edf074b1307d7faeb20153f698587e\nhttps://git.kernel.org/stable/c/e1f84dfc4fae9339d241e78d986473330a5c3d0a\nhttps://git.kernel.org/stable/c/0e0e2ac530fc7cc60fb656ae90f2ba31c29bae91\nhttps://git.kernel.org/stable/c/d5f3f5c23ae1020d6ff84b28e3c98ef81180983e\nhttps://git.kernel.org/stable/c/6338a0182628da8ea1e66ac5397510796e71c632\nhttps://git.kernel.org/stable/c/b202a337fddfb81c5d159e66441fb84c7783f537\nhttps://git.kernel.org/stable/c/cd58899f22a9a232c741f890728fb5d9a2b007fe\nhttps://git.kernel.org/stable/c/95ff0c079b9cab91f2327beb4197a3bc48c71f55\n",
   "aliases": "GHSA-8pph-9w6x-pmcg\nCVE-2026-99368\n",
   "assigner": "Linux",
-  "epss": 0.2,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "0f00a36a-4f99-3e96-9bbb-01a14b2828ad",
@@ -59,6 +59,16 @@
         }
       },
       "product_version": "44df6f439a1790a5f602e3842879efa88f346672 <6338a0182628da8ea1e66ac5397510796e71c632"
+    },
+    {
+      "id": "67c3ddd5-a10f-30da-8568-33f8d4c8f622",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "67d00646-dfe4-37c3-be04-001460f2e57b",
@@ -209,16 +219,6 @@
         }
       },
       "product_version": "44df6f439a1790a5f602e3842879efa88f346672 <cd58899f22a9a232c741f890728fb5d9a2b007fe"
-    },
-    {
-      "id": "fcdbafa2-290e-3eb9-a124-0f5e05f70aeb",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     }
   ],
   "enisaIdVendor": [

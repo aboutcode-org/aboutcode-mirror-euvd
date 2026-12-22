@@ -3,12 +3,12 @@
   "enisaUuid": "48046821-5877-3e56-addd-f713b7c82d89",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nksmbd: fix iface_list use-after-free during server reset\n\nksmbd_find_netdev_name_iface_list() walks iface_list for\nfsctl_query_iface_info_ioctl(), which holds RTNL. But during server\nreset, ksmbd_tcp_destroy() unlinks and frees the entries without RTNL,\nand queued SMB requests can still be running at that point. So an\nFSCTL_QUERY_NETWORK_INTERFACE_INFO request can therefore race with\ninterface destruction and dereference a freed entry. With debug-only\ninstrumentation to make the race deterministic, KASAN reports:\n\n   BUG: KASAN: slab-use-after-free in\n   ksmbd_find_netdev_name_iface_list\n\n   ksmbd_find_netdev_name_iface_list\n   fsctl_query_iface_info_ioctl\n   smb2_ioctl\n   handle_ksmbd_work\n\n   Freed by:\n   kfree\n   ksmbd_tcp_destroy\n   ksmbd_conn_transport_destroy\n   kill_server_store\n\nThe fix is to detach iface_list to a temporary list under RTNL, then drop\nRTNL before cleanup because the following cleanup may block and hold RTNL\nfor a long time.",
   "datePublished": "Nov 30, 2026, 1:32:51 PM",
-  "dateUpdated": "Dec 6, 2026, 12:30:25 AM",
+  "dateUpdated": "Dec 21, 2026, 8:18:58 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/70a74dd1bbc65d03527d07417648de9da8068cf6\nhttps://git.kernel.org/stable/c/43bf0c8ec44fdbaf57df4846c9725507c9723677\nhttps://git.kernel.org/stable/c/77b1955bee3f18fdcbd9cca7c66d8078ccc03cf8\nhttps://git.kernel.org/stable/c/63372a93b7b28665ebf7dc21ea0f7a41b25eea7c\nhttps://git.kernel.org/stable/c/590fb6597864980fdaf27436d0bf94dae18a69bb\nhttps://git.kernel.org/stable/c/d34d38ab0c62fe4eb9e746420c554e6d0e6f54db\n",
   "aliases": "CVE-2026-139233\nGHSA-3fj3-725m-2jf3\n",
   "assigner": "Linux",
-  "epss": 0.2,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "10a41a99-2e56-39a1-b80e-345636451754",
@@ -81,6 +81,16 @@
       "product_version": "patch: 6.6.164"
     },
     {
+      "id": "805991e7-120a-3423-8c26-1041fccc911e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "8d5c279c-87ed-3bc6-98f4-79e07cc2dd56",
       "product": {
         "name": "Linux",
@@ -129,16 +139,6 @@
         }
       },
       "product_version": "patch: 6.1.194"
-    },
-    {
-      "id": "9f262d4d-325b-3c0e-bfb6-cd31b6872aac",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "b08e9eb4-3d93-3e71-ad45-8dfed22e9e7b",

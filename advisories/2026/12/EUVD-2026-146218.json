@@ -3,12 +3,12 @@
   "enisaUuid": "f95c2226-2607-3b3c-8f7d-695af21ce0b7",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nvhost: reject used ring batches larger than the ring\n\nA compliant driver never has more than vq->num buffers in flight at\nonce, so a batch accumulated before used->idx advances never exceeds\nvq->num.\n\nReject used count > vq->num in\nvhost_add_used_n()/vhost_add_used_n_in_order().",
   "datePublished": "Dec 7, 2026, 1:27:03 AM",
-  "dateUpdated": "Dec 14, 2026, 10:24:09 AM",
+  "dateUpdated": "Dec 21, 2026, 8:39:29 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/e3cd860036ce64bf8b3b9f4cdcd4fb32e74716bb\nhttps://git.kernel.org/stable/c/1242d244a1c7493743d3e5545c22242721514e93\nhttps://git.kernel.org/stable/c/71ef5ad275882ed06b47585e182098c995dfdb2a\nhttps://git.kernel.org/stable/c/a35c0271da1fd93d94cc43ce8541ec305e0afcd8\nhttps://git.kernel.org/stable/c/4f17151d63232ebc5c873fd3438c1356e28309fc\nhttps://git.kernel.org/stable/c/700737df3b825a1b9d0724acfc62b177f1e723df\n",
   "aliases": "CVE-2026-143490\nGHSA-qxc3-g6px-5gmp\n",
   "assigner": "Linux",
-  "epss": 0.2,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "08c6c5f7-53a4-349d-aff6-7ffc3f038a7c",
@@ -51,6 +51,16 @@
       "product_version": "patch: 6.6.165"
     },
     {
+      "id": "3ff7c33f-c451-3fd3-82a4-2f72f0473506",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "41a95350-0570-36e1-888e-eb941e07fc0a",
       "product": {
         "name": "Linux",
@@ -69,16 +79,6 @@
         }
       },
       "product_version": "patch: 6.1.195"
-    },
-    {
-      "id": "56e39b0d-cdb7-3fdb-af84-190cdc2bb383",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
     },
     {
       "id": "685c6dc8-11a7-3e15-8533-9f2670172ec7",

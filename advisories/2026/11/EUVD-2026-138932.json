@@ -3,12 +3,12 @@
   "enisaUuid": "2a1df88e-93ef-3b97-b400-e95fe719c82c",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nDrivers: hv: vmbus: Check ACPI companion before use\n\nPlatform drivers can be forced to bind to devices outside their match\ntables through driver_override. vmbus_acpi_add() assumes that every bound\ndevice has an ACPI companion and dereferences it without checking.\n\nReturn -ENODEV when the companion is absent to avoid a NULL pointer\ndereference.",
   "datePublished": "Nov 30, 2026, 1:32:47 PM",
-  "dateUpdated": "Nov 30, 2026, 1:32:47 PM",
+  "dateUpdated": "Dec 21, 2026, 8:18:52 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/b5337113fde6596b6ce3bb78235914a3397da36f\nhttps://git.kernel.org/stable/c/65b18873f403dfaa9971350cb69d55a0c4941308\nhttps://git.kernel.org/stable/c/3db7733ba7b661a9b8753a14a967c50f95ea2131\nhttps://git.kernel.org/stable/c/7c361effa870b995e58f569006592350332d2cdd\nhttps://git.kernel.org/stable/c/dd57772e36f72f8d9a53d7fa4d90c974d8ebbcff\n",
   "aliases": "CVE-2026-139227\nGHSA-h88j-jxv9-mhwf\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "048d35e2-083b-365c-9d9a-c16c17b206c5",
@@ -29,6 +29,16 @@
         }
       },
       "product_version": "9c8434238041e18d53fd6911826973b37656a8d1 <7c361effa870b995e58f569006592350332d2cdd"
+    },
+    {
+      "id": "3bf9a7a0-b889-368a-807c-86ca833b40b9",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "538d62b8-3284-3d7d-8d2f-e356b6d2d55f",
@@ -99,16 +109,6 @@
         }
       },
       "product_version": "9c8434238041e18d53fd6911826973b37656a8d1 <3db7733ba7b661a9b8753a14a967c50f95ea2131"
-    },
-    {
-      "id": "df9b9e8c-bfe6-359c-9222-8865c09ce0f0",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "e26567a7-e77c-3e65-86ad-3a397c9c4f5d",

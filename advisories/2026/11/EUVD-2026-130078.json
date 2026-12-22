@@ -3,12 +3,12 @@
   "enisaUuid": "e8d4c888-a4a5-3ea6-a638-544fe639d895",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nxfs: avoid cross-rtgroup reaping after a repair\n\nLOLLM notices that the extents stored in a xrtb_bitmap (aka xfs_rtblock\nbitmap) can span multiple rtgroups due to two circumstances.  The first\nis that the size of an rtgroup is an exact power of two, which means\nthat rtgroups are adjacent in the segmented xfs_rtblock_t address space.\nThis is fairly common to reduce the amount of multiplication and\ndivision needed to handle space on the rt volume.\n\nThe second is that (unlike in the original rtgroups design), rtgroups do\nnot have fixed-location metadata like AGs do, which means that there's\nnothing to force a break between rtgroups.\n\nTherefore, we must loop through the rtgroups in xreap_rtmeta_extent to\navoid running off the end of an rtgroup while reaping.",
   "datePublished": "Nov 19, 2026, 2:40:08 PM",
-  "dateUpdated": "Nov 19, 2026, 2:40:08 PM",
+  "dateUpdated": "Dec 21, 2026, 8:52:28 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/84c0abd7e70fde9f2f61f06287dbee82734e664a\nhttps://git.kernel.org/stable/c/d46e7803780d5f1a7bbb889f54ab400c30508f09\nhttps://git.kernel.org/stable/c/d7c204d4ea7ef0cf0dac908388984c2936f1f94e\n",
   "aliases": "CVE-2026-99412\nGHSA-3gwf-9cc3-hfrw\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.16,
   "enisaIdProduct": [
     {
       "id": "0514ae77-1d25-3227-8ac6-3e24ed1e7144",
@@ -21,14 +21,14 @@
       "product_version": "fd97fe1112088c16594dcd45e809f1643e623309 <d46e7803780d5f1a7bbb889f54ab400c30508f09"
     },
     {
-      "id": "33b7c28f-6222-30e1-908e-25faab21d355",
+      "id": "1d43a2ca-4a4e-3332-8e31-aec81f0c56db",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "53d0ab4f-fdef-36a7-b9d7-f75e4760f128",

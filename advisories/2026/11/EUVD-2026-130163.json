@@ -3,12 +3,12 @@
   "enisaUuid": "416ea9dd-f6c6-3766-a7bf-14dc71499149",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nklist: avoid accesses after waking klist_remove()\n\nklist_remove() waits until a node is unreferenced so that its caller can\nfree the containing object.  klist_release() currently publishes\nwaiter->woken and wakes the waiter before its final accesses to the waiter\nand node.  klist_remove() can then return, allowing its stack waiter and\nthe containing object to be freed or reused while klist_release() is still\nrunning.  In particular, bus_remove_driver() can free drv->p while\n__device_attach() walks the same bus klist with bus_for_each_drv().\n\nOn an arm64 Cortex-A72 system, an unpatched 7.2.0-rc3 kernel with\nCONFIG_PREEMPT_RT=y and CONFIG_KASAN=y reproduced the bug through the\nin-tree I2C/at24 path.  KASAN reported a use-after-free in\nklist_dec_and_del() reached from klist_next()/bus_for_each_drv() while\nat24 was being unregistered.\n\nClear n_klist and take a task reference before publishing woken.  Use\nrelease/acquire accesses for that publication and wake the referenced\ntask.  The task reference keeps the waiter task alive if it returns and\nexits before wake_up_process().",
   "datePublished": "Nov 19, 2026, 2:43:27 PM",
-  "dateUpdated": "Nov 23, 2026, 8:03:25 AM",
+  "dateUpdated": "Dec 21, 2026, 8:53:44 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/224f1c87086b9bc15bfc2dc0fd6f23df265eb976\nhttps://git.kernel.org/stable/c/2c3bbc8a1acd7b52a7785b51994a39aa336e2c08\nhttps://git.kernel.org/stable/c/428846fffb806a2c1e7f5f9bb976964f011c8803\nhttps://git.kernel.org/stable/c/1da13ac31040f1fb7365e994f84a6b2e32043363\nhttps://git.kernel.org/stable/c/3fee2a5ef405f08ea3d87d2014ae7d38e61dd06f\nhttps://git.kernel.org/stable/c/d655ef174056457d1c3bc06b4405097e0a9b3bf5\nhttps://git.kernel.org/stable/c/7d3df012573523cb2f38a65e3e00125d9869b390\nhttps://git.kernel.org/stable/c/732e3e10234cbe302d0dcbaa98c91c66628209cb\n",
   "aliases": "GHSA-gmmp-m68c-gcc9\nCVE-2026-99488\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "039afca8-9269-3181-b579-98785aad96ad",
@@ -91,16 +91,6 @@
       "product_version": "patch: 5.10.275"
     },
     {
-      "id": "76ebcbda-036a-3b6b-9c9e-c8aa59756f8b",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "89447467-0c32-3323-afe6-6826bcdcae11",
       "product": {
         "name": "Linux",
@@ -129,6 +119,16 @@
         }
       },
       "product_version": "patch: 6.12.117"
+    },
+    {
+      "id": "c74bcd88-4c4a-3f3a-9f9b-1f3f3ddc155a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "d43e2339-7ff0-361f-b6f8-0b662ab74415",

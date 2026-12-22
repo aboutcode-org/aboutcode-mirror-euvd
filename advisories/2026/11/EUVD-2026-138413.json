@@ -3,13 +3,23 @@
   "enisaUuid": "8647b839-34d9-329e-acb3-158baff75966",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/mremap: fix calling fixup_hugetlb_reservations() on the wrong VMA\n\nIn case we fail to move the page tables, for example, because we fail\nto allocate a page table, we actually keep the old VMA.\n\nCalling fixup_hugetlb_reservations() on the old VMA is wrong. Fix it\nby just calling it on the VMA that will be removed.\n\nThe user-visible impact is that the VMA loses its reservations, meaning\nthat the existing reservations get stranded (leaked) and new hugetlb folios\nthat are getting allocated in the VMA cannot make use of the\nreservations, failing these allocations.",
   "datePublished": "Nov 30, 2026, 1:18:20 PM",
-  "dateUpdated": "Nov 30, 2026, 1:18:20 PM",
+  "dateUpdated": "Dec 21, 2026, 9:01:04 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/fb307eadea56944075197c1d34905b458cf561f1\nhttps://git.kernel.org/stable/c/f240a59a02f75c537568423da72a581dd9886ffa\nhttps://git.kernel.org/stable/c/cc078ca0b5b79b4a9e514b7f1b489f2afc83b195\n",
   "aliases": "GHSA-rgh6-cj7x-3j6f\nCVE-2026-99925\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
+    {
+      "id": "02a2c617-e2ac-3a5a-a7f5-6bc68cbc629b",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "1024979f-e20b-3d0b-bde7-d291624cdf61",
       "product": {
@@ -79,16 +89,6 @@
         }
       },
       "product_version": "6.15"
-    },
-    {
-      "id": "f1133934-6d8a-352c-88d4-b59e177c6236",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     }
   ],
   "enisaIdVendor": [

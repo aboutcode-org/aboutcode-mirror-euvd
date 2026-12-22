@@ -3,23 +3,13 @@
   "enisaUuid": "b0b1c421-f9b5-3b04-976a-56a7790243e5",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncrypto: atmel-tdes - zero-initialize device state\n\nCommit c659d07f11a3 (\"crypto: atmel-tdes - Switch to managed version of\nkzalloc\") accidentally replaced kzalloc() with devm_kmalloc(), so the\ndevice state is no longer zeroed.\n\natmel_tdes_hw_init() tests dd->flags during probe: a stale TDES_FLAGS_INIT\nskips the hardware reset, and a stale TDES_FLAGS_BUSY makes\natmel_tdes_handle_queue() treat the engine as permanently busy, leaving\nevery request queued and never dispatched.\n\nSeen on a SAM9X75 Curiosity: the first TDES request after boot never\ncompletes and the TDES interrupt count stays at zero, while the AES and\nSHA engines on the same SoC work normally.\n\nSwitch to devm_kzalloc(), matching the Atmel AES and SHA drivers.",
   "datePublished": "Nov 30, 2026, 1:27:09 PM",
-  "dateUpdated": "Nov 30, 2026, 1:27:09 PM",
+  "dateUpdated": "Dec 21, 2026, 8:15:36 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/a19a0149fc4f6b7826892d90bdc8e2f7768f5b11\nhttps://git.kernel.org/stable/c/88a6d473cd1342cc0571e7e58503fb60d38c787a\nhttps://git.kernel.org/stable/c/2e1c04986b58ec50df680971320a1cf52438d280\nhttps://git.kernel.org/stable/c/392771c6180bad7415da65bb1f8072903f7a832c\nhttps://git.kernel.org/stable/c/0cf18855b2c51ffabfdaeb6f3ee226a7cd67139b\nhttps://git.kernel.org/stable/c/f3e35f116d69875a5d1e6615acb16bad47bf0061\nhttps://git.kernel.org/stable/c/150c8b52be2af864c39718c3b8e0cc4812024125\nhttps://git.kernel.org/stable/c/dbe70508d507acd677e67eaf029040f5e3a3b2b3\n",
   "aliases": "GHSA-p26f-63c3-qrjr\nCVE-2026-139023\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
-    {
-      "id": "09b03061-22d5-3133-9bc0-6278f3d6d446",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
     {
       "id": "0fc9bda6-faa1-3a76-b5a8-e6439b4e03f8",
       "product": {
@@ -39,6 +29,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "218bad27-5f3d-3b5f-835e-d337d997b120",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "273c8320-784e-3aea-a155-bcf43a9fa7f2",

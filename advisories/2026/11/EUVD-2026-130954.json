@@ -3,12 +3,12 @@
   "enisaUuid": "94701973-615c-30b0-b14d-79c7c74dcd99",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/gup: check for overflow when converting nr_pages to bytes in GUP-fast\n\nThe overflow check in gup_fast_fallback() only covers the addition to\nstart. The preceding nr_pages << PAGE_SHIFT can already have truncated\nthe length on 32bit.\n\nUsers such as RapidIO's rio_dma_transfer() can derive such page counts\nfrom a 64-bit userspace length.\n\nLet's just check_shl_overflow() to reject any such overflow with\n-EOVERFLOW early.",
   "datePublished": "Nov 20, 2026, 5:50:12 AM",
-  "dateUpdated": "Nov 23, 2026, 8:05:42 AM",
+  "dateUpdated": "Dec 21, 2026, 8:56:30 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/b83b181b1232f950c2c8789d8d877f776c56cd27\nhttps://git.kernel.org/stable/c/4609adbe69a1604a015def7458bda9b3bf332400\nhttps://git.kernel.org/stable/c/b087093ed2b817ad56c9db1ab104e85c2cea8c29\nhttps://git.kernel.org/stable/c/6e97f285bc3f914047d57267f735cd999a2b8c8e\nhttps://git.kernel.org/stable/c/89eed2a8f389d09d75d90633d879e0f5825f9376\nhttps://git.kernel.org/stable/c/666516c935a353eda4dd43fbbd063d39b7f743bb\nhttps://git.kernel.org/stable/c/063cd7c398fb837d811a72e19a6f71df9f104d9b\nhttps://git.kernel.org/stable/c/21a3888d3d2f87b7f15ccea1f0befd57346fe899\n",
   "aliases": "CVE-2026-99661\nGHSA-9qg6-jq9x-j42x\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "0538318c-7001-38f7-ac9a-fd6d38e966b6",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "patch: 6.18.64"
-    },
-    {
-      "id": "0a4ae7c0-3793-31f2-b5dd-476a814faf2b",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
     },
     {
       "id": "175f62ee-66e9-3814-907b-bed4f824b723",
@@ -79,6 +69,16 @@
         }
       },
       "product_version": "patch: 7.3.5"
+    },
+    {
+      "id": "31233f75-d201-30fc-8411-afaad1a09ea4",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "491b9a8f-54e2-31ba-9013-fa6e9d765a4f",

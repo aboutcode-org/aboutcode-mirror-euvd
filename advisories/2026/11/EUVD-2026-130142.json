@@ -3,12 +3,12 @@
   "enisaUuid": "df7aeb0d-1c92-35b4-a068-1f45f2f19f81",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: cx23885: unregister DVB bus when SP2 CI setup fails\n\nThe DVBSKY S950C, DVBSKY T980C and TechnoTrend CT2-4500 CI paths register\nthe DVB bus before attaching their SP2 CI client. If that client cannot be\ncreated, bound, or pinned, the current error path removes the I2C frontend\ncomponents and only deallocates the frontend list, leaving the registered\nDVB adapter behind. Removing an I2C demod before unregistering the DVB bus\ncan also expose the use-after-free ordering fixed for the normal remove\npath.\n\nUnregister the DVB bus immediately when SP2 CI setup fails, before the\nexisting I2C client cleanup. The bus helper empties the frontend list, so\nthe later frontend deallocation has nothing left to release. Keep failures\nfrom vb2_dvb_register_bus() on the existing cleanup path. Also release an\nunbound SP2 client and propagate the actual I2C creation or CI registration\nerror.\n\nThis issue was identified during our ongoing static-analysis research while\nreviewing kernel code.",
   "datePublished": "Nov 19, 2026, 2:42:56 PM",
-  "dateUpdated": "Nov 23, 2026, 8:03:15 AM",
+  "dateUpdated": "Dec 21, 2026, 8:53:26 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/3a6e950e07ba6be5102cc992f4f3acc536e0a58e\nhttps://git.kernel.org/stable/c/c2605ecebba5199dbbc89701e151f3b5e89be9a0\nhttps://git.kernel.org/stable/c/dd29be85fdff68f3e0252c5db0475930db55559d\nhttps://git.kernel.org/stable/c/fc9a91c2be3e0a28f106f0f583908340988772dc\nhttps://git.kernel.org/stable/c/262bca0d6761f4fd8755e8e223ea666d6cb81f1b\nhttps://git.kernel.org/stable/c/cbe537c64b8fb1d0cf4bee20f89204fa51e384e5\nhttps://git.kernel.org/stable/c/47b32af13359e1bf859a449daa7a1b389bd93cb9\nhttps://git.kernel.org/stable/c/22f552ff726a82a086be4ef02ce5099a0e8624b6\n",
   "aliases": "GHSA-467r-9h23-2mvq\nCVE-2026-99470\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "099dbc81-8be9-32a0-8812-79918c528b99",
@@ -61,16 +61,6 @@
       "product_version": "2b0aac3011bc7a9db27791bed4978554263ef079 <262bca0d6761f4fd8755e8e223ea666d6cb81f1b"
     },
     {
-      "id": "48b6f3ee-3950-33bc-a172-e4927fabac21",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "4df41ce4-7ed1-38a0-ae1c-0cb069adb3df",
       "product": {
         "name": "Linux",
@@ -119,6 +109,16 @@
         }
       },
       "product_version": "patch: 7.3.2"
+    },
+    {
+      "id": "7a984e96-f411-3913-a195-b9815de98c35",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "bbe4c52b-d725-3ca4-897f-fb363edb91c1",

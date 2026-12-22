@@ -3,12 +3,12 @@
   "enisaUuid": "0cfa990c-139a-3600-91a1-44775687cc33",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nusb: isp1760: wait for the TT clear in endpoint_disable\n\nThe driver sets qh->tt_buffer_dirty and calls usb_hub_clear_tt_buffer()\nwhen a transfer to a full or low speed device fails or is unlinked while\nit is running. The hub driver stores urb->ep in its list and\nhub_tt_work() hands it back to isp1760_clear_tt_buffer_complete() after\nthe CLEAR_TT_BUFFER request to the hub.\n\nNothing keeps the endpoint until then. isp1760_endpoint_disable() frees\nthe QH at once. If the device is unplugged, the unlink of a running URB\nqueues such a request, and usb_disconnect() goes on to free the\nusb_device and its configurations, which hold the struct\nusb_host_endpoint. The callback then reads ep->hcpriv from freed memory\nand, if it is not NULL, writes to whatever it points to. A change of the\nconfiguration or altsetting only frees the QH, under a callback which\nhas loaded ep->hcpriv without the lock.\n\nThe HCD has to wait, like ehci_endpoint_disable(),\nxhci_endpoint_disable() and fotg210_endpoint_disable() do. hub_tt_work()\ncalls the callback for every entry, also if the request failed, and\nhub_quiesce() flushes the work, so the wait ends.",
   "datePublished": "Dec 16, 2026, 4:01:37 PM",
-  "dateUpdated": "Dec 16, 2026, 4:01:37 PM",
+  "dateUpdated": "Dec 21, 2026, 8:45:50 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/debb8bbdecf2464b6f8dca7e912909b9ace43903\nhttps://git.kernel.org/stable/c/81ea57a672da73b4e04ec494ff48b7b02e15cdb4\nhttps://git.kernel.org/stable/c/25455dbc066c12ba0115b4092b16a9d358eebd79\nhttps://git.kernel.org/stable/c/2c8a915b045c07c3482f5ee39802535718231544\nhttps://git.kernel.org/stable/c/7af1e8d47b7bffaefa4cbc33d97171a85fe7e070\nhttps://git.kernel.org/stable/c/49d3668edddfb442836558963de2797ab5ee076e\n",
   "aliases": "GHSA-g7r4-p8rq-p7wv\nCVE-2026-145993\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "052886b6-936b-31a9-b592-d5bb91d41f6e",
@@ -71,16 +71,6 @@
       "product_version": "3.2"
     },
     {
-      "id": "6168b5c2-3f52-3a9d-9984-24aa2aed5984",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
-    },
-    {
       "id": "88560482-5b47-3e5e-9ae0-6f35abaa163b",
       "product": {
         "name": "Linux",
@@ -129,6 +119,16 @@
         }
       },
       "product_version": "74ad60292bf0108de9884c531d7ec3f65c206230 <81ea57a672da73b4e04ec494ff48b7b02e15cdb4"
+    },
+    {
+      "id": "e40b3522-a2c2-3a61-9a92-0b34dac97e56",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "fa7e1de6-373c-3e96-8ad9-e66281edef5a",

@@ -3,7 +3,7 @@
   "enisaUuid": "12fd7108-2606-35cc-834e-56eb512c6eb3",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\narm64/efi: Clear PTE_WRITE when applying EFI_MEMORY_RO\n\nset_permissions() sets PTE_RDONLY for regions that the Memory Attributes\nTable describes as read-only, but leaves PTE_WRITE set.  PTE_WRITE is\nthe DBM bit, so when hardware dirty state management is enabled\n(TCR_EL1.HD), such a descriptor is writable-clean rather than read-only,\nand a write by the firmware will be permitted by the hardware (which\nmarks the entry dirty) instead of faulting.\n\nClear PTE_WRITE as well, as pte_wrprotect() does.",
   "datePublished": "Nov 30, 2026, 1:25:25 PM",
-  "dateUpdated": "Dec 2, 2026, 9:21:25 AM",
+  "dateUpdated": "Dec 21, 2026, 8:12:32 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/73e3901a410e489dd97fb186c9970243911fc959\nhttps://git.kernel.org/stable/c/af64ff1c56ee76967fdad7de5cb6e870dfbc2f13\nhttps://git.kernel.org/stable/c/fec18f66bbd815b5220b46fe0f44bf6cae130575\nhttps://git.kernel.org/stable/c/bb06db0465cf8d7256b24d27e47bd20cd16a1765\nhttps://git.kernel.org/stable/c/d83c9682c2e04f4cd35ee94e5b3c8c519278bb40\nhttps://git.kernel.org/stable/c/36e0970b8217d9b1aba6e773070624e337f595af\nhttps://git.kernel.org/stable/c/74a80eab32bc51de0a99256f2ccec5ef2e475e27\nhttps://git.kernel.org/stable/c/215d7b6622733603751f546b9faf9b84b0c281d4\n",
   "aliases": "CVE-2026-138835\nGHSA-h57r-262v-p3p8\n",
@@ -91,16 +91,6 @@
       "product_version": "patch: 6.1.193"
     },
     {
-      "id": "6a44c7d4-f881-30b6-bbbe-f199ac83fe7c",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "9dbcde79-bdec-37c5-b0a3-645893cf9d40",
       "product": {
         "name": "Linux",
@@ -159,6 +149,16 @@
         }
       },
       "product_version": "bd264d046aad25e9922a142a7831e6841a2f0474 <fec18f66bbd815b5220b46fe0f44bf6cae130575"
+    },
+    {
+      "id": "ba8c9c2b-38a3-360b-aacc-47d78f3f8d41",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "ca7e9c3a-3f2d-37da-ac99-b0f3366e1dc5",

@@ -3,12 +3,12 @@
   "enisaUuid": "f5e972e3-ce1b-370f-bcb0-7c63e01423fa",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nfirmware: arm_scmi: Unregister notifier on enable failure\n\nscmi_notifier_register() adds the caller's notifier block before\nenabling the corresponding event at the platform.\n\nIf enablement fails, the caller receives an error and can free its\nnotifier block. A concurrent registration can retain and later enable\nthe handler, leaving the failed caller's block in its notification\nchain. Event delivery can then dereference the freed block.\n\nRemove the notifier block before dropping the handler reference when\nevent enablement fails.",
   "datePublished": "Dec 7, 2026, 1:40:06 AM",
-  "dateUpdated": "Dec 7, 2026, 1:40:06 AM",
+  "dateUpdated": "Dec 21, 2026, 8:44:28 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/58e31afb0647a4dd983db25c2197d947b94eaab0\nhttps://git.kernel.org/stable/c/3a1758cb75109d14f399cb18743f314593a0dc87\nhttps://git.kernel.org/stable/c/68fa323600e5df8fdd5a7f2e8a9219d4c643b6e0\nhttps://git.kernel.org/stable/c/b8aed2820d9c0090b04f5750371ad96dbfea65e4\nhttps://git.kernel.org/stable/c/e3869a66a7db1f7b95cf1501bb8ea04675e60c75\nhttps://git.kernel.org/stable/c/b9bb2eb88037a3823e7abd096b54d0a07d428f90\n",
   "aliases": "GHSA-r9x4-82mq-v9h3\nCVE-2026-145905\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.32,
   "enisaIdProduct": [
     {
       "id": "11b5ab45-aa56-3a07-a8e6-582822d869b3",
@@ -131,14 +131,14 @@
       "product_version": "patch: 6.6.164"
     },
     {
-      "id": "fa6a7d33-864f-319d-b65d-9aa52550b801",
+      "id": "f8f1016e-ba20-35be-b9d5-750bcc932dd8",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc5"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "ffe33337-f5a9-35f5-9e15-d80bff3331b4",

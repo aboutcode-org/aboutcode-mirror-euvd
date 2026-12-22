@@ -3,12 +3,12 @@
   "enisaUuid": "96612090-5c9e-3e8c-be29-e6eacbece733",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/madvise: atomically clear the young bit on THP MADV_COLD\n\nAs-is, madvise_cold_or_pageout_pte_range() discards the hardware young bit\nby invalidating the PMD, doing pmd_mkold() and subsequently writing to the\npmd again.  However, it does so in a racy manner, looking at a\npossibly-stale snapshot.  It's entirely possible that a write elsewhere\nset the hardware D bit, which this logic now loses.\n\nFix it by using pmdp_test_and_clear_young().  This is an atomic\nmodification of the PMD entry, and thus safe against any possible racing\nwrites.  As a (nice) side-effect, this elides one non-required TLB flush\nin pmdp_invalidate().\n\nThis bug can interact with the swapping system in complicated ways,\nleading to data loss.  For instance, if a folio is marked lazyfree, but\nwas later read from, and then MADV_COLD'd while racing a write to that\nsame THP, dropping the dirty bit may lead to data loss as\nreclaim/MADV_PAGEOUT drops the \"clean\" anon folio:\n\nT0                                T1\n================================================================\nMADV_FREE(thp)\t\t\t|\n  folio marked lazyfree\t\t|\nread(thp)\t\t\t|\n  PMD marked young by hardware\t|\n\t\t\t\t| MADV_COLD(thp)\nwrite(thp)\t\t\t|   if (pmd_young(pmd)) {\n  PMD marked dirty by hardware\t|     set(pmdp, pmd_mkold(pmd));\nMADV_PAGEOUT/reclaim\t\t|\n  dirty bit may or may not be   |\n  set\t\t\t\t|\n    reclaim/pageout may drop    |\n    the folio\t\t\t|",
   "datePublished": "Nov 30, 2026, 1:18:16 PM",
-  "dateUpdated": "Nov 30, 2026, 1:18:16 PM",
+  "dateUpdated": "Dec 21, 2026, 9:00:57 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/9eeed293486a5389bc07232613ed57e875c5bdd8\nhttps://git.kernel.org/stable/c/17ee2edd085250973eb00cbd98c8b2e0f1a64eda\nhttps://git.kernel.org/stable/c/fe34430e1f0c5788160508da2265d904c6afab83\nhttps://git.kernel.org/stable/c/be48a2b1253655b4f4fdde4c950ff5c87f2ec51a\nhttps://git.kernel.org/stable/c/866940b1ccbf8061528986484eac73e44f8a1c52\nhttps://git.kernel.org/stable/c/be6be6707c2953dc4ee979e7e4605fe436d87429\nhttps://git.kernel.org/stable/c/5a4d557c02049f75c260dd5492c6e1961e49e77e\nhttps://git.kernel.org/stable/c/246c8cc33438a71c28f9b86baa492d9a0a130316\n",
   "aliases": "GHSA-c2qp-v6rw-8693\nCVE-2026-99918\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.33,
   "enisaIdProduct": [
     {
       "id": "1136586a-6cc0-3d45-8d62-fb4a4c78d410",
@@ -91,16 +91,6 @@
       "product_version": "patch: 5.10.275"
     },
     {
-      "id": "4525edd2-a0e8-3c0f-8cc2-a00db26e2f61",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "4bd52c3d-970c-3a15-97eb-44cbcb201673",
       "product": {
         "name": "Linux",
@@ -119,6 +109,16 @@
         }
       },
       "product_version": "9c276cc65a58faf98be8e56962745ec99ab87636 <866940b1ccbf8061528986484eac73e44f8a1c52"
+    },
+    {
+      "id": "83add4fb-8dc1-3dfa-89fc-41953dc6ad5e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "8dcfc9a3-5d5d-3778-b8bd-8ba529decbac",

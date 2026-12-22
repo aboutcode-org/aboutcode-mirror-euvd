@@ -3,14 +3,14 @@
   "enisaUuid": "7fb776ff-d7ca-3307-9a15-66411ac6cefd",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nio_uring/io-wq: save worker type before dropping its reference\n\nio_wq_cancel_tw_create() inspects cb->func after calling\nio_worker_cancel_cb(). For an existing worker, that call can drop the\nlast worker reference and wake io_worker_exit(). If the canceling task\nis preempted, the worker can be unlinked and freed by kfree_rcu() before\nthe callback function is inspected. KASAN reports a slab-use-after-free\nread in this path.\n\nSave whether the callback belongs to an unpublished continuation worker\nwhile its reference is still held, then use the saved result for the\nconditional free. This preserves the existing accounting and frees only\nthe worker allocated for the canceled continuation.",
   "datePublished": "Nov 20, 2026, 7:02:25 AM",
-  "dateUpdated": "Nov 23, 2026, 8:07:33 AM",
+  "dateUpdated": "Dec 21, 2026, 8:58:58 AM",
   "baseScore": 7.8,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
   "references": "https://git.kernel.org/stable/c/e47f206b8e582d34ecb4683445ef2b60485021b4\nhttps://git.kernel.org/stable/c/ac0dfebeb0c38d697036d43ddcfb666613d42c74\nhttps://git.kernel.org/stable/c/1869f517f7b16cf9ee509f0d46b9a51c15e9df25\nhttps://git.kernel.org/stable/c/ac028f54ba7e7bd47548e94a518f1f2bd73cbd3a\nhttps://git.kernel.org/stable/c/9d7af67e5425ad08d1ab9bbf4a3ad987d7871834\nhttps://git.kernel.org/stable/c/2efcf743664ab4a83b4fae1f152bbea1d298e73f\nhttps://git.kernel.org/stable/c/11239f2b509cd09d76c564b5fe262c70bad8ea3c\nhttps://git.kernel.org/stable/c/37e425460b7c41687e51e3254b1eb1d799da9614\n",
   "aliases": "GHSA-wwg9-wjfm-v4pw\nCVE-2026-99804\n",
   "assigner": "Linux",
-  "epss": 0.31,
+  "epss": 0.29,
   "enisaIdProduct": [
     {
       "id": "00f24e5f-38dc-3a5f-8c4b-ebd387021ecd",
@@ -31,6 +31,16 @@
         }
       },
       "product_version": "patch: 5.15.226"
+    },
+    {
+      "id": "238d80c8-25ba-3e32-b12c-7faeee7b95aa",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "2c01fb2c-58b9-3c1e-9970-f44212500641",
@@ -171,16 +181,6 @@
         }
       },
       "product_version": "a88a0d16e18f18d7221f0c5a1fdf487f5f9079e3 <e47f206b8e582d34ecb4683445ef2b60485021b4"
-    },
-    {
-      "id": "b1a403f1-34c4-3778-a5fb-158f365d5922",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "bd239d77-bfc1-3a7c-99fc-85c6e4515ec8",

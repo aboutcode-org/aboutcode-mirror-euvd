@@ -3,12 +3,12 @@
   "enisaUuid": "62f4e376-ae4a-3452-a9c3-179800be6aec",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmptcp: gate diag sequence counters on CAP_NET_ADMIN\n\nIn net/mptcp/diag.c, subflow_get_info() restricts MPTCP sequence-related\nsubflow attributes (rel_write_seq, map_seq, map_subflow_seq, ssn_offset)\nto callers holding CAP_NET_ADMIN in the network namespace.\n\nHowever, mptcp_diag_get_info() unconditionally exports mptcpi_write_seq,\nmptcpi_snd_una, and mptcpi_rcv_nxt via INET_DIAG_INFO because\n.idiag_get_info does not receive the caller's net_admin status. Any\nunprivileged local user can therefore dump or query cross-UID MPTCP\nsockets by token via SOCK_DIAG_BY_FAMILY and read live 64-bit MPTCP Data\nSequence Numbers.\n\nEmit INET_DIAG_INFO from an .idiag_get_aux callback in mptcp_diag (which\nalready receives net_admin from inet_sk_diag_fill(), while msk never\nsets icsk_ca_ops so netlink attribute ordering is unchanged) and zero\nmptcpi_write_seq, mptcpi_snd_una, and mptcpi_rcv_nxt when !net_admin.\ngetsockopt(SOL_MPTCP, MPTCP_INFO) for the socket owner and token-based\nlookup in mptcp_diag_dump_one() remain unchanged.\n\nThis issue was discovered with an AI-assisted code review tool (ARTIST)\nand reproduced in QEMU/KVM on an unmodified v7.4-rc3 kernel without\nkernel modifications or error injection.",
   "datePublished": "Dec 16, 2026, 4:01:46 PM",
-  "dateUpdated": "Dec 19, 2026, 12:57:29 PM",
+  "dateUpdated": "Dec 21, 2026, 8:46:05 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/864b2ae013949af16592b73ebc5db5d189edaac2\nhttps://git.kernel.org/stable/c/3506d5e3590c4793eb506b145df7426b54891c39\nhttps://git.kernel.org/stable/c/22d230dcd37d0a6f46e0a6476850f2b7415dd230\nhttps://git.kernel.org/stable/c/9ed32cf0f3778ac497dfe9ba51700c34e4dab322\nhttps://git.kernel.org/stable/c/c6783ee14ee9695eb600f527034f988bdddac4ac\nhttps://git.kernel.org/stable/c/7ed616970b652ae76d99a01b468588e491021648\n",
   "aliases": "GHSA-85rr-m7mh-9v8v\nCVE-2026-146009\n",
   "assigner": "Linux",
-  "epss": 0.2,
+  "epss": 0.23,
   "enisaIdProduct": [
     {
       "id": "173221c2-08f3-36f9-8278-3570aeb621ab",
@@ -81,16 +81,6 @@
       "product_version": "ac3b45f6095452a9731f8825be1513d326dbfa15 <c6783ee14ee9695eb600f527034f988bdddac4ac"
     },
     {
-      "id": "b314bf89-b008-3c8c-9992-98de0c5734e3",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
-    },
-    {
       "id": "b7f52877-af32-39db-9e63-9d20170fdb67",
       "product": {
         "name": "Linux",
@@ -149,6 +139,16 @@
         }
       },
       "product_version": "patch: 6.1.196"
+    },
+    {
+      "id": "efa0ca7c-bf37-3aa7-b930-ef606a27244e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

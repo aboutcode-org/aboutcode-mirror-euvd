@@ -3,13 +3,23 @@
   "enisaUuid": "4b81a169-ee30-3b49-a290-10c5f43aca76",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: vicodec: make encoder CAPTURE dimensions read-only\n\nSetting the encoder's compressed CAPTURE format to a smaller resolution\nthan the raw OUTPUT format makes the encoder write past the end of the\nCAPTURE buffer.\n\nFor a stateful encoder the CAPTURE width and height are not\nclient-settable; Documentation/userspace-api/media/v4l/dev-encoder.rst\nspecifies them as \"ignored (read-only)\" on VIDIOC_S_FMT. vicodec only\nimplements half of that: vidioc_s_fmt_vid_out() derives the CAPTURE coded\nsize and sizeimage from the OUTPUT format, but S_FMT on the CAPTURE queue\noverwrites them. The encoder then takes its geometry from the OUTPUT\nqueue alone, and v4l2_fwht_encode() gets no destination length.\n\nOverwrite the requested width and height with the OUTPUT queue's coded\ndimensions in vidioc_try_fmt_vid_cap(), making them read-only as the\ninterface requires.",
   "datePublished": "Nov 30, 2026, 1:27:19 PM",
-  "dateUpdated": "Nov 30, 2026, 1:27:19 PM",
+  "dateUpdated": "Dec 21, 2026, 8:15:54 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/69ae6d7be0d67ecdedbea49a658d284cb6035495\nhttps://git.kernel.org/stable/c/30fbc161c40c28f46f780f4222dbc8966d85af7c\nhttps://git.kernel.org/stable/c/2373c6da34cd39ba58b3c1cf87cd32752bfa1612\nhttps://git.kernel.org/stable/c/ae0ced91c40cbe86a5f5fc196f02df6d85aee77d\nhttps://git.kernel.org/stable/c/3ba760923c0846e3ea2ab811d19d2ca29bf5b118\nhttps://git.kernel.org/stable/c/72b9c63beb0151c917bdc538daaefb636f442b17\nhttps://git.kernel.org/stable/c/f4bb5d4f446b6ae00a954003a0d9b7797a1b4197\nhttps://git.kernel.org/stable/c/2532e9d2f8ccb330a9c924b1ee34c5629240d352\n",
   "aliases": "GHSA-8r42-jjc5-v23h\nCVE-2026-139041\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.39,
   "enisaIdProduct": [
+    {
+      "id": "24354d4a-d2c7-3d1b-a242-20bbc86f3e58",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "3a209a5a-3591-3deb-82d0-bfffc31a527e",
       "product": {
@@ -59,16 +69,6 @@
         }
       },
       "product_version": "patch: 6.12.117"
-    },
-    {
-      "id": "60effc8a-0041-3829-a3b5-afb10af49068",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "84868241-b2c2-36eb-8626-6791a7c6d3b0",

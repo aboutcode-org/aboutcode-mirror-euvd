@@ -3,15 +3,25 @@
   "enisaUuid": "3739295e-5cd2-34c1-b048-083adac80ec2",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/migrate_device: fix use-after-free of the anon rmap\n\nA munmap() of anonymous memory can result in a use-after-free of the\nanonymous rmap if a concurrent device memory migration occurs and the\nmigration runs without the mmap_lock held.\n\nThis can occur for a long-term pin of device-coherent memory, or a driver\nevicting its device memory by PFN.\n\nConsider:\n\n    eviction                        munmap()\n    ========                        ========\n    migrate_device_range()\n      migrate_device_unmap()\n        try_to_migrate()\n                                    zap the migration entry\n                                    unlink_anon_vmas()\n                                      last VMA: free the anon_vma\n    migrate_device_finalize()\n      remove_migration_ptes()\n        /* locks and walks the freed anon_vma */\n\nIf munmap() runs before try_to_migrate() instead, the folio is no longer\nmapped and gets no migration entry. The walk still runs, and follows the\nstale folio->mapping to the freed anon_vma.\n\nResolve this by pinning the anon rmap of each folio which possesses one in\nmigrate_device_range(), migrate_device_pfns() and\nmigrate_device_coherent_folio() before its PTEs are replaced, and\nunpinning it once the walk is done.\n\nA folio which is no longer mapped cannot be pinned and has no migration\nentries to remove, so skip it rather than migrating it.",
   "datePublished": "Dec 16, 2026, 4:03:19 PM",
-  "dateUpdated": "Dec 19, 2026, 12:59:17 PM",
+  "dateUpdated": "Dec 21, 2026, 8:48:50 AM",
   "baseScore": 7.8,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
   "references": "https://git.kernel.org/stable/c/60b0273c991a7a66957cdfb1f13d7293a8fb9b6b\nhttps://git.kernel.org/stable/c/aed81f5cf53569e95e96ee669689403d381c4605\nhttps://git.kernel.org/stable/c/1ad8eb7ea9f532c3a6ed99d2404132a5a58b86a7\nhttps://git.kernel.org/stable/c/cfef6eb14bd4017a7b924c5d40815bb615e8d6c0\nhttps://git.kernel.org/stable/c/693bfdb961c82074e16cbe36434078f39f6fbf80\nhttps://git.kernel.org/stable/c/11990871862e699dd41f16a77cd5bcefe33883db\n",
   "aliases": "GHSA-xjh6-2hgr-w6rx\nCVE-2026-146180\n",
   "assigner": "Linux",
-  "epss": 0.28,
+  "epss": 0.32,
   "enisaIdProduct": [
+    {
+      "id": "059084ee-43c2-3571-9b07-4d408a5337f3",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "1ac943bc-64b0-3e7e-8e56-f149006aa586",
       "product": {
@@ -41,16 +51,6 @@
         }
       },
       "product_version": "e778406b40dbb1342a1888cd751ca9d2982a12e2 <aed81f5cf53569e95e96ee669689403d381c4605"
-    },
-    {
-      "id": "7c5f8f32-fe45-3edc-b904-ece71262936e",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
     },
     {
       "id": "82d93d8d-98a6-3932-b36b-e727d1c3dae9",

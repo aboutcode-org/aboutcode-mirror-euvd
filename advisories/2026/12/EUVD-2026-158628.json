@@ -3,12 +3,12 @@
   "enisaUuid": "d5d902e5-749e-3935-9de2-5086903a72f8",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nusb-storage: onetouch: Fix potential use-after-free on input failure\n\nIf input_register_device() fails, onetouch_connect_input() frees the\nonetouch state but leaves it installed in ss->extra. USB-storage cleanup\nthen calls onetouch_release_input() on the freed state.\n\nInstall the extra state and callbacks only after input registration\nsucceeds.\n\nThis issue was found by our static analysis tool under development.",
   "datePublished": "Dec 16, 2026, 4:01:40 PM",
-  "dateUpdated": "Dec 16, 2026, 4:01:40 PM",
+  "dateUpdated": "Dec 21, 2026, 8:45:56 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/893e724a55c1aa29b1b997dc6a634fe7d518a652\nhttps://git.kernel.org/stable/c/4b9027f5c5427d65bf38e7071505c877a581615a\nhttps://git.kernel.org/stable/c/149aba2421bf5ca4ebfb2f805a6622a5e64d5b11\nhttps://git.kernel.org/stable/c/8e164b38084c1efc8fa6c2f97fa104b81f39a214\nhttps://git.kernel.org/stable/c/906d055bd000088fb58f85c61e0d848c2b220c9f\nhttps://git.kernel.org/stable/c/d3edf3c408198df8c8acd8dd3fe6a7a85881ec4e\n",
   "aliases": "GHSA-2w99-vrr6-pw8v\nCVE-2026-145999\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "014f19e4-6985-3155-8cd7-f9c352740cf6",
@@ -41,6 +41,16 @@
       "product_version": "patch: 6.12.122"
     },
     {
+      "id": "38ebe29e-63ad-3d36-87f7-341c11a77820",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "42a3835a-5755-370f-911e-566657618004",
       "product": {
         "name": "Linux",
@@ -49,16 +59,6 @@
         }
       },
       "product_version": "patch: 7.3.9"
-    },
-    {
-      "id": "65bb13be-8fe5-3eb4-b98a-320a639963a5",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
     },
     {
       "id": "685c4e63-84ec-3c03-986c-96875831ac40",

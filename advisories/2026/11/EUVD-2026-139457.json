@@ -3,12 +3,12 @@
   "enisaUuid": "3dd0905f-a6a5-3c9b-a474-d8977c076d07",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nACPI: APEI: GHES: Bound CXL event record copy to the firmware section length\n\ncxl_cper_post_event() copies a fixed sizeof(struct cxl_cper_event_rec)\nout of the firmware CPER section without checking how long the section\nactually is, so a short one reads past the record.\n\nPass gdata->error_data_length in and reject a section too small to hold\nthe record before the copy.",
   "datePublished": "Nov 30, 2026, 1:37:38 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:38 PM",
+  "dateUpdated": "Dec 21, 2026, 8:27:17 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/08548973ab67aab81403899710b57731aec15ec0\nhttps://git.kernel.org/stable/c/9df5e1b437d5cec945fc180e821228a85f11773b\nhttps://git.kernel.org/stable/c/10e4b0b26cc2951b16eba75bf87e415118538450\nhttps://git.kernel.org/stable/c/b7a4915a2b43d47f0bbb0b2a4c30e722fa0d3191\n",
   "aliases": "GHSA-fv68-wv8q-6w3j\nCVE-2026-139751\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.35,
   "enisaIdProduct": [
     {
       "id": "02a83d9e-7534-36a3-9209-50856d99ab28",
@@ -61,16 +61,6 @@
       "product_version": "patch: 6.12.119"
     },
     {
-      "id": "53307fd1-a516-37df-bd0c-f9c55a7a3c00",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "5a329390-7732-3a1a-a488-0877626311f6",
       "product": {
         "name": "Linux",
@@ -79,6 +69,16 @@
         }
       },
       "product_version": "6.10"
+    },
+    {
+      "id": "8192e4f3-36a0-3a90-8322-d8e64c1af6e9",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "bc077e96-66b3-3b3d-8476-4a889450121b",

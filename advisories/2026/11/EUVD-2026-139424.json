@@ -3,23 +3,13 @@
   "enisaUuid": "fd76b029-c129-3f06-b012-f87f9f811acc",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nusb: image: microtek: stop SG processing after transfer errors\n\nWhen an SG URB completes with an error, mts_do_sg() calls\nmts_transfer_cleanup(), which completes the SCSI command through\nscsi_done(). However, the callback continues advancing the scatterlist\nand may submit another URB for a command that has already been\ncompleted.\n\nReturn immediately after the cleanup so that no further processing is\nperformed on the completed command.",
   "datePublished": "Nov 30, 2026, 1:37:20 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:20 PM",
+  "dateUpdated": "Dec 21, 2026, 8:26:45 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/97608e12256d959885432518a1e9581667a49cb6\nhttps://git.kernel.org/stable/c/4952be98cfc2ed3d2260132e0d3abb611443317e\nhttps://git.kernel.org/stable/c/82b91bea4facea0a86218d3f4330215eb43b8b91\nhttps://git.kernel.org/stable/c/45a74baf980c8f54612c453efec5d6e42c20a1b8\nhttps://git.kernel.org/stable/c/04fe7fe8fd714e6992cf708b85d40795ee2e8121\nhttps://git.kernel.org/stable/c/3d74e92e6041542a943f935cc10bdce4bbe26d74\nhttps://git.kernel.org/stable/c/d2b4dc64fac9eabe55cb77c7f765b232ff1d11ae\nhttps://git.kernel.org/stable/c/d937ca39cc44a01ce64865dd25b1e205a05ae3a0\n",
   "aliases": "CVE-2026-139718\nGHSA-w998-fr6q-gcwv\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
-    {
-      "id": "077aa1e6-5cd6-3bc3-8f4a-31f65944df20",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
     {
       "id": "13028057-0232-3187-bd13-18efe689a802",
       "product": {
@@ -179,6 +169,16 @@
         }
       },
       "product_version": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 <d937ca39cc44a01ce64865dd25b1e205a05ae3a0"
+    },
+    {
+      "id": "fa057820-dc2b-3560-8076-193346c49e95",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "fa058b98-f8d3-3a2e-841e-8f568e776d2c",

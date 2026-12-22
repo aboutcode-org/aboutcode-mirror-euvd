@@ -3,12 +3,12 @@
   "enisaUuid": "ef76e4bf-7443-354f-8fe0-1aa9e2c7029d",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nusbip: vudc: free the unlink item if the send fails\n\nv_send_ret() takes an item off udc->tx_queue, hands what it carries to\nv_send_ret_submit() or v_send_ret_unlink(), and frees only the item\nitself. v_send_ret_submit() releases its urbp on all paths behind the\nfirst check; v_send_ret_unlink() frees the struct v_unlink only after a\ncomplete send. When the connection breaks while a RET_UNLINK is being\nsent, the v_unlink is leaked.\n\nThe reply has been built from it before the send: free it right after\nkernel_sendmsg().",
   "datePublished": "Dec 16, 2026, 4:03:17 PM",
-  "dateUpdated": "Dec 16, 2026, 4:03:17 PM",
+  "dateUpdated": "Dec 21, 2026, 8:48:45 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/412ce9b4cc271eed270e940e6d38ec90e8667f1f\nhttps://git.kernel.org/stable/c/07427cc81fa917a129514e3dd0638eaf6bc63e52\nhttps://git.kernel.org/stable/c/33c5bdffe22f8e94c7935fc0a43f7907968197cf\nhttps://git.kernel.org/stable/c/4e3c118f36192df18ad52be0231cf9a3f9103c5f\nhttps://git.kernel.org/stable/c/6865045126cb73425719675857b8f40aceb24083\nhttps://git.kernel.org/stable/c/12b2057f6e6f5d7887cb9c3b3d2466514fee0f61\n",
   "aliases": "CVE-2026-146175\nGHSA-8w23-5g4w-5j6f\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.37,
   "enisaIdProduct": [
     {
       "id": "1bad1f14-24cf-31ea-8753-951bf893d173",
@@ -29,6 +29,16 @@
         }
       },
       "product_version": "patch: 6.6.165"
+    },
+    {
+      "id": "484414bb-61c3-37ae-8d22-90921e8e325e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "586e407d-3dde-3023-90ad-9dcf40944c79",
@@ -129,16 +139,6 @@
         }
       },
       "product_version": "4.7"
-    },
-    {
-      "id": "c719ce8b-9a7d-32b8-8fde-3ba758e76bb4",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
     },
     {
       "id": "ec4c3595-8385-3ed7-a9eb-c5a5ca194217",

@@ -3,23 +3,13 @@
   "enisaUuid": "3d6b957e-fe92-39cf-befa-d7381670fe4f",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndmaengine: rcar-dmac: Add missing dma_descriptor_unmap()\n\nCall dma_descriptor_unmap() right before dma_cookie_complete() in the\nthreaded IRQ completion path. Without this, streaming DMA mappings\nattached to the descriptor are never released and may eventually exhaust\nDMA mapping resources (e.g. IOVA with an IOMMU or bounce-buffer slots\nwith SWIOTLB), leading to dma_map_* failures.\n\nAlso ensure dma_descriptor_unmap() is called in rcar_dmac_chan_reinit()\n(error/terminate path) to avoid the same type of leaks.\n\n[wsa: moved unmap before cookie completion, added Fixes tag]",
   "datePublished": "Dec 7, 2026, 1:39:13 AM",
-  "dateUpdated": "Dec 7, 2026, 1:39:13 AM",
+  "dateUpdated": "Dec 21, 2026, 8:43:42 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/bb2227c0ece04eef6840a4c6ef5761c259a8240f\nhttps://git.kernel.org/stable/c/3c00070067b044d52b0cf99ac2c99615cfe0d499\nhttps://git.kernel.org/stable/c/22631c0d3b18fe4f3b101aabdff58c20e0cfb19b\nhttps://git.kernel.org/stable/c/833059d6884d5f728df5592ec522d8a847703c31\nhttps://git.kernel.org/stable/c/642469abef3a264511d69ea005daf32feb0baf12\nhttps://git.kernel.org/stable/c/0ca154b10168d8874b871edf5510640c51b326c3\n",
   "aliases": "CVE-2026-143751\nGHSA-hmff-mr9p-cwq3\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.3,
   "enisaIdProduct": [
-    {
-      "id": "0af3cc3d-b3ce-3bd9-b99c-9d3b7b9aa8c2",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
-    },
     {
       "id": "1aadfe70-9ce0-3ab8-9c7a-41c681f5fbcf",
       "product": {
@@ -59,6 +49,16 @@
         }
       },
       "product_version": "patch: 6.6.164"
+    },
+    {
+      "id": "4f6da058-e51d-3705-af21-ba9e6d100bc0",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "8ce26eb1-cd6c-3479-9ef4-edc5890c9d9e",

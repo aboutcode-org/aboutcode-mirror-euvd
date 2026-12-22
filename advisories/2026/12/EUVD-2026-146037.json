@@ -3,12 +3,12 @@
   "enisaUuid": "3892550b-96ca-39a3-abe5-a737d65f8941",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nKVM: PPC: Book3S HV: XICS: Update irq_type for cleanup to work\n\nIn kvmppc_xive_connect_vcpu(), if any failures are encountered, the\ncontrol flow jumps to the 'bail' label where kvmppc_xive_cleanup_vcpu()\nis called. This cleanup function exits prematurely since\nvcpu->arch.irq_type is set to KVMPPC_IRQ_DEFAULT at this point. This ends\nup resulting in wasted memory.\n\nFix this by setting irq_type to KVMPPC_IRQ_XICS before vcpu configuration\nstarts. This makes XICS initialization symmetrical to XIVE\ninitialization done in kvmppc_xive_native_connect_vcpu().",
   "datePublished": "Dec 7, 2026, 1:28:26 AM",
-  "dateUpdated": "Dec 7, 2026, 1:35:03 AM",
+  "dateUpdated": "Dec 21, 2026, 8:40:47 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/6824a653ce056396554b7d3f2ddd0e24a6bce3cd\nhttps://git.kernel.org/stable/c/43f167f79010923c35d6301d32702d3a5965b465\nhttps://git.kernel.org/stable/c/f1217d76ce369cbe79a1c0ae58861847f8574993\nhttps://git.kernel.org/stable/c/4bf20691b05d2f17bc072e9f17881527b5c08597\nhttps://git.kernel.org/stable/c/21b36da4a06288a8939a8cd45a5941e6b289b744\nhttps://git.kernel.org/stable/c/b9d9a8741752c5b42c65b1c8dffba867889b74e5\n",
   "aliases": "CVE-2026-143570\nGHSA-x52m-vjqm-6j52\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.39,
   "enisaIdProduct": [
     {
       "id": "1311407c-8d9c-3433-bb5c-e44c2d8fc39c",
@@ -29,16 +29,6 @@
         }
       },
       "product_version": "5af50993850a48ba749b122173d789ea90976c72 <4bf20691b05d2f17bc072e9f17881527b5c08597"
-    },
-    {
-      "id": "399adeba-c1ba-39d2-8c06-0d58b811d231",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
     },
     {
       "id": "435a4d0d-e9a4-36ce-8cec-0893fa23608f",
@@ -89,6 +79,16 @@
         }
       },
       "product_version": "5af50993850a48ba749b122173d789ea90976c72 <b9d9a8741752c5b42c65b1c8dffba867889b74e5"
+    },
+    {
+      "id": "7cb2db4a-e31c-3ef9-8c16-c39d354c15cd",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "b44dee65-1afe-3aef-9ffe-eb2da14db191",

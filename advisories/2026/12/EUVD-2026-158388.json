@@ -3,13 +3,23 @@
   "enisaUuid": "9a723e35-4e90-3741-8d70-ab65fae84213",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/amd/display: Don't warn about links without an HPD GPIO\n\nSince commit def3488eb0fd (\"drm/amd/display: refactor HPD to increase\nflexibility\"), the link encoder programs the HPD filter, and\ndce110_program_hpd_filter() and dcn10_program_hpd_filter() hit ASSERT(0)\nif the encoder has no HPD GPIO. That is the case if link_get_hpd_gpio()\nfinds no usable HPD info for the connector in the VBIOS, where\nprogram_hpd_filter() used to return early without a warning.\n\nThis logs a warning with a stack trace on every boot of some systems,\nfor example with Ryzen 7 PRO 4750G APUs on ASRock Rack X570D4U and\nX470D4U2-2T boards:\n\n  WARNING: drivers/gpu/drm/amd/amdgpu/../display/dc/dio/dcn10/dcn10_link_encoder.c:1514 at dcn10_program_hpd_filter+0x39/0x90 [amdgpu], CPU#7: (udev-worker)/836\n  Call Trace:\n   program_hpd_filter+0x5d/0xb0 [amdgpu]\n   construct_phy+0x96f/0xe60 [amdgpu]\n   link_create+0x1f0/0x240 [amdgpu]\n   create_links+0x164/0x4f0 [amdgpu]\n   dc_create+0x3ba/0x720 [amdgpu]\n   amdgpu_dm_init+0x2c9/0x420 [amdgpu]\n\nReturn false without asserting if there is no HPD GPIO, as before, and\nkeep the assertion for failing to lock the pin.\n\n(cherry picked from commit 62ea146c23e14f958744507c37025f1a7f9c041b)",
   "datePublished": "Dec 16, 2026, 3:17:34 PM",
-  "dateUpdated": "Dec 16, 2026, 3:17:34 PM",
+  "dateUpdated": "Dec 21, 2026, 8:44:51 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/6451387e3765a32a79bcef4bec47d587783c0c0e\nhttps://git.kernel.org/stable/c/fb3d0ee0f7cf41488aff58c45f1b31a8f54f3372\n",
   "aliases": "CVE-2026-145932\nGHSA-m6cv-h8p2-q64w\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.33,
   "enisaIdProduct": [
+    {
+      "id": "358ab99f-294d-3a35-a8c0-3f90b7b4289c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "5375c7e5-a9fc-3210-9d5c-1ff66cf7a7d3",
       "product": {
@@ -39,16 +49,6 @@
         }
       },
       "product_version": "7.0"
-    },
-    {
-      "id": "b1777581-22e4-375c-a660-afabff604b4a",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
     },
     {
       "id": "ccd85bc5-220f-3d89-b85c-67f98478be87",

@@ -3,12 +3,12 @@
   "enisaUuid": "f58f9ec8-9053-3732-8d8d-2d45e288b0f7",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nKVM: x86: Zero reserved synic flags when delivering message to avoid stack leak\n\nEnsure all reserved flags are zeroed when setting the msg_pending flag as\npart of SynIC message delivery, as setting only msg_pending can leak seven\nbits of kernel stack data to the guest.  E.g. gcc typically uses a\nbitwise-OR to set the msg_pending flag, without initializing the on-stack\nvariable.\n\nPrecisely zero the flags, e.g. as opposed to zeroing the entire structure,\nto make it somewhat more obvious that the flags *need* to be zeroed.  E.g.\nit would be quite easy to misread the initial read of guest memory and\nthink that zeroing the entire structure is completely superfluous.",
   "datePublished": "Nov 19, 2026, 2:21:47 PM",
-  "dateUpdated": "Nov 23, 2026, 8:01:35 AM",
+  "dateUpdated": "Dec 21, 2026, 8:51:17 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/20931f3d794632f265be952e60808e65c142a6ae\nhttps://git.kernel.org/stable/c/8fdb97a4c89635c7ba973c5ef98efd1d8c8e0405\nhttps://git.kernel.org/stable/c/17e825d384861e49049160811758c7fc7001a979\nhttps://git.kernel.org/stable/c/d8b73d478858f8249af318e249df38d98a103480\nhttps://git.kernel.org/stable/c/fd7764eea189053ce6345950f11e4aeecd741fba\nhttps://git.kernel.org/stable/c/ab15e4093e2aff170ea2087ab994f64530a13cba\nhttps://git.kernel.org/stable/c/416da9d1824cf34c709f3222f5012714810734dd\nhttps://git.kernel.org/stable/c/2616f497506a772db53e7bb1024cde50b4c165e0\n",
   "aliases": "GHSA-7rfc-cx3v-p7fc\nCVE-2026-99339\n",
   "assigner": "Linux",
-  "epss": 0.22,
+  "epss": 0.23,
   "enisaIdProduct": [
     {
       "id": "0810bf0d-7a53-3daf-ab4e-fa7e7f287361",
@@ -131,16 +131,6 @@
       "product_version": "patch: 7.3.2"
     },
     {
-      "id": "a47d9609-26e5-3711-8673-06310952f3e8",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "a6ee151a-b555-33b1-b46b-57a0e46d9f0c",
       "product": {
         "name": "Linux",
@@ -189,6 +179,16 @@
         }
       },
       "product_version": "patch: 6.6.163"
+    },
+    {
+      "id": "c906d5bb-e7df-30ad-9fbf-b11285d89f21",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

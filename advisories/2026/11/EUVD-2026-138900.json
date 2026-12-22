@@ -3,14 +3,14 @@
   "enisaUuid": "668643f1-160c-38c2-8941-bed4070ee46f",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nlibceph: reject bad connect_seq in msgr1 READY reply\n\nprocess_connect() WARN_ON()s when the peer's READY/SEQ reply carries a\nconnect_seq other than ours + 1. That value comes off the wire, so a\nmisbehaving or malicious server can trigger the warning at will (and\npanic machines running with panic_on_warn).\n\nCheck it before touching connection state and fail the connection with\na protocol error instead, like the other bad-reply cases here.",
   "datePublished": "Nov 30, 2026, 1:32:27 PM",
-  "dateUpdated": "Dec 1, 2026, 5:41:42 AM",
+  "dateUpdated": "Dec 21, 2026, 8:18:21 AM",
   "baseScore": 7.5,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
   "references": "https://git.kernel.org/stable/c/109def3c5188168e51b3d147538a2ca3acdf8265\nhttps://git.kernel.org/stable/c/66b40c91f074755a0cf23a9f0f2a0e958efab03e\nhttps://git.kernel.org/stable/c/cefb535515d3ffffedeec3c10049a2ed37efa89e\nhttps://git.kernel.org/stable/c/f6affc183e9e9160bec8283c3d9d98c645529e1e\nhttps://git.kernel.org/stable/c/3fa10e372af2ad1dad403f57052b2b3e864c629d\nhttps://git.kernel.org/stable/c/bb57a8a8df761c4d758393395a9bf353cdb81c45\nhttps://git.kernel.org/stable/c/6dfc1b1a99da4909aee07a906352be5c3fc9baba\n",
   "aliases": "CVE-2026-139195\nGHSA-gq3f-qq7x-xxf3\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.73,
   "enisaIdProduct": [
     {
       "id": "0f546673-c446-3d87-a4bb-d23009676a1f",
@@ -173,16 +173,6 @@
       "product_version": "patch: 6.1.193"
     },
     {
-      "id": "a9c84beb-936b-306f-a7bb-3c5b20b6af02",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "abf78b7c-84a3-363e-b841-2273d969d3e1",
       "product": {
         "name": "Linux",
@@ -211,6 +201,16 @@
         }
       },
       "product_version": "0 <6.12.119"
+    },
+    {
+      "id": "fbe01da6-90d4-3313-9616-5f26bbbcc71d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

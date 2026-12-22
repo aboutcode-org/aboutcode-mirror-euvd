@@ -3,12 +3,12 @@
   "enisaUuid": "64a09d19-861b-3ced-adb7-01534d154484",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nksmbd: reject foreign RPC pipe handles on IPC$ read and write\n\nRPC pipe handles on IPC$ are allocated from a single server-global IDA,\nand ksmbd.mountd looks a pipe up by handle alone, with no session\ninformation.  smb2_read_pipe() and smb2_write_pipe() take the handle\nstraight from the client request (VolatileFileId) and pass it to the\ndaemon without checking that the requesting session opened it.  An\nauthenticated user can therefore issue an SMB2 READ or WRITE on IPC$\nwith another session's handle and receive that session's in-flight\nDCERPC response, or write attacker-chosen bytes into its pipe stream.\nA tree connect to IPC$, which every RPC client already has, is the only\nrequirement.\n\nValidate ownership before the transfer, the way the sibling pipe paths\nalready do: under sess->rpc_lock, ksmbd_session_rpc_method() returns 0\nfor a handle the session did not open.  smb2_get_info_file_pipe() and\nthe FSCTL_PIPE_TRANSCEIVE ioctl already reject such handles; read and\nwrite were the remaining gap.  Reject them with STATUS_FILE_CLOSED, as\nthe ioctl path does.",
   "datePublished": "Nov 30, 2026, 1:32:49 PM",
-  "dateUpdated": "Nov 30, 2026, 1:32:49 PM",
+  "dateUpdated": "Dec 21, 2026, 8:18:54 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/5daddaa135150540d6dabffb1274078fa9f6125b\nhttps://git.kernel.org/stable/c/c3234ac719af97ca44fbe6f6dd70bf8aec8c6afc\nhttps://git.kernel.org/stable/c/4133bff4b11663c40be661f577a8d74d65339f12\nhttps://git.kernel.org/stable/c/8f09e8606f20ba66aa0c451794d11b010706f3b6\nhttps://git.kernel.org/stable/c/7087474b2e2869ce75a2758c349f83fa3d039624\nhttps://git.kernel.org/stable/c/da25995071e5e0f3aa9a41160b00b2f833127b3e\n",
   "aliases": "CVE-2026-139229\nGHSA-h2v5-qmjr-r7c4\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "166c3584-be62-30bd-96f6-fe11c5fd699d",
@@ -39,16 +39,6 @@
         }
       },
       "product_version": "patch: 7.3.6"
-    },
-    {
-      "id": "4024ffb6-6e91-3304-9cd9-d30b8ae36563",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "48bfc331-0a48-3d63-8cc9-247bcb55afce",
@@ -129,6 +119,16 @@
         }
       },
       "product_version": "e2f34481b24db2fd634b5edb0a5bd0e4d38cc6e9 <da25995071e5e0f3aa9a41160b00b2f833127b3e"
+    },
+    {
+      "id": "eba695bf-0038-39c0-b095-565bcf6331ae",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "f4a523ae-dda9-3b49-9ff7-cacff7a1f2cf",

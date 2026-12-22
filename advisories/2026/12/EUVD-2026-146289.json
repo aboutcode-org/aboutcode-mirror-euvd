@@ -3,12 +3,12 @@
   "enisaUuid": "0260a766-b522-3038-a077-65310ea77022",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nHID: sensor-hub: Synchronize callback removal with raw events\n\nRaw-event processing holds pdata->lock across callback lookup and\ninvocation, and takes dyn_callback_lock during lookup. Removal must\nprevent both active callbacks and future lookups before client state can\nbe released.\n\nTake pdata->lock before dyn_callback_lock, matching raw-event order,\nand unlink the callback while holding both locks. This ensures active\nraw-event callbacks have finished and prevents future lookups.",
   "datePublished": "Dec 7, 2026, 1:39:24 AM",
-  "dateUpdated": "Dec 7, 2026, 1:39:24 AM",
+  "dateUpdated": "Dec 21, 2026, 8:43:51 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/7a967b22839978ac5ee9b8e46ac22f1803714052\nhttps://git.kernel.org/stable/c/85b0387437e1af5d614de993ae6ee863f98b9a05\nhttps://git.kernel.org/stable/c/24b2ec2a4f839e513919b55c3d2a6870b1b644ca\nhttps://git.kernel.org/stable/c/7280333233ee5fbac77de988bd23a6003186bba6\nhttps://git.kernel.org/stable/c/a26dccc642b6f527e57e3bb01260d1d9d35bb10d\nhttps://git.kernel.org/stable/c/abe10ad9c5fd868553b1262df403d5aaea3eff64\n",
   "aliases": "CVE-2026-143760\nGHSA-4x97-cp8g-qpm6\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
     {
       "id": "265533d7-02af-3604-96ec-78b508a56f64",
@@ -91,14 +91,14 @@
       "product_version": "patch: 6.18.67"
     },
     {
-      "id": "b0be6512-0dd2-3141-abd0-eb985bf20c44",
+      "id": "c4ee2855-6660-39de-902e-10dcd578d70a",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc5"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "c937a77e-a9bc-3537-99b5-8b361e1f5310",

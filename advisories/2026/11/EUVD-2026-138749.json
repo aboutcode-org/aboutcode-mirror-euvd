@@ -3,7 +3,7 @@
   "enisaUuid": "19e7c12f-420a-34a2-8f26-736c54f70590",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsignalfd: don't dequeue the forced fatal signals\n\nThese signals should act like SIGKILL, in that userspace must never dequeue\nthem. But as Kusaram explains, io_uring-driven signalfd_read_iter() called\nfrom get_signal() -> task_work_run() paths can do this before get_signal()\nhas a chance to dequeue such a signal and notice SA_IMMUTABLE.\n\nChange signalfd_poll() and signalfd_dequeue() to add pending SA_IMMUTABLE\nsignals to ctx->sigmask.\n\nTODO: we should probably change force_sig_info_to_task(HANDLER_EXIT) to\nmake fatal_signal_pending() true, or add a fatal_or_forced_signal_pending()\nhelper. Then signalfd_dequeue() could just return -EINTR in this case.\nThis also makes sense for get_signal(), which could prioritize a fatal\nsignal sent by (say) force_sig_seccomp(force_coredump => true), just like\nit already prioritizes SIGKILL.",
   "datePublished": "Nov 30, 2026, 1:26:55 PM",
-  "dateUpdated": "Dec 2, 2026, 9:21:28 AM",
+  "dateUpdated": "Dec 21, 2026, 8:15:09 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/8f29113814727823aaa659c591525a0f6874d600\nhttps://git.kernel.org/stable/c/9e6d453f2ed87a8235d1f056c14df432f28c485d\nhttps://git.kernel.org/stable/c/b4dfd3bb91a34d2591138e4b2d818ec6356a9901\nhttps://git.kernel.org/stable/c/ffd5a804f79ef6f7e57f04ad226f356dbebd6986\nhttps://git.kernel.org/stable/c/c94b8c634a50ba19b7e14c41da7bbe7b37187969\nhttps://git.kernel.org/stable/c/bd3a2fe8da2365b1464e7a36fcf482d01407ce5b\nhttps://git.kernel.org/stable/c/d72e0fb3b00c6a1146bcfd7186ad9f6f609ba236\n",
   "aliases": "CVE-2026-138997\nGHSA-6hjq-q9h4-424q\n",
@@ -29,16 +29,6 @@
         }
       },
       "product_version": "307d522f5eb86cd6ac8c905f5b0577dedac54ec5 <ffd5a804f79ef6f7e57f04ad226f356dbebd6986"
-    },
-    {
-      "id": "20161fa5-5349-3767-aa9d-47f7b62a6e49",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "2a8c6d70-ce37-383f-ab38-53f466017c0a",
@@ -129,6 +119,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "b09bcad3-2cac-330c-9b4c-cf17081bd0a5",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "c3d4ce8a-dc82-35e3-b803-06747dec03da",

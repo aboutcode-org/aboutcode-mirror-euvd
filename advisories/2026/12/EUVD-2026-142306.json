@@ -3,23 +3,13 @@
   "enisaUuid": "33547748-63d5-3e7e-b50f-fcc65d6939a6",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: pse-pd: si3474: fix use-after-free in ancillary client error path\n\nIf devm_add_action_or_reset() fails, it has already unregistered the\nancillary I2C client, and the error message then reads that client's\ndevice. It can only fail with -ENOMEM, which is already reported, so\ndrop the message.\n\nFound by code inspection. Not reproduced.",
   "datePublished": "Dec 3, 2026, 3:25:46 AM",
-  "dateUpdated": "Dec 3, 2026, 3:25:46 AM",
+  "dateUpdated": "Dec 21, 2026, 8:29:59 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/d0c804e8c72f373b2a8ef2b773fa50c55bf6c7b3\nhttps://git.kernel.org/stable/c/c114b21a0a6d80af6b0473517efce35164f68990\nhttps://git.kernel.org/stable/c/70c29b35fd87f87a7b8dad6eb8d55ce54a0d549a\n",
   "aliases": "CVE-2026-142897\nGHSA-pghf-gq79-hrx2\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.29,
   "enisaIdProduct": [
-    {
-      "id": "00553682-be62-3dd9-b9bd-ff6b0deaa425",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
     {
       "id": "18607fa9-8b72-3b17-8332-e9f569ef4bc3",
       "product": {
@@ -69,6 +59,16 @@
         }
       },
       "product_version": "6.18"
+    },
+    {
+      "id": "9c2e7a93-c047-3d22-9b7f-43d9d12b2c06",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "bba0aca5-eb21-38bd-a826-a7897f2886fa",

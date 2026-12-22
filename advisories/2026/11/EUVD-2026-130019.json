@@ -3,23 +3,13 @@
   "enisaUuid": "7874742e-5447-3927-ac04-7391cbf39dcc",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnfsd: propagate SETXATTR value decode errors\n\nnfsd4_decode_setxattr() stores the status returned while assembling a\nnon-empty attribute value, but then unconditionally returns nfs_ok. An\nallocation failure can therefore leave a NULL value buffer paired with a\nnon-zero length and allow compound processing to continue.\n\nReturn the decoder status so that the operation stops on the original\nerror.",
   "datePublished": "Nov 19, 2026, 2:22:27 PM",
-  "dateUpdated": "Nov 23, 2026, 8:01:55 AM",
+  "dateUpdated": "Dec 21, 2026, 8:51:39 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/236fe4068621dd8d28626b322792daa4bb1c5738\nhttps://git.kernel.org/stable/c/4ebc19779c82ea90c6fc06e74423c08a6ccf560f\nhttps://git.kernel.org/stable/c/31958d44816b4e240938515176149001d78545ec\nhttps://git.kernel.org/stable/c/bc150e1da0df0dbb6c5f894c79bd2e54e76177e9\nhttps://git.kernel.org/stable/c/f394f6d81cda9dc8626aeb556600b9fe94d3a5c0\nhttps://git.kernel.org/stable/c/7d464c3e93214a8d1fcbd226f5d622993232bbb3\nhttps://git.kernel.org/stable/c/479651d608f3734fd0b8ca6243e247e9f09d0414\nhttps://git.kernel.org/stable/c/cfcfe0b38a66bbc4122c78a2b75e1b97b3534761\n",
   "aliases": "CVE-2026-99361\nGHSA-p4pq-29jr-74cw\n",
   "assigner": "Linux",
-  "epss": 0.23,
+  "epss": 0.24,
   "enisaIdProduct": [
-    {
-      "id": "008f3ec9-44db-3c50-90a7-9a651bafb783",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
     {
       "id": "0f8eb7ad-90d5-302d-b010-656eddaf983b",
       "product": {
@@ -179,6 +169,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "f9c0c1e9-296f-3c08-9248-f1a0753f3b13",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "f9e904c6-3fda-311c-84ec-13ab637ef572",

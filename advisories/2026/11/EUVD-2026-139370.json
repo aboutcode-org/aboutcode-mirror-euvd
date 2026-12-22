@@ -3,12 +3,12 @@
   "enisaUuid": "65cabcd4-3dc8-33a1-a4c0-3cc94ef6ccac",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nRDMA/uverbs: Drop restrack ref on ib_init_ucontext() failure in GET_CONTEXT\n\nThe UVERBS_METHOD_GET_CONTEXT handler allocates the ucontext via\nib_alloc_ucontext(), which calls rdma_restrack_new() (initialising the\nkref to 1) and rdma_restrack_set_name(NULL), the latter attaching the\ncurrent task and taking a task_struct reference.  When ib_init_ucontext()\nsubsequently fails, the error path only does:\n\n\tkfree(attrs->context);\n\tattrs->context = NULL;\n\nwithout first calling rdma_restrack_put() on &attrs->context->res.  The\nkref therefore never reaches zero, restrack_release() is never invoked,\nand put_task_struct() is never called, so the task_struct reference taken\nduring set_name is leaked permanently.\n\nA local user with access to an RDMA device can repeat this path (e.g. by\nhitting an RDMA cgroup limit or supplying invalid ucaps) and leak one\ntask_struct reference per attempt, eventually preventing those processes\nfrom being reaped or exhausting memory.\n\nThe legacy ib_uverbs_get_context() path already handles this correctly\nat its err_ucontext label, where rdma_restrack_put() precedes kfree().\nMirror that ordering here.",
   "datePublished": "Nov 30, 2026, 1:36:50 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:50 PM",
+  "dateUpdated": "Dec 21, 2026, 8:25:52 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/e845dc5fa35d90c28861c6a21063f7c73360af75\nhttps://git.kernel.org/stable/c/7f0bac5c52cb3a31a674ca61c25cd0be2151a05d\nhttps://git.kernel.org/stable/c/c50f84dd10f2b6a0d8fa203b08a48d4bb333a07f\nhttps://git.kernel.org/stable/c/7b0cbff7c7e12586dbd55a8ac6a1133da0b7979d\nhttps://git.kernel.org/stable/c/d1946ab6dbc31ac4fd87123c337fbabe4da539ef\nhttps://git.kernel.org/stable/c/e47ea092ab3cc9f0074f141f749165c86de42171\nhttps://git.kernel.org/stable/c/02e31eea7c929384b5efe2e80fa22fb42601724a\nhttps://git.kernel.org/stable/c/9dcacdc41083cccff74292851bf9fde999e0731a\n",
   "aliases": "GHSA-v739-p7x4-wqp2\nCVE-2026-139664\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.18,
   "enisaIdProduct": [
     {
       "id": "20358762-f52e-3682-bbdf-96f3b54c7b53",
@@ -39,16 +39,6 @@
         }
       },
       "product_version": "a1123418ba1078037d9fecb72573ff7222dfe201 <d1946ab6dbc31ac4fd87123c337fbabe4da539ef"
-    },
-    {
-      "id": "4aea35db-dad1-302f-a0e6-43262a8a94f3",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "578df483-2aa6-3892-98ae-1c2b1eb34f7a",
@@ -129,6 +119,16 @@
         }
       },
       "product_version": "patch: 7.3.6"
+    },
+    {
+      "id": "a586d646-5324-3334-a0d2-9594a3776697",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "acc1dc1a-6c53-3d8f-bcd7-24f7a0dcf108",

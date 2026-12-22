@@ -3,12 +3,12 @@
   "enisaUuid": "ac620598-e065-3e77-b7e9-8741e11684b4",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nassoc_array: don't lose objects when a shortcut is split on a word boundary\n\nWhen assoc_array_insert_mid_shortcut() splits a shortcut at level diff,\nthe new shortcut in front of the split, new_s0, gets the first\nround_up(diff, ASSOC_ARRAY_KEY_CHUNK_SIZE) bits of the old shortcut's\nindex key, and the bits from diff onwards are then cleared from its\nlast word:\n\n\tblank = ULONG_MAX << (diff & ASSOC_ARRAY_KEY_CHUNK_MASK);\n\tnew_s0->index_key[keylen - 1] &= ~blank;\n\nWhen diff is a multiple of ASSOC_ARRAY_KEY_CHUNK_SIZE, the shift is 0,\nblank is all ones, and the whole last word is cleared, although all of\nit lies below diff.  A walk then compares the key it is looking for\nagainst that zeroed word, takes the shortcut to point elsewhere, and\nevery object below it can no longer be found.\n\nassoc_array_insert_into_terminal_node() trims a new shortcut's key the\nsame way, and only when the level is not a multiple of the chunk size.\nDo the same here.\n\nFound by a userspace build of the array with a test that inserts, in\norder, string keys whose first word is their length and the rest their\nbytes.  The 102nd key split a shortcut at bit 256, and 76 of the keys\nalready in the array could no longer be found; AddressSanitizer also\nreported assoc_array_walk() reading a word past the end of a shortcut's\nindex key.  With this change the test passes, and AddressSanitizer and\nUndefinedBehaviorSanitizer report nothing.",
   "datePublished": "Dec 3, 2026, 3:23:30 AM",
-  "dateUpdated": "Dec 3, 2026, 3:23:30 AM",
+  "dateUpdated": "Dec 21, 2026, 8:29:34 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/60da029528d18a26123be34875cb91fb0f5e959f\nhttps://git.kernel.org/stable/c/06b33bfc0be74737482ee78dc7b2fcc153e6b567\nhttps://git.kernel.org/stable/c/82e9025f6b7ee56dbdce7afa3fbc7d8bebb94bee\nhttps://git.kernel.org/stable/c/268f2e407f0ce2283fb6499ecdb8d638fd7194df\nhttps://git.kernel.org/stable/c/d1cecb9eb3aefdbfb080dbbe25759cc88f156227\nhttps://git.kernel.org/stable/c/ef21e27b5023cfca26a7b60fbdfd65580bee98ad\nhttps://git.kernel.org/stable/c/8eadc369b9dbd31ac8d4d8815f1cb671f355d29c\nhttps://git.kernel.org/stable/c/2a62c32760a8fbf464a7388853d19bc62c5cc423\n",
   "aliases": "GHSA-p6f2-xp4q-m6c3\nCVE-2026-142869\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.35,
   "enisaIdProduct": [
     {
       "id": "017695e1-b824-3d0b-ad69-714e82918322",
@@ -49,16 +49,6 @@
         }
       },
       "product_version": "3cb989501c2688cacbb7dc4b0d353faf838f53a1 <2a62c32760a8fbf464a7388853d19bc62c5cc423"
-    },
-    {
-      "id": "208e8214-3e8c-38f9-afdd-a3e82ce5b049",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
     },
     {
       "id": "2f57639a-6bea-369e-ad12-523032c186d7",
@@ -139,6 +129,16 @@
         }
       },
       "product_version": "3cb989501c2688cacbb7dc4b0d353faf838f53a1 <60da029528d18a26123be34875cb91fb0f5e959f"
+    },
+    {
+      "id": "75c86d58-92c0-3bea-ae8d-631dde579fad",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "7973bb41-bf4c-3fba-ba6d-42b755d6c00e",

@@ -3,12 +3,12 @@
   "enisaUuid": "a2f88ef7-bcee-3427-a475-73723f2400d2",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Skip zero-length stream writes\n\nA stream write whose formatted output is empty still allocates a stream\nelement and links it into the stream log. Capacity accounting only counts\npayload bytes, so such elements never count against the stream limit, and a\nprogram that keeps producing empty output allocates elements without bound\nuntil a reader drains them.\n\nReturn success without allocating anything when there is nothing to write,\nfor both bpf_stream_vprintk() and staged writes. Every element in a stream\nlog then carries at least one byte, which later changes rely on when they\nderive read readiness from published byte counts.",
   "datePublished": "Nov 30, 2026, 1:36:16 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:16 PM",
+  "dateUpdated": "Dec 21, 2026, 8:24:54 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/4993f4e99dd231a2e0cdfe3e2cd8733a99bd1737\nhttps://git.kernel.org/stable/c/b234b2562450ea07132d744e1786d36183a52689\nhttps://git.kernel.org/stable/c/f17bedcd29517739a6491c1c51cc6a593f6a0332\n",
   "aliases": "GHSA-4fjf-r4p8-339q\nCVE-2026-139603\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "18a167b1-caa2-34d7-b698-f00b67021e41",
@@ -71,6 +71,16 @@
       "product_version": "patch: 0"
     },
     {
+      "id": "a03fa855-079d-3e07-b257-fd527d7c9f33",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "abf57bb2-0276-39d8-b7ab-c8069830f244",
       "product": {
         "name": "Linux",
@@ -79,16 +89,6 @@
         }
       },
       "product_version": "5ab154f1463a111e1dc8fd5d31eaa7a2a71fe2e6 <b234b2562450ea07132d744e1786d36183a52689"
-    },
-    {
-      "id": "d8aac94d-38e8-3b20-a284-e2cdb0e88f0c",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     }
   ],
   "enisaIdVendor": [

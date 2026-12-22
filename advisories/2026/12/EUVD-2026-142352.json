@@ -3,12 +3,12 @@
   "enisaUuid": "e66ea100-70b9-34c6-90c3-9a3c2c166790",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nASoC: amd: acp3x-es83xx: Keep an owned codec device reference\n\nacpi_get_first_physical_node() returns a borrowed device pointer. The\nprivate data allocation failure path in acp3x_es83xx_probe() puts that\npointer despite not owning a reference. The successful path also saves the\nborrowed pointer for later card operations.\n\nThis was reproduced on current mainline with failslab restricted to the\nreal static callback. The rejected devm_kzalloc() returned -ENOMEM, and\nnormal codec platform-device unregister then produced a KASAN\nslab-use-after-free in device_del(), with allocation in\nacpi_create_platform_device() and release in acpi_unbind_one().\n\nUse acpi_bus_get_primary_device() to acquire the reference while the\nphysical-node lock is held. After allocating private data, register a\ndevres put action before publishing the pointer. This balances action\nallocation and later probe failures, keeps the saved pointer alive during\ncard use, and drops the reference after ASoC card unregister during\nsuccessful teardown. The existing OOM put now correctly balances the owned\nlookup.\n\nThe same filtered KASAN guest with this change reached the same -ENOMEM and\nunregister path without KASAN, WARNING, Oops or panic. The test directly\ninvoked the production callback and did not emulate a complete ACP/ASoC\ncard or physical Huawei hardware.",
   "datePublished": "Dec 3, 2026, 3:26:12 AM",
-  "dateUpdated": "Dec 3, 2026, 3:26:12 AM",
+  "dateUpdated": "Dec 21, 2026, 8:30:44 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/107a5028b008c937e6347b1682691c180579beb3\nhttps://git.kernel.org/stable/c/60263bba81e08d7b4c9d7d8f10699d0fec0cfec5\nhttps://git.kernel.org/stable/c/cba4fbc02480f6ab797b45119bb1a05012bbe80e\nhttps://git.kernel.org/stable/c/095025078dc3a1b4f0fcdc8b8d9dcb4d192a2a14\n",
   "aliases": "GHSA-4926-8q59-4x9h\nCVE-2026-142943\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.28,
   "enisaIdProduct": [
     {
       "id": "05527064-26ba-351d-932b-a9eabed444dc",
@@ -39,16 +39,6 @@
         }
       },
       "product_version": "patch: 7.3.6"
-    },
-    {
-      "id": "2ce1ecdc-56a4-3e67-ad39-b62a5f486d6b",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "3619d105-9db3-31ee-a884-08caa5487bc0",
@@ -109,6 +99,16 @@
         }
       },
       "product_version": "patch: 6.18.65"
+    },
+    {
+      "id": "dc897e88-fe7b-30d1-b705-36f048d13db1",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

@@ -3,23 +3,13 @@
   "enisaUuid": "b6523376-8cfe-3997-b608-a0b54567c788",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndmaengine: qcom: bam_dma: free interrupt before the clock in error path\n\nThe BAM interrupt is requested with a devres helper and so on error it's\nfreed after probe() returns. We disable the clock before freeing or\nmasking it so it may still fire and we may end up reading BAM registers\nwith clock disabled.\n\nStop using devres for interrupts as we free it in remove() manually\nanyway. Add an appropriate label and free the interrupt before disabling\nthe clock in error path and in remove().",
   "datePublished": "Dec 5, 2026, 1:25:15 AM",
-  "dateUpdated": "Dec 5, 2026, 1:25:15 AM",
+  "dateUpdated": "Dec 21, 2026, 8:38:33 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/38e558a0e2e0a8350d10cc056ccb655387f83278\nhttps://git.kernel.org/stable/c/2f6764f72911f7fad6e27c9cfdf76b52ebf77777\nhttps://git.kernel.org/stable/c/b665e7fd3397bc85443ce4dc8a69f1ce796cc40a\nhttps://git.kernel.org/stable/c/29f85073013a7013576ddd2e7d3158226b165a11\nhttps://git.kernel.org/stable/c/690ac3d6b408e723cce9cb5816e7185622acacef\nhttps://git.kernel.org/stable/c/7e303ef054e70d74de5cad6e3f209326e06a979b\nhttps://git.kernel.org/stable/c/a05dcd38b4d158f7325ae1831f9b516e71351bd8\nhttps://git.kernel.org/stable/c/82eed160cfa7a296ae4eb5acb8dd8f493323eea7\n",
   "aliases": "GHSA-c9qv-hvhj-hj3m\nCVE-2026-143429\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
-    {
-      "id": "2a3a1cab-7656-3a73-88ae-c56fd40d391d",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
     {
       "id": "2c7e034f-f0fb-384b-bc7d-42729d9ae623",
       "product": {
@@ -179,6 +169,16 @@
         }
       },
       "product_version": "patch: 7.3.5"
+    },
+    {
+      "id": "ef2f753d-3b53-3a1a-9229-6001026fb194",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "f9114e3e-dfa8-3449-910e-51c5eabf388c",

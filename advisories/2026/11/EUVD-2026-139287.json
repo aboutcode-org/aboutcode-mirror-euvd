@@ -3,12 +3,12 @@
   "enisaUuid": "22b82909-b527-3215-998c-0a9689d33492",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nRDMA/rtrs-clt: Reject invalid queue_depth from the peer\n\nqueue_depth is taken from the server's CM private_data and later\nused as a session invariant.  A peer can send 0, which the client\nstores and then trips WARN_ON() in create_con_cq_qp() when the\nnext connection is set up.\n\nReject a zero queue_depth on ESTABLISHED, same as a bad\nmagic or version, and fail the handshake with -ECONNRESET.",
   "datePublished": "Nov 30, 2026, 1:36:04 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:04 PM",
+  "dateUpdated": "Dec 21, 2026, 8:24:33 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/62b5d84632be917e09f383a394115c3ea2f57442\nhttps://git.kernel.org/stable/c/5d43816a78d00704e43fb21f62dc79bb9c691fa3\nhttps://git.kernel.org/stable/c/39f2baaa1dd61bda880d6c42f1c63b79417d2cae\nhttps://git.kernel.org/stable/c/d6a09d4aa3a01cf7fe5ed7c03ea7f92776696ce0\nhttps://git.kernel.org/stable/c/52996ef13df32d798975935c39ca0e2be57204ca\nhttps://git.kernel.org/stable/c/34f8f8fbe0e71691dfd339fdc7845345af4f7ea8\nhttps://git.kernel.org/stable/c/69a88fc912a789d0ce6c8b1c546a7c8ccc1e51c2\nhttps://git.kernel.org/stable/c/724cd362162ca7ca5a250bec65efd74f7dad9f5c\n",
   "aliases": "GHSA-g3h8-x384-f4gg\nCVE-2026-139581\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "1721dd41-9538-3e89-b001-0e99d2797750",
@@ -121,16 +121,6 @@
       "product_version": "6a98d71daea186247005099758af549e6afdd244 <52996ef13df32d798975935c39ca0e2be57204ca"
     },
     {
-      "id": "b075bf2b-6deb-3e0b-8671-4d7946c1d264",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "b374d403-e5f3-3936-b019-615d71833a57",
       "product": {
         "name": "Linux",
@@ -139,6 +129,16 @@
         }
       },
       "product_version": "6a98d71daea186247005099758af549e6afdd244 <724cd362162ca7ca5a250bec65efd74f7dad9f5c"
+    },
+    {
+      "id": "c9c43161-29c7-3866-8c36-b12046c4aa71",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "d1b137b5-7d88-3e5f-a4af-238b1a0dba1f",

@@ -3,12 +3,12 @@
   "enisaUuid": "2c9ee005-08e7-374c-bcd9-057b5b2c4434",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\niio: accel: adxl313: reject devices without match data\n\nSPI driver_override allows a device to bind to this driver without\nmatching either the OF or SPI device ID table. In that case,\nspi_get_device_match_data() returns NULL.\n\nadxl313_spi_probe() dereferences chip_data to select the regmap\nconfiguration, causing a NULL pointer dereference.\n\nCommit 572a00852635 (\"iio: dac: ad5686: missing NULL check on match\ndata\") fixed the same driver_override issue in another SPI driver.\nReject devices without match data before selecting the configuration.",
   "datePublished": "Nov 30, 2026, 1:26:29 PM",
-  "dateUpdated": "Nov 30, 2026, 1:26:29 PM",
+  "dateUpdated": "Dec 21, 2026, 8:14:24 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/880a85d01493cc5c4fa24c8a3a8a6bfa91e30f72\nhttps://git.kernel.org/stable/c/5381f1c9be61b7da2844ba118978959e5fd1694b\nhttps://git.kernel.org/stable/c/30dc79cebd92896dd9f0ea8525811d27e7a8b6e6\nhttps://git.kernel.org/stable/c/defd4c0b29f1cd17caa5feebac33fc5fdf4e1916\n",
   "aliases": "CVE-2026-138951\nGHSA-58w8-x946-rpm3\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "140b4e5d-cd62-3ae1-bd2d-defc600b83e1",
@@ -71,6 +71,16 @@
       "product_version": "patch: 0"
     },
     {
+      "id": "8f0adc76-5a3c-3e1b-9308-b8a98fbb32dd",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "dfa81adb-aebe-3dfe-8b26-5bf914d4f417",
       "product": {
         "name": "Linux",
@@ -79,16 +89,6 @@
         }
       },
       "product_version": "d6e3ee74d16f2faef0cbe0251071076e0654e68a <5381f1c9be61b7da2844ba118978959e5fd1694b"
-    },
-    {
-      "id": "e76663c8-cc6f-3c82-a4c0-8de1d2bdb3e5",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "f6818a5b-ca0f-3163-81b1-2a7aadd3b422",

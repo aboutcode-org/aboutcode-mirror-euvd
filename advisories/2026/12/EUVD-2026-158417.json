@@ -3,12 +3,12 @@
   "enisaUuid": "f2d68ac3-37cd-3625-a734-2a5b142e6e5d",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nksmbd: require NUL-terminated EA names\n\nsmb2_set_ea() verifies that the byte reserved for the declared EA-name\nterminator lies inside the request, but it does not verify that the byte is\nzero. With SMB debug logging enabled, the name is passed to %s and the\ndiagnostic reads beyond the request allocation.\n\nKASAN reports:\n\n  BUG: KASAN: slab-out-of-bounds in string\n  Read of size 1\n  string\n  vsnprintf\n  _printk\n  smb2_set_ea\n  smb2_set_info\n\nReject an EA entry whose declared terminator byte is nonzero. Return\n-EBADMSG for the malformed buffer, and map that error to\nSTATUS_EA_LIST_INCONSISTENT for both SET_INFO and CREATE.",
   "datePublished": "Dec 16, 2026, 3:17:51 PM",
-  "dateUpdated": "Dec 16, 2026, 3:17:51 PM",
+  "dateUpdated": "Dec 21, 2026, 8:45:19 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/4daece6bfaa927403362a3127c40862506a4c272\nhttps://git.kernel.org/stable/c/6c10be826ccefb495bc1b3e38d0c7f33efff1eda\nhttps://git.kernel.org/stable/c/75115458097ddadeb6c5c62d9d3aec48b143f6ae\nhttps://git.kernel.org/stable/c/7d875389258f7d33d5f7987b8fb4df8321b4626d\nhttps://git.kernel.org/stable/c/cd045fb120debaca32cf387ae2001ef3d0f62bd7\nhttps://git.kernel.org/stable/c/c221d089e0cee4d5f6413c215ddff387beb2bc61\nhttps://git.kernel.org/stable/c/e49296d51ccbf2ad0ed0484db1382f1d7217bd6e\n",
   "aliases": "GHSA-jc77-8c2x-pqqg\nCVE-2026-145961\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.36,
   "enisaIdProduct": [
     {
       "id": "0b1b107b-466d-3753-841e-a48be2896bb2",
@@ -81,16 +81,6 @@
       "product_version": "e2f34481b24db2fd634b5edb0a5bd0e4d38cc6e9 <4daece6bfaa927403362a3127c40862506a4c272"
     },
     {
-      "id": "9ca53a67-3781-35c5-a841-386b70bc2e2e",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
-    },
-    {
       "id": "b0a3621d-6034-3a59-8a98-092c3280c9b5",
       "product": {
         "name": "Linux",
@@ -119,6 +109,16 @@
         }
       },
       "product_version": "e2f34481b24db2fd634b5edb0a5bd0e4d38cc6e9 <cd045fb120debaca32cf387ae2001ef3d0f62bd7"
+    },
+    {
+      "id": "cc42547c-b8f6-3fed-a6b4-950255cd329d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "d43614d9-3eba-30ca-8dd5-0e0386a0edfb",

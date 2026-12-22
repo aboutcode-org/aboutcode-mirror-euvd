@@ -3,12 +3,12 @@
   "enisaUuid": "0c5abf3d-c77a-3b06-b497-89348cb5d47e",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: usb: cdc_ncm: don't enable BHs in tx_fixup under netpoll\n\nnetpoll holds the txq lock and calls ndo_start_xmit() with IRQs off but\nBHs on. The spin_unlock_bh() in cdc_ncm_tx_fixup() then runs pending\nsoftirqs. If one of them transmits, it spins on the txq lock that\nnetpoll holds. With netconsole on a cdc_ncm device this ends in a soft\nor hard lockup.\n\nEvery caller of cdc_ncm_tx_fixup() holds the txq lock with BHs or IRQs\noff, so the softirq user of ctx->mtx cannot interrupt it. Use plain\nspin_lock().",
   "datePublished": "Nov 30, 2026, 1:32:21 PM",
-  "dateUpdated": "Nov 30, 2026, 1:32:21 PM",
+  "dateUpdated": "Dec 21, 2026, 8:18:11 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/269d8021d1ff82003cd95d32b522ac4b62ee8270\nhttps://git.kernel.org/stable/c/859cb228907cc427eda438fae8ac4bf7015bc656\nhttps://git.kernel.org/stable/c/8212dbfa78ba0ee21d829fc23c93f39f4084a39c\nhttps://git.kernel.org/stable/c/2b85b062519efc0c51fd6cc9915ac3a2521ccae2\nhttps://git.kernel.org/stable/c/38b69434c200dd232df60f546071475854741b9f\nhttps://git.kernel.org/stable/c/73a249adb77fa2fd02bb44c275f2890048d3b5ce\nhttps://git.kernel.org/stable/c/8b70445ba6d55b46d2e2159d8c7381458be1b987\nhttps://git.kernel.org/stable/c/108ca34cf4b453f6375a70079e32b11866b02601\n",
   "aliases": "GHSA-42mh-3wcm-wxqr\nCVE-2026-139184\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "0f10443a-26fb-3d41-b2fd-cb3e2e287553",
@@ -19,6 +19,16 @@
         }
       },
       "product_version": "patch: 6.18.65"
+    },
+    {
+      "id": "130a2f86-23aa-3b12-b704-15785c5b0591",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "22f0fee4-761c-352d-83d7-c29b3e29bd98",
@@ -39,16 +49,6 @@
         }
       },
       "product_version": "patch: 5.10.275"
-    },
-    {
-      "id": "3c0c7904-d4dc-335d-a2a1-b736efb25cb7",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "4fb12d7f-6973-3696-9f7e-adb75f1e0fcd",

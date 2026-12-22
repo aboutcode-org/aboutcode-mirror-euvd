@@ -3,23 +3,13 @@
   "enisaUuid": "809a871a-850d-3507-ac90-f8f6b30bdd8d",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nvirtio: synchronize callbacks after device reset\n\nvirtio_reset_device says:\n\tNote: this guarantees that vq callbacks are not in progress\nbut in practice, only virtio pci correctly synchronizes the cbs.\n\nOn other transports, a callback that is already executing, keeps running\nwhile the driver tears down the state it uses.\n\nAdd virtio_synchronize_cbs to virtio_reset_device fixing this for all\ntransports that correctly implement synchronize_cbs().",
   "datePublished": "Nov 30, 2026, 1:37:09 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:09 PM",
+  "dateUpdated": "Dec 21, 2026, 8:26:26 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/14d2501b5d0dadf826772cdbadf3edc752706b5f\nhttps://git.kernel.org/stable/c/77e38b314700799aa65a0dbb61eb7bcd506cfc1b\nhttps://git.kernel.org/stable/c/dde3bc90920fc6a91236b5e5650fe060d0ba4dac\nhttps://git.kernel.org/stable/c/b14d8009ec7cded10a619fc728fd44317e2cb271\nhttps://git.kernel.org/stable/c/098ef0ee55ebfef467d2a20fdc835e90c36d6e5c\nhttps://git.kernel.org/stable/c/dd75508e6fe77116589c49658d0d18897688dc0b\n",
   "aliases": "CVE-2026-139699\nGHSA-3224-vff6-p4gm\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
-    {
-      "id": "026add00-0be8-3cfc-8c95-aa9ea3fd9bb7",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
     {
       "id": "158f05e1-f86d-3c6b-9613-a2e804c2fd3f",
       "product": {
@@ -39,6 +29,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "41c86ad4-fa3f-3b02-ad23-252ba6797f59",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "6007b105-8cd8-34b1-98ca-cb65017ad30e",

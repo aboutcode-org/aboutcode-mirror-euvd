@@ -3,12 +3,12 @@
   "enisaUuid": "4f3d1969-8b2d-3351-985a-101693868ef3",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet/mlx5e: Fix NULL deref in PTP TX timestamp recovery warn\n\nPTP SQs are allocated via mlx5e_ptp_alloc_txqsq(), which never sets\nsq->channel. The excessive port timestamp delta recovery path\nincorrectly used sq->channel->netdev for netdev_warn(), causing a NULL\npointer dereference. Use sq->netdev instead.",
   "datePublished": "Nov 30, 2026, 1:33:02 PM",
-  "dateUpdated": "Nov 30, 2026, 1:33:02 PM",
+  "dateUpdated": "Dec 21, 2026, 8:19:17 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/2af973e5e1eb5d7445f5aeae5661c70df2882ad2\nhttps://git.kernel.org/stable/c/0df412012a26389582b120844d098e1e961f10a6\n",
   "aliases": "CVE-2026-139253\nGHSA-789g-cqv9-72w8\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
     {
       "id": "3f057be0-08f4-334e-9842-539ce9ea0a72",
@@ -31,16 +31,6 @@
       "product_version": "391dad2e686f214932f769847cc8603a7df389eb <0df412012a26389582b120844d098e1e961f10a6"
     },
     {
-      "id": "a3272398-445d-388a-8897-1cf7f3ba7c05",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "abbbca05-04fb-3b32-a2f9-3ac5b8638dbf",
       "product": {
         "name": "Linux",
@@ -59,6 +49,16 @@
         }
       },
       "product_version": "patch: 7.3.6"
+    },
+    {
+      "id": "d4914c04-bbb5-3300-be23-0507351e1ac4",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "ebccab97-a36c-3a0e-98b8-3cfc095f66c0",

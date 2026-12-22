@@ -3,12 +3,12 @@
   "enisaUuid": "fa243eb1-f4c0-3ed9-89d9-d23effb4abb6",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nhv_netvsc: Stop PPI parsing on invalid metadata\n\nrndis_get_ppi() uses continue when a per-packet information entry has an\ninvalid size or offset, or cannot hold the requested metadata. However,\nthe remaining length and entry pointer are only updated at the bottom\nof the loop. Each error path therefore retries the same invalid entry\nindefinitely, repeatedly logging the error and preventing receive\nprocessing from completing.\n\nReturn NULL on these validation failures instead of continuing. This\nterminates the lookup when malformed metadata is encountered while\npreserving the existing behavior for valid entries.\n\nThe issue was reported through an internal bug-tracking system and\nconfirmed by manual code inspection. The pre-fix hang has not been\nreproduced locally.",
   "datePublished": "Dec 3, 2026, 9:19:46 AM",
-  "dateUpdated": "Dec 6, 2026, 12:37:31 AM",
+  "dateUpdated": "Dec 21, 2026, 8:33:54 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/64f02d4460ef0e2fdfeffac22a62614d2bed5782\nhttps://git.kernel.org/stable/c/eed2c74e527e503215de890d063c58dda7b8e4f5\nhttps://git.kernel.org/stable/c/2e422d149ff23e34b44c4fc5b9462b6a104de1f2\nhttps://git.kernel.org/stable/c/8818f1e11580967bc558621ea22289a607a61d9e\nhttps://git.kernel.org/stable/c/a1f6aa3db56711b897532eb15aa7b0c82787a590\nhttps://git.kernel.org/stable/c/49d81d2d22eac1856c99be36378008618978c625\nhttps://git.kernel.org/stable/c/19a227903e65c7a9c179156485660a4e017575fe\n",
   "aliases": "CVE-2026-143140\nGHSA-wpxx-4hxj-v667\n",
   "assigner": "Linux",
-  "epss": 0.2,
+  "epss": 0.23,
   "enisaIdProduct": [
     {
       "id": "1ad2b46f-5ea6-3911-a426-de530fa23091",
@@ -131,6 +131,16 @@
       "product_version": "44144185951a0ff9b50bf21c0cd1f79ff688e5ca <8818f1e11580967bc558621ea22289a607a61d9e"
     },
     {
+      "id": "a696c87d-90d0-3667-b121-8fcb9b9e8fba",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "d3c0642a-a943-3bb3-9400-8ec6d2cc97de",
       "product": {
         "name": "Linux",
@@ -149,16 +159,6 @@
         }
       },
       "product_version": "patch: 5.15.227"
-    },
-    {
-      "id": "f90fdd86-437e-3c79-8b9f-68f250d04caf",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
     },
     {
       "id": "faa161cb-275e-35ff-b1f9-5655c75e5d79",

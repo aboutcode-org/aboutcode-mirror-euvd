@@ -3,14 +3,14 @@
   "enisaUuid": "cfe90459-7f33-3af9-bef0-43555f850126",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nceph: validate encoded xattr name lengths\n\n__build_xattrs() advances over an MDS-provided name length before checking\nthat the name remains in the encoded xattr blob.  On 32-bit clients,\nUINT_MAX wraps the cursor and is stored as a negative internal name\nlength.  A later ordinary listxattr() converts it back to a UINT_MAX memcpy\nsize and corrupts kernel memory.\n\nCheck the name range before advancing and reject name, value, or aggregate\nsizes that overflow the signed internal accounting.\n\nThe malformed blob corrupted kernel state in two baseline boots.  It was\nrejected cleanly twice with this change, while normal and length-only\ncontrols remained safe.",
   "datePublished": "Nov 30, 2026, 1:18:00 PM",
-  "dateUpdated": "Dec 1, 2026, 5:44:03 AM",
+  "dateUpdated": "Dec 21, 2026, 9:00:26 AM",
   "baseScore": 8.8,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
   "references": "https://git.kernel.org/stable/c/8ece97b24aa11f56c01a3652b54b8cf3724b094d\nhttps://git.kernel.org/stable/c/cd81c4e2a491c0652226369ce8109e6af348ff04\nhttps://git.kernel.org/stable/c/e2079f1bcad6f19fe690a46a90a1e4246884f767\nhttps://git.kernel.org/stable/c/b69c4acf01c46155bf5225a06e6e0a8bcdaeb8c4\nhttps://git.kernel.org/stable/c/082e1416aab544c25fbb8e2aee95e332f6e00c43\nhttps://git.kernel.org/stable/c/6f8082c1fb88f478826d355ec3cefc6ff09da6e1\nhttps://git.kernel.org/stable/c/4348550560ec3af12b234e447210d71b51738b92\nhttps://git.kernel.org/stable/c/166375898d29fea050a9abec855da6075050d5c9\n",
   "aliases": "GHSA-rq6r-4pwh-976c\nCVE-2026-99889\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.53,
   "enisaIdProduct": [
     {
       "id": "0649ed21-fd46-30e5-b18c-8caec2f8da2d",
@@ -61,6 +61,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "397a46a0-ef30-30f0-992e-8ee4d79bbdbc",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "4fd8ca2b-7f20-3f1c-94e5-9d601a782b58",
@@ -121,16 +131,6 @@
         }
       },
       "product_version": "355da1eb7a1f91c276b991764e951bbcd8047599 <6f8082c1fb88f478826d355ec3cefc6ff09da6e1"
-    },
-    {
-      "id": "ab084d6f-6eec-364c-a283-024b5aa1488b",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "b7ff70e5-8067-3c31-b326-38d88dd70afd",

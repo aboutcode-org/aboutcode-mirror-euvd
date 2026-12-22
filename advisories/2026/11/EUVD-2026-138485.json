@@ -3,23 +3,13 @@
   "enisaUuid": "60f20405-7a74-38b0-b10c-a11b1ef944fe",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: erspan: set lltx to avoid sch_direct_xmit deadlock\n\nThe ERSPAN xmit path re-enters the network stack, causing nested\nacquisition of _xmit_lock on the underlay device while already holding\nthe ERSPAN device's _xmit_lock, creating an ABBA deadlock. This happens\nfor both IPv4 ERSPAN (erspan_xmit() -> ip_tunnel_xmit()) and IPv6 ERSPAN\n(ip6erspan_tunnel_xmit() -> ip6_tnl_xmit()):\n\n  sch_direct_xmit [lock erspan] -> erspan_xmit -> ip_tunnel_xmit ->\n  ip_output -> __dev_queue_xmit -> sch_direct_xmit [lock underlay]\n\n  sch_direct_xmit [lock erspan] -> ip6erspan_tunnel_xmit -> ip6_tnl_xmit ->\n  ip6_output -> __dev_queue_xmit -> sch_direct_xmit [lock underlay]\n\nSet dev->lltx = true so HARD_TX_LOCK() skips the spinlock for ERSPAN.\nThis is safe as the ERSPAN xmit path has no shared mutable state: o_seqno\nis atomic, TX stats are per-CPU u64_stats, dst_cache is per-CPU, and\no_flags is no longer modified in the xmit path since commit 9958e69b9893\n(\"gre: fix ERSPAN o_flags race/corruption in xmit and fill_info\").\nGRETAP, the sibling device with identical xmit structure, already sets\nlltx.",
   "datePublished": "Nov 30, 2026, 1:23:29 PM",
-  "dateUpdated": "Nov 30, 2026, 1:23:29 PM",
+  "dateUpdated": "Dec 21, 2026, 8:11:38 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/2de2d50910c4e18ee4a541844d551bd8b4bcf59d\nhttps://git.kernel.org/stable/c/410afd6edd3ec81bb075d1a3759e3e0667a54e5a\nhttps://git.kernel.org/stable/c/60a8dd118843c329d6142fb72a836f6b3dd25ebf\nhttps://git.kernel.org/stable/c/2d36ec73836e83175deb467fd494c61006107e5d\n",
   "aliases": "GHSA-2v84-j35x-prqp\nCVE-2026-100057\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
-    {
-      "id": "18e7c4ef-ed5b-39cc-a732-5076c6b5156a",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
     {
       "id": "22ff0e20-a099-3054-81df-0464c8fda9bd",
       "product": {
@@ -79,6 +69,16 @@
         }
       },
       "product_version": "patch: 7.3.4"
+    },
+    {
+      "id": "8153b236-8305-3894-bbc8-f7a1ddf143eb",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "87b72726-82e3-3966-aaa7-874f1149dbe7",

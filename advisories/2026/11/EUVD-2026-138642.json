@@ -3,12 +3,12 @@
   "enisaUuid": "a7cc1a19-0e9f-3003-8701-da6d3c2b738c",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nucount: read the parent ucounts before dropping the rlimit count\n\ndo_dec_rlimit_put_ucounts() drops its share of iter->rlimit[type] and\nonly then loads iter->ns->ucounts. If the decrement leaves the count\nnon-zero, a concurrent caller can take it to zero and put the last\nreference, which frees the ucounts and possibly its user namespace with\nkfree_rcu(). An exiting task frees its pending signals without siglock\nor any RCU read-side section, so when it is preempted between the\ndecrement and the load for a grace period it reads freed memory and\nthen decrements a counter through the pointer it found there.\n\nA pending signal holds no reference on its ucounts: the reference is\ntaken by whoever moves the count from 0 to 1 and dropped by whoever\nmoves it back to 0, so the caller's share of the count is all that\nkeeps iter alive, and only until it is dropped.\n\nLoad the parent first; it stays pinned by the caller's share of its\nown count.",
   "datePublished": "Nov 30, 2026, 1:31:28 PM",
-  "dateUpdated": "Nov 30, 2026, 1:31:28 PM",
+  "dateUpdated": "Dec 21, 2026, 8:16:39 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/64b45e9ef33b037a66b3ffafeb8909c00272b4a1\nhttps://git.kernel.org/stable/c/f43528c980b17aef3ee03368afe30e50ec47e2f6\nhttps://git.kernel.org/stable/c/41e644f89e556db08b535108e27dcc62859da443\nhttps://git.kernel.org/stable/c/a81dc6acbdbe145b7e5776fd317002a7cfbd769f\nhttps://git.kernel.org/stable/c/cb10fa39723fdfd1b7a7c1e6c33bec5ab98cf1d3\nhttps://git.kernel.org/stable/c/0aa5576a9836d68e4e6fa92d5bf6b95bad1fd697\nhttps://git.kernel.org/stable/c/38bf603d1ea5d5a65a9cb277df75327ffec01ff1\n",
   "aliases": "CVE-2026-139089\nGHSA-86xc-p7qr-hcr7\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.37,
   "enisaIdProduct": [
     {
       "id": "0f1fc9bf-d406-3b0a-b21f-432a8b7ccc67",
@@ -101,16 +101,6 @@
       "product_version": "e8735e2e306f1c9c8b3a4b9218a349f7d96e3df6"
     },
     {
-      "id": "88cd976f-4dca-3bc5-b1fb-fcec481a52fc",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "99864013-32ed-3267-a36f-91446e571ff5",
       "product": {
         "name": "Linux",
@@ -159,6 +149,16 @@
         }
       },
       "product_version": "15bc01effefe97757ef02ca09e9d1b927ab22725 <0aa5576a9836d68e4e6fa92d5bf6b95bad1fd697"
+    },
+    {
+      "id": "cadd48af-618a-3402-8120-37b2b849d158",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "e6780d11-6e61-3514-8e0a-c4d0089031f5",

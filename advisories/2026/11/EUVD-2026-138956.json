@@ -3,12 +3,12 @@
   "enisaUuid": "a71c134f-aa37-36d0-849f-df4db72efb8c",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsched_ext: Use irq_work for deferred actions with proxy execution\n\nmaybe_queue_balance_callback() clears SCX_RQ_BAL_CB_PENDING when it\nqueues the deferred callback. Proxy resolution can then zap the callback\nwithout running it, leaving the deferred actions unscheduled until a\nlater wakeup or deferred request.\n\nUse the existing irq_work fallback for dispatch-time deferred requests\nwhen proxy execution is enabled. This keeps the work scheduled even if\nproxy resolution retries the pick or falls back to idle, without relying\non another SCX dispatch to restore a discarded callback.",
   "datePublished": "Nov 30, 2026, 1:33:01 PM",
-  "dateUpdated": "Nov 30, 2026, 1:33:01 PM",
+  "dateUpdated": "Dec 21, 2026, 8:19:15 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/743cf225425fe9041ceca379c128825b11ecf2d8\nhttps://git.kernel.org/stable/c/9b5ce4345bf4d01dbf9ae5f6f6b1fb9cfdfc7b48\n",
   "aliases": "CVE-2026-139251\nGHSA-f4f3-4x2q-wxrf\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "04267177-d16c-3376-93c3-1659f31ffcbc",
@@ -31,14 +31,14 @@
       "product_version": "6.18"
     },
     {
-      "id": "268c20c0-6226-33ef-86e0-7cfdc11ffccc",
+      "id": "5394e623-3f39-39d6-ac9b-5996f6f39bc6",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "92c5b557-eca4-340b-aecb-17dd09b5ac37",

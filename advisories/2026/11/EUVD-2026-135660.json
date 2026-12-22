@@ -3,12 +3,12 @@
   "enisaUuid": "90613491-2274-381c-9dc6-4dfed5d28806",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nBluetooth: L2CAP: Use default TxWindow for zero socket option\n\nL2CAP_OPTIONS accepts a txwin_size of zero and\nstores it in tx_win. The zero is then sent to the\npeer in our configuration request, and if the\nchannel ends up in ERTM mode it is passed to\nl2cap_seq_list_init().\n\nUse the default TxWindow instead, as the mode can\nstill be changed to ERTM during configuration.",
   "datePublished": "Nov 25, 2026, 6:26:09 PM",
-  "dateUpdated": "Nov 25, 2026, 6:26:09 PM",
+  "dateUpdated": "Dec 21, 2026, 8:59:02 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/7ec69b3d1a768609dbb4cd1599f832f1ee373341\nhttps://git.kernel.org/stable/c/0692f239096bd20b98380b1d04767de3f46802f3\nhttps://git.kernel.org/stable/c/f8020b064766de6cc855b6b8e3a6fd8b7c3c54c1\nhttps://git.kernel.org/stable/c/7f81ca14df465796603f32ef941f703358651a50\nhttps://git.kernel.org/stable/c/abf86216bdc04cf2917c516ef15532510252a25b\nhttps://git.kernel.org/stable/c/eb86688484688e7626f71f0a98583f9cdf760f13\nhttps://git.kernel.org/stable/c/ad9fe095e539f2f2d76a2bc49dd7662596997973\nhttps://git.kernel.org/stable/c/226fa3b676cbf2236f803bccd347462433ffc2c8\n",
   "aliases": "CVE-2026-99808\nGHSA-r985-fm99-32rv\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
     {
       "id": "049a4c91-f1ab-3f36-80d6-13ff7bd6f6a1",
@@ -59,16 +59,6 @@
         }
       },
       "product_version": "14b5aa71ec506f4e38ca6a1dc02ecd668ecfd902 <0692f239096bd20b98380b1d04767de3f46802f3"
-    },
-    {
-      "id": "4cb9f017-40b0-365e-8249-9fd80648fccd",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "512af948-5470-3e7b-bf81-c7f1ec801e9b",
@@ -159,6 +149,16 @@
         }
       },
       "product_version": "patch: 7.3.4"
+    },
+    {
+      "id": "cb839511-ae72-3967-8289-f5da4218713b",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "d246ce0f-1e47-38ee-b7d4-8eb7bef64255",

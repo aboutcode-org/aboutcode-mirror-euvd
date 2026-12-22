@@ -3,12 +3,12 @@
   "enisaUuid": "9277ab7c-6eb4-3cc2-87fe-7da90286b323",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nspmi: Fix potential use-after-free by grabbing of_node reference\n\nAs noticed by Sashiko during a review run of an unrelated patch,\nin of_spmi_register_devices(), for_each_available_child_of_node()\nis used to loop through children, and to also assign a node to a\nnewly created SPMI child device.\n\nProblem is that the refcount is dropped at every iteration so, in\nthe specific case of DT overlays, a use-after-free may occur when\nan overlay is dynamically unloaded!\n\nTo resolve this, increase the of_node refcount when assigning (in\nfunction of_spmi_register_devices) and release the reference in\nspmi_device_remove().",
   "datePublished": "Nov 19, 2026, 2:44:39 PM",
-  "dateUpdated": "Nov 19, 2026, 2:44:39 PM",
+  "dateUpdated": "Dec 21, 2026, 8:54:22 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/b5e5d035abd1b49ecc9c85320fd6dfcc57ef9c79\nhttps://git.kernel.org/stable/c/5653608781a660485d5e9be48a1d06025c4b97cf\nhttps://git.kernel.org/stable/c/f7aa9de4f2b197cdd704cdc476901b68ee128433\n",
   "aliases": "CVE-2026-99527\nGHSA-2gf9-43x8-jx4c\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "2d92b5e0-3af3-39eb-ae31-a7fb4d9eec82",
@@ -19,6 +19,16 @@
         }
       },
       "product_version": "bc32bbd0401170853b479645002df52f849f48fe <f7aa9de4f2b197cdd704cdc476901b68ee128433"
+    },
+    {
+      "id": "51f6b478-30af-3796-b7ef-d86ee0869665",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "736fc3cb-04b4-3bf1-98ab-6045c9d3e81c",
@@ -49,16 +59,6 @@
         }
       },
       "product_version": "patch: 0"
-    },
-    {
-      "id": "ce9300d7-8c5d-3da5-b7e8-48ca41a7d9b9",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "cef7fe16-6dcf-36f9-9b2f-a98479f4fc36",

@@ -3,12 +3,12 @@
   "enisaUuid": "3a5e9bf4-9fcd-3aec-a704-faeaf3d02ae0",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncrypto: qat - zero the VF migration state buffer on save\n\nThe QAT VF migration state buffer is allocated with kmalloc(), while\nqat_vf_save_state() exposes all state_size bytes to userspace. The state\nmanager writes only the serialized sections, leaving the unused tail\nunchanged. The first save can therefore disclose stale heap contents,\nand subsequent saves can disclose data left by an earlier migration.\n\nZero the whole buffer before writing the setup data. Once the setup data\nis present, preserve it and zero the remaining state area before each\nstate save.",
   "datePublished": "Nov 30, 2026, 1:26:51 PM",
-  "dateUpdated": "Nov 30, 2026, 1:26:51 PM",
+  "dateUpdated": "Dec 21, 2026, 8:15:02 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/fd72fec7761165164ada464c6785d4ee9feee001\nhttps://git.kernel.org/stable/c/dd443f07c3fdfbdc1a02bda1648089a51d05e123\nhttps://git.kernel.org/stable/c/ee68976efd5b9d242e7d41608fb65aa539138a1d\nhttps://git.kernel.org/stable/c/5d504e65516dde8c88117378292e9c78f3d2cf58\n",
   "aliases": "GHSA-q9xr-cc56-x32q\nCVE-2026-138990\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "1581d05c-847a-39e8-8c15-0c057cd5520e",
@@ -81,16 +81,6 @@
       "product_version": "f0bbfc391aa7eaa796f09ee40dd1cd78c6c81960 <fd72fec7761165164ada464c6785d4ee9feee001"
     },
     {
-      "id": "92037d93-253f-324a-97e7-9c8e4b49eba0",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "a9c4d6c8-c8fd-3333-869b-b19a1c7dcf78",
       "product": {
         "name": "Linux",
@@ -99,6 +89,16 @@
         }
       },
       "product_version": "patch: 7.3.4"
+    },
+    {
+      "id": "cf44598f-3ddc-3915-9767-6cc1ca3aab64",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "f07ee65d-013b-322f-b81f-99fdbd877227",

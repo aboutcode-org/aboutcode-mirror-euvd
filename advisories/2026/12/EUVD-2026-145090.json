@@ -3,12 +3,12 @@
   "enisaUuid": "b54bf978-acdc-3b05-b483-fb76820a0c80",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: fix frag_list leak in skb_segment_list() error path\n\nskb_segment_list() detaches the frag_list from the head skb and moves\nits members one by one to the skb->next chain. On error, err_linearize\nfrees that chain with kfree_skb_list(skb->next), relying on the members\nnot yet processed to still be linked after the current one.\n\nThis does not hold when the current member was shared: it is replaced\nby skb_clone(), and __skb_clone() clears ->next. If __skb_linearize()\nthen fails on that clone, the remaining members are no longer reachable\nfrom skb->next nor from skb_shinfo(skb)->frag_list, and they leak.\n\nThe skb_shared() error branch already relinks nskb->next to list_skb\nbefore jumping to err_linearize. Do it unconditionally right after nskb\nis added to the chain, so every error exit sees the remaining members.\nOn the last member list_skb is NULL, which still terminates the chain.",
   "datePublished": "Dec 5, 2026, 1:41:40 AM",
-  "dateUpdated": "Dec 5, 2026, 1:41:40 AM",
+  "dateUpdated": "Dec 21, 2026, 8:39:03 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/7bc8a081e1daf711f59938d8de8ba75f1609c070\nhttps://git.kernel.org/stable/c/f7c18e3f445f4f9a6c43a2aa18ae4db6e605581f\nhttps://git.kernel.org/stable/c/0cec606065876b770f81bff1506706956afbf954\nhttps://git.kernel.org/stable/c/90fddb8d4d0602d00c9747f6bc48dd1c58ca6693\nhttps://git.kernel.org/stable/c/2942c8bcfa5615d4b6e36d40035c3d96cc47d2e6\nhttps://git.kernel.org/stable/c/05d3740bc91a3d0e3d68eb68881969d437f41e0d\nhttps://git.kernel.org/stable/c/ed887c24ea5aca455dfd61498e3a771a3ddd95e7\nhttps://git.kernel.org/stable/c/546daf344420b5dce27eded3ad15be12628dd185\n",
   "aliases": "CVE-2026-143461\nGHSA-fcvf-mj7m-9hjp\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.29,
   "enisaIdProduct": [
     {
       "id": "02338ba1-1ead-38a0-a41f-a7f0155955c0",
@@ -111,16 +111,6 @@
       "product_version": "53475c5dd856212e91538a9501162e821cc1f791 <0cec606065876b770f81bff1506706956afbf954"
     },
     {
-      "id": "86c758e0-e93d-349c-a1ed-e3bfdbe6bb5d",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "9ada19bb-d280-38d0-a6e0-7d081524670b",
       "product": {
         "name": "Linux",
@@ -159,6 +149,16 @@
         }
       },
       "product_version": "patch: 6.12.119"
+    },
+    {
+      "id": "ab19ef78-e0e5-34e0-93cf-0363755e8ab5",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "b6c2c32a-c963-3080-bf7c-0a5c74d762d5",

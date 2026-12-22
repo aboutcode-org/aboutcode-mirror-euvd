@@ -3,12 +3,12 @@
   "enisaUuid": "5fa4b051-a585-3856-9d9a-569123e3e169",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: mt76: mt7615: cancel reset work during unregister\n\nThe MCU error interrupt handler queues reset_work on the device workqueue.\nDevice removal can reach mt76_unregister_device() while that work is still\npending, since the workqueue is not destroyed until mt76_free_device().\n\nIf reset_work runs in this window, it operates on an unregistered hw and\ncan requeue mac_work after ieee80211_unregister_hw() has torn the device\ndown. Cancel it before unregistering the device so it cannot outlive the\nregistered hw.",
   "datePublished": "Nov 30, 2026, 1:25:52 PM",
-  "dateUpdated": "Nov 30, 2026, 1:25:52 PM",
+  "dateUpdated": "Dec 21, 2026, 8:13:18 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/fb57fb9da81dc689029d4669bf7fcbf7d1087147\nhttps://git.kernel.org/stable/c/26452d37b2326ae43fe4dcbbf00d4f151490c4ca\nhttps://git.kernel.org/stable/c/ea8aab64791ca5e8f7490444272886fb999596fb\nhttps://git.kernel.org/stable/c/6b73c9f538ad0dd7c51a842920e8dceeb2c8a104\nhttps://git.kernel.org/stable/c/ad3650b9dae6ea86420122c76c5012a685e66c02\nhttps://git.kernel.org/stable/c/de7a5fdb25861a51ffaa13647c539129318b51a8\nhttps://git.kernel.org/stable/c/c48e280d1000c4c2b1f7f4df4631031955c59b5b\nhttps://git.kernel.org/stable/c/5b779c63fb1e20e6729d3241b78be7502759296d\n",
   "aliases": "CVE-2026-138883\nGHSA-jrx5-h876-jqwm\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
     {
       "id": "020b5942-b10b-3fd7-af5c-c37d039dbc53",
@@ -161,16 +161,6 @@
       "product_version": "patch: 6.12.117"
     },
     {
-      "id": "bde9f78e-d0ec-3b46-b28c-1d0f161f0e25",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "d754b2cf-4728-3dec-a4cb-23c6d75d299e",
       "product": {
         "name": "Linux",
@@ -189,6 +179,16 @@
         }
       },
       "product_version": "patch: 6.1.193"
+    },
+    {
+      "id": "fc98d717-20a7-3961-9d64-f0c9a6d27fa6",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

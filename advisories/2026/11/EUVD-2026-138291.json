@@ -3,12 +3,12 @@
   "enisaUuid": "5d504c1a-f0dc-3959-98ad-dc0789ce6b34",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nntfs: persist the dirty state after the final put_super() commits\n\nThe just-in-case mftmirr/mft commits and the final write_inode_now()\nin ntfs_put_super() can record NVolErrors() after the dirty state has\nbeen persisted, so errors from those points would leave the volume\nunmounted with a clean on-disk dirty bit - contradicting the \"cannot\nunmount clean\" guarantee ntfs_sync_volume_dirty_state() is meant to\nprovide.\n\nMove the persistence to the end of ntfs_put_super(): keep the gated\nre-commits and the tail commits where they are, run\nntfs_sync_volume_dirty_state() and the $Volume commit after the last\nwrite_inode_now(), and release vol->vol_ino only after the sync.\n\nThe release order of the special inodes matters for the $Volume\ncommit: writing the $Volume record mirrors it through\nntfs_sync_mft_mirror() (record number 3 is below vol->mftmirr_size),\nwhich fails with -EIO and leaves the mirror stale once\nvol->mftmirr_ino is gone, so the mirror inode is released only after\nthat commit.  vol->vol_ino is then put before vol->mft_ino is dropped:\nif the commit failed before it could clear the dirty flag,\nntfs_evict_big_inode() commits the inode again on its way out, and\n__ntfs_write_inode() resolves the runlist through vol->mft_ino.",
   "datePublished": "Nov 30, 2026, 1:23:01 PM",
-  "dateUpdated": "Dec 17, 2026, 8:15:12 AM",
+  "dateUpdated": "Dec 21, 2026, 8:10:49 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/b06b4fc2138ded8ee0b3dc602991ff6dbb10dd0a\nhttps://git.kernel.org/stable/c/6626fb859f4c4772f2f59751d23937716e03f98f\nhttps://git.kernel.org/stable/c/7ffa8f3d30236e0ab897c30bdb01224ff1fe1c89\nhttps://git.kernel.org/stable/c/05cedea3e1d982dd84c4a5b43e59f74088e2e51d\nhttps://git.kernel.org/stable/c/5d0e57ea8e37db3e32d1b1b7fa4f3c7a94ff8e56\n",
   "aliases": "GHSA-39gh-65mm-vm4c\nCVE-2026-100007\n",
   "assigner": "Linux",
-  "epss": 0.19,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "01140867-d100-3cdd-89e7-3e1af89a0068",
@@ -81,16 +81,6 @@
       "product_version": "7.1"
     },
     {
-      "id": "60fc45b3-58cc-379c-a37c-1f5f70d47b3b",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "7d4fa8fc-8f98-3733-a092-0cb0c3959975",
       "product": {
         "name": "Linux",
@@ -119,6 +109,16 @@
         }
       },
       "product_version": "2.6.12"
+    },
+    {
+      "id": "c633345a-ec42-355c-96cb-3d8394aecfa0",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "ca5cc495-7f76-3cfc-84e7-a7781b5cb145",

@@ -3,12 +3,12 @@
   "enisaUuid": "88db8915-77de-3f01-9ece-6064ea134266",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvme-loop: don't BUG() if a scan runs beside a reset\n\nA reset sets queue_count to 1 while it destroys the I/O queues and\ncounts it back up when the new ones are made, and it doesn't stop the\nscan work. A new namespace found in that window trips the check in\nnvme_loop_init_hctx() for every hctx but the first:\n\n  kernel BUG at drivers/nvme/target/loop.c:224!\n   nvme_loop_init_hctx+0x7d/0x80\n   __blk_mq_realloc_hw_ctxs+0x3af/0xa80\n   nvme_alloc_ns+0x1a2/0x22f0\n\nThe check protects nothing. ctrl->queues has nr_io_queues + 1 entries\nfor the life of the controller, the tag set never has more hardware\nqueues than that, and nvme_loop_queue_rq() rejects requests until the\ncontroller is live again.\n\nRemove it.",
   "datePublished": "Dec 3, 2026, 3:25:43 AM",
-  "dateUpdated": "Dec 3, 2026, 3:25:43 AM",
+  "dateUpdated": "Dec 21, 2026, 8:29:54 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/99e4c17b26237416b0114a1303966647a648effd\nhttps://git.kernel.org/stable/c/c004d5911d19d6695578164ee723efd2ec3a561d\nhttps://git.kernel.org/stable/c/7eda07f7f8ccf7bf7a5e9514014eac99e8410dd0\nhttps://git.kernel.org/stable/c/9bd1ee9869deb35f962d93ec7b13a7c9f13bfc1d\nhttps://git.kernel.org/stable/c/eca0cfe5eb4b7a6488476a862cb38edae951aa64\nhttps://git.kernel.org/stable/c/586c80bd86228d759298aae3714f3a2dd39ed303\nhttps://git.kernel.org/stable/c/c93411299eb8c016588452d0af27dd47cba6df0f\nhttps://git.kernel.org/stable/c/64e21d782020e267ca57765a30216c38b34f296d\n",
   "aliases": "GHSA-5chm-frx5-625r\nCVE-2026-142891\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
     {
       "id": "03a959a9-d76f-34ae-a782-eef1f628e40e",
@@ -29,6 +29,16 @@
         }
       },
       "product_version": "patch: 7.3.6"
+    },
+    {
+      "id": "3b3f31ae-bd9c-34e2-b620-70686eaa189b",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "3cf4f6c7-e573-360f-882e-d262727c48b9",
@@ -159,16 +169,6 @@
         }
       },
       "product_version": "patch: 6.1.193"
-    },
-    {
-      "id": "f2de6271-8c8d-30f5-b7c9-0f65bc211990",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "f7f6b3ce-4a0a-3c39-a8c2-63b7ee55d74b",

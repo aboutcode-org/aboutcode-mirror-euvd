@@ -3,22 +3,22 @@
   "enisaUuid": "da5dc6dd-e2c5-380d-86fc-fd836e61e643",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\narm64/gcs: release GCS on failed fork\n\ncopy_thread() can map a CLONE_VM GCS and still return 0. A later\ncopy_process() failure calls exit_thread(), but arm64 did not\nimplement it, so the VMA stayed in the parent's mm. Wire\nHAVE_EXIT_THREAD to gcs_free().\n\nKernel threads created with CLONE_VM (io_uring and vhost workers)\ninherit the parent's gcs_base/gcs_size from arch_dup_task_struct()\nwithout allocating their own GCS. When such a thread exits,\nexit_mm() -> mm_release() -> deactivate_mm() -> gcs_free() unmaps the\nparent's GCS. With the new exit_thread(), a failed copy_process() for\none of these threads would do the same. Clear these fields in\ncopy_thread().",
   "datePublished": "Nov 30, 2026, 1:17:26 PM",
-  "dateUpdated": "Nov 30, 2026, 1:17:26 PM",
+  "dateUpdated": "Dec 21, 2026, 8:59:23 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/82be0c93794d77a70c6e8799a2fce46e84b089a8\nhttps://git.kernel.org/stable/c/9af2f7e0994af496755bf5142607d36f258df214\nhttps://git.kernel.org/stable/c/078e122f3bf000dd45965997b66deac10ee580fa\n",
   "aliases": "CVE-2026-99830\nGHSA-mjjf-g9m8-jhwg\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
-      "id": "2f2614fc-ee6b-3c70-8007-a3f93a9bc3ea",
+      "id": "18e1a10a-8cec-3ffa-a2db-9804e483a405",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "a8ec6151-e46f-3a29-9544-99b7df0c453f",

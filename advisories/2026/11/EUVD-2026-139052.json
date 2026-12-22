@@ -3,12 +3,12 @@
   "enisaUuid": "4fc2417b-db58-3911-a649-082c4d845803",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nublk: use global index for reported zones\n\nublk_report_zones() may split a zone report into multiple requests when\nthe number of zones exceeds the temporary buffer capacity. The index\npassed to disk_report_zone() must refer to the zone position in the\nwhole report, rather than the position within the current request.\n\nCurrently, the per-request loop index is used as the callback index,\ncausing each chunk after the first one to restart from zero. This can\nmake userspace callbacks receive duplicate zone indices and may result\nin blk_revalidate_disk_zones() updating incorrect entries in its zone\nstate array.\n\nUse the number of zones already reported as the base index for each\nrequest so that zone indices remain continuous across all chunks.",
   "datePublished": "Nov 30, 2026, 1:33:55 PM",
-  "dateUpdated": "Dec 6, 2026, 12:31:09 AM",
+  "dateUpdated": "Dec 21, 2026, 8:20:48 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/594a323eb87a3227bebc4eecc167df36bbd0d107\nhttps://git.kernel.org/stable/c/615482db7b96b03e2742597cf903a10649ebbf2b\nhttps://git.kernel.org/stable/c/fbda665bae71c7498514ef9c31d43c0f2a9b023f\nhttps://git.kernel.org/stable/c/829563900c2f734fe7853f7c8a357213227487bc\nhttps://git.kernel.org/stable/c/80897c7e5ae5c56f37a2eb004328edcb4da7cdd1\n",
   "aliases": "CVE-2026-139347\nGHSA-g79w-c43p-8cj3\n",
   "assigner": "Linux",
-  "epss": 0.2,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "0aa565e6-82b9-30d3-997c-a04aa9d738ab",
@@ -39,16 +39,6 @@
         }
       },
       "product_version": "29802d7ca33bc0a75c9da2a143eeed4f9e99fca4 <80897c7e5ae5c56f37a2eb004328edcb4da7cdd1"
-    },
-    {
-      "id": "4df26f4a-8d7f-37db-a7bf-2905e780c8fe",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "5e7dc289-3cb5-3fb5-bcb4-fe4410994698",
@@ -119,6 +109,16 @@
         }
       },
       "product_version": "patch: 6.18.65"
+    },
+    {
+      "id": "e74de498-aa36-35d2-a62a-92c1fbf7d93a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "ffcfdbe6-341a-3175-a84d-b8b0ce5c3676",

@@ -3,12 +3,12 @@
   "enisaUuid": "e44c629e-eb0c-3682-ba0d-32129cdc5671",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nscsi: mpi3mr: Fix buffer overflow in the BSG target device map\n\nThe size of the target device map buffer is held in a u16 while the number\nof devices it is derived from is not bounded to fit. With enough devices\nthe size wraps, a short buffer is allocated, and the loop that fills it\nwrites past the end.\n\nDo the calculation in size_t.",
   "datePublished": "Nov 30, 2026, 1:37:22 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:22 PM",
+  "dateUpdated": "Dec 21, 2026, 8:26:50 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/18f8301c66da25bbd4efed6ee39d57f31c66b88f\nhttps://git.kernel.org/stable/c/60b25364d7e430c202fb3f1aa24247914d7b1d53\nhttps://git.kernel.org/stable/c/89930d3c26c282526f904118ddbe0d5b5755cb0b\nhttps://git.kernel.org/stable/c/3d858ac76ace4dee07d8d556ff72d7cd3aa3ccd8\nhttps://git.kernel.org/stable/c/fe81812af36bad609d233f11ba989dedcde41ca3\nhttps://git.kernel.org/stable/c/203b3072e7aa10d98b3f2b766693ea925cfc571d\n",
   "aliases": "CVE-2026-139723\nGHSA-cp4g-vgmm-xgvp\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.39,
   "enisaIdProduct": [
     {
       "id": "1ef8c8b8-63c8-33ac-94c7-550d313f3ec7",
@@ -131,6 +131,16 @@
       "product_version": "fb428a2005fc1260d18b989cc5199f281617f44d <203b3072e7aa10d98b3f2b766693ea925cfc571d"
     },
     {
+      "id": "c1516098-a664-3786-9e24-4dd5d8e54ad8",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "d403313b-eef3-3492-a92d-99f5d85c9f09",
       "product": {
         "name": "Linux",
@@ -139,16 +149,6 @@
         }
       },
       "product_version": "8ba997b22f2cd5d29aad8c39f6201f7608ed0c04 <18f8301c66da25bbd4efed6ee39d57f31c66b88f"
-    },
-    {
-      "id": "d5165e01-3514-3ffe-b6ac-654922cd98dc",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "ee7e60e9-e2d8-3bba-bd72-8ca8805e1c4d",

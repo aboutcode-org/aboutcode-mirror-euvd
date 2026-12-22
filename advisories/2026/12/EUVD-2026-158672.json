@@ -3,23 +3,13 @@
   "enisaUuid": "040b67cd-a4a9-32c7-b902-ab96f558be7d",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/huge_memory: use NOFS when allocating while splitting folios\n\nSplitting a file folio might allocate memory for the xarray and call\nfilemap_release_folio(). If either ends up in direct reclaim or\ncompaction with __GFP_FS, we can deadlock on the folio lock.\n\nFor example, when reclaim evicts the inode through the dcache shrinker\nit can wait in truncate_inode_pages_final() for the folio that we hold\nlocked:\n\n    try_split_folio()\n      folio_lock(A)\n      split_folio_to_list(A)\n        xas_split_alloc()\n          try_to_free_pages()\n            super_cache_scan()\n              prune_dcache_sb()\n                iput_final()\n                  evict()\n                    truncate_inode_pages_final()\n                      folio_lock(A)\n\nThis example requires that nothing else holds a reference on the inode,\nand can be triggered most easily with FUSE, which evicts inodes on the\nlast reference.\n\nWe really must not allocate with __GFP_FS while holding a folio lock. As\nWilly explains [1], direct compaction can also trigger deadlocks.\n\nFurther, xas_split_alloc() charges the XArray nodes to the memcg, and on\ncgroup v1, memcg reclaim waits for file folios under writeback if\n__GFP_FS is set. That can deadlock if writeback waits for a folio lock\nthat we hold, for example with ext4.\n\nLet's fix it by splitting folios in a NOFS scope, so callers don't have\nto care. A NOFS scope also covers allocations that filesystems make with\ntheir own gfp flags, for example in filemap_release_folio().\n\nOn NFS, splitting folios with pending writes or ongoing writes to\nfscache might now fail slightly more often, until these writes have\ncompleted. On netfs, only folios that are being written to fscache are\naffected. All fairly irrelevant.\n\nThis has medium urgency.",
   "datePublished": "Dec 16, 2026, 4:02:03 PM",
-  "dateUpdated": "Dec 19, 2026, 12:57:52 PM",
+  "dateUpdated": "Dec 21, 2026, 8:46:36 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/7dcb4ef2f8d3bf4e55ccd0a543499345214eae7b\nhttps://git.kernel.org/stable/c/778d28eae2195e85630adadaef589ac020af3b2c\nhttps://git.kernel.org/stable/c/58aec69c596176a967fd666b94302e170eb9d2f7\nhttps://git.kernel.org/stable/c/10391b8b2febf4332953119188c0dc2e1230d3d3\nhttps://git.kernel.org/stable/c/5bd03b598e3e1e0691b13778463b2bdef219a494\nhttps://git.kernel.org/stable/c/b4f63023d7cc2cd824f982a6f76ceb462b51fed7\n",
   "aliases": "CVE-2026-146041\nGHSA-98jj-m9f3-4g68\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.21,
   "enisaIdProduct": [
-    {
-      "id": "0fa2fee8-64b0-3144-ba69-8954b6e59e74",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
-    },
     {
       "id": "17264979-f28c-3940-bee3-ac8cfbd5bc00",
       "product": {
@@ -59,6 +49,16 @@
         }
       },
       "product_version": "patch: 6.1.196"
+    },
+    {
+      "id": "1d8b6398-5d12-317a-96a2-41daa724d455",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "2b54a448-7d93-3f11-88ef-3e6de26c2bc5",

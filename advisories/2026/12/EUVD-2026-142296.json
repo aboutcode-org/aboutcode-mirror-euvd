@@ -3,12 +3,12 @@
   "enisaUuid": "58048fb9-1243-3bd4-8e13-986256fc8f82",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm: khugepaged: fix folio is used after folio_put/unlock()\n\nOn the rollback path, folio_put() has already dropped the last reference\nof new_folio.  On the success path, new_folio is already unlocked and can\nbe freed concurrently.  The trace_mm_khugepaged_collapse_file() is left\nwith a dangling folio pointer.\n\nSo using the folio_pfn() before dropping the reference, closing\nuse-after-free window.",
   "datePublished": "Dec 3, 2026, 3:11:27 AM",
-  "dateUpdated": "Dec 3, 2026, 3:11:27 AM",
+  "dateUpdated": "Dec 21, 2026, 8:28:22 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/967e196ee22611ebe5cd4436b71b577994ee7cb9\nhttps://git.kernel.org/stable/c/c08e076cb1976942a4bfcbc1c4dff76addd51fc7\nhttps://git.kernel.org/stable/c/325da0365ffa4f19ca50a9be2931a18bb252c07a\nhttps://git.kernel.org/stable/c/0ff1c54374e97f6a1ebe240389e22fb44dbbeaf0\nhttps://git.kernel.org/stable/c/9010383e71e6ce75fcd3c8f87133c8ce6c0e6ab4\n",
   "aliases": "CVE-2026-142795\nGHSA-5x4v-6hpg-pwgp\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "1230eb08-bd96-307a-bf41-970f2ccd1d1d",
@@ -91,6 +91,16 @@
       "product_version": "4c9473e87e75a2a77ccd02e55c91ffe6a52b5df6 <9010383e71e6ce75fcd3c8f87133c8ce6c0e6ab4"
     },
     {
+      "id": "d35432ff-2a97-368a-a7ec-5468a807050c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "e80342eb-b74c-3400-9bfd-95efa6b1277e",
       "product": {
         "name": "Linux",
@@ -109,16 +119,6 @@
         }
       },
       "product_version": "patch: 6.6.163"
-    },
-    {
-      "id": "efce9b47-2904-34b2-824c-16883d67c0ce",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "ff759e37-fdd0-38ec-b48e-fe6197bab497",

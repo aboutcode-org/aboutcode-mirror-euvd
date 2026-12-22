@@ -3,12 +3,12 @@
   "enisaUuid": "f529df3e-3e98-3882-92dc-5ecd8563d373",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nf2fs: reject device aliasing without a multi-device configuration\n\nA malformed F2FS image can enable F2FS_FEATURE_DEVICE_ALIAS without\nproviding a multi-device configuration. For a regular single-device\nfilesystem, f2fs_scan_devices() returns without allocating sbi->devs.\n\nIn this state, f2fs_dev_is_alloc_blocked() passes the device alias\nfeature check and dereferences FDEV(0), resulting in a NULL pointer\ndereference during segment allocation.\n\nDevice aliasing requires at least one secondary device. Reject\nsuperblocks that enable device aliasing without entries for both the\nmain and secondary devices in sanity_check_raw_super().",
   "datePublished": "Nov 30, 2026, 1:35:58 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:58 PM",
+  "dateUpdated": "Dec 21, 2026, 8:24:21 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/a68530a985f7aff0b63d7bfcca44ac12e9916a65\nhttps://git.kernel.org/stable/c/7566fec606d233f803e61f5ce37c54fbcdb00010\n",
   "aliases": "CVE-2026-139569\nGHSA-p9vq-936j-w4vm\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
     {
       "id": "01117537-9046-370c-ac7d-4a93256ea107",
@@ -51,14 +51,14 @@
       "product_version": "eae3faf210bdc69181be717ce90437eadc6b3c80 <7566fec606d233f803e61f5ce37c54fbcdb00010"
     },
     {
-      "id": "94a842f1-97f5-3a10-8729-195b01c5110d",
+      "id": "59ee70b1-7bf9-3e89-ab2d-c6305da50ec8",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "aa800a51-e2a7-3b80-b2d6-fdcedf47f707",

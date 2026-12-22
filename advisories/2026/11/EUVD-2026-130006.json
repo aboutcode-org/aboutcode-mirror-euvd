@@ -3,12 +3,12 @@
   "enisaUuid": "866ddfd1-351c-32d7-87d5-2ed4bc97f339",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nafs: Fix afs to abort the rxrpc call on send error\n\nFix afs_send_empty_reply() and afs_send_simple_reply() to always try to\nabort the rxrpc call rather than just aborting on -ENOMEM and otherwise\nabandoning it.  If the call is already complete due to network failure or a\nreceived abort, this will do nothing.\n\nAlso make afs_make_call() always abort on send error; again, it does\nnothing if the rxrpc call is already dead.",
   "datePublished": "Nov 19, 2026, 2:22:08 PM",
-  "dateUpdated": "Nov 23, 2026, 8:01:44 AM",
+  "dateUpdated": "Dec 21, 2026, 8:51:26 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/0d6710bf05a1b3ec4f182d19d05e263bdcd5f518\nhttps://git.kernel.org/stable/c/fb5cbd2de13d579030fe255831fcd93c326c6e97\nhttps://git.kernel.org/stable/c/2358dcd9b19d3b352cc0fce089cab94463b4c784\nhttps://git.kernel.org/stable/c/ba9e41dd82b5f1ed54a228e66f245b866310a71d\nhttps://git.kernel.org/stable/c/0d47f7387a21178f799bbe7a98a58bc2a215eb9d\nhttps://git.kernel.org/stable/c/ff518f5f7adc035d10c70216c0475305f58c004c\nhttps://git.kernel.org/stable/c/6b576c59a8ce1d69108d1b844cecb9e4a0349af4\nhttps://git.kernel.org/stable/c/3e6af08a571fe2943a006acf3e890f36322602bc\n",
   "aliases": "CVE-2026-99348\nGHSA-hfmg-fpm5-478x\n",
   "assigner": "Linux",
-  "epss": 0.2,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "1fd6afc4-e170-3882-83dc-5e5c99a4a9f1",
@@ -79,6 +79,16 @@
         }
       },
       "product_version": "patch: 6.12.118"
+    },
+    {
+      "id": "9adefdb1-e75c-3ffb-8a80-4358b8b931d5",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "a5a797ab-7364-368c-8c5f-bbf01b247c6d",
@@ -179,16 +189,6 @@
         }
       },
       "product_version": "08e0e7c82eeadec6f4871a386b86bf0f0fbcb4eb <0d6710bf05a1b3ec4f182d19d05e263bdcd5f518"
-    },
-    {
-      "id": "fbdac20f-dc8f-3766-bb13-7b7bc455f30e",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     }
   ],
   "enisaIdVendor": [

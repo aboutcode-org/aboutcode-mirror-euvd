@@ -3,12 +3,12 @@
   "enisaUuid": "cb738261-3b28-3af7-aab7-1f00acb6f564",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvmet-tcp: don't read a removed port at Connect time\n\nnvmet_tcp_alloc_cmd() takes the nvmet port of a command from\nqueue->port, and the commands of a queue are allocated from the io work\nwhen the Connect arrives. nvmet_tcp_remove_port() shuts down the queues\nthat have no controller yet and frees the port without waiting for\nthem, they're released later from a work. An io work handling a Connect\nat that moment reads the freed port for every command of the queue and\nhands the result to the core.\n\nNote the nvmet port in the queue at allocation. It outlives the\ntransport port.",
   "datePublished": "Nov 30, 2026, 1:32:03 PM",
-  "dateUpdated": "Nov 30, 2026, 1:32:03 PM",
+  "dateUpdated": "Dec 21, 2026, 8:17:40 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/2fdee6626c636690c9803cd44f94daa7546f3a2d\nhttps://git.kernel.org/stable/c/c00bba2bc0c7c9a182ab18541afab0bc7e83c191\nhttps://git.kernel.org/stable/c/2e944e2bedf124b13d3eca1daf56491d8c1ffc28\nhttps://git.kernel.org/stable/c/9a7ad8e2d260ddaa16d06bc7131e56b202b15809\nhttps://git.kernel.org/stable/c/e4374587278f09fb3fdfc0137911ab36a08df3bd\nhttps://git.kernel.org/stable/c/1f32cb887fa06de515ca7844195ccde137f1bc9a\nhttps://git.kernel.org/stable/c/23e3b95e11332ae0a0f16c38be566d0f1300ad05\nhttps://git.kernel.org/stable/c/3f98ce65a87979e881343dcf082c9595ec90ddc7\n",
   "aliases": "GHSA-5329-g3j8-mj5h\nCVE-2026-139152\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "07cce7a7-2ec9-3918-85e4-ad5e5f270a3c",
@@ -131,6 +131,16 @@
       "product_version": "872d26a391da92ed8f0c0f5cb5fef428067b7f30 <3f98ce65a87979e881343dcf082c9595ec90ddc7"
     },
     {
+      "id": "99d8cca7-f981-3ced-90d8-203e81706751",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "aabc044f-39a1-32c1-a977-2d23605efec1",
       "product": {
         "name": "Linux",
@@ -179,16 +189,6 @@
         }
       },
       "product_version": "872d26a391da92ed8f0c0f5cb5fef428067b7f30 <e4374587278f09fb3fdfc0137911ab36a08df3bd"
-    },
-    {
-      "id": "d95da602-6028-33ed-8b4a-5eacbf559da9",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     }
   ],
   "enisaIdVendor": [

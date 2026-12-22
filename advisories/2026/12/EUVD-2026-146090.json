@@ -3,12 +3,12 @@
   "enisaUuid": "60a63f1a-95e8-3815-aa36-8aaffb4d3a46",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nblk-iocost: Fix overflow in donation weight calculation\n\nhweight_after_donation() receives usage as u32, clamped to the range\n[1, WEIGHT_ONE]. Since WEIGHT_ONE is 1 << 16, multiplying it by usage\nequal to WEIGHT_ONE wraps the 32-bit unsigned result to zero before\nit is passed to div64_s64().\n\nThis makes new_hwi zero, which is then clamped to 1, incorrectly\nreducing the cgroup's in-use weight to the minimum.\n\nCast WEIGHT_ONE to s64 before multiplication to preserve the full\nproduct.\n\nFound by Linux Verification Center (linuxtesting.org) with SVACE static\nanalysis tool.",
   "datePublished": "Dec 7, 2026, 1:36:47 AM",
-  "dateUpdated": "Dec 7, 2026, 1:36:47 AM",
+  "dateUpdated": "Dec 21, 2026, 8:41:37 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/aade2ed4e559cb8ffb784cce2093b10bd58bb0c7\nhttps://git.kernel.org/stable/c/217c549a61cb45b045ba00586d11fa4fe3eb31db\nhttps://git.kernel.org/stable/c/9d441e9356c495b53f91a979d422f380c715b58e\nhttps://git.kernel.org/stable/c/7a3921f9c0bd2bf2984aa79c64d20cc252abc5a3\nhttps://git.kernel.org/stable/c/457f968d71e4102442b5303278ca53cdc15a15e5\nhttps://git.kernel.org/stable/c/a56d5a485be4a9d52f0d7b3ed0dc3521367cb986\n",
   "aliases": "CVE-2026-143622\nGHSA-fjp2-6x5w-hcqf\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "07da7ab3-6b14-3c99-8afe-b911ebb1b138",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "f1de2439ec43b74764f2a26e3a310b24407e3bde <7a3921f9c0bd2bf2984aa79c64d20cc252abc5a3"
-    },
-    {
-      "id": "17770f12-4365-3d14-9a3b-822e202b64ca",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
     },
     {
       "id": "186e7f05-c4c5-33fd-8cac-4418d2e64ce9",
@@ -69,6 +59,16 @@
         }
       },
       "product_version": "f1de2439ec43b74764f2a26e3a310b24407e3bde <aade2ed4e559cb8ffb784cce2093b10bd58bb0c7"
+    },
+    {
+      "id": "5941b40c-0036-3609-85c9-fff74cefc6cc",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "7eef3816-6343-3d21-a0e5-86c5191f09e2",

@@ -3,7 +3,7 @@
   "enisaUuid": "6cb6269e-17c3-3908-ad31-16277a553bdd",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nvhost-scsi: do not relock event vq mutex on send_evt fallback\n\nvhost_scsi_send_evt() is called with the event virtqueue mutex held.\nIf the worker is gone, the fallback currently calls\nvhost_scsi_complete_events(), which tries to acquire the same mutex again\nand deadlocks the caller.\n\nSplit event completion into a helper for callers that already hold the\nmutex and a locking wrapper for the event worker. Use the helper on the\nfallback path.",
   "datePublished": "Dec 3, 2026, 9:21:57 AM",
-  "dateUpdated": "Dec 6, 2026, 12:41:02 AM",
+  "dateUpdated": "Dec 21, 2026, 8:37:00 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/44981b84668d006bf78662a3c011641862ab9d1b\nhttps://git.kernel.org/stable/c/c4e66c4c89e6a780cb568c0a324fa2b2cba8ab24\nhttps://git.kernel.org/stable/c/e336baab22c956dcd53c038481d1ae47e6b9262c\nhttps://git.kernel.org/stable/c/890a41575b8f51096ca096f495f3273002b9b309\nhttps://git.kernel.org/stable/c/a016d03a9cfe29aeeba438f32f8e8f63291e3275\n",
   "aliases": "GHSA-rxcv-px2g-2fm5\nCVE-2026-143334\n",
@@ -91,6 +91,16 @@
       "product_version": "b1b2ce58ed23c5d56e0ab299a5271ac01f95b75c <e336baab22c956dcd53c038481d1ae47e6b9262c"
     },
     {
+      "id": "abb59985-fe81-391b-97c5-26adcbf77955",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "b668fb5f-554d-34b3-bd07-cf7d4c215773",
       "product": {
         "name": "Linux",
@@ -119,16 +129,6 @@
         }
       },
       "product_version": "patch: 6.6.164"
-    },
-    {
-      "id": "d5e9f780-e7b7-33e1-b61d-eb113be1e867",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
     },
     {
       "id": "ea3cc045-aaed-36ef-b529-9c3ac963b290",

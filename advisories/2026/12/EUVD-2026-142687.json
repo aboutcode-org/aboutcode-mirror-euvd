@@ -3,12 +3,12 @@
   "enisaUuid": "ca71521a-e5d1-3abe-ac1f-69b51c852e22",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: cfg80211: preserve mesh A-MSDU lengths when adding mesh headers\n\nA malformed mesh A-MSDU subframe with a declared payload length near\n65535 bytes can pass validation against a much shorter aggregate.\n\nieee80211_amsdu_subframe_length() adds the mesh control length to the\ndeclared length in a u16, and ieee80211_is_valid_amsdu() stores the\nresult in a u16 local. The sum therefore wraps before either walker\ncompares it with the remaining aggregate length. The decomposer then\nsplits and delivers the malformed aggregate instead of rejecting it.\n\nKeep the computed length in unsigned int in both the helper and the\nvalidator so oversized subframes cannot wrap.\n\nLLM assistance was used to find the bug and review.",
   "datePublished": "Dec 3, 2026, 9:18:50 AM",
-  "dateUpdated": "Dec 14, 2026, 10:22:51 AM",
+  "dateUpdated": "Dec 21, 2026, 8:32:47 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/3ad23dfb5593fabb231757c0a2e4f96d3eb66b44\nhttps://git.kernel.org/stable/c/226c82b4388bc407fbea14a6be89d97f4e05334e\nhttps://git.kernel.org/stable/c/aaba219ce3cc04208ae473d9c3747e1355f434a7\nhttps://git.kernel.org/stable/c/62d8467ef206afcad1d7fa09f9e4c302dbc15531\nhttps://git.kernel.org/stable/c/d9f3d27e6fc1c699cc2aa2f2e84e15d666fc8df2\nhttps://git.kernel.org/stable/c/9083da9dd3223068237395432323b407012aec1f\n",
   "aliases": "GHSA-7qqr-5q3j-hxr7\nCVE-2026-143070\n",
   "assigner": "Linux",
-  "epss": 0.35,
+  "epss": 0.4,
   "enisaIdProduct": [
     {
       "id": "0f620961-92e7-3669-963e-f9404f16e718",
@@ -49,16 +49,6 @@
         }
       },
       "product_version": "patch: 0"
-    },
-    {
-      "id": "4baf08a0-884a-37c1-bcc9-4e3c4837ebfb",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
     },
     {
       "id": "88862099-0d90-3813-8539-e6cf862860f9",
@@ -139,6 +129,16 @@
         }
       },
       "product_version": "patch: 6.1.195"
+    },
+    {
+      "id": "f7c00b66-e972-31c5-be4d-21d44d38f2fc",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "fcd78f51-7de8-3992-86ba-50a64f940d2f",

@@ -3,12 +3,12 @@
   "enisaUuid": "dda69d06-8320-3549-91af-becbd862f29d",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: qrtr: ns: keep notifying local servers after a failed send\n\nctrl_cmd_bye() and ctrl_cmd_del_client() forward the event to every\nlocal server, but stop at the first failed send. Each send goes to a\ndifferent socket, so a single server with a full receive queue\n(-ENOSPC) hides the event from all servers after it.\n\nLog the failure and carry on. Likewise, keep notifying local lookups\nwhen the NEW_SERVER broadcast fails, which can only happen on -ENOMEM.\n\nTested on the Arduino UNO Q (QRB2210).",
   "datePublished": "Dec 7, 2026, 1:38:55 AM",
-  "dateUpdated": "Dec 7, 2026, 1:38:55 AM",
+  "dateUpdated": "Dec 21, 2026, 8:43:29 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/e6aa15a26111fd81d07e665e6bdbdac3a8a9ea39\nhttps://git.kernel.org/stable/c/cb92c7b7fac3394ef7106339d1949912e54758c8\nhttps://git.kernel.org/stable/c/0619b8c6bb5fca0c43b0718f42e6f56aff8660d3\nhttps://git.kernel.org/stable/c/619f12cdbabc569128fbcd7a42c5ad6ffeb9d1a3\nhttps://git.kernel.org/stable/c/2e9231bd772fdf78d50b10261d6eb6fbdb1918e3\nhttps://git.kernel.org/stable/c/d5b89d55a322b632e2b465b392a4c1d9d338db9c\n",
   "aliases": "CVE-2026-143737\nGHSA-83rg-hgv8-whxm\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.32,
   "enisaIdProduct": [
     {
       "id": "14d764df-9432-3b12-b83c-1ac7bc614c2a",
@@ -121,14 +121,14 @@
       "product_version": "patch: 6.12.121"
     },
     {
-      "id": "b725bf31-9533-3aa9-86ed-883016a2fa1a",
+      "id": "d4398249-7162-3830-ad3f-d9f5f1e30f95",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc5"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "e77be9f5-21d4-30cb-9825-2c199ff5aa5a",

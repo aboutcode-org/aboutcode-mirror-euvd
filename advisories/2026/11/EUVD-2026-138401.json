@@ -3,12 +3,12 @@
   "enisaUuid": "6fede3da-2e7d-31f2-ad09-011de4872e66",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/mremap: correctly uncharge accountable VMAs in error path\n\nThe mremap error path is a fragile and unwieldy beast - it reverses the\npage table move then updates vma_remap_struct state to swap VMA, length and\naddress between old and new VMAs in copy_vma_and_data().\n\nIf the mremap() operation didn't specify MREMAP_DONTUNMAP then its caller,\nmove_vma(), invokes unmap_source_vma(), which unmaps the new VMA rather\nthan the old one.\n\nFor accountable VMAs when MREMAP_DONTUNMAP is not specified,\nunmap_source_vma() unsets VMA_ACCOUNT_BIT during this unmap in order that\nonly the delta of a VMA expansion is charged (performed by\nvrm_calc_charge() earlier).\n\nTherefore nothing uncharges the expanded VMA size, and there is a permanent\nleak in global Committed_AS.\n\nResolve the issue by uncharging when MREMAP_DONTUNMAP is not specified.",
   "datePublished": "Nov 30, 2026, 1:18:13 PM",
-  "dateUpdated": "Nov 30, 2026, 1:18:13 PM",
+  "dateUpdated": "Dec 21, 2026, 9:00:52 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/ee5a280ddecd4284a372280e4935ba3ac56b4fb7\nhttps://git.kernel.org/stable/c/58ba5e82d41e8445e563e1604e9adb68e567a266\nhttps://git.kernel.org/stable/c/813d75b25c3d893eafde79914026ddf85369396d\nhttps://git.kernel.org/stable/c/e251079d676c481cc905d1ac226851b1ef49a4b8\nhttps://git.kernel.org/stable/c/22464b99348bde3a3804a26e0a30878358c3dd94\nhttps://git.kernel.org/stable/c/65e722a74df992719676ead85a9e93fb2b5a0983\n",
   "aliases": "CVE-2026-99913\nGHSA-53fv-rq4f-rh74\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.32,
   "enisaIdProduct": [
     {
       "id": "0638280b-c87c-3f66-9fe2-ffa556aa4164",
@@ -41,16 +41,6 @@
       "product_version": "patch: 7.3.4"
     },
     {
-      "id": "2772e028-f2e4-3aff-9f02-be013ca25d99",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "2d0fe942-9047-3574-9e4a-6c33f06b20b7",
       "product": {
         "name": "Linux",
@@ -79,6 +69,16 @@
         }
       },
       "product_version": "patch: 6.6.163"
+    },
+    {
+      "id": "62e00e08-1b41-3f7d-93bf-d47109630f56",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "6ba99576-90da-3253-aa61-84fde3548bfb",

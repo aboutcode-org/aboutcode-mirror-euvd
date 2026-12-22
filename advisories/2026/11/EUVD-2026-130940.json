@@ -3,12 +3,12 @@
   "enisaUuid": "f4c35047-3211-3a4d-8762-772b52ca3d56",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/huge_memory: split huge PUDs when adjusting VMA boundaries\n\nPFN mappings such as VFIO PCI BAR mappings can use PUD leaves while\nallowing VMA splits at page granularity. However, vma_adjust_trans_huge()\nonly handles PMDs.\n\nAfter faulting a writable PUD-sized VFIO BAR mapping, changing its first\npage to read-only with mprotect() makes the PMD walk treat the PUD leaf\nas a PMD table. Applying MADV_DONTFORK to the first PMD-sized chunk leaves\nthe PUD spanning two VMAs: the PMD-aligned boundary skips splitting.\n\nWalk the page tables once at each adjusted boundary and split a huge\nPUD or PMD leaf as needed. Handle PUD leaves even when the boundary is\nPMD-aligned.",
   "datePublished": "Nov 20, 2026, 5:50:01 AM",
-  "dateUpdated": "Nov 20, 2026, 5:50:01 AM",
+  "dateUpdated": "Dec 21, 2026, 8:56:16 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/bd918ee291da2d76dd03b5f9c2c2e550095ab538\nhttps://git.kernel.org/stable/c/605ebb555bc8695b309dcd462be6c1437ef98421\nhttps://git.kernel.org/stable/c/4636bc02303032f20710d97f40adb8f4eed22a66\nhttps://git.kernel.org/stable/c/23e570927421d569fdc510d5f3f29542a43eeda5\n",
   "aliases": "GHSA-pf9j-gqhr-c783\nCVE-2026-99647\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "01d4aadf-9cfd-3a85-ab19-5f0fc7907aa8",
@@ -19,6 +19,16 @@
         }
       },
       "product_version": "f9e54c3a2f5b79ecc57c7bc7d0d3521e461a2101 <4636bc02303032f20710d97f40adb8f4eed22a66"
+    },
+    {
+      "id": "080123cf-17d2-339e-8e7a-3acbf7c151fc",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "3014ebab-e92d-3182-9a5d-3482e6c20a99",
@@ -49,16 +59,6 @@
         }
       },
       "product_version": "f9e54c3a2f5b79ecc57c7bc7d0d3521e461a2101 <23e570927421d569fdc510d5f3f29542a43eeda5"
-    },
-    {
-      "id": "4dfacf1a-c943-37ac-95d6-1ccb6a16318f",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
     },
     {
       "id": "562d589e-f1c8-3d89-ae1a-97cd311b6a3b",

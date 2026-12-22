@@ -3,12 +3,12 @@
   "enisaUuid": "1c9b4def-2f58-3437-a3a5-26dba688d4c0",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: ath11k: avoid IDR mutation during vif mgmt TX cleanup\n\nath11k_mac_op_remove_interface() walks txmgmt_idr with idr_for_each(),\nand its callback removes each entry belonging to the interface. Removing\nthe current entry can invalidate the radix-tree iterator retained by\nidr_for_each().\n\nMove the walk into a helper that uses idr_for_each_entry(). It performs a\nfresh lookup for every iteration, so each matching entry can be removed\nthrough the locked removal helper without retaining iterator state across\nthe removal.",
   "datePublished": "Nov 30, 2026, 1:34:37 PM",
-  "dateUpdated": "Nov 30, 2026, 1:34:37 PM",
+  "dateUpdated": "Dec 21, 2026, 8:22:02 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/839701bcee0e576dedf40dc8bcaffc2b62fe4190\nhttps://git.kernel.org/stable/c/f9cfc29d207f7bf10c44347011ddf8edfe04bd4a\nhttps://git.kernel.org/stable/c/c0ac5d7846c489cddc40522929f1404c57e51b68\nhttps://git.kernel.org/stable/c/21ab62392c5ca5a05180bc0c6e8b608d13b2db20\nhttps://git.kernel.org/stable/c/0acd051360838ad84c24a1187bf92616e1c7cb21\nhttps://git.kernel.org/stable/c/625d9331e29c13f0a6a7093d583c120ec045ac2b\nhttps://git.kernel.org/stable/c/8596585e1be0b49ad275dae51a381a603b4ab2d5\nhttps://git.kernel.org/stable/c/dc29226dada34a6d19af77b4b51e90f8a3a8de34\n",
   "aliases": "CVE-2026-139424\nGHSA-jv84-hh3f-5p8g\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "0f4155ef-fcbc-32a6-83d3-2d9f7438634c",
@@ -121,16 +121,6 @@
       "product_version": "patch: 6.12.119"
     },
     {
-      "id": "89886800-b16a-36c5-b191-93721dd7c2d2",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "9c82ce65-4b42-33cb-bdc5-35440abe6bee",
       "product": {
         "name": "Linux",
@@ -179,6 +169,16 @@
         }
       },
       "product_version": "d5c65159f2895379e11ca13f62feabe93278985d <839701bcee0e576dedf40dc8bcaffc2b62fe4190"
+    },
+    {
+      "id": "de420dec-6932-3a05-b0ad-e5a1933a0348",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "e77b61dd-6752-37d3-bcee-aa03cdcf938a",

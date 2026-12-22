@@ -3,12 +3,12 @@
   "enisaUuid": "d875f885-7787-3646-b597-0e3609a46bac",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf, cgroup: Keep the skb network offset signed\n\ncgroup_skb progs see a packet from its network header. While they run,\n__cgroup_bpf_run_filter_skb() moves skb->data there. It assumes that the\nnetwork header is not after skb->data. It negates skb_network_offset(skb)\nand pushes skb->data by this offset. The offset is an unsigned int.\n\nBut ip6mr_cache_report() and bpf_lwt_xmit_reroute() can pass an skb that\nhas data before the network header. Then the offset wraps. On a 64-bit\nkernel skb->data is then far below skb->head.\n\nskb->len has 32 bits and wraps to the correct value, thus only skb->data is\nwrong. A read of packet data faults or gets other memory.\n\nKeep the offset in an int. Pull skb->data when the network header is after\nit. Otherwise push it, as today.",
   "datePublished": "Dec 3, 2026, 9:22:14 AM",
-  "dateUpdated": "Dec 14, 2026, 10:23:56 AM",
+  "dateUpdated": "Dec 21, 2026, 8:37:26 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/25d707fbebad5fd5cb639e5b1f582e94737001e0\nhttps://git.kernel.org/stable/c/54c811d7895236143fb9e4800d5dfdee11dd7711\nhttps://git.kernel.org/stable/c/eff346af4d523d5b8ed3a2c173c26f163c754b36\nhttps://git.kernel.org/stable/c/08432133abe0db4b0a964114d22afaf69da19748\nhttps://git.kernel.org/stable/c/3b2a42af183a7da44ae7d64bede143f31130c9e9\nhttps://git.kernel.org/stable/c/3f9780d62dd1112ca15b5ae73568d29d42ccc950\n",
   "aliases": "CVE-2026-143361\nGHSA-25h5-96x9-5qxg\n",
   "assigner": "Linux",
-  "epss": 0.3,
+  "epss": 0.36,
   "enisaIdProduct": [
     {
       "id": "0d575a5e-1d2e-3bd2-b931-14a0e11dec5b",
@@ -49,16 +49,6 @@
         }
       },
       "product_version": "4.10"
-    },
-    {
-      "id": "3f193a87-a628-330f-88cb-acb97fe9fab3",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
     },
     {
       "id": "4756e9eb-ac2e-3916-bef5-8c37463899f6",
@@ -139,6 +129,16 @@
         }
       },
       "product_version": "3007098494bec614fb55dee7bc0410bb7db5ad18 <3b2a42af183a7da44ae7d64bede143f31130c9e9"
+    },
+    {
+      "id": "eb3c8368-294c-3c4a-99ce-a00cfcd69f34",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "ee7f39af-0a0b-3fa1-bfad-4755b8b0ef67",

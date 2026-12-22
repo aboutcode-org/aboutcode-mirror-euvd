@@ -3,14 +3,14 @@
   "enisaUuid": "8e70d365-2a66-3c24-b5f6-83a7d618d4ee",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: skbuff: limit folio refcount when splicing from sockets\n\nVarious networking features support splicing data from sockets into\npipes (TCP, AF_UNIX, KCM, kTLS), whereby spd_fill_page() takes an\nadditional page reference for each fragment, while the skb keeps its own\nreference until it was fully consumed. This allows for exceeding folio\nrefcount limits.\n\nThis is not specific to large pagecache folios, but with them it is a\nlot easier to reach the refcount limit, as page table mappings can cheaply\ncreate many references.\n\nLet's use try_get_page() in spd_fill_page() and stop splicing with\n-EFAULT if that fails. To propagate the error, add an \"err\" output\nparameter to spd_fill_page(), __splice_segment() and __skb_splice_bits().\n\nIf we could not splice anything, return the error from skb_splice_bits():\nreturning 0 would make the callers (TCP, AF_UNIX, KCM, kTLS) report EOF,\nalthough data is still queued. The callers already handle errors.\n\nUse -EFAULT, consistent with splice_folio_into_pipe().",
   "datePublished": "Dec 16, 2026, 4:03:18 PM",
-  "dateUpdated": "Dec 19, 2026, 12:59:15 PM",
+  "dateUpdated": "Dec 21, 2026, 8:48:48 AM",
   "baseScore": 7.8,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
   "references": "https://git.kernel.org/stable/c/e90c7a95980e22541b4e1d4a581359d105aea98c\nhttps://git.kernel.org/stable/c/18c8f4ebd932f3ecb664b4905c8509efcfefbdc8\nhttps://git.kernel.org/stable/c/495774f285b4a2b6d5e244e6afa3002f1f6fe436\nhttps://git.kernel.org/stable/c/d4bfa1bf4bd75e347cbe3555c89411830fd7723a\nhttps://git.kernel.org/stable/c/d501ffddef3bd6457d7fc8dcb9979a901513ebf9\nhttps://git.kernel.org/stable/c/ee511454c59ba3d8a5a8e4118dcc659204db81ba\n",
   "aliases": "CVE-2026-146178\nGHSA-5cf6-v98m-43j7\n",
   "assigner": "Linux",
-  "epss": 0.29,
+  "epss": 0.33,
   "enisaIdProduct": [
     {
       "id": "0a1a54d6-6d40-3704-828d-24443dd2d4ab",
@@ -41,16 +41,6 @@
         }
       },
       "product_version": "patch: 7.3.9"
-    },
-    {
-      "id": "360a5848-347d-3800-9501-0e8ae84b49ce",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
     },
     {
       "id": "401e549c-2b7f-3428-93c5-e12ebd837029",
@@ -111,6 +101,16 @@
         }
       },
       "product_version": "4.8"
+    },
+    {
+      "id": "80d585c7-e6a4-3040-8cb1-a5ecd4dcadb6",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "88b9fbf8-bb6a-339e-9e39-e351d7fc4407",

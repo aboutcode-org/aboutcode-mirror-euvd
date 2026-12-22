@@ -3,12 +3,12 @@
   "enisaUuid": "d847e404-524c-36c1-a1a7-6b7b180ddc07",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nHID: roccat: savu: reject short special reports\n\nThe raw event callback runs before HID core validates and zero-pads the\nreport.  It passes the buffer to a helper which inspects data[0] and, for a\nspecial report, reads the complete struct savu_mouse_report_special.  A\ntruncated report can therefore cause an out-of-bounds read.\n\nRequire enough data for the special report before calling the helper.\nCommit 47669bec44fe (\"HID: asus: refactor the two workqueues and init\nsequence\") added the same kind of raw-event length validation to hid-asus.",
   "datePublished": "Dec 3, 2026, 3:11:18 AM",
-  "dateUpdated": "Dec 3, 2026, 3:11:18 AM",
+  "dateUpdated": "Dec 21, 2026, 8:28:06 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/0f68974fb9da7c1a0bf7a7019d7969edcd3f6157\nhttps://git.kernel.org/stable/c/55b3fdbc298235ca247d1730ad7e09fe074a10e9\nhttps://git.kernel.org/stable/c/acde468ae65321bba0865eee6d5bd0c2114df1ec\nhttps://git.kernel.org/stable/c/90dfa018cbbf24cb95bbf28e9083434654e218e0\nhttps://git.kernel.org/stable/c/af1bb83d729215171e0286469a50205d89d9808e\nhttps://git.kernel.org/stable/c/ae8c2228af6b7778c10b693bd6c5e103ef9c9451\nhttps://git.kernel.org/stable/c/9d918eadad41fe956185f3e3974e15e426a12de4\nhttps://git.kernel.org/stable/c/76c51fdc825a0486f8d88ff896d39acec8f377b4\n",
   "aliases": "CVE-2026-139802\nGHSA-5m4m-m68m-3jcq\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.18,
   "enisaIdProduct": [
     {
       "id": "0d904767-dc82-3cc4-8c71-cf9fd81ffd8d",
@@ -49,16 +49,6 @@
         }
       },
       "product_version": "patch: 5.15.226"
-    },
-    {
-      "id": "3281e743-608a-31fc-ba9c-d2305547e0a1",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "407529f1-ef3c-3d2a-b0cf-ed46e13d22c4",
@@ -149,6 +139,16 @@
         }
       },
       "product_version": "6a2a6390cf098b899a30146ef5c1fb85c9fefb3c <af1bb83d729215171e0286469a50205d89d9808e"
+    },
+    {
+      "id": "b584f32b-d9f5-3fe5-b5ef-2ef4c198624e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "bb7b1b74-af15-3e45-8722-0fbc20612ca0",

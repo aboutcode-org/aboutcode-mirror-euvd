@@ -3,12 +3,12 @@
   "enisaUuid": "7acaa876-16f4-30a4-87d5-c81bf3e46709",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ntcp: check congestion control restriction first\n\ntcp_set_default_congestion_control() takes a reference to an algorithm\nbefore checking whether a non-init network namespace may select it. A\nrejected request returns -EPERM without dropping the reference.\n\nThis affects module-backed algorithms too; BPF is not required. For\nexample, after root loads tcp_bbr, a user with CAP_NET_ADMIN in a\nnon-init network namespace can repeatedly request it as the default\nalthough it is not in tcp_allowed_congestion_control. Each rejected\nwrite leaks a module reference. Since module->refcnt is an atomic_t,\n2^31 such writes can make it negative; later module_put() calls warn,\nand rmmod can hit the BUG_ON() in try_release_module_ref().\n\nCheck the namespace restriction before acquiring the reference, as\ntcp_set_congestion_control() already does.",
   "datePublished": "Nov 30, 2026, 1:17:32 PM",
-  "dateUpdated": "Nov 30, 2026, 1:17:32 PM",
+  "dateUpdated": "Dec 21, 2026, 8:59:35 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/7cd2c6ae977e93dc42bcdc36ef5899aff244da83\nhttps://git.kernel.org/stable/c/373354e058cde834155480d0e2840f4f280108f2\nhttps://git.kernel.org/stable/c/dc4c138ad6019371a6ef4ce95037f567c06fae93\nhttps://git.kernel.org/stable/c/08c28d356eb1009e10b27e000a9e80d56f6241cc\nhttps://git.kernel.org/stable/c/b559449e3fda9fa5b5e7c6c8eccc8df0dec88c7f\nhttps://git.kernel.org/stable/c/f021ba9c6f5e60560a040a54d22df166106941fb\nhttps://git.kernel.org/stable/c/2dea9ba94bc286f7b4f754642eabd71b8b92e7ac\nhttps://git.kernel.org/stable/c/dda51b73721684637ab8e9bd97c78228b99c4bd2\n",
   "aliases": "CVE-2026-99840\nGHSA-h724-2q47-7fcg\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "07bfbcb1-2137-3400-976d-f96d7193b3ae",
@@ -49,6 +49,16 @@
         }
       },
       "product_version": "5.4.119 <5.5"
+    },
+    {
+      "id": "2a18efc8-2af5-3baf-89af-73e1b38973b0",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "2f3c52bd-763e-3cdb-9644-4798a805b469",
@@ -119,16 +129,6 @@
         }
       },
       "product_version": "8d432592f30fcc34ef5a10aac4887b4897884493 <2dea9ba94bc286f7b4f754642eabd71b8b92e7ac"
-    },
-    {
-      "id": "7c6bae06-69ed-33c7-871a-eed93aadd001",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "8ca3c7b2-651a-393d-a7e2-f1cdc573db26",

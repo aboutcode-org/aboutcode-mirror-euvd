@@ -3,12 +3,12 @@
   "enisaUuid": "0acbca8e-ee8e-3ff2-ad5e-30c8d8691783",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nfs_pin: do not trust the pin after a spurious wakeup in pin_kill()\n\nA task waiting in pin_kill() for another task's ->kill() can take\np->wait.lock after the pin has been freed, and can return with its\non-stack wait entry still on p->wait. With BSD process accounting this\nis a use-after-free of the acct structure when umount() of the mount\nholding the accounting file races with acct(2).\n\npin_kill() takes a still-queued entry as proof that pin_remove() has not\nrun, so p is alive. But autoremove_wake_function() dequeues only when\ntry_to_wake_up() succeeds: if the waiter was already woken spuriously,\npin_remove() leaves the entry queued, acct_pin_kill() frees the acct\nwith kfree_rcu(), and the grace period can end while the waiter sits\nbetween schedule() and rcu_read_lock().\n\nDequeue the entry unconditionally in a private wake function;\npin_remove() is the only waker and sets p->done first.\n\nReproduced under QEMU with KASAN and test-only delays: a\nslab-use-after-free in pin_kill() before the patch, no report after.",
   "datePublished": "Nov 30, 2026, 1:31:28 PM",
-  "dateUpdated": "Nov 30, 2026, 1:31:28 PM",
+  "dateUpdated": "Dec 21, 2026, 8:16:38 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/97d4515e6bb8aa599dd025832c853724534178ca\nhttps://git.kernel.org/stable/c/2bafa437948a9a9cde2312102bde5984d1ae23f9\nhttps://git.kernel.org/stable/c/74aad35b4b02ac3b2e1301fd585bb458c08c54b4\nhttps://git.kernel.org/stable/c/2b4feb63905895c4ba5753ae5dee490aa718612e\nhttps://git.kernel.org/stable/c/d17eceb1c87db46952ee2fec202c36331916ca65\nhttps://git.kernel.org/stable/c/f3a6dae67c9ca3d913cbb42fe324c9b47c8d9e53\n",
   "aliases": "GHSA-26c9-7m79-rvj2\nCVE-2026-139088\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.37,
   "enisaIdProduct": [
     {
       "id": "0142229d-aca4-37b5-bd12-d23dea19efd1",
@@ -111,6 +111,16 @@
       "product_version": "59eda0e07f43c950d31756213b607af673e551f0 <97d4515e6bb8aa599dd025832c853724534178ca"
     },
     {
+      "id": "9db6868b-96fd-3153-9638-617289172d2f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "ae059491-bf85-3afa-ac6f-5d318ab615d3",
       "product": {
         "name": "Linux",
@@ -139,16 +149,6 @@
         }
       },
       "product_version": "4.0"
-    },
-    {
-      "id": "f63d2cbe-4277-3f6c-b023-6375d18dee2b",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     }
   ],
   "enisaIdVendor": [

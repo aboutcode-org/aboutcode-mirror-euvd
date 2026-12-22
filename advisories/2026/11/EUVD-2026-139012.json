@@ -3,12 +3,12 @@
   "enisaUuid": "ae647334-4614-35ad-adfc-5f791e9292c6",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Don't bind a program to a netdev that goes away\n\nbpf_prog_dev_bound_init() looks the device up, takes bpf_devs_lock and\nregisters the device for the program.  The reference it holds does not\nkeep the device registered.  If bpf_dev_bound_netdev_unregister() has run\nby the time the lock is taken, nobody takes the program off the device any\nmore: the bpf_offload_netdev and offload->netdev point to a net_device\nthat is freed as soon as the reference is dropped.\nbpf_dev_bound_resolve_kfunc() dereferences it while the program is\nverified, and a new device at the same address finds the old entry.\n\nunregister_netdevice_many_notify() leaves NETREG_REGISTERED before it\ncalls bpf_dev_bound_netdev_unregister(), which takes bpf_devs_lock.  Look\nat reg_state under that lock, and treat a device that goes like one that\nis not there.",
   "datePublished": "Nov 30, 2026, 1:33:32 PM",
-  "dateUpdated": "Nov 30, 2026, 1:33:32 PM",
+  "dateUpdated": "Dec 21, 2026, 8:20:09 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/b57c15624cb92827a372674085dcaea35c1d1a11\nhttps://git.kernel.org/stable/c/fb32cc5f1cb10c94a9cc0952a770d64700f733a3\nhttps://git.kernel.org/stable/c/ad08e9c9ba00935ad2f57a15a84ecdee240d4993\nhttps://git.kernel.org/stable/c/5566537a4070e8ead0bdae34455f1993d8b0ba3d\nhttps://git.kernel.org/stable/c/af929bc938e0d0ecd839e6fed9a2ce5eb5185e5c\n",
   "aliases": "CVE-2026-139307\nGHSA-v8xq-vg27-5g38\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "16a3c9d8-8a80-358b-b4ab-2aa4180e68b0",
@@ -71,16 +71,6 @@
       "product_version": "6.3"
     },
     {
-      "id": "833f842c-4f44-324c-a57e-1a915e813c2f",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "8b1e1b47-ca06-3721-98ee-cafe54239b0c",
       "product": {
         "name": "Linux",
@@ -99,6 +89,16 @@
         }
       },
       "product_version": "2b3486bc2d237ec345b3942b7be5deabf8c8fed1 <b57c15624cb92827a372674085dcaea35c1d1a11"
+    },
+    {
+      "id": "9c219021-08e0-3504-aecf-baeead2664f8",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "ae91c07c-7261-37f8-bb9a-21c9a521fedf",

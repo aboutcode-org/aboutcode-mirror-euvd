@@ -3,23 +3,13 @@
   "enisaUuid": "5358893a-983d-3fa8-ae2a-ffb24d90343d",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Fix overflow of jump offset in may_goto expansion\n\nmay_goto is expanded into 'if AX == 0 goto off + 5' when it's timed,\noff + 2 when it's not and off - 1 when it jumps backward. The sum is\nstored into 16-bit off without a range check, so may_goto +32763\nturns into:\n\n  if r12 == 0x0 goto pc-32768\n\nand the prog jumps backward when may_goto expires.\n\nEmit 'if AX != 0 goto +1; gotol' when the offset doesn't fit and\ncompute the offset from the number of insns in the expansion.\nJITs that don't support gotol will reject such prog.",
   "datePublished": "Nov 30, 2026, 1:36:27 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:27 PM",
+  "dateUpdated": "Dec 21, 2026, 8:25:12 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/90bf9ec4c063f478a0a822f664b819eb0a7b4a00\nhttps://git.kernel.org/stable/c/cd6f4f06637dff4df789ff733585c93ddbec8fb8\nhttps://git.kernel.org/stable/c/65014bb72d9ad73118ca2fe1936e1847b4556762\nhttps://git.kernel.org/stable/c/8a12a00f6c5dba70a6d908fe27a3c980d42b9515\n",
   "aliases": "CVE-2026-139622\nGHSA-37qx-2vmf-gw88\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
-    {
-      "id": "0c4012a2-712e-37bf-b858-49cc2a5ad30a",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
     {
       "id": "2c769580-3f74-3d86-b34a-3d9e1411603b",
       "product": {
@@ -59,6 +49,16 @@
         }
       },
       "product_version": "patch: 6.12.120"
+    },
+    {
+      "id": "8b430c45-995a-3b2a-babe-52ccececc461",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "adf6bef7-4053-378a-9343-b00848a8e7f2",

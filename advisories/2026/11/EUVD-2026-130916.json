@@ -3,12 +3,12 @@
   "enisaUuid": "7093929a-f9ba-3acf-b7f3-f140e18fcce6",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/amdgpu: Clamp the ATIF backlight curve to its 99 points\n\namdgpu_atif_query_backlight_caps() stores the firmware's number_of_points\nas data_points but copies only the 99 points that luminance_data[] holds.\nnumber_of_points is a u8, so a firmware table that claims more makes the\ncustom curve code in amdgpu_dm index past the array, and\ndm_query_extended_brightness_caps() copy past the end of the\ndata_points[] buffer it fills\n\nClamp the count to ATIF_QBTC_MAX_DATA_POINTS and warn, since a table\nthat claims more is a firmware bug\n\n(cherry picked from commit af8a1c2b7d3de4960e10f94e8ba2fc0ccd168072)",
   "datePublished": "Nov 20, 2026, 5:49:42 AM",
-  "dateUpdated": "Nov 20, 2026, 5:49:42 AM",
+  "dateUpdated": "Dec 21, 2026, 8:55:53 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/d00442ef393bd725288514cabc2be4b5472195f4\nhttps://git.kernel.org/stable/c/e36430fda69a3b6087bf57ab52f549deca531f3a\nhttps://git.kernel.org/stable/c/7ba7655701c5cad5bfa043d464d1e24873e24aab\n",
   "aliases": "GHSA-vh8j-7r6v-h2x4\nCVE-2026-99623\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "01bed5a1-1764-3732-bc99-85d5cd129081",
@@ -41,6 +41,16 @@
       "product_version": "f729e63743f0fbd504a1464e9495c456f63ff7ef <e36430fda69a3b6087bf57ab52f549deca531f3a"
     },
     {
+      "id": "2b62a58f-f9bf-38c2-99a5-b2c231bef886",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "3390acd3-e8f2-326c-8a49-569e9625ac24",
       "product": {
         "name": "Linux",
@@ -49,16 +59,6 @@
         }
       },
       "product_version": "patch: 7.3.5"
-    },
-    {
-      "id": "5edb2aaa-23f3-3b83-9138-67ee525ae898",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
     },
     {
       "id": "bfdccbf5-9329-3c8f-a66d-4e96a68b4dae",

@@ -3,12 +3,12 @@
   "enisaUuid": "4521746a-91b4-3ad5-95da-66d57d83a54d",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nspi: bcm-qspi: reject oversized dummy bytes in mspi exec_mem_op\n\nbcm_qspi_mspi_exec_mem_op() builds a local command buffer cmd[6]\nholding one opcode byte, up to four address bytes and one spare\nbyte, and sets t[0].len = op->addr.nbytes + op->dummy.nbytes + 1.\nbcm_qspi_exec_mem_op() only validates op->addr.nbytes <= 4 and never\nbounds op->dummy.nbytes, which spi_mem_check_op() also leaves\nunrestricted. With addr.nbytes = 4 and dummy.nbytes >= 2 the length\nbecomes 7 or more, so write_to_hw() reads past cmd[] on the kernel\nstack and pushes the leaked bytes into the hardware TXRAM.\n\nReject operations whose dummy phase does not fit the remaining byte\nof cmd[] by requiring op->dummy.nbytes <= 1, so such transfers fall\nback to the generic SPI path instead of overrunning the buffer.",
   "datePublished": "Nov 30, 2026, 1:23:31 PM",
-  "dateUpdated": "Nov 30, 2026, 1:23:31 PM",
+  "dateUpdated": "Dec 21, 2026, 8:11:41 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/40bdc484f11538e20636a6ac864fddd013bf353e\nhttps://git.kernel.org/stable/c/4779e14965a5c193c2053cb3e584f281fb478619\nhttps://git.kernel.org/stable/c/8fde99eeb07d1f709e3e78bcccf4c7690f7d8e61\nhttps://git.kernel.org/stable/c/fc3779e2eb7f74faad522919ff0b9822f8803e5b\nhttps://git.kernel.org/stable/c/7fdfd92092179b3670c401c9083660d308e7d717\nhttps://git.kernel.org/stable/c/67221e6133a92aeabebb1ec4497234643a7b7745\nhttps://git.kernel.org/stable/c/25ce0404c9f72295aef347f6c071cf8378f5b679\nhttps://git.kernel.org/stable/c/9e44f0df3fff215d9033089e85980048c3ac132a\n",
   "aliases": "GHSA-cwrv-vw74-267r\nCVE-2026-100061\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
     {
       "id": "0ac87612-4c3b-302f-b716-64300c31200f",
@@ -81,16 +81,6 @@
       "product_version": "5f195ee7d830c271af6fca979b0106b9a053e2c0 <4779e14965a5c193c2053cb3e584f281fb478619"
     },
     {
-      "id": "b1509bf1-310c-3fd7-9769-0d2e6f7556f2",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "bd15b9e2-7a0e-3616-91ad-26fa4839a13a",
       "product": {
         "name": "Linux",
@@ -109,6 +99,16 @@
         }
       },
       "product_version": "5f195ee7d830c271af6fca979b0106b9a053e2c0 <fc3779e2eb7f74faad522919ff0b9822f8803e5b"
+    },
+    {
+      "id": "c8670c9f-9e0c-33cb-8f49-b415ef048196",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "ca2dd955-d5c1-3e47-b3b5-0ac829185930",

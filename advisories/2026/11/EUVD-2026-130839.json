@@ -3,12 +3,12 @@
   "enisaUuid": "67438f98-2db8-32e8-af9b-1b337ac3f002",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nvhost-vdpa: fix pinned page leak in vhost_vdpa_pa_map() error path\n\nWhen pin_user_pages() or vhost_vdpa_map() fails, vhost_vdpa_pa_map()\nis supposed to unpin the pages pinned after the last successfully\nmapped chunk, i.e. the range [map_pfn, last_pfn]. The unpin is guarded\nby nchunks, but nchunks is reset to 0 every time a chunk is mapped from\ninside the current page list, so a failure after any such boundary\nleaves that pending range pinned forever. With physically scattered\nmemory nearly every page list contains a boundary, so the leak happens\non practically every failed IOTLB update.\n\nThe pending range is non-empty exactly when a page has been pinned,\nwhich last_pfn already tells us, so drop nchunks and test last_pfn.",
   "datePublished": "Nov 20, 2026, 5:50:59 AM",
-  "dateUpdated": "Dec 1, 2026, 6:51:54 AM",
+  "dateUpdated": "Dec 21, 2026, 8:57:30 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/efd7234ce1de1559e5fa057bc22c1642c309b7ee\nhttps://git.kernel.org/stable/c/23d142e60e3551186a4237649dfbd808780fe574\nhttps://git.kernel.org/stable/c/42aa04c60c739a45bc2f7f4123ef3e8b8150a5e7\nhttps://git.kernel.org/stable/c/9e13e8eac79134fd45881c85cbea581045ff8ac1\nhttps://git.kernel.org/stable/c/441039451a19e171a1d6376b8b16e1b90316d119\nhttps://git.kernel.org/stable/c/77bd4305f34f65630e26a108ec98555d6aafce37\nhttps://git.kernel.org/stable/c/5b9af57dba47a1750be4831da1f1f34c99c50caa\nhttps://git.kernel.org/stable/c/fd1462c96bafe2cb14e88c837b270f8990b717b5\n",
   "aliases": "GHSA-q89c-3jhc-f9j9\nCVE-2026-99723\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.18,
   "enisaIdProduct": [
     {
       "id": "04b18e9c-a6a8-3797-889a-6a731dd37c36",
@@ -91,16 +91,6 @@
       "product_version": "ad89653f79f1882d55d9df76c9b2b94f008c4e27 <42aa04c60c739a45bc2f7f4123ef3e8b8150a5e7"
     },
     {
-      "id": "4b21f846-c5ea-3c9f-affa-55dd78ff0128",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
-    },
-    {
       "id": "5d3fdd51-ef4d-344a-b463-ad23f392e71f",
       "product": {
         "name": "Linux",
@@ -149,6 +139,16 @@
         }
       },
       "product_version": "ad89653f79f1882d55d9df76c9b2b94f008c4e27 <9e13e8eac79134fd45881c85cbea581045ff8ac1"
+    },
+    {
+      "id": "88ed08f3-4d0b-34a6-9402-45c3a44c849e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "a9ca42f1-b959-3c93-8c3c-3836dcb9b6cd",

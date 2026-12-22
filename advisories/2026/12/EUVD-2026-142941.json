@@ -3,23 +3,13 @@
   "enisaUuid": "0e0ef135-0694-3288-b8f1-2c4f67e4baa1",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncan: dev: can_tdc_fill_info(): don't read automatic TDCV if interface is down\n\nThe automatic TDCV readback calls into the driver via do_get_auto_tdcv().\nSome drivers, such as xcan_get_auto_tdcv(), read controller registers\nwithout taking a runtime PM reference, so calling this while the\ninterface is down can touch registers whose clocks are gated.\n\nGate do_get_auto_tdcv() on netif_running() in can_tdc_fill_info() and\nadjust can_tdc_get_size() and can_data_bittiming_get_size() so that only\nthe automatic TDCV size is skipped when the interface is down. The other\nTDC parameters are still reported, as they are meaningful while the\ninterface is down.\n\nThis is a defensive hardening based on code inspection; the automatic\nTDCV path has not been triggered on hardware.\n\n[mkl: fix open parenthesis alignment]",
   "datePublished": "Dec 3, 2026, 9:21:26 AM",
-  "dateUpdated": "Dec 14, 2026, 10:23:32 AM",
+  "dateUpdated": "Dec 21, 2026, 8:36:20 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/310f42fc30e1ce337712ee7eec7aa7553e1280e8\nhttps://git.kernel.org/stable/c/5b3d1a24a950a1aa4d6d957e38e7eae96ede5b20\nhttps://git.kernel.org/stable/c/6830592442e3f8e2309cae26c0033d0419827090\nhttps://git.kernel.org/stable/c/44c2444f4745c8a0880ab89587691593a0a7462f\nhttps://git.kernel.org/stable/c/6a64bb3dc5284db14a5603156a919a48c732c3f9\nhttps://git.kernel.org/stable/c/f5128a76726105f398d7ee70ee523dd4f68d62f4\n",
   "aliases": "GHSA-rh28-w8rx-4xm2\nCVE-2026-143291\n",
   "assigner": "Linux",
-  "epss": 0.19,
+  "epss": 0.22,
   "enisaIdProduct": [
-    {
-      "id": "0b9bf1d6-cf7d-3dbe-aa59-15a18ee3cc00",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
-    },
     {
       "id": "11e16200-1f9d-3fa9-a538-ace41a79c900",
       "product": {
@@ -39,6 +29,16 @@
         }
       },
       "product_version": "e8060f08cd69d1d692cfb9f0a2808477a501f35a <44c2444f4745c8a0880ab89587691593a0a7462f"
+    },
+    {
+      "id": "39a71f87-6330-3f20-85c6-5a1a84ffed72",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "5b1e0055-9df4-3684-896d-716629c0538a",

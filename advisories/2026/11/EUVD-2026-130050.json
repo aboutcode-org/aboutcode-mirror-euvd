@@ -3,12 +3,12 @@
   "enisaUuid": "3e8ebfe6-6ec0-3d19-8b07-4feadd2473f8",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nxfs: don't subtract excess usage twice when computing agf_btreeblks\n\nLOLLM noticed that the free space btree repair code calculates\nagf_btreeblks from the number of blocks we wrote to rebuild the free\nspace btrees (minus the roots).  That's correct.  However, it observes\nthat we subtract the \"excess\" reservation, which is not correct.  Fix\nthis accounting problem.",
   "datePublished": "Nov 19, 2026, 2:23:30 PM",
-  "dateUpdated": "Nov 19, 2026, 2:39:12 PM",
+  "dateUpdated": "Dec 21, 2026, 8:52:08 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/7fd7a78cb5cce2a6fabd50cf77d059a10cbcf9b8\nhttps://git.kernel.org/stable/c/3e8c3ed178c1e8a1cc93f773ed15c6e487c7885e\nhttps://git.kernel.org/stable/c/10fead7a6e6ec8ed9e2f749012163b19afc5b445\nhttps://git.kernel.org/stable/c/4439b626fb5104204952aa2f169451688fb6be26\n",
   "aliases": "GHSA-hc5j-gw62-99hv\nCVE-2026-99392\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "02e560e1-39c7-3e24-a8d5-48b7659487a7",
@@ -51,6 +51,16 @@
       "product_version": "patch: 0"
     },
     {
+      "id": "678d973a-406d-3300-a68f-f804e7ed06a5",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "68435547-4ffe-3e44-a001-13b202e0b857",
       "product": {
         "name": "Linux",
@@ -59,16 +69,6 @@
         }
       },
       "product_version": "4bdfd7d15747b170ce93a06fafccaf20544b6684 <7fd7a78cb5cce2a6fabd50cf77d059a10cbcf9b8"
-    },
-    {
-      "id": "7b6050ad-41e5-3129-8e88-6f104cdcebb2",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "7cb8054d-16a5-3d50-bcea-e42b7c7b5ca3",

@@ -3,12 +3,12 @@
   "enisaUuid": "7a31cc6d-6a06-3db9-bf8e-b6c7a594b78b",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: zero the tail of ha->addr when allocating address list entries\n\n__hw_addr_create() allocates entries with kmalloc() and initializes only\naddr_len bytes of ha->addr, but the dump paths emit each entry using the\ncurrent dev->addr_len, so an entry created with a smaller addr_len is\ndumped with an uninitialized tail.\n\ndev->addr_len can grow at runtime and nothing flushes the lists.  While\naddr_len is 0 every addition collapses into one node, because\n__hw_addr_add_ex() compares zero bytes, so the test adds one zero-length\nmulticast entry to each of 64 tun devices and switches them to\nARPHRD_IP6GRE (addr_len 16).  RTM_GETMULTICAST then returned 64 entries\nof 16 bytes, 37 with non-zero bytes and 21 starting with a kernel heap\npointer (e.g. 0xffff8188_04857ee0).  tun has to flush dev->uc and\ndev->mc in TUNSETLINK as well, which is a separate patch; qmi_wwan raw\nIP mode and the HDLC attach/detach paths change addr_len in the same\nway, so tun is not the only case.\n\nAllocate with kzalloc() so the tail is zeroed at creation; the explicit\nha->sync_cnt = 0 then becomes redundant.\n\nFound by an automated static analysis scan (Tencent CodeBuddy Security)\nand triggered at runtime on v7.4-rc3 as an unprivileged user.",
   "datePublished": "Dec 16, 2026, 4:03:33 PM",
-  "dateUpdated": "Dec 16, 2026, 4:03:33 PM",
+  "dateUpdated": "Dec 21, 2026, 8:49:11 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/d0fb9ddeafdbc6468dba7b9b79ad6250a62e4e6f\nhttps://git.kernel.org/stable/c/b4b5ce9d95380a11da21b0dc2f9f05c61d27ce87\nhttps://git.kernel.org/stable/c/bc79e25ec59084ad01c5651b6ebd937e93861829\nhttps://git.kernel.org/stable/c/8884f0aa472adb3a28e1742f5b1cbf696c07dce7\nhttps://git.kernel.org/stable/c/39b370d6f0540a1d75190cd94448c9f4454a146c\nhttps://git.kernel.org/stable/c/0c79efef16805f443e7485881a2441fa899b0f00\n",
   "aliases": "CVE-2026-146202\nGHSA-vqq8-79mp-x85p\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.37,
   "enisaIdProduct": [
     {
       "id": "1839b80a-31be-368a-b3c3-19e97184f9b8",
@@ -29,6 +29,16 @@
         }
       },
       "product_version": "f6420532cfd7f73ad05045d89efc9c3a9377b85e"
+    },
+    {
+      "id": "20e8a36b-de51-38c0-8dd5-61c807e578ee",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "22c09b5d-39fb-3b7e-ab13-a9165e069c5f",
@@ -139,16 +149,6 @@
         }
       },
       "product_version": "5.12"
-    },
-    {
-      "id": "83c5b19a-e081-306e-8efa-0815bf894130",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
     },
     {
       "id": "945e5616-0516-3005-9c80-45a6a7350aad",

@@ -3,12 +3,12 @@
   "enisaUuid": "988919fa-cc89-3b04-b4a5-3547088f89cf",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nIB/isert: Don't share drop_cmd_list across concurrent connection teardowns\n\nisert_put_unsol_pending_cmds() declares drop_cmd_list as a static\nLIST_HEAD, so the list is shared across all invocations of the function.\nIt is called from isert_wait_conn(), the per-connection .iscsit_wait_conn\ntransport callback, which runs independently for each connection during\nteardown.\n\nconn->cmd_lock only protects each connection's own conn_cmd_list, not the\nshared drop_cmd_list.  If two connections tear down at the same time, both\nthreads list_move_tail() commands into the same drop_cmd_list without any\nmutual exclusion, and then both iterate and list_del/put it concurrently.\nThis corrupts the linked list and can double-free iscsit_cmd structures.\n\nMake drop_cmd_list a stack-local list, matching the pattern already used\nin isert_free_np().",
   "datePublished": "Nov 30, 2026, 1:36:09 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:09 PM",
+  "dateUpdated": "Dec 21, 2026, 8:24:41 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/510db8214f41f700a9f50a7c5028df3c9d8db0b7\nhttps://git.kernel.org/stable/c/3516b05772ada4e3125e58e8554ab33d3087ccad\nhttps://git.kernel.org/stable/c/2f9bd2695a96311bb7bdcb2c0310ed7fbc424e57\nhttps://git.kernel.org/stable/c/5a5a9c05d72e768fbbc95b5952d8792f8b2e15a9\nhttps://git.kernel.org/stable/c/f84891f0ae03c796990d689213b6460d226b5d37\nhttps://git.kernel.org/stable/c/205937ec74a6c83cf3d049844c39e6737374cd03\nhttps://git.kernel.org/stable/c/a666d72d7f9c121fea2ba16b0a59bb06fc6ce5ed\nhttps://git.kernel.org/stable/c/d30e9b1bc47bd9be4b2fc97b0e4074bc02c4203a\n",
   "aliases": "GHSA-rhjc-xffp-xcgv\nCVE-2026-139590\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.18,
   "enisaIdProduct": [
     {
       "id": "0882f7ed-1dcf-358f-b35e-565bcb161d5b",
@@ -101,6 +101,16 @@
       "product_version": "3e03c4b01da3e6a5f3081eb0aa252490fe83e352 <d30e9b1bc47bd9be4b2fc97b0e4074bc02c4203a"
     },
     {
+      "id": "7ab96443-f0c9-357f-8ef6-1d5e66b19b72",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "99c8e70e-fb99-360f-979f-6e6434ac6d66",
       "product": {
         "name": "Linux",
@@ -119,16 +129,6 @@
         }
       },
       "product_version": "3e03c4b01da3e6a5f3081eb0aa252490fe83e352 <f84891f0ae03c796990d689213b6460d226b5d37"
-    },
-    {
-      "id": "9d4887c3-c9a9-3f27-8363-884620c70801",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "9d88992b-1c1b-3ae0-b3ef-799e11c34cdf",

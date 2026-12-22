@@ -3,12 +3,12 @@
   "enisaUuid": "ac659da1-e9b6-3f65-961b-2f54c4a4e1d2",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nASoC: amd: raven: Fix memory leak in acp3x_dma_close()\n\nacp3x_dma_open() allocates a struct i2s_stream_instance for\neach substream, but acp3x_dma_close() never frees it, leaking\nit on every open/close cycle.\n\nFree it in acp3x_dma_close().",
   "datePublished": "Nov 30, 2026, 1:32:38 PM",
-  "dateUpdated": "Dec 3, 2026, 3:33:04 AM",
+  "dateUpdated": "Dec 21, 2026, 8:18:38 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/b9695a2c2c309262d8550ff6dd337148184167aa\nhttps://git.kernel.org/stable/c/bdf7bb7b2ed4f289fdbacfd5a072a4a9595dd71d\nhttps://git.kernel.org/stable/c/09ae409229d02876e099404448d4178aaf369b0c\nhttps://git.kernel.org/stable/c/19bf9d622688b8498b217ce8077d2601bc768453\nhttps://git.kernel.org/stable/c/39b8f36d0976a787ce89dd532d5c21621e475071\nhttps://git.kernel.org/stable/c/cbaa6b9f6e2b2bab624d816a173bcfde2df79e6d\nhttps://git.kernel.org/stable/c/46e1b3df75ecb0070188ce54915d85f693f8ef59\nhttps://git.kernel.org/stable/c/e0b17f84f6e3fa1201b8e2857094023c42ce5636\n",
   "aliases": "GHSA-c42v-vwww-gh2m\nCVE-2026-139213\n",
   "assigner": "Linux",
-  "epss": 0.22,
+  "epss": 0.23,
   "enisaIdProduct": [
     {
       "id": "12c6ebae-bdee-33da-acec-13004e4695bd",
@@ -61,16 +61,6 @@
       "product_version": "0b87d6bcd6482b4502d8fd21561380981dad501f <cbaa6b9f6e2b2bab624d816a173bcfde2df79e6d"
     },
     {
-      "id": "34af714d-9261-3f4a-9bae-f2649b4b209e",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "36aa445e-c116-3416-87ef-1532e1b88ecf",
       "product": {
         "name": "Linux",
@@ -119,6 +109,16 @@
         }
       },
       "product_version": "patch: 5.15.226"
+    },
+    {
+      "id": "a4bb2118-a585-324e-bf72-10d528b58158",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "b1d6de7e-80a2-352c-a01c-51514d93651b",

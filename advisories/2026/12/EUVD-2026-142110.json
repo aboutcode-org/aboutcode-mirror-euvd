@@ -3,12 +3,12 @@
   "enisaUuid": "5fa7fd90-50db-3f7f-8824-8e0a0ccd1930",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nclk: mstar: msc313-mpll: fix off-by-one in clock array allocation\n\nThe hws array of mpll->clk_data is allocated with struct_size() using\nARRAY_SIZE(output_dividers) as the element count, giving it 7 elements.\nBut the probe function stores the MPLL clock at hws[0] and one\nfixed-factor clock for each output divider at hws[i + 1] for i in\n[0, ARRAY_SIZE(output_dividers)), writing 8 elements in total.  The\nfinal write to hws[7] is past the end of the allocation.\n\nclk_data->num is also set to NUMOUTPUTS (8), so the clock framework\nreads hws[0..7], again accessing hws[7] out of bounds.\n\nUse NUMOUTPUTS as the element count so the allocation matches the\nnumber of clocks actually stored and exposed.\n\nFound by smatch:\n  drivers/clk/mstar/clk-msc313-mpll.c:134 msc313_mpll_probe()\n  error: buffer overflow 'mpll->clk_data->hws' 7 <= 7",
   "datePublished": "Dec 3, 2026, 3:21:02 AM",
-  "dateUpdated": "Dec 3, 2026, 3:21:02 AM",
+  "dateUpdated": "Dec 21, 2026, 8:29:25 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/c5ebe5560bf45a47021c5bf90d366747e69eeaf3\nhttps://git.kernel.org/stable/c/b47c94d4e530c001efdc18070d4d8106e5752b90\nhttps://git.kernel.org/stable/c/f9a13ce0de6039bd5336ebeadbe70d3d2ec3c58e\nhttps://git.kernel.org/stable/c/4352760accafc4767928e7292b1c90e0a0aedecb\nhttps://git.kernel.org/stable/c/cfe382cbabf6d5be415009cad6c58a2cf4f6a8b8\nhttps://git.kernel.org/stable/c/698119b61439da00f6148b43fb96e76d6492ddd0\nhttps://git.kernel.org/stable/c/712b75152c00a8ab0c56dbfe34caf88e3870ddde\n",
   "aliases": "GHSA-3j7x-j884-vg5c\nCVE-2026-142860\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.39,
   "enisaIdProduct": [
     {
       "id": "0b296e07-4276-31bd-8c4e-a8b947dc98d7",
@@ -101,6 +101,16 @@
       "product_version": "patch: 0"
     },
     {
+      "id": "a1c641fe-f4a3-34f1-b03f-ed52c593b4c4",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "ab4776b0-4bfd-33d1-a05d-1558b13817ce",
       "product": {
         "name": "Linux",
@@ -149,16 +159,6 @@
         }
       },
       "product_version": "patch: 6.1.193"
-    },
-    {
-      "id": "e561c82b-c5ed-345d-ab41-4fcaa6827022",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "ef0c9514-7d91-3df6-8f99-fdbeded9c050",

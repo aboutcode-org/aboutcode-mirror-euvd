@@ -3,12 +3,12 @@
   "enisaUuid": "04ee90af-9ed4-3107-b73c-6ba3f3aa0809",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnetfilter: nft_payload: restrict checksum offsets to known values\n\nWe need to prevent userspace from corrupting e.g. tcp->doff, because\nmany locations in conntrack and conntrack helpers rely on\nnf_conntrack_in() having validated the packet headers.\nnft_payload allows to alter headers later which invalidates this\nassumption.\n\nThe 'Fixes' commit restricts writes to safe fields, but there is\nanother side channel: the checksum location.\n\nRestrict this too.  Reported via sashiko/gemini.",
   "datePublished": "Nov 19, 2026, 2:23:39 PM",
-  "dateUpdated": "Nov 19, 2026, 2:39:50 PM",
+  "dateUpdated": "Dec 21, 2026, 8:52:18 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/d1f2c892c6cb5801a51817b12bd0326b22b27880\nhttps://git.kernel.org/stable/c/e81a69d22ae06c1cbb211f3301641f332d74f83e\nhttps://git.kernel.org/stable/c/c2226f0c7fe90b67732e5ae36dc5c3cc01ddf888\n",
   "aliases": "GHSA-g6w8-c8hm-j939\nCVE-2026-99402\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "0881ee58-f38c-37f6-8494-bacbf3f92cea",
@@ -31,14 +31,14 @@
       "product_version": "patch: 0"
     },
     {
-      "id": "3142c037-cd47-3c2d-81a7-ce27db6d17ec",
+      "id": "43049cb7-8c04-3e47-98c3-a9285a85b3ea",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "5777b3f1-6277-3fd7-8341-bfd99e443074",

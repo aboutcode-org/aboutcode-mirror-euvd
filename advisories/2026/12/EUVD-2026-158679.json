@@ -3,12 +3,12 @@
   "enisaUuid": "01a898a1-0a32-3ef3-9c0d-cdddbbf427c1",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nusb: storage: shuttle_usbat: set the ATA sector size at device init\n\nusbat_flash_read_data() and usbat_flash_write_data() divide the transfer\nlength by info->ssize to turn it into an ATA sector count.  info->ssize is\nonly assigned in the READ CAPACITY handler, so it is still zero when a\nread request arrives earlier.\n\nSuch a request is sent during device scan: sd_probe() starts with\nmedia_present set and usb-storage sets read_before_ms for every device, so\nsd_revalidate_disk() calls sd_read_block_zero() right after\nsd_read_capacity(), even when READ CAPACITY failed, because\nread_capacity_error() deliberately keeps media_present set for drives that\nfail it with media loaded.  A CompactFlash reader that does not complete\nthe READ CAPACITY sequence, for example because a register access is\nstalled, therefore reaches usbat_flash_read_data() with info->ssize == 0:\n\n  Oops: divide error\n  RIP: 0010:usbat_flash_read_data+0x2a4/0x5c0\n\nThe ATA sector size of these readers is fixed at 512 bytes, so record it\nwhen the USBAT flash transport is selected, instead of waiting for a READ\nCAPACITY command to succeed.  The datafab and jumpshot drivers, which\nshare this code, already set it during device identification for the same\nreason.",
   "datePublished": "Dec 16, 2026, 4:02:07 PM",
-  "dateUpdated": "Dec 16, 2026, 4:02:07 PM",
+  "dateUpdated": "Dec 21, 2026, 8:46:43 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/85e5559a943f1eb9efc00f96299f857d3bc1bb92\nhttps://git.kernel.org/stable/c/3b7e9930cdb1a8092ac596936a395aacb44826dd\nhttps://git.kernel.org/stable/c/a88e19b6d77c8cc322be0c66fb0ff39765263218\nhttps://git.kernel.org/stable/c/57eb7cebf14077492fd6b1c915e1810e7dc3a341\nhttps://git.kernel.org/stable/c/2e3d89846e57269ba9061f8f3762c70364ddd2df\nhttps://git.kernel.org/stable/c/39cbb13df4c3eebd3285407ea3c6df0ad7f22136\n",
   "aliases": "CVE-2026-146048\nGHSA-p8g4-fxm5-gg6h\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "03ae4d1d-57a7-38db-8a7d-588fcfaa23b6",
@@ -31,14 +31,14 @@
       "product_version": "patch: 6.1.195"
     },
     {
-      "id": "40abf707-1901-3524-b3b2-999f2dac9caf",
+      "id": "4fece3c2-2435-315e-a49e-29648ff32178",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc5"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "6b1d4111-4f9c-36ed-9621-1a47cfc6e954",

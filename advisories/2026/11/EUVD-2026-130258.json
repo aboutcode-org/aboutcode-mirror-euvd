@@ -3,12 +3,12 @@
   "enisaUuid": "b4fbfb0e-a304-3568-a9b9-8202720ec82c",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nksmbd: prevent stale data from being written by SMB2 WRITE requests\n\nInitialize the compatibility byte in request buffers without zeroing\nthe entire allocation. Keep the one-byte compatibility exception for\nSMB2 messages so valid zero-length WRITE requests remain compatible,\nand validate the data range in the WRITE handlers against the current\ncompound request before accessing it.\n\nThis prevents stale request-buffer data from being written to files or\nsent to IPC pipes.",
   "datePublished": "Nov 19, 2026, 2:44:46 PM",
-  "dateUpdated": "Nov 23, 2026, 8:03:58 AM",
+  "dateUpdated": "Dec 21, 2026, 8:54:28 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/6a64849ea35b5eb247e8bbb60bb03d1a181223c3\nhttps://git.kernel.org/stable/c/344cc4368b1e29620a004dd36738537f464ef426\nhttps://git.kernel.org/stable/c/0f05dc524e8154f4aead793d4b3f58af3d32c66e\nhttps://git.kernel.org/stable/c/139e8a3d6edd0c5b5dfe4ada2f636146e1209dc3\nhttps://git.kernel.org/stable/c/fbe9fcda7ae8835b454c376de1d49232ab6bbcfb\nhttps://git.kernel.org/stable/c/97d489f68b85a5b64496e01d4cb3c0e092aa817e\nhttps://git.kernel.org/stable/c/bc0e0f5ac1d7b044d403f859406b4b66d4b1ce9b\n",
   "aliases": "CVE-2026-99534\nGHSA-4wmx-g5f2-g94v\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "20e4bcd7-4c3f-3c7b-9862-7a3270f8401f",
@@ -59,6 +59,16 @@
         }
       },
       "product_version": "6.1.30 <6.1.193"
+    },
+    {
+      "id": "3645611e-c5c4-3d27-acab-6090f3a7933c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "379fb0dc-5ae2-3858-9257-da426581f2ac",
@@ -169,16 +179,6 @@
         }
       },
       "product_version": "5.15.113 <5.15.226"
-    },
-    {
-      "id": "e145951a-498c-3e7b-9f97-cb71d7a9facf",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "e3ddb8c1-bb6e-3a32-85ef-19bc4d3979d8",

@@ -3,12 +3,12 @@
   "enisaUuid": "67a28093-886c-3504-a43d-b0dc01e76d15",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nvirtio: Release the OF node when unregistering the device\n\nvirtio_device_of_init() acquires the OF node reference once during device\nregistration. virtio_dev_remove() currently puts it on each driver unbind,\nalthough rebinding the driver does not acquire a new reference. Repeated\nunbinds can therefore consume references not owned by the virtio device.\nConversely, unregistering a device that never bound to a driver leaves\nthe reference held.\n\nMove the put to unregister_virtio_device() so it is paired with device\nregistration. Save the node pointer before device_unregister(), which\ncan free the virtio device, and put it after unregister has completed the\ndriver removal.",
   "datePublished": "Dec 16, 2026, 4:01:51 PM",
-  "dateUpdated": "Dec 19, 2026, 12:57:34 PM",
+  "dateUpdated": "Dec 21, 2026, 8:46:13 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/e5b431f62c8371fb10f2cb0d8aaa1eebedc690b4\nhttps://git.kernel.org/stable/c/177d24b9bd3ca56e785b302d80b76a577d0cfbef\nhttps://git.kernel.org/stable/c/969aebb79d49d693ee2c30c5bdabd4b10432ec78\nhttps://git.kernel.org/stable/c/efb3823786b4370efbb92f6ee51163733b5c4d46\nhttps://git.kernel.org/stable/c/94b8b52fe3e4330f83665d8798de37e39c0b471e\nhttps://git.kernel.org/stable/c/b31ad78b6fc87209556621f615020fc02390f005\n",
   "aliases": "CVE-2026-146017\nGHSA-j54h-95qc-hrh3\n",
   "assigner": "Linux",
-  "epss": 0.2,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "0927b9c7-00b3-3eb3-b9a3-d70dccf5b5f1",
@@ -81,6 +81,16 @@
       "product_version": "patch: 6.6.166"
     },
     {
+      "id": "9b060d68-1beb-331b-b1ff-cf8fe90b09c9",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "acffcc55-9a3e-3af1-baed-3a6b03b02a8d",
       "product": {
         "name": "Linux",
@@ -109,16 +119,6 @@
         }
       },
       "product_version": "694a1116b405d887c893525a6766b390989c8606 <94b8b52fe3e4330f83665d8798de37e39c0b471e"
-    },
-    {
-      "id": "d643d22f-105a-365f-9503-fa93265a2c9e",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
     },
     {
       "id": "e58517f7-7f0b-3a96-b906-4f32893af5fa",

@@ -3,12 +3,12 @@
   "enisaUuid": "d1b214c6-ebaa-337c-b1f0-44bb2cc33f5f",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsoc: fsl: cpm1: tsa: Fix clock leak in tsa_of_parse_tdms()\n\nThe error cleanup loop puts l1rsync_clk and l1rclk_clk a second time\nand never puts l1tsync_clk or l1tclk_clk, because the branches that\nguard the transmit clocks use the receive clock field names.\n\nUse the matching field in each branch so every clock acquired by\ntsa_of_parse_tdms() is released exactly once.\n\n[chleroy: Fixed the same in tsa_remove()]",
   "datePublished": "Nov 30, 2026, 1:25:39 PM",
-  "dateUpdated": "Nov 30, 2026, 1:25:39 PM",
+  "dateUpdated": "Dec 21, 2026, 8:12:56 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/ec692d8787dc8ea2d21716131b28a96d4c1221e5\nhttps://git.kernel.org/stable/c/bc9b557bff30d005cc92de4ba58425c461890ebc\nhttps://git.kernel.org/stable/c/7bc4323b464d134ded51822fb5b9930c8f682e46\nhttps://git.kernel.org/stable/c/c074497c77c10504dd25702d660784147ff9d4c7\nhttps://git.kernel.org/stable/c/46201d760c48e771fa2febfcb0787f22c3b71387\n",
   "aliases": "CVE-2026-138860\nGHSA-3mr9-vrv3-wcxh\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.18,
   "enisaIdProduct": [
     {
       "id": "1627fa9e-3d80-3a27-8f02-47d293a20a6b",
@@ -19,6 +19,16 @@
         }
       },
       "product_version": "1d4ba0b81c1cf2bfc0c55658f53809846ae9de52 <7bc4323b464d134ded51822fb5b9930c8f682e46"
+    },
+    {
+      "id": "43bf913e-6174-3919-853a-4259e5be44ed",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "44a058f1-1f72-3d5c-b28f-f334d61e65b1",
@@ -119,16 +129,6 @@
         }
       },
       "product_version": "patch: 6.18.63"
-    },
-    {
-      "id": "fa90ea29-b93c-3660-ab67-41c5fca45c12",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     }
   ],
   "enisaIdVendor": [

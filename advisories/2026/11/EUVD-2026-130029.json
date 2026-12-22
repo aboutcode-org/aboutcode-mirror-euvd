@@ -3,12 +3,12 @@
   "enisaUuid": "54b2a8bd-4435-328d-a535-79998cfa6422",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnfsd: clear XDR padding in GETXATTR replies\n\nnfsd4_vbuf_to_stream() uses a raw memcpy() for the first fragment of an\nattribute value. xdr_reserve_space() aligns the reservation but does not\ninitialize the extra bytes. If the complete value fits in that fragment,\nthe loop that clears padding for the final fragment is never entered.\n\nA remote client reading an attribute whose length is not a multiple of\nfour can therefore receive one to three stale bytes from the response\npage.\n\nEncode the first fragment with xdr_encode_opaque_fixed(), matching the\nfinal-fragment path and ensuring that any XDR padding is zeroed.",
   "datePublished": "Nov 19, 2026, 2:23:07 PM",
-  "dateUpdated": "Nov 23, 2026, 8:02:03 AM",
+  "dateUpdated": "Dec 21, 2026, 8:51:48 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/9fea978a36cc46870c32e404ce160abf917dd1c7\nhttps://git.kernel.org/stable/c/7a73ae3a6b3a0d37319ec9dc23bdb5906e695712\nhttps://git.kernel.org/stable/c/560803be825f30932af7ff97b7437059f55dced0\nhttps://git.kernel.org/stable/c/e2e76ac79296c3d0efdd0b7f183f33df7cee4c7e\nhttps://git.kernel.org/stable/c/842e2215a87d062b69d5170840f34fbd83f47b41\nhttps://git.kernel.org/stable/c/624531ecd48b96be2a94c964685762960bd11208\nhttps://git.kernel.org/stable/c/99ab5346b69834587b4ae59d1addea5960b50c8b\nhttps://git.kernel.org/stable/c/daba58690339ae86f1ebeb5197aa1369fae37e57\n",
   "aliases": "GHSA-vjw9-p823-g6p9\nCVE-2026-99371\n",
   "assigner": "Linux",
-  "epss": 0.22,
+  "epss": 0.24,
   "enisaIdProduct": [
     {
       "id": "0bfc014f-0f66-337e-a1c1-620c28de864c",
@@ -61,16 +61,6 @@
       "product_version": "patch: 6.12.117"
     },
     {
-      "id": "360ecff3-4b57-345d-969d-9c5954468460",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "39ca1e25-77e7-3f78-9d8d-31de7ca8001e",
       "product": {
         "name": "Linux",
@@ -99,6 +89,16 @@
         }
       },
       "product_version": "23e50fe3a5e6045a573c69d4b0e3d78aa6183323 <daba58690339ae86f1ebeb5197aa1369fae37e57"
+    },
+    {
+      "id": "92cad844-4188-351e-a983-0115b64669e4",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "96f62e7e-73ed-3060-90fa-1b41372d7417",

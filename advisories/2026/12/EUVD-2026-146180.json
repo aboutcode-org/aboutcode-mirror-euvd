@@ -3,12 +3,12 @@
   "enisaUuid": "84a07f64-fbc4-3770-91e3-9a17c657a728",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: systemport: restart DIM from the default profile on start\n\nA close or suspend can cancel the pending profile work and leave DIM in\nDIM_APPLY_NEW_PROFILE, where net_dim() does nothing. Adaptive coalescing\nthen stays stuck after the next open or resume. The poll also calls\nnet_dim() after napi_complete_done(), so it can queue new work after\nnapi_disable() has returned.\n\nRun net_dim() before completing NAPI. Reset the DIM state on start and\nbegin from the default profile, which is what\nbcm_sysport_init_rx_coalesce() programs.",
   "datePublished": "Dec 7, 2026, 1:38:28 AM",
-  "dateUpdated": "Dec 7, 2026, 1:38:28 AM",
+  "dateUpdated": "Dec 21, 2026, 8:43:05 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/3951cade6faac886afe41f9f57f906caeb91f7b7\nhttps://git.kernel.org/stable/c/4edcbf74b9350c3a205e41f0df3d777a3133bbb8\nhttps://git.kernel.org/stable/c/8197b3e3d51bc04d0d359bc8a5105ca0d548f206\nhttps://git.kernel.org/stable/c/e478fd03c987974cdbdee67730e66ae3745f2af0\nhttps://git.kernel.org/stable/c/64eeb829b6c4778eb49f7f3ff8522ab4348384e5\nhttps://git.kernel.org/stable/c/8e428e263fa4fd3a752db8d9e1e584307f446aae\n",
   "aliases": "GHSA-7wfp-m3x6-q385\nCVE-2026-143712\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.32,
   "enisaIdProduct": [
     {
       "id": "0490b78c-5f0a-34fe-9bc8-4b2b468596da",
@@ -81,6 +81,16 @@
       "product_version": "patch: 6.1.194"
     },
     {
+      "id": "34151b41-b81a-3c34-bd33-4635eac8c5f1",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "3604223d-684a-3301-9afb-0303c7c243c4",
       "product": {
         "name": "Linux",
@@ -109,16 +119,6 @@
         }
       },
       "product_version": "patch: 6.12.121"
-    },
-    {
-      "id": "b367dce7-1e8d-3a01-b5db-b5b4776c12a2",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
     },
     {
       "id": "e1543c39-bf4e-306b-a68e-42eba8b924b5",

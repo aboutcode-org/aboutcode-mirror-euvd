@@ -3,12 +3,12 @@
   "enisaUuid": "b60c0ca2-b407-34ee-9674-38a000dbfbcd",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbtrfs: zoned: don't wait for ordered extents in do_zone_finish()\n\ndo_zone_finish() calls btrfs_wait_ordered_roots(), which holds\nfs_info->ordered_operations_mutex while waiting for writeback. It can be\nreached from writeback itself:\n\n  cow_file_range()\n  `-> btrfs_reserve_extent()\n    `-> find_free_extent()\n      `-> btrfs_zone_finish_one_bg()\n        `-> do_zone_finish()\n\nIf another task holds the mutex and waits for that writeback, this\ndeadlocks.\n\nIn general, we want to ensure all writes in the block group to\ncomplete before finishing the zone, as relocation does. However, the\ncurrent callers do not need the wait (or cannot wait) in do_zone_finish():\n\n- Relocation already waits for reservations and ordered extents itself\n  before calling btrfs_zone_finish().\n- btrfs_delete_unused_bgs() checks that ->reserved is zero and sets the\n  block group read-only while holding groups_sem, so there can be no\n  in-flight data write.\n- btrfs_zone_finish_one_bg() is called from the allocation path and\n  cannot wait.\n\nDropping the wait is still safe. Once the block group is read-only,\n->reserved can only drop, and for data it only drops after the ordered\nextent's I/O has completed. So if ->reserved is zero, no data write is\nleft in flight. If it is non-zero, do_zone_finish() returns -EAGAIN,\nwhich all callers handle.\n\nThis makes btrfs_zone_finish_one_bg() fail with -EAGAIN when it races\nwith an allocation in the selected block group.",
   "datePublished": "Dec 3, 2026, 9:20:53 AM",
-  "dateUpdated": "Dec 14, 2026, 10:23:17 AM",
+  "dateUpdated": "Dec 21, 2026, 8:35:32 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/def2afac4f4a4bbf6c816ec4a9a0900d4d94c047\nhttps://git.kernel.org/stable/c/f508a91c82fc37fb05f1931494c155ac7ee13e40\nhttps://git.kernel.org/stable/c/d87f8bd1c92559fbd945ba7a202d0013c6436372\nhttps://git.kernel.org/stable/c/b9d98dbc30312db7eeb77f4ed46af9573f17bc93\nhttps://git.kernel.org/stable/c/bd1e6c8aacf49c9198ebe0664cc292052e597a43\nhttps://git.kernel.org/stable/c/bcad7df05237382237ad1517411721d839174009\n",
   "aliases": "GHSA-pf79-c6mw-3p9c\nCVE-2026-143241\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "03e822f5-73f4-300e-b9fb-020c273b09b1",
@@ -81,16 +81,6 @@
       "product_version": "393f646e34c18b85d0f41272bfcbd475ae3a0d34 <b9d98dbc30312db7eeb77f4ed46af9573f17bc93"
     },
     {
-      "id": "6f3aa7d8-43b8-3792-abaf-438aeddba62e",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
-    },
-    {
       "id": "6f93331c-89be-3ac5-a597-b833a413dc2c",
       "product": {
         "name": "Linux",
@@ -99,6 +89,16 @@
         }
       },
       "product_version": "f6ad412c647ac32e3ed2750b99c87c119daea9bb"
+    },
+    {
+      "id": "756908ed-29ab-36a1-b2f7-b0a63fef59f5",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "8422cc60-cb43-3333-b46e-317f21bb040d",

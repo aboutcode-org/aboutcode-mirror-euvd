@@ -3,12 +3,12 @@
   "enisaUuid": "2dddd757-d8e2-3026-8d71-12647bf04ae8",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: reuseport: honour SO_LOCK_FILTER in SO_DETACH_REUSEPORT_BPF\n\nSO_LOCK_FILTER lets a process lock the filters on a socket before\nhanding it to a less privileged one. Once it is set, the existing attach\nand detach paths reject changes to the socket's BPF filters with -EPERM,\nbut SO_DETACH_REUSEPORT_BPF does not check SOCK_FILTER_LOCKED. So an\nunprivileged process that receives a locked socket can still remove the\nreuseport program, which then changes how packets and connections are\nspread over the whole reuseport group.\n\nReturn -EPERM from reuseport_detach_prog() when the filter is locked,\nlike sk_detach_filter() does.\n\nFound with a static analysis tool and checked by hand.",
   "datePublished": "Dec 16, 2026, 4:03:34 PM",
-  "dateUpdated": "Dec 16, 2026, 4:03:34 PM",
+  "dateUpdated": "Dec 21, 2026, 8:49:13 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/c664fb630f3060d64336edc5825e525102469235\nhttps://git.kernel.org/stable/c/d6bb9b1b1b070db406ca2149eb4828c76cf0738e\nhttps://git.kernel.org/stable/c/33cb8b6a4173181fa2ee37052515c2fcdb956e27\nhttps://git.kernel.org/stable/c/e494ea56dbe1499cb9e3d9b8e917bd675035f102\nhttps://git.kernel.org/stable/c/24bcff5b897c13f64b09a4cbca2de3b4822a9c98\nhttps://git.kernel.org/stable/c/2b63c96c723cad8a69dc01a40789166199c98275\n",
   "aliases": "GHSA-4m6h-gqxf-jwx9\nCVE-2026-146204\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
     {
       "id": "10440b6c-9223-360d-92bd-0f19f6b5fa8e",
@@ -41,16 +41,6 @@
       "product_version": "patch: 7.3.9"
     },
     {
-      "id": "53a3e71c-9b50-3887-9c6e-238b14c886ff",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
-    },
-    {
       "id": "60b6eabf-368f-3741-a515-1dd6a1cc25df",
       "product": {
         "name": "Linux",
@@ -59,6 +49,16 @@
         }
       },
       "product_version": "patch: 6.18.68"
+    },
+    {
+      "id": "66757cdb-f051-3685-aa29-58c0beff8e58",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "67d76929-0be5-3340-9779-6765bfdf6b47",

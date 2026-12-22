@@ -3,12 +3,12 @@
   "enisaUuid": "8234304a-3ff1-3acc-a2c6-a0aa91729048",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\narm64: sdei: Run the event handler on the kernel vectors\n\nWith KPTI, VBAR_EL1 holds the trampoline vectors from the return to EL0\nuntil the next exception from EL0 maps the kernel and installs the\nkernel vectors. The trampoline vectors only handle exceptions from EL0;\ntheir current-EL half is zero-filled.\n\nAn SDEI event is dispatched regardless of PSTATE.DAIF, so it lands there\nwhenever the CPU is in user space. The SDEI entry trampoline maps the\nkernel but leaves VBAR_EL1 alone. An exception taken by the handler then\nexecutes the zeros, takes an undefined instruction exception to the same\nvector, and loops there forever. The event never completes and the CPU\nis lost; RCU stall reports are the first sign of it.\n\nRAS notifications land in user space whenever a task consumes the\nerror, and NMI backtraces land wherever the CPU happens to be. The GHES\nhandler takes no exception on its own, but any exception in the handler\npath does it: a WARN, a kprobe hit, or a fault fixed up by a _nofault()\naccessor.\n\nInstall the kernel vectors in __sdei_handler() when VBAR_EL1 holds the\ntrampoline vectors, and restore it before returning to firmware. The\nswitch covers irqentry_nmi_enter() and irqentry_nmi_exit() too, as Usama\nArif pointed out: their tracepoints and context tracking WARNs can take\nan exception as well.\n\nThe IRQ-like resume into user space must still go through the\ntrampoline to map the kernel. do_sdei_event() takes the interrupted\nVBAR_EL1 and keeps basing the resume address on it.\n\n[catalin.marinas@arm.com: use raw_cpu_read() for this_cpu_vector]",
   "datePublished": "Dec 5, 2026, 1:25:09 AM",
-  "dateUpdated": "Dec 5, 2026, 1:25:09 AM",
+  "dateUpdated": "Dec 21, 2026, 8:38:27 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/f0f0d0dfbaf1dd6dc191f9932ae058cad046b5d7\nhttps://git.kernel.org/stable/c/8168a93e0f68cbd14722bd129470fcf38a0026c8\nhttps://git.kernel.org/stable/c/b5e4d81dc0b3f2bd4d38c7de0733e790d5b04a27\nhttps://git.kernel.org/stable/c/5514b9e5743adbd11aa33b79bd544aa8d1a2ca88\nhttps://git.kernel.org/stable/c/0abc6e950b572bfde8981adb67de6238c66336bc\nhttps://git.kernel.org/stable/c/e337cf35ef29f3970b22bb0a5a14eb7815335245\nhttps://git.kernel.org/stable/c/b63d0a1425b96b4a484932a3466f2a84d3bdc2dd\nhttps://git.kernel.org/stable/c/9bf6ee7952c7ee151c30e0fffcfc61b58127c899\n",
   "aliases": "CVE-2026-143423\nGHSA-6wr2-7j3c-cp5h\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
     {
       "id": "07e7492f-4d39-3247-b3b8-6c8135249e51",
@@ -19,6 +19,16 @@
         }
       },
       "product_version": "79e9aa59dc29a995921fb01e64cd36b73cf5abe0 <e337cf35ef29f3970b22bb0a5a14eb7815335245"
+    },
+    {
+      "id": "1bcd5fb3-59bc-3571-9f63-f2920d7c73d6",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "1d06dd1d-ad99-3e1c-a627-206a2f16ede4",
@@ -49,16 +59,6 @@
         }
       },
       "product_version": "patch: 7.3.5"
-    },
-    {
-      "id": "4c81feeb-5b64-3c9e-921d-0765dda20c97",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
     },
     {
       "id": "4d7a1dac-dbf3-331c-aa82-31b2a7d941c3",

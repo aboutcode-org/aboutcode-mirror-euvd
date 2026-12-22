@@ -3,12 +3,12 @@
   "enisaUuid": "08bd4cc6-c5ac-3f8e-b212-3b7a2d547511",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nxfs: always forget cached ACLs if the attr fork swap succeeds\n\nLOLLM complains that xrep_xattr_rebuild_tree omits the xfs_forget_acl\ncall if the attr fork swap succeeds (and hence the acls might have\nchanged) but reaping the old attr fork fails.  Fix it so that we always\npurge the cached acls if the swap succeeds, even if subsequent steps do\nnot.  This avoids some cache coherency problems with access controls.",
   "datePublished": "Nov 19, 2026, 2:23:35 PM",
-  "dateUpdated": "Nov 19, 2026, 2:39:35 PM",
+  "dateUpdated": "Dec 21, 2026, 8:52:14 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/f56d0d49f555db88cac92b20dcc988664c72c280\nhttps://git.kernel.org/stable/c/8cce27911eb3f8bb16f04b0a913277de6b7506b4\nhttps://git.kernel.org/stable/c/2430132937e9ce5c6144db0de27439c31d189229\nhttps://git.kernel.org/stable/c/41ee987f53785b9443388a756912b1a0fe3c9592\n",
   "aliases": "CVE-2026-99398\nGHSA-7j2r-9hh8-2grf\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "00edf382-12c1-303b-9b9c-d7004f4008ea",
@@ -81,16 +81,6 @@
       "product_version": "patch: 6.12.117"
     },
     {
-      "id": "d4e9bb2b-161c-3bc0-9562-a4694d1ea0c7",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "de050096-b790-3e2c-b218-aa6eb12c255b",
       "product": {
         "name": "Linux",
@@ -99,6 +89,16 @@
         }
       },
       "product_version": "e47dcf113ae348678143cc935a1183059c02c9ad <8cce27911eb3f8bb16f04b0a913277de6b7506b4"
+    },
+    {
+      "id": "e19cf0de-8c42-35c1-9e56-1e8689da00bb",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "e4af3e7b-984c-3f4c-aaa9-92179c827b19",

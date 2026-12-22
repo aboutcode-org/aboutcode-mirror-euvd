@@ -3,12 +3,12 @@
   "enisaUuid": "92fc09a6-7052-3898-8d14-b7b82188a37f",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nusb: gadget: composite: pass the validated interface index\n\ncomposite_setup() validates the low byte of wIndex as an interface\nnumber, but passes the full 16-bit wIndex to the function's get_alt and\nset_alt callbacks.  FunctionFS reverse-maps the low byte and then uses\nthe original callback argument to index its fixed-size cur_alt array.\n\nPass the decoded and validated interface number to the callbacks.  This\nmatches the callback contract and prevents an out-of-bounds cur_alt\naccess when the high byte of wIndex is nonzero.",
   "datePublished": "Dec 16, 2026, 4:01:53 PM",
-  "dateUpdated": "Dec 16, 2026, 4:01:53 PM",
+  "dateUpdated": "Dec 21, 2026, 8:46:17 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/39f556ced2d68308e3aa72e7eb8333c54d72fb06\nhttps://git.kernel.org/stable/c/c7cdcbc0de68eb440a831fecb68adbf5dddf5464\nhttps://git.kernel.org/stable/c/6a2d0fede38b58f48e982e522000e33b1518f879\nhttps://git.kernel.org/stable/c/a26bd9acee2f35f9d9d7e8772740c8c8329adecb\n",
   "aliases": "GHSA-fpw3-g78c-crf4\nCVE-2026-146021\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "012ebc06-cb95-3e99-aa9f-719f8d2f2ac5",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "patch: 6.18.68"
-    },
-    {
-      "id": "186824c6-dffd-324d-a9d8-a2757a25d266",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
     },
     {
       "id": "21dbc564-95c5-3d5e-b0a8-a395d4682620",
@@ -99,6 +89,16 @@
         }
       },
       "product_version": "2f550553e23c889b54440bf05e2484d84105e48d <39f556ced2d68308e3aa72e7eb8333c54d72fb06"
+    },
+    {
+      "id": "ec6ff2dc-366a-3dea-8c2c-3856c0bd36c9",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "ef0244ff-467c-3697-8501-922b2bf04768",

@@ -3,12 +3,12 @@
   "enisaUuid": "84fe2149-7ff2-386f-b71c-01bb2f79d90f",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nscsi: mpi3mr: Fix out-of-bounds read of event data\n\nThe event data length from the reply is used as is, both when caching log\ndata and when sizing the buffer handed to the bottom half. A length larger\nthan the frame makes both of them read past the end of it.\n\nClamp the length to what the frame can hold.",
   "datePublished": "Nov 30, 2026, 1:37:23 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:23 PM",
+  "dateUpdated": "Dec 21, 2026, 8:26:51 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/c30a26613e8f9f7adc2d2299823be5375c63c215\nhttps://git.kernel.org/stable/c/ba1f0fbee3e5e21bfde09ccbbfd4c81597649198\nhttps://git.kernel.org/stable/c/3fc74c14bd8569156ce2855d1c90711d639afbff\nhttps://git.kernel.org/stable/c/6a7a4af377e1a07a6b32fc457c7c08690bac1223\nhttps://git.kernel.org/stable/c/08224d19be876d5ce30c52f2f7ef0b8eb1bef5a2\nhttps://git.kernel.org/stable/c/77554f01187d91c20f04d2a8e28270943ed64cca\n",
   "aliases": "CVE-2026-139725\nGHSA-4c8w-328m-gc8f\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.36,
   "enisaIdProduct": [
     {
       "id": "027e10ce-ab4b-3a59-99cf-570e339da6d4",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "patch: 6.18.65"
-    },
-    {
-      "id": "04042f0c-d9fb-3543-b2e3-c7702dc6ba11",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "16f373fc-ee5a-3112-b358-d0d82a0703f6",
@@ -109,6 +99,16 @@
         }
       },
       "product_version": "patch: 7.3.6"
+    },
+    {
+      "id": "a2a29945-8b6e-3831-8584-a671d07186d8",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "b910dc5c-088e-3a60-bc3a-4288b4531160",

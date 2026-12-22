@@ -3,12 +3,12 @@
   "enisaUuid": "980e05ca-92a8-3fa3-9c6f-4a1226201f5f",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: mctp: free reassembly head skb when key_add fails on SOM\n\nWhen a start-of-message fragment creates a new reassembly key on the\nbroadcast/bind path, mctp_frag_queue() stores the skb as\nkey->reasm_head before the key is made observable with mctp_key_add().\n\nIf mctp_key_add() fails (a race with another SOM packet for the same\nsource/dest/tag, or the receiving socket going away), the error path\nonly drops the key reference via mctp_key_unref().  The final key\ndestructor frees the key itself but not key->reasm_head, and since the\nkey was never added to any list, neither the expiry worker nor socket\nteardown can reach it to release the queued fragment.  The skb is\nleaked.\n\nFree key->reasm_head on the key_add failure path before releasing the\nkey.  Other teardown paths (__mctp_key_done_in(), EOM delivery) already\nclear reasm_head before the final unref, so this only affects the\nfailure path.",
   "datePublished": "Nov 30, 2026, 1:31:53 PM",
-  "dateUpdated": "Nov 30, 2026, 1:31:53 PM",
+  "dateUpdated": "Dec 21, 2026, 8:17:23 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/e9bb19cc98c66ad7fc695806e10b63a5c0dcec67\nhttps://git.kernel.org/stable/c/2f3bcca32ddf14dd61ea280089a3b1dd4c2493bb\nhttps://git.kernel.org/stable/c/29087f7d8a36155b805d8b70cc8940c66ed691fb\nhttps://git.kernel.org/stable/c/dcc521f4255a390c6e4d14f6cca8622a91c59585\nhttps://git.kernel.org/stable/c/d2bfe74a8fe219a86b86c1f126e1d722a5001790\n",
   "aliases": "CVE-2026-139134\nGHSA-vqjv-j5w8-g36v\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "051e44f5-4608-3cf1-a79f-f8dd27487c94",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "4a992bbd365094730a31bae1e12a6ca695336d57 <2f3bcca32ddf14dd61ea280089a3b1dd4c2493bb"
-    },
-    {
-      "id": "28764a38-71a0-3099-9606-7c387c18f4b4",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "6d317481-d94f-33b3-9330-a35946ec98d3",
@@ -119,6 +109,16 @@
         }
       },
       "product_version": "4a992bbd365094730a31bae1e12a6ca695336d57 <e9bb19cc98c66ad7fc695806e10b63a5c0dcec67"
+    },
+    {
+      "id": "eae410d8-0371-36c3-8b5c-c9762925f914",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "ff3f6ab9-16e8-340f-a687-7b628d94fdb9",

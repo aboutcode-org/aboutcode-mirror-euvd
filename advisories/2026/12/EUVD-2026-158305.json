@@ -3,12 +3,12 @@
   "enisaUuid": "038a9b3c-b049-3b72-a9d5-57ff92b4ff52",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nparisc: irq: Trace hardirq state in do_cpu_irq_mask()\n\nintr_extint calls do_cpu_irq_mask() with PSW[I] already clear. Since\ncommit 044d0d6de9f5 (\"lockdep: Only trace IRQ edges\"), its\nlocal_irq_disable() then skips trace_hardirqs_off(), and lockdep\nassertions fail in the timer tick:\n\n  WARNING: kernel/rcu/tree.c:2739 at rcu_sched_clock_irq+0x618/0x1f84\n\nThe return to a context with PSW[I] set has not been annotated since\nTRACE_IRQFLAGS_SUPPORT was enabled. Annotate both transitions.",
   "datePublished": "Dec 16, 2026, 3:19:19 PM",
-  "dateUpdated": "Dec 16, 2026, 3:19:19 PM",
+  "dateUpdated": "Dec 21, 2026, 8:45:33 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/14cdb986f5a7668602fdac0f6823dc9ddb70426f\nhttps://git.kernel.org/stable/c/b86c37ada17ae297d32c439d3a5502bbeb0db7ca\nhttps://git.kernel.org/stable/c/f3c3fe019dce359f8212596709cc21df9568ca64\nhttps://git.kernel.org/stable/c/e0aeb7618f5a53d1dbfc4a6ae130c8adfb1dbff9\nhttps://git.kernel.org/stable/c/0e330ce529e5cff33d962154b47cea52d9c13f18\nhttps://git.kernel.org/stable/c/a739c9192173c0437ed3c76f87f5a39532ef9fe1\n",
   "aliases": "GHSA-xm85-9xg2-vph5\nCVE-2026-145976\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.36,
   "enisaIdProduct": [
     {
       "id": "1997b943-2f86-35f8-a7b4-4ecc459943e3",
@@ -81,16 +81,6 @@
       "product_version": "patch: 0"
     },
     {
-      "id": "74547857-6526-3737-aac3-0ac6f4b59a6f",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
-    },
-    {
       "id": "97063a14-329d-38da-b41f-1251f48ca571",
       "product": {
         "name": "Linux",
@@ -119,6 +109,16 @@
         }
       },
       "product_version": "366dd4ea9d5f0eb78fdf4982d76506f99480ec0a <f3c3fe019dce359f8212596709cc21df9568ca64"
+    },
+    {
+      "id": "9f153a9a-5aca-3987-b130-a31c0b4180da",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "adcac3cf-5a5e-3100-b771-f355a5787a63",

@@ -3,13 +3,23 @@
   "enisaUuid": "2674c513-ccb1-3ae0-8de5-308184791ed3",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm: vmscan: allow writeout of swapcache folios without anon mappings\n\nPatch series \"mm: fix swapcache writeout and cluster table races\", v2.\n\nReviews of vswap and v1 of this series found bugs in existing swap code. \nAllow swapcache writeout without anon mappings, publish cluster tables\nwith the allocator locks held, and leave tableless clusters to the\nallocator.\n\n\nThis patch (of 3):\n\nUnfaulted zswap readahead folios can be dirty and in swapcache without\nan anonymous mapping. pageout() rejects them before swap_writeout(),\nso reclaim cannot write them out while their swap entries remain\nreferenced.\n\nAllow swapcache folios through the filesystem folio check. They already\nhave swap entries and can use the existing swap writeout path. Anonymous\nfolios outside swapcache have no mapping and already return PAGE_KEEP.\n\n\n mm/vmscan.c |    3 ++-\n 1 file changed, 2 insertions(+), 1 deletion(-)",
   "datePublished": "Dec 16, 2026, 4:03:22 PM",
-  "dateUpdated": "Dec 16, 2026, 4:03:22 PM",
+  "dateUpdated": "Dec 21, 2026, 8:48:55 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/730670bd6757c62e63cb6bc2733dc4c7864bd222\nhttps://git.kernel.org/stable/c/af993cb6b246578503687e05f7376802d7f8f3c1\nhttps://git.kernel.org/stable/c/4436e171b0a46e06c16b8eb7dcc9e7ff5436dcee\n",
   "aliases": "GHSA-v8r3-wj9h-gf7c\nCVE-2026-146185\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.35,
   "enisaIdProduct": [
+    {
+      "id": "0ab40f69-e70a-35b1-8438-df8c1e4abd94",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "11045798-2eea-3839-a72c-9dcb1a63a50f",
       "product": {
@@ -49,16 +59,6 @@
         }
       },
       "product_version": "patch: 7.3.9"
-    },
-    {
-      "id": "9a13cfe3-bd42-382b-a865-cc07ed483967",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
     },
     {
       "id": "bf4e0ebf-7e2e-307b-8f91-58b300592522",

@@ -3,24 +3,64 @@
   "enisaUuid": "f920e846-f8b3-376c-aaaa-2a5b71d3fb0e",
   "description": "When tarfile or zipfile command line interface (CLI) is used to\n\ndecompress an archive, a Python script shadowing the stdlib can be\n\ncreated. Then if an error occurs during decompressing the next file,\n\nthe newly created Python script is executed. This is especially true\n\nif the created Python is called traceback.py. The problem is that\n\nPython adds the current directory to sys.path when python -m MODULE is\n\nrun, and the archive is also decompressed in the current directory.\n\n\n\nThe fix removes sys.path[0] in gzip, tarfile and zipfile command line\n\ninterface to prevent shadowing standard library modules from extracted\n\nfiles.",
   "datePublished": "Nov 10, 2026, 4:33:49 PM",
-  "dateUpdated": "Nov 11, 2026, 4:56:12 AM",
+  "dateUpdated": "Dec 21, 2026, 3:50:14 PM",
   "baseScore": 5.3,
   "baseScoreVersion": "4.0",
   "baseScoreVector": "CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:A/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
-  "references": "https://github.com/python/cpython/issues/161705\nhttps://github.com/python/cpython/pull/161706\nhttps://mail.python.org/archives/list/security-announce@python.org/thread/ZKKA4Q7B35JEHSDIJNZ6TYKRDQJUHDAG/\n",
+  "references": "https://github.com/python/cpython/issues/161705\nhttps://github.com/python/cpython/pull/161706\nhttps://mail.python.org/archives/list/security-announce@python.org/thread/ZKKA4Q7B35JEHSDIJNZ6TYKRDQJUHDAG/\nhttps://github.com/python/cpython/commit/57d1e4ca9b2dcc2966a4e07dec21444c63f9f125\nhttps://github.com/python/cpython/commit/673607ef5362c62144fb7c3a78cf6d66dffd5bfb\nhttps://github.com/python/cpython/commit/8aa5d657e4d3f1a4cca5ff6c976e2e868e0a9056\nhttps://github.com/python/cpython/commit/cf8df7df7f0fe282d98828878547034230dd0c81\nhttps://github.com/python/cpython/commit/e891a9117985888df3e5d48145cf07ddda098335\n",
   "aliases": "CVE-2026-115791\nGHSA-mcvr-4p4q-h9hh\n",
   "assigner": "PSF",
-  "epss": 0.0,
+  "epss": 0.16,
   "enisaIdProduct": [
     {
-      "id": "b456b5fc-63ca-3efa-afa3-55c1883466d6",
+      "id": "0ade8aa8-0344-3fb3-b233-908738173c8f",
       "product": {
         "name": "CPython",
         "vendor": {
           "name": "Python Software Foundation"
         }
       },
-      "product_version": "0 <3.16.0"
+      "product_version": "3.13.0 <3.13.19"
+    },
+    {
+      "id": "4dc6eb24-bec2-384b-a4ef-057b22fc066d",
+      "product": {
+        "name": "CPython",
+        "vendor": {
+          "name": "Python Software Foundation"
+        }
+      },
+      "product_version": "0 <3.12.17"
+    },
+    {
+      "id": "7e6530a2-6d74-34e6-97fe-b037112a532c",
+      "product": {
+        "name": "CPython",
+        "vendor": {
+          "name": "Python Software Foundation"
+        }
+      },
+      "product_version": "3.16.0a1 <3.16.0a2"
+    },
+    {
+      "id": "83be4789-f3de-395a-8413-f3802ba067db",
+      "product": {
+        "name": "CPython",
+        "vendor": {
+          "name": "Python Software Foundation"
+        }
+      },
+      "product_version": "3.14.0 <3.14.11"
+    },
+    {
+      "id": "f4354271-567a-3e4f-b537-fbd98ebcf770",
+      "product": {
+        "name": "CPython",
+        "vendor": {
+          "name": "Python Software Foundation"
+        }
+      },
+      "product_version": "3.15.0 <3.15.3"
     }
   ],
   "enisaIdVendor": [

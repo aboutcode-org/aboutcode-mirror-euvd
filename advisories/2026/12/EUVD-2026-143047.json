@@ -3,12 +3,12 @@
   "enisaUuid": "cd562787-9fbc-30f1-9067-d651101435ff",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\n9p: use fc->net_ns for network namespace in RDMA and socket transports\n\nThe 9p RDMA transport currently passes &init_net to rdma_create_id().\nAs a result, RDMA address resolution and connection setup are performed\nin the initial network namespace, even when the mount is initiated from\na non-initial network namespace.\n\nThis differs from the socket-based 9p transports, which create sockets\nin current->nsproxy->net_ns.  Use fc->net_ns for both the RDMA and\nsocket transports instead, so that transport setup follows the VFS\nmount namespace context rather than depending on the calling process's\ncurrent namespace.\n\nThis avoids surprising behaviour where a 9p RDMA mount from a container\nor other non-initial network namespace may use the host namespace for\nRDMA CM operations.",
   "datePublished": "Dec 3, 2026, 9:22:38 AM",
-  "dateUpdated": "Dec 3, 2026, 9:22:38 AM",
+  "dateUpdated": "Dec 21, 2026, 8:38:02 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/5b0a1c15ffcb9aedabaf75f086134d6b2a99148b\nhttps://git.kernel.org/stable/c/c75a54f46694c16867a81ddde07a376ffe94f545\nhttps://git.kernel.org/stable/c/f20d28cc1e9ac9da0a63bbfe048e3ce4d501d182\nhttps://git.kernel.org/stable/c/37dce65a0b4356d7ec289a5d09cece5db241c302\n",
   "aliases": "GHSA-v9gc-47x4-66xg\nCVE-2026-143397\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.28,
   "enisaIdProduct": [
     {
       "id": "0df034ef-3553-3b39-af92-74a0eaaa0b6e",
@@ -41,14 +41,14 @@
       "product_version": "fa20105e09e97e81aadf02f722c31195e4a75c84 <5b0a1c15ffcb9aedabaf75f086134d6b2a99148b"
     },
     {
-      "id": "35da797c-d4b2-3915-a92e-f3df4a8850b6",
+      "id": "3c0b5156-c085-3df9-85c1-511064f15fd1",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc2"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "5bb95300-ee72-3c88-9ecd-6224137ba960",

@@ -3,22 +3,22 @@
   "enisaUuid": "15c028d0-8dfb-3f87-9ab0-9d3b714b6c49",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmd/raid5: protect big_stripe_tree lookup with RCU\n\nbig_stripe_tree is updated under tree_lock, and deleted radix-tree\nnodes are freed after an RCU grace period.  r5c_big_stripe_cached()\nused to run under an RCU read-side critical section, but that protection\nwas removed together with unrelated rdev lookup protection.\n\nThe lookup can now be preempted while walking the tree, allowing a\nconcurrent deletion and grace period to complete before the walk\nresumes.  Protect the lookup locally with rcu_read_lock().  Only the\npresence of the entry is used after unlocking.",
   "datePublished": "Nov 30, 2026, 1:35:42 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:42 PM",
+  "dateUpdated": "Dec 21, 2026, 8:23:53 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/14a9ade8b82738d4ce1294866ba82e3a50d0193f\nhttps://git.kernel.org/stable/c/f34d9ff04eaaac91ef740ce2fe23344439babf11\nhttps://git.kernel.org/stable/c/0205b18e26afb24452d5b31f9624dd2dc59de3f8\nhttps://git.kernel.org/stable/c/73b0df929494522acf9ccc8dafea4f721166965b\n",
   "aliases": "GHSA-439r-q2qm-mqp7\nCVE-2026-139540\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
-      "id": "1176c95d-29dd-32eb-8e99-faf9e4a09ab7",
+      "id": "18c0692d-d04e-3c42-9415-8bbd0e523cf0",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "2534516a-60d0-3f87-9948-65d26b591b9d",

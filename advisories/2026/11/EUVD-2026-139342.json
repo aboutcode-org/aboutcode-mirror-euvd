@@ -3,12 +3,12 @@
   "enisaUuid": "db67559d-6aba-32c6-a9cb-b9bf2f851df0",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nHID: Intel-thc-hid: Intel-quicki2c: Use hid_safe_input_report()\n\nReplace the deprecated hid_input_report() with\nhid_safe_input_report(), which takes the allocated size of the input\nreport buffer and allows hid-core to validate the reported data length\nagainst the actual buffer size.\n\nTrack the allocated size of qcdev->input_buf in the new input_len\nfield and pass it through quicki2c_hid_send_report() to\nhid_safe_input_report() to prevent potential out-of-bounds reads.",
   "datePublished": "Nov 30, 2026, 1:36:34 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:34 PM",
+  "dateUpdated": "Dec 21, 2026, 8:25:25 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/8836f2dbac0f8f9ad352ad2312a36eab47493021\nhttps://git.kernel.org/stable/c/f011c23a7ed77777ee614c4355703d47e29dd05d\nhttps://git.kernel.org/stable/c/48c72318ef1e9017b6c34cf73eed453d0dc9c2d4\n",
   "aliases": "CVE-2026-139636\nGHSA-5pjp-5j55-hrwc\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "2c8747aa-2416-3388-91ea-c9379798a34f",
@@ -41,16 +41,6 @@
       "product_version": "6.12.114 <6.13"
     },
     {
-      "id": "5705ce85-db7d-316f-aede-91d748b65658",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "780aa7f3-39e5-3f52-8626-ac0c5df1bbfc",
       "product": {
         "name": "Linux",
@@ -69,6 +59,16 @@
         }
       },
       "product_version": "8f71034649738fdeb6859b8d6cddf132024fac06 <8836f2dbac0f8f9ad352ad2312a36eab47493021"
+    },
+    {
+      "id": "b4942c20-8a45-318d-a229-47481c93a692",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "b510ad23-e155-39c6-9a57-1251b07e169d",

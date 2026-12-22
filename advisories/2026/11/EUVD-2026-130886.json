@@ -3,12 +3,12 @@
   "enisaUuid": "64fb752c-946f-3d14-8e78-91cb425c5bdb",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/vc4: Drop the BO reservations outside of job_lock\n\nvc4_queue_submit() calls drm_exec_fini() with job_lock held and interrupts\ndisabled. Besides unlocking the reservations, drm_exec_fini() frees the\nobject array with kvfree(), which asks for preemptible task context or a\nnon-NMI interrupt, and may reach might_sleep() through vfree().\n\nConsidering that an array that exceeds a page can take the vmalloc\nfallback, call drm_exec_fini() once job_lock is dropped. The reservations\nare then held across the job kick, which is harmless as nothing in the\ncompletion path takes a BO reservation.\n\nNote that vc4_attach_fences() has to stay inside the critical section, as\nit walks exec, which the job done worker is free to release as soon as\njob_lock is dropped.",
   "datePublished": "Nov 20, 2026, 5:51:35 AM",
-  "dateUpdated": "Nov 20, 2026, 5:51:35 AM",
+  "dateUpdated": "Dec 21, 2026, 8:58:22 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/548546866909b5e7dea02ac0efb9e1b8d6652d77\nhttps://git.kernel.org/stable/c/6bdd3a24acae6a5f888cca9c148a5c8175f1c5b0\nhttps://git.kernel.org/stable/c/8ef66514d7b993c9fb96a5886f001e3556610c1c\n",
   "aliases": "GHSA-m5fx-q296-mgqq\nCVE-2026-99769\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.16,
   "enisaIdProduct": [
     {
       "id": "3f2573e3-c8e2-375c-a9af-bf3d5e31ba7d",
@@ -51,6 +51,16 @@
       "product_version": "04630796c437a9285643097825cbd3cd06603f47 <548546866909b5e7dea02ac0efb9e1b8d6652d77"
     },
     {
+      "id": "da8bd2bf-b8b7-3059-a709-93136fb51eb2",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "e1d9af9e-dc06-3abc-b3ff-aff096f3fd55",
       "product": {
         "name": "Linux",
@@ -69,16 +79,6 @@
         }
       },
       "product_version": "patch: 6.18.64"
-    },
-    {
-      "id": "f7e6a688-b8ff-32d4-bcb3-15e8209e0bc6",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
     },
     {
       "id": "f828291f-b2f5-3ea1-ba0b-27b6c18333de",

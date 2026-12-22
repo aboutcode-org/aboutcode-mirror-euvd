@@ -3,12 +3,12 @@
   "enisaUuid": "1b815858-3c2d-3c20-9654-7f0fbd104394",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nspi: rockchip-sfc: skip DMA cleanup in PIO mode\n\nWith rockchip,sfc-no-dma, probe skips allocating and mapping the transfer\nbuffer. However, controller registration failure and driver removal still\ncall dma_unmap_single() for that nonexistent mapping.\n\nGuard the DMA mapping and buffer cleanup with use_dma. Keep the existing\ncleanup for allocation and mapping failures on the DMA path.\n\nThis issue was identified during our ongoing static-analysis research while\nreviewing kernel code.",
   "datePublished": "Nov 30, 2026, 1:36:28 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:28 PM",
+  "dateUpdated": "Dec 21, 2026, 8:25:15 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/697cb8e7095cef461965dc143b0b6f77164b1634\nhttps://git.kernel.org/stable/c/66d30f7c9062e5e5bbd2c6999c371fed0cac5cf6\nhttps://git.kernel.org/stable/c/926f9c44a76fe9e722180d0804c607c6cf1ebbb4\n",
   "aliases": "GHSA-6mpc-whv7-j9m7\nCVE-2026-139625\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "17abc037-2957-3316-bf07-6e54d4195136",
@@ -71,16 +71,6 @@
       "product_version": "ee795e82e10197c070efd380dc9615c73dffad6c <697cb8e7095cef461965dc143b0b6f77164b1634"
     },
     {
-      "id": "8896a3d1-41a2-3219-97b3-2981ef4f64a2",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "9d85bff0-9b04-3a35-b1e7-10e3b5ca9ead",
       "product": {
         "name": "Linux",
@@ -89,6 +79,16 @@
         }
       },
       "product_version": "ee795e82e10197c070efd380dc9615c73dffad6c <926f9c44a76fe9e722180d0804c607c6cf1ebbb4"
+    },
+    {
+      "id": "a8886e41-d1e6-33ad-899a-ed7a5ca4f2fc",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "b7864eb0-0da0-36f2-be40-e05ec9b97e72",

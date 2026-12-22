@@ -3,12 +3,12 @@
   "enisaUuid": "86cd22f3-0c85-3b8b-b42c-29a8b4b5fadf",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmtd: rawnand: ndfc: use devm_platform_ioremap_resource()\n\nReplace the open-coded of_iomap()/iounmap() with the managed\ndevm_platform_ioremap_resource() helper. This fixes a mapping leak on\ndriver remove (the old code never called iounmap()) and simplifies the\nerror path by dropping the manual cleanup in ndfc_probe().\n\nThere is no overlapping memory-region concern introduced by this\nchange: each supported board DT describes a single ndfc node with a\nunique 0x2000 register region, and the EBC parent uses dcr-reg rather\nthan a MEM reg resource, so the newly added request_mem_region() cannot\nconflict with an existing reservation. Distinct chip selects map to\ndistinct 64-bit physical addresses, so CS instances do not overlap.",
   "datePublished": "Nov 30, 2026, 1:27:24 PM",
-  "dateUpdated": "Nov 30, 2026, 1:27:24 PM",
+  "dateUpdated": "Dec 21, 2026, 8:16:03 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/4fae8466a191eb557d1b9c2cf66baa99096ee233\nhttps://git.kernel.org/stable/c/d72b01308055291841ff801b44526e60f26fe705\nhttps://git.kernel.org/stable/c/633f36d825df59754fb85ce40e9f1e7386d03973\nhttps://git.kernel.org/stable/c/02def76d9efddae77e63299652f2f63ff8355450\nhttps://git.kernel.org/stable/c/09f9b88965435a2bb9cf47d7526390e58ae453c5\nhttps://git.kernel.org/stable/c/e2084710f37683a16bb9fc07ef57ad1e14218014\nhttps://git.kernel.org/stable/c/c72b7b9cf0736a1e135a9c7d5869d5ad39dfc5ca\nhttps://git.kernel.org/stable/c/0d66f9895f286d2fab396a71e6efeb95c4a7e5a6\n",
   "aliases": "GHSA-pf7m-p78f-fq86\nCVE-2026-139050\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.37,
   "enisaIdProduct": [
     {
       "id": "03e8a281-1f34-3b64-9bc8-20ec09776276",
@@ -31,16 +31,6 @@
       "product_version": "patch: 6.6.163"
     },
     {
-      "id": "19a2dc1f-54d9-3703-a2b4-3b6f2fa2fd33",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "2f293c7a-51b4-33d9-9832-839fa6076a27",
       "product": {
         "name": "Linux",
@@ -49,6 +39,16 @@
         }
       },
       "product_version": "patch: 7.3.4"
+    },
+    {
+      "id": "4c0258a3-8bfd-3dbf-b53d-4838594fdd11",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "50666d1d-8848-354b-b66c-14bb9b64c9dc",

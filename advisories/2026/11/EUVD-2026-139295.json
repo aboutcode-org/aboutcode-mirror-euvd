@@ -3,14 +3,14 @@
   "enisaUuid": "4cb6fbc3-f8ac-3a61-a629-7ca81c5771dd",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nRDMA/bnxt_re: Fix the PD and DPI table size\n\nThe PD and DPI bitmaps were sized as max >> 3 (bytes),\nbut bitmap ops (set_bit(), clear_bit(), find_first_bit(),\ntest_and_set_bit()) operate on whole unsigned long words,\nso whenever max isn't a multiple of BITS_PER_LONG,\nthe buffer under-allocates and the top word's bitops\nread/write past the end of the kmalloc()'d buffer.\nMost exposed on the DPI table, since dpit->max comes from the\nfirmware-reported dev_attr->max_dpi with no alignment guarantee.\n\nFix the size of both allocations with\nBITS_TO_LONGS(max) * sizeof(unsigned long).",
   "datePublished": "Nov 30, 2026, 1:36:09 PM",
-  "dateUpdated": "Dec 1, 2026, 5:42:52 AM",
+  "dateUpdated": "Dec 21, 2026, 8:24:40 AM",
   "baseScore": 7.0,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
   "references": "https://git.kernel.org/stable/c/7fc3d76a85e375ad4b8a973b62f1375e843c2d7e\nhttps://git.kernel.org/stable/c/9e8815ce3cd311483ea77b234e37ccae13afec18\nhttps://git.kernel.org/stable/c/5ac21522aeecb95dd6552d17fbdbc005557c801a\nhttps://git.kernel.org/stable/c/d93cb72b3cb39780494e2bf8df1c295e2f334fc6\nhttps://git.kernel.org/stable/c/83fafba5f73431bf34ef19b23d024854b07c95a1\nhttps://git.kernel.org/stable/c/2660aff8fcabfeeadb31b09ab1cafa82edff7da5\nhttps://git.kernel.org/stable/c/d186095b3e9e19e348e9001279cf0b82e13e7c7e\nhttps://git.kernel.org/stable/c/aa6c2ef821a6ba7f3fd58cfcc031b2d16f3811c6\n",
   "aliases": "CVE-2026-139589\nGHSA-gvf2-mfc3-4fxf\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.16,
   "enisaIdProduct": [
     {
       "id": "0a0144c3-e683-3bce-88c6-11e344177ed7",
@@ -51,16 +51,6 @@
         }
       },
       "product_version": "patch: 6.1.193"
-    },
-    {
-      "id": "25b1b070-57e1-32ea-a207-06c1904ba9b3",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "274a1b7f-f0a2-32bf-8390-ce596234aeb4",
@@ -181,6 +171,16 @@
         }
       },
       "product_version": "patch: 6.12.119"
+    },
+    {
+      "id": "fb4a3fe1-216b-3d22-b88a-8ca8bdf5a5ea",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "fefafda4-594c-352a-ac9a-8037b97495c4",

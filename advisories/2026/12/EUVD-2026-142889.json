@@ -3,12 +3,12 @@
   "enisaUuid": "3102179e-bf29-3188-a8de-c9386496de82",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nNFS: update ctime for atime-only UTIME_NOW requests\n\nWhen an NFS client holds a timestamp delegation, utimensat()\nwith atime set to UTIME_NOW and mtime set to UTIME_OMIT reaches\nnfs_setattr() with ATTR_TIMES_SET but without ATTR_ATIME_SET.\n\nThere may be other paths that can reach here as well.\n\nThe delegated-atime fast path treats this as an implicit atime\nupdate, clears ATTR_ATIME and returns success without updating\nctime.\n\nAdd check for ATTR_TIMES_SET along with ATTR_ATIME_SET (OR) so\nexplicit timestamp requests use the normal SETATTR path while\nincidental atime updates can keep using the local shortcut.",
   "datePublished": "Dec 3, 2026, 9:20:52 AM",
-  "dateUpdated": "Dec 3, 2026, 9:20:52 AM",
+  "dateUpdated": "Dec 21, 2026, 8:35:30 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/e61cfa34c0e9b8d7242f969838766fc17f550b1e\nhttps://git.kernel.org/stable/c/7ea0eb5e60b37d0e277bfc4546cea4f647ef2e5d\nhttps://git.kernel.org/stable/c/80b1402861c667d8c28297aedd5dd343fde36530\nhttps://git.kernel.org/stable/c/a38d7cc8c90f0d093550487c2905b51db0be1522\n",
   "aliases": "GHSA-64mm-gh59-rphc\nCVE-2026-143239\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "440d7b61-da75-3a79-802e-6f9d167cb354",
@@ -61,16 +61,6 @@
       "product_version": "patch: 6.12.120"
     },
     {
-      "id": "abc360e1-ff3e-378d-9e2d-e45417633204",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
-    },
-    {
       "id": "bce3d89e-1879-3970-aaae-816b22dc6a44",
       "product": {
         "name": "Linux",
@@ -99,6 +89,16 @@
         }
       },
       "product_version": "patch: 6.18.66"
+    },
+    {
+      "id": "dad4e986-7b0d-3f83-aded-571e885cc55c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "deffa981-56c8-35c1-9875-2c975e7df38c",

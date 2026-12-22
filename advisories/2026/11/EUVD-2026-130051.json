@@ -3,13 +3,23 @@
   "enisaUuid": "cb166e24-aac4-345f-9de2-7a8e55ab19cd",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nxfs: don't overrun incore inode when cleaning attr forks\n\nLOLLM noticed that xrep_dinode_check_afork doesn't check for a\ndi_forkoff value that is so large that the attr fork would begin after\nthe end of the inode space.  This causes afork_{ptr,size} to be\nnonsense.  What we really ought to do here is zap the attr fork.",
   "datePublished": "Nov 19, 2026, 2:23:31 PM",
-  "dateUpdated": "Nov 19, 2026, 2:39:15 PM",
+  "dateUpdated": "Dec 21, 2026, 8:52:09 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/4a6217e7bdf3b1cdd28799d19c175cb3bad375ec\nhttps://git.kernel.org/stable/c/6b93f0aeb8815a3ad296492e97173f9fc137340e\nhttps://git.kernel.org/stable/c/471e4ae43cc5f931430f7701df45ce82c8afc05d\nhttps://git.kernel.org/stable/c/c28b4b48deac17749ed1ebe4289a4ba73541ddc6\n",
   "aliases": "GHSA-f5vj-8w2x-hcjh\nCVE-2026-99393\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
+    {
+      "id": "090b2ed1-1fd9-3540-ba86-bb473130337a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "294f97fa-7b4d-367b-b14d-b3f6085b5804",
       "product": {
@@ -29,16 +39,6 @@
         }
       },
       "product_version": "patch: 6.18.61"
-    },
-    {
-      "id": "33a25485-6e66-358f-b5ab-3b72a912d939",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "3cbc52bc-1aae-3b11-bcb4-929c0e67f58f",

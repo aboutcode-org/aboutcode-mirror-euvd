@@ -3,12 +3,12 @@
   "enisaUuid": "ba6320dc-cca9-3a42-9a64-786b2fef2ba9",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: qcom: camss: vfe: Fix VFE reset while another line is streaming\n\nvfe_disable_output() stops the write masters of the line being\ndisabled and then resets the whole VFE. The reset is not limited to\nthat line.\n\nWhen two lines of one VFE stream at the same time, which is the case\nwhenever a CSID demultiplexes several virtual channels to different\nRDIs, stopping the first line resets the VFE underneath the second\nline. The second line's write master configuration is wiped, the\nbuffers it had in flight are never completed, and the VFE is left in\na state in which the next global reset is not acknowledged. Stopping\nor restarting the second line then fails with:\n\n  VFE reset timeout\n\nMove the reset to vfe_disable() and do it under stream_lock, as part\nof the decrement that makes the count reach zero, so that exactly one\ncaller resets and no line can be enabled while the reset runs.\nStopping the line's write masters is enough to quiesce that line on\nits own. With a single line streaming, the reset happens exactly as\nbefore.\n\n[bod: Converted vfe_disable_output to void]",
   "datePublished": "Nov 30, 2026, 1:26:26 PM",
-  "dateUpdated": "Nov 30, 2026, 1:26:26 PM",
+  "dateUpdated": "Dec 21, 2026, 8:14:18 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/04c715be88729b63dfbe4e49b83d1a45aa390f10\nhttps://git.kernel.org/stable/c/c5bd5b3fdd167d19ed14cb2e5997c14eb1aa32ca\nhttps://git.kernel.org/stable/c/3d05f99ba9488e0436869347f598fcc9a3773762\nhttps://git.kernel.org/stable/c/d5a82968ecc160bc48063912cf9e16f2c5ddd871\nhttps://git.kernel.org/stable/c/f73b13bd811b876f9481697e9b197f28ad11e646\nhttps://git.kernel.org/stable/c/bb1d103df3c398f7775f488f85f0aa94060a4b94\nhttps://git.kernel.org/stable/c/e5d4b0e69a4017fd39354499c9d7583f625f0524\n",
   "aliases": "CVE-2026-138945\nGHSA-x957-43x2-689m\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "0120cd82-824a-3d32-82f3-bc56a3afb058",
@@ -121,6 +121,16 @@
       "product_version": "7319cdf189bb643c6d56e5898ef89ad7c3ef6c31 <3d05f99ba9488e0436869347f598fcc9a3773762"
     },
     {
+      "id": "c07d3cec-22a9-3a53-bda4-3948af6f6cb2",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "d1981a4e-3d52-39f2-8822-6b7e26f651a2",
       "product": {
         "name": "Linux",
@@ -129,16 +139,6 @@
         }
       },
       "product_version": "patch: 6.1.193"
-    },
-    {
-      "id": "d24c328f-5373-3669-b5b7-220b8230741c",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "d26dcca1-af7f-314f-9a2e-de4f8f1ea3a4",

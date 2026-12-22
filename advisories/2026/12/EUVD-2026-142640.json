@@ -3,12 +3,12 @@
   "enisaUuid": "d3e9d44a-b893-314c-9486-d350f91a76bb",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndm-sysfs: fix misbehavior if kobject_init_and_add fails\n\nIf kobject_init_and_add fails, we must call kobject_put (see the comment\nat kobject_init_and_add).\n\nBefore calling kobject_init_and_add, we must zero the kobject (see\nhttps://lwn.net/Articles/52085/). If the first call to dm_sysfs_init\nfailed, it may be called again, and that second call would see an\nuninitialized kobject.",
   "datePublished": "Dec 3, 2026, 9:17:59 AM",
-  "dateUpdated": "Dec 6, 2026, 12:35:11 AM",
+  "dateUpdated": "Dec 21, 2026, 8:32:02 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/4f0045fbead234751e7a89aa899c88e8833ec70f\nhttps://git.kernel.org/stable/c/61f181e351020f01027e0e78b933a3b004df46cb\nhttps://git.kernel.org/stable/c/fd785c0848c55a47d8891374087241105fe0cd81\nhttps://git.kernel.org/stable/c/5785aaf23e77391c9a6a4fc1e024ae8e8b487618\nhttps://git.kernel.org/stable/c/57b11b31d9a5453b87eac5c305b4c29e6047d80d\nhttps://git.kernel.org/stable/c/ab8bfdfcbd88e757ab7fbe215fe7fdb2ef72ecba\nhttps://git.kernel.org/stable/c/b1c8bb1867a9bfaf7c4dd3ad890a9ed621a96005\nhttps://git.kernel.org/stable/c/406d576cc457203cf86eac7f17839b2efec81db4\n",
   "aliases": "GHSA-wh34-6xvf-8cgc\nCVE-2026-143024\n",
   "assigner": "Linux",
-  "epss": 0.36,
+  "epss": 0.41,
   "enisaIdProduct": [
     {
       "id": "1635fb1a-e09d-3c43-b9bb-27deaac6a0a6",
@@ -39,16 +39,6 @@
         }
       },
       "product_version": "784aae735d9b0bba3f8b9faef4c8b30df3bf0128 <406d576cc457203cf86eac7f17839b2efec81db4"
-    },
-    {
-      "id": "33f9c76a-df33-3628-a2c4-822a8a9dbffd",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
     },
     {
       "id": "38b7d75b-3921-3a18-9624-95cdd6302a67",
@@ -119,6 +109,16 @@
         }
       },
       "product_version": "patch: 5.15.227"
+    },
+    {
+      "id": "c3db819f-6c42-32c2-a4d6-b90a51af2c3c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "c4d4bc95-563e-3e6b-aab7-8b7e7eed694f",

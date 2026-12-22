@@ -3,12 +3,12 @@
   "enisaUuid": "46b57bf8-6e85-3e95-9b6a-e9e585234390",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nima: reject a kexec buffer whose declared size exceeds the buffer\n\nima_restore_measurement_list() parses the measurement list persisted across\nkexec.  It computes the parse end directly from the blob:\n\n\tbufendp = buf + khdr->buffer_size;\n\nkhdr->buffer_size is a u64 read straight from the persisted buffer.  The\nonly length checks in the function are size >= sizeof(*khdr), version == 1\nand count -- none relates buffer_size to size, the actual buffer size the\ncaller (ima_load_kexec_buffer()) obtained from the ima-kexec-buffer region.\nima_parse_buf() bounds every field read to bufendp, so a blob whose\ninternal buffer_size exceeds the real size makes the parse loop read past\nthe end of the buffer (CWE-125).\n\nThe buffer's memory range is validated against addressable RAM by\ncommit cbf9c4b9617b (\"of: check previous kernel's ima-kexec-buffer\nagainst memory bounds\") and commit c5489d04337b (\"x86/kexec: add a\nsanity check on previous kernel's ima kexec buffer\"), but the blob's\nown declared size is never clamped to it.  Reject a buffer_size larger\nthan size before the loop.\n\nThis is on the boot-time kexec-restore path (__init) and the buffer comes\nfrom the previous kernel, so triggering it requires control of the\npersisted buffer; it is an out-of-bounds read only.",
   "datePublished": "Nov 30, 2026, 1:33:49 PM",
-  "dateUpdated": "Nov 30, 2026, 1:33:49 PM",
+  "dateUpdated": "Dec 21, 2026, 8:20:38 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/86d5ca8cd79fec82865b9b32a06f0c28e19062cf\nhttps://git.kernel.org/stable/c/3d1660732042d4c2ae7795255141185372bce6e2\nhttps://git.kernel.org/stable/c/afacba62cd4a6d5fbf1a2b44a8e201e6bc69401e\nhttps://git.kernel.org/stable/c/3343fc0c5d3e6df67f7d09b5bb59982db03a5c1d\nhttps://git.kernel.org/stable/c/9f867274b208d0830232f01ac26ef5a92f4ec0e4\nhttps://git.kernel.org/stable/c/6d76d153afa3ac90701a23f5715bdb3648be2f7b\nhttps://git.kernel.org/stable/c/0f33ef07be4121c87df3d5b2fa05609d743a4570\nhttps://git.kernel.org/stable/c/ceb24c7052cc4649e3b52a51a7cca7dfe4896cec\n",
   "aliases": "CVE-2026-139337\nGHSA-77mx-h558-g49w\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "004046b4-64be-3478-9970-3a311588ca3f",
@@ -181,14 +181,14 @@
       "product_version": "patch: 6.1.193"
     },
     {
-      "id": "f6380cf2-6b61-3133-8a21-f6d82f2369b9",
+      "id": "e57077f1-b48e-32a6-8e17-f2a5c9fa52ca",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

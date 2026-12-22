@@ -3,23 +3,13 @@
   "enisaUuid": "249dd85e-53a1-318d-be92-fdbe61905947",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nntfs3: reject empty iomap before reading its LCN\n\nattr_data_get_block() can return success with a zero run length when no\ncached or on-disk mapping covers a read VCN. In that case it does not\ninitialize the LCN output.\n\nCheck the returned length before comparing the LCN against the special\nmapping values. This preserves the existing -EINVAL result for an empty\nmapping without passing an uninitialized LCN to the comparisons.",
   "datePublished": "Nov 30, 2026, 1:27:01 PM",
-  "dateUpdated": "Nov 30, 2026, 1:27:01 PM",
+  "dateUpdated": "Dec 21, 2026, 8:15:20 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/9868246e63233914504accd565ff7f5141cadf04\nhttps://git.kernel.org/stable/c/666af227b12fcc3f4ac9827d449ee0910f7bcf9f\n",
   "aliases": "GHSA-5758-248j-v62m\nCVE-2026-139009\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
-    {
-      "id": "122e5a22-03f0-3638-b303-bc6900c9e25f",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
     {
       "id": "1d0d11e4-3138-3c03-a93c-a961756dde24",
       "product": {
@@ -49,6 +39,16 @@
         }
       },
       "product_version": "7.2"
+    },
+    {
+      "id": "80a68605-0009-3499-87af-2201ef3cccce",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "e61ecff5-156c-35e3-9193-e8bb18ac7dc7",

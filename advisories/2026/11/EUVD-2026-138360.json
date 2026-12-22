@@ -3,12 +3,12 @@
   "enisaUuid": "66d178a2-7891-3a2f-94b0-51963e71efb2",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/amdkfd: stop restore retries on device unplug\n\namdgpu_amdkfd_restore_userptr_worker() and svm_range_restore_work()\nreschedule themselves when validation fails with evicted objects\npending. After a surprise removal the restore paths fail with -ENODEV\npermanently, so rescheduling just spins the worker uselessly until\ncancel_delayed_work_sync() in fini finally stops it - which can take\na while, since process teardown itself is delayed by the dead device.\n\nTreat -ENODEV as terminal in both workers.\n\n(cherry picked from commit 266fab83139600e58db7e900e930c722e619b78c)",
   "datePublished": "Nov 30, 2026, 1:17:50 PM",
-  "dateUpdated": "Dec 2, 2026, 9:21:56 AM",
+  "dateUpdated": "Dec 21, 2026, 9:00:10 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/4a726bd416ab72095cba8d5fe62d00a61bb7ca51\nhttps://git.kernel.org/stable/c/157f4742d4f4d82bc52d70fdd4178bab89c42ff3\nhttps://git.kernel.org/stable/c/00f523c1c24e4fcfcfb737d7f403b5abc7b0b668\nhttps://git.kernel.org/stable/c/556a0138d66d8fba7e9f3fcec46efd73867bac92\nhttps://git.kernel.org/stable/c/af074bdcbb54807612a07b497d99008d2e4745fb\nhttps://git.kernel.org/stable/c/03bb7b94d6e408bb52c5c25d4fd7bca2c794be3c\nhttps://git.kernel.org/stable/c/3ffe956b39231b3ee079bef4c9984edf9c536ffb\nhttps://git.kernel.org/stable/c/3254ed0b15f2fe656c9cb36ccb59b92422440bf8\n",
   "aliases": "GHSA-vj65-4wjv-7gfq\nCVE-2026-99872\n",
   "assigner": "Linux",
-  "epss": 0.22,
+  "epss": 0.24,
   "enisaIdProduct": [
     {
       "id": "0078c17a-1972-3bfd-9ae7-fd685372f334",
@@ -41,6 +41,16 @@
       "product_version": "patch: 6.1.193"
     },
     {
+      "id": "4e5ddff0-355d-3bdf-b2f4-2d2ad8170623",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "580a5260-2448-39af-83d8-32114aceff75",
       "product": {
         "name": "Linux",
@@ -69,16 +79,6 @@
         }
       },
       "product_version": "5ae0283e831a94c714fce61063e4724baf364ef3 <3254ed0b15f2fe656c9cb36ccb59b92422440bf8"
-    },
-    {
-      "id": "81668b29-e384-3af9-89a0-cdfce485de9b",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "8eb7610a-267b-3454-b5e5-658f3287d348",

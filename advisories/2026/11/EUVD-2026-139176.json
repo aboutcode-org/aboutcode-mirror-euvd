@@ -3,12 +3,12 @@
   "enisaUuid": "0845b736-63f7-37fb-a9d3-3d1d5aab06df",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nALSA: line6: Reject too small max packet sizes\n\nAlthough the LINE6 driver has a sanity check for the given max packet\nsizes, it still has an implicit requirement of the minimal size being\nbytes-per-frame; e.g. the impulse test signal assuming the fixed size,\nand when a too small size is specified by a malformed USB descriptor,\nthis may lead to an OOB access.\n\nChange the sanity check conditions to reject too small max packet\nsizes for avoiding the scenario above.",
   "datePublished": "Nov 30, 2026, 1:35:03 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:03 PM",
+  "dateUpdated": "Dec 21, 2026, 8:22:46 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/44469fc0662f6124889be26f6a4a847365679b4e\nhttps://git.kernel.org/stable/c/fb49fc6eabf827aac4667bd0602d745c5a11728b\nhttps://git.kernel.org/stable/c/9fd1f9499691e5a2484147ccabbdd1dc1474956f\nhttps://git.kernel.org/stable/c/579252a6f5448a89f1d1bd50dcecce819e7735a9\nhttps://git.kernel.org/stable/c/3c22d5cb9f12598bb6c079a0dd0257d58703abb9\nhttps://git.kernel.org/stable/c/fe3d2b198eab983e705cc6ffe367cd30673851bb\nhttps://git.kernel.org/stable/c/4b343362d2a88ef23df9ab55d31375d88bcf43f0\nhttps://git.kernel.org/stable/c/e2ef553dfe923959632e580bcad8583d922868ac\n",
   "aliases": "CVE-2026-139470\nGHSA-8r6p-ffwq-5cgq\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.18,
   "enisaIdProduct": [
     {
       "id": "065194eb-8f62-35bb-bb82-8ebe14b0aa61",
@@ -99,6 +99,16 @@
         }
       },
       "product_version": "3450121997ce872eb7f1248417225827ea249710 <579252a6f5448a89f1d1bd50dcecce819e7735a9"
+    },
+    {
+      "id": "47846197-84c2-328e-9fa0-4d48a74a3819",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "49e8bc73-19d6-3039-b2cf-d8139a4fb514",
@@ -209,16 +219,6 @@
         }
       },
       "product_version": "patch: 6.6.163"
-    },
-    {
-      "id": "b2be7f59-0c0e-3c36-8eab-98e3bbd7876f",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "b335af5b-c100-3f01-a5ce-8a6323097fcf",

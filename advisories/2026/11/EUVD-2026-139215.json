@@ -3,12 +3,12 @@
   "enisaUuid": "58c11eca-8040-3dc9-8248-741595c31624",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsched_ext: Clear a sub-scheduler's caps before ops.sub_detach()\n\nA sub-scheduler can leave standing state behind on the cids delegated to it,\ncpuperf targets being the obvious case, and the kernel does not track who\nwrote it. Restoring it is the parent's job and ops.sub_detach() is the place\nfor it. Today the parent can't rely on that: the dying sub-scheduler keeps\nevery cap until it is marked dead after ops.exit(), so its ops.exit() or a\nlate timer can write after the parent has cleaned up.\n\nClear every cap of the sub-scheduler before ops.sub_detach(). The pshard\ncaps go first as a pending sync recomputes ecaps from them, and ecaps are\nthen zeroed directly. A grant racing the clear is refused under the child's\npshard lock, so nothing hands the caps back.",
   "datePublished": "Nov 30, 2026, 1:35:24 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:24 PM",
+  "dateUpdated": "Dec 21, 2026, 8:23:24 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/1cf9cc90a5b86b3e9df9832015e7d514480cf78a\nhttps://git.kernel.org/stable/c/a546831dff38b624240a90a6ff6d2b43d9226d51\n",
   "aliases": "CVE-2026-139509\nGHSA-p4ww-j387-xx57\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
     {
       "id": "0495d410-55cf-337d-8e36-693dcbc087c8",
@@ -41,14 +41,14 @@
       "product_version": "patch: 7.3.6"
     },
     {
-      "id": "883764cb-8d1d-3f10-81d4-b7f5b6cf146a",
+      "id": "a0d85696-afdb-3a31-a939-2614daf66d6f",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "a3d853b6-7b16-31fd-b832-acdde883e377",

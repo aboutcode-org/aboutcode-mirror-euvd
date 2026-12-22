@@ -3,7 +3,7 @@
   "enisaUuid": "c8975f08-fcb6-396d-8384-33ac30360350",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: bcmasp: avoid refcount drain on probe\n\nbcmasp_probe() calls of_find_node_by_name(dev->of_node, \"ethernet-ports\"),\nwhich unconditionally drops the from-node reference the caller never held.\nEvery probe or bind cycle that reaches the port scan, including ones that\nlater fail with \"No ports found\", drains the asp node refcount by one. Once\nit hits zero, of_node_release() deadlocks in its error printk (%pOF on the\nparent while holding devtree_lock with IRQs off), so the machine freezes\nsilently with nothing on the console.\n\nUse of_get_child_by_name() which leaves the parent reference alone.",
   "datePublished": "Dec 7, 2026, 1:38:29 AM",
-  "dateUpdated": "Dec 14, 2026, 10:25:19 AM",
+  "dateUpdated": "Dec 21, 2026, 8:43:06 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/60cafae7670c5497318c0e0efdfe905f79622103\nhttps://git.kernel.org/stable/c/8c5b1b2e91adbb90250054cbbd59712c6f1a6ff2\nhttps://git.kernel.org/stable/c/c5f7b819431090b0e012e8abac75feabb9037c04\nhttps://git.kernel.org/stable/c/082d5aa74c5a82e4c75f3fc8fd12c8d1364a94dd\nhttps://git.kernel.org/stable/c/846a6d0982be30aaba5268aac14a0c557d70cc23\n",
   "aliases": "CVE-2026-143713\nGHSA-gq3p-f55m-g4rq\n",
@@ -111,6 +111,16 @@
       "product_version": "patch: 0"
     },
     {
+      "id": "c4afb56c-b79a-3ab6-b1b6-014e45affed3",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "cf830e43-e1ce-3401-aa72-0a30fe9febff",
       "product": {
         "name": "Linux",
@@ -119,16 +129,6 @@
         }
       },
       "product_version": "490cb412007de593e07c1d3e2b1ec4233886707c <082d5aa74c5a82e4c75f3fc8fd12c8d1364a94dd"
-    },
-    {
-      "id": "dcd3fc04-b7c1-39da-bd16-7f3ffe62c39b",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
     }
   ],
   "enisaIdVendor": [

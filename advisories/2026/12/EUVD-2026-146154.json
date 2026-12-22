@@ -3,12 +3,12 @@
   "enisaUuid": "bc79f9fd-1833-3b54-b739-2e4265761ec6",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf, arm64: Restore the shadow call stack pointer after an exception\n\nbpf_throw() does not return, its return address stays on the shadow\ncall stack. The caller of the program takes it for its own.\ntest_progs -t exceptions crashes the kernel with\nCONFIG_SHADOW_CALL_STACK:\n\n  Internal error: Oops - FPAC: 0000000072000000 [#1]  SMP\n  pc : bpf_test_run+0x410/0x968\n\nJITed code puts nothing on the shadow call stack, and bpf_throw() skips\nonly frames of JITed code. So that address is the only entry that is\nleft behind. Pop it in the prologue of the exception callback.",
   "datePublished": "Dec 7, 2026, 1:37:59 AM",
-  "dateUpdated": "Dec 14, 2026, 10:25:06 AM",
+  "dateUpdated": "Dec 21, 2026, 8:42:39 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/2d831507e6cd8142ffe9a6e74e1e03955195ed67\nhttps://git.kernel.org/stable/c/1fe41955e69f71a51fc74861eed0f6966bb72d94\nhttps://git.kernel.org/stable/c/6f98784fa15afa1479f07a6a86fdd687d0e2b5be\nhttps://git.kernel.org/stable/c/918bea2c6b682405b20cde0f44e76b0161dde912\n",
   "aliases": "GHSA-c5mq-vq3g-756p\nCVE-2026-143686\n",
   "assigner": "Linux",
-  "epss": 0.33,
+  "epss": 0.35,
   "enisaIdProduct": [
     {
       "id": "1e1ffbcb-c710-372d-af0b-7037e8bc53d4",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "22fc0e80aeb5c0c1377e6c02d7248f8fbf5df7fc <2d831507e6cd8142ffe9a6e74e1e03955195ed67"
-    },
-    {
-      "id": "269a1ad8-2498-3a7a-9db5-4abfb716b439",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
     },
     {
       "id": "4078eff8-85c8-3d1e-a037-8c171743163b",
@@ -99,6 +89,16 @@
         }
       },
       "product_version": "patch: 6.12.122"
+    },
+    {
+      "id": "cd06fb12-5fc1-35e3-bdb1-10b0dba6f6cb",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "d677015e-bbec-366a-868d-b893701f84b4",

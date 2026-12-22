@@ -3,13 +3,23 @@
   "enisaUuid": "c2e32b47-16c8-311f-9be9-ca8938fb1812",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nHID: prodikeys: validate fixed-format MIDI reports\n\nThe HID core invokes raw_event callbacks before validating the report\nlength.  Prodikeys reports 0x01 and 0x04 are passed to handlers that always\nread bytes one through three, regardless of the supplied size.  A truncated\nreport can therefore cause an out-of-bounds read.\n\nRequire four bytes for the two fixed-format reports.  Keep report 0x03 on\nits existing variable-length path, which derives the number of note pairs\nfrom size and only accesses complete pairs.\n\nCommit 47669bec44fe (\"HID: asus: refactor the two workqueues and init\nsequence\") added the same kind of raw_event length validation to hid-asus.",
   "datePublished": "Dec 3, 2026, 3:11:22 AM",
-  "dateUpdated": "Dec 3, 2026, 3:11:22 AM",
+  "dateUpdated": "Dec 21, 2026, 8:28:13 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/3487c739b603aa6ce333e83fd8c7b613833906d8\nhttps://git.kernel.org/stable/c/9266b92afde237bade8fbb2ce8b353080d5fb029\nhttps://git.kernel.org/stable/c/6d19bb8dc855c7e25b1c38402c008bb682027c23\nhttps://git.kernel.org/stable/c/61790fb05f9b76cc3df9f2ed12cabe2819d6f414\nhttps://git.kernel.org/stable/c/2067a0ac60b665d879e8b4d487b12226200ac96f\nhttps://git.kernel.org/stable/c/ac0e2a0fbe429e4529e54852264c59c0e3c838b5\nhttps://git.kernel.org/stable/c/f8a96c52cf87efef7a5ab429a8f74193c9d728ea\nhttps://git.kernel.org/stable/c/0ff37294c41bd925258893310398bc2b45fcd4a7\n",
   "aliases": "GHSA-v535-m68f-3v7p\nCVE-2026-139809\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.18,
   "enisaIdProduct": [
+    {
+      "id": "01555c98-bd4a-32a9-aec2-426725ffce1e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "3c562a57-7a0b-3993-8a2e-d588dcef2a9a",
       "product": {
@@ -139,16 +149,6 @@
         }
       },
       "product_version": "3a370ca1dcf8c80aff7a0a21d6b0f50ca2a151e9 <3487c739b603aa6ce333e83fd8c7b613833906d8"
-    },
-    {
-      "id": "d3c04d1b-dd98-39d7-b86f-682b81c4a584",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "e4200e8b-76a2-3a09-8455-1e65d658bc24",

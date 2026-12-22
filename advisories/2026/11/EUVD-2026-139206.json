@@ -3,12 +3,12 @@
   "enisaUuid": "656585d8-4cc7-3624-a5fa-c56d5b4ddd0c",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: mt76: mt7996: validate firmware event lengths before parsing\n\nTwo unsolicited event handlers trusted firmware-provided lengths:\nmt7996_mcu_rx_all_sta_info_event() looped over res->sta_num without\nchecking it against skb->len, reading the flex array out of bounds; and\nmt7996_mcu_rx_log_message() could compute a negative or oversized length\nfrom tlv->len and feed it to %.*s and the debugfs log path. Bound both\nagainst the actual skb length.",
   "datePublished": "Nov 30, 2026, 1:35:19 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:19 PM",
+  "dateUpdated": "Dec 21, 2026, 8:23:15 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/e94ef03f2adfe85cda4ef919652f1b8e5260eb53\nhttps://git.kernel.org/stable/c/fe876e130d628c64638b21330d606b15abc5dee8\nhttps://git.kernel.org/stable/c/e42b85ccd95ab689a5a76052e2d7348cc8889663\nhttps://git.kernel.org/stable/c/f75a46ed29a4b63bba5a3457fcdebd1ba0a46fd2\nhttps://git.kernel.org/stable/c/c88f880c6430948492a4eee00d90e48fa800febf\n",
   "aliases": "CVE-2026-139500\nGHSA-424g-jq6c-j39g\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "23f03ca6-ddad-3101-bfc3-58662ac38e6b",
@@ -29,16 +29,6 @@
         }
       },
       "product_version": "patch: 0"
-    },
-    {
-      "id": "382c72f5-b6e3-3478-b9f0-66e0509f5a26",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "39d1373d-53c6-3869-9187-0f7ceb7730f1",
@@ -129,6 +119,16 @@
         }
       },
       "product_version": "98686cd21624c75a043e96812beadddf4f6f48e5 <e94ef03f2adfe85cda4ef919652f1b8e5260eb53"
+    },
+    {
+      "id": "f90c18b9-5a00-35db-ad44-3325336f0c99",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

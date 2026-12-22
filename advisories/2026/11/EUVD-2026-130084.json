@@ -3,12 +3,12 @@
   "enisaUuid": "73a09363-5e5d-3ce6-ab72-d1e774d70ea5",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\novl: do not copy up an xattr value that was never read\n\nCopy-up stores uninitialized kernel memory in an xattr of the upper\nfile, where the user can read it.\n\novl_copy_xattr() may only pass bytes to ovl_do_setxattr() that\novl_do_getxattr() has read. When the read fails with -ERANGE the\nfunction asks for the size again, and if the new size fits the buffer\nit stores the buffer although nothing was read into it. The buffer\ncomes from kvmalloc(), or it still holds the value of the previous\nxattr.\n\nA FUSE lower layer that answers every sized GETXATTR with -ERANGE made\ncopy-up store 4096 bytes that the server never sent, with a kernel\npointer in them, as an xattr of the upper file.\n\nFix this by failing the copy-up with -EIO when the size that follows\n-ERANGE fits the buffer.",
   "datePublished": "Nov 19, 2026, 2:40:16 PM",
-  "dateUpdated": "Nov 23, 2026, 8:02:30 AM",
+  "dateUpdated": "Dec 21, 2026, 8:52:33 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/8ed53aab9c9f12f9d258ebd2e4b268e92d4f9cf8\nhttps://git.kernel.org/stable/c/16fe398cdbcad6ee230aff5deb4386bc4560baca\nhttps://git.kernel.org/stable/c/2dedd7b7b805ce8a466c610115cc4565182f952e\nhttps://git.kernel.org/stable/c/6501862d1842865c163fcc6db5fc06da479bb456\nhttps://git.kernel.org/stable/c/3b1f5a4652539014f0162944f1a5f71ee520188a\nhttps://git.kernel.org/stable/c/628260a7204314ab5f1cd93bddb1721cc0226b38\nhttps://git.kernel.org/stable/c/e35c3b1dc69b8c8efe3d751fafb9b50a85f0e2f7\nhttps://git.kernel.org/stable/c/755b5c5c9277be251a51623d6065abab948c61bc\n",
   "aliases": "CVE-2026-99418\nGHSA-69v9-q4h9-vwch\n",
   "assigner": "Linux",
-  "epss": 0.19,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "0df7d6c2-6fb6-326b-b0fb-76bfc62525c9",
@@ -151,6 +151,16 @@
       "product_version": "4.4.3 <4.5"
     },
     {
+      "id": "93ae6c9b-5379-360d-bbe7-a91a02e14df7",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "99e04ebe-fd56-3dbf-976e-2fc271c4bfac",
       "product": {
         "name": "Linux",
@@ -159,16 +169,6 @@
         }
       },
       "product_version": "patch: 7.3.2"
-    },
-    {
-      "id": "9c24d47d-8c4e-3a09-bed3-cccbb5608eb3",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "9dfcbaef-a992-3ab4-b687-1c5581e1c490",

@@ -3,13 +3,23 @@
   "enisaUuid": "14720252-a43d-34d1-9bd0-c863d2484cd1",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nf2fs: fix to record both APPEND and UPDATE ino entries\n\nIn f2fs_post_evict_inode(), record_bits is assigned with BIT(APPEND_INO)\nand BIT(UPDATE_INO) respectively, so the second assignment overwrites\nthe first one: when both FI_APPEND_WRITE and FI_UPDATE_WRITE are set,\nonly the UPDATE_INO entry is recorded.\n\nThe two flags are not mutually exclusive.Once the APPEND_INO entry is\nlost after the inode eviction, the shortcut in f2fs_do_sync_file() can\ntake the flush_out path in the next fsync(), skipping f2fs_fsync_node_pages().\nAs a result, the dnodes holding the newly allocated blocks are not\nfsync-marked, and after a sudden power loss, the data appended before the\neviction is silently lost.\n\nThis restores the previous behavior where the two ino entries were\nadded independently.",
   "datePublished": "Nov 30, 2026, 1:37:06 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:06 PM",
+  "dateUpdated": "Dec 21, 2026, 8:26:20 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/a5055b4865f510b02e97dbac31408244785739d4\nhttps://git.kernel.org/stable/c/06768d77ed956b4bf0b588fcff2fae8cfcb67269\n",
   "aliases": "CVE-2026-139693\nGHSA-gm83-799w-3x7w\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
+    {
+      "id": "19ba6786-6796-3494-8e53-f33fe13f2771",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "2c0d35c7-e84c-3d15-83f0-45cba2107a85",
       "product": {
@@ -59,16 +69,6 @@
         }
       },
       "product_version": "314c9e476ffcc77289c25d354c611aa6d1209784 <06768d77ed956b4bf0b588fcff2fae8cfcb67269"
-    },
-    {
-      "id": "c64d6bef-531f-3173-b332-71f1cef51a9c",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     }
   ],
   "enisaIdVendor": [

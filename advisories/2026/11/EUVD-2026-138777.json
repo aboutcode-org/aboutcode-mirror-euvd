@@ -3,12 +3,12 @@
   "enisaUuid": "88008ed8-19ee-31aa-87b9-b782f03b48ba",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: vivid: cancel svid ctrl work on release\n\nvivid_dev_release() cancels update_hdmi_ctrl_work but not its sibling\nupdate_svid_ctrl_work, which vivid_vid_cap_s_ctrl() queues on\nupdate_svid_ctrls_workqueue when a VIVID_CID_SVID_IS_CONNECTED_TO_OUTPUT\ncontrol is changed. The two work items were added together, but only\none of them is cancelled on release.\n\nIf the svid work is still pending or running when the last v4l2_device\nreference is dropped, update_svid_ctrls_work_handler() runs after\nkfree(dev): the handler iterates the global vivid_devs[] array and\ncalls v4l2_ctrl_modify_range() on every vivid_dev instance, including\nthis one after it has been freed.\n\nAdd the missing cancel_work_sync() next to the hdmi sibling, before\nvivid_free_controls() releases the control handlers the work uses.\n\nThis issue was found by an in-house static analysis tool.",
   "datePublished": "Nov 30, 2026, 1:27:10 PM",
-  "dateUpdated": "Nov 30, 2026, 1:27:10 PM",
+  "dateUpdated": "Dec 21, 2026, 8:15:38 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/285eb18ef6cfd494d9a41a98635779dd29c73f29\nhttps://git.kernel.org/stable/c/f16b697c94756db9a3bddc41c30f00b3b2332977\nhttps://git.kernel.org/stable/c/8ae62dd7e3b933862b34216c3f832a0c278f4be3\nhttps://git.kernel.org/stable/c/1adaefca7111235ff0a2219dd4899ac24601d6e8\n",
   "aliases": "CVE-2026-139025\nGHSA-hwrq-95qv-748g\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "22398b31-2ed8-30c2-b672-76a676e7aa8e",
@@ -71,16 +71,6 @@
       "product_version": "patch: 7.3.4"
     },
     {
-      "id": "b3ec7e33-9fa1-3fcb-a6a2-2ca24c0eaa71",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "b7b4fc7d-4c24-39e7-af73-099858562813",
       "product": {
         "name": "Linux",
@@ -99,6 +89,16 @@
         }
       },
       "product_version": "d7c969f37515d78dc1a026d12b94b90e319a5a61 <f16b697c94756db9a3bddc41c30f00b3b2332977"
+    },
+    {
+      "id": "c844716f-dae2-3bdc-9c69-f547be3cd750",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "d6012b66-4dae-36f0-9046-e3cc8c7c5e1a",

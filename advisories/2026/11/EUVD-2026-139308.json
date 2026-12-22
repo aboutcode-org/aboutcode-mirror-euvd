@@ -3,12 +3,12 @@
   "enisaUuid": "379afe02-a021-33e1-ae5e-49d39a1edd35",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\niommu/vt-d: Handle DID reservation errors when copying context tables\n\nWhen kdump reuses old translation tables, all old domain IDs (DIDs) must\nbe reserved in the new kernel before new domains are created. Today\ncopy_context_table() ignores ida_alloc_range() return values, so a real\n-ENOMEM can be missed and an ID may stay unreserved.\n\nThat can allow DID reuse while stale hardware cache entries still exist,\nrisking domain aliasing.\n\nFix this by moving DID reservation into a helper that:\n\n- treats duplicate reservations (-ENOSPC) as expected success,\n- skips out-of-range IDs as success,\n- propagates real allocation failures (like -ENOMEM), and\n- normalize successful return values.\n\nOn failure, unwind as in existing copy-allocation failure paths.",
   "datePublished": "Nov 30, 2026, 1:36:16 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:16 PM",
+  "dateUpdated": "Dec 21, 2026, 8:24:53 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/cf890391fc13a71d116d3c59cb6f6018cb3c008c\nhttps://git.kernel.org/stable/c/84a99c4bf8cda02227af620a47ab415d795c2de2\nhttps://git.kernel.org/stable/c/12a2ea2d91bea9b1f8f0a6608433210d0abd1291\n",
   "aliases": "CVE-2026-139602\nGHSA-g6j4-3j3q-3wr9\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "12dc8e6f-ebfc-3a5f-808b-e8c4c6bc1d6d",
@@ -41,6 +41,16 @@
       "product_version": "6.16"
     },
     {
+      "id": "36f42dcd-9a64-3062-824d-4ba5f31cf08b",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "9ef7cf4b-d339-3eca-8730-5d896f4904bb",
       "product": {
         "name": "Linux",
@@ -69,16 +79,6 @@
         }
       },
       "product_version": "f93b4ac5929a5754fc4edba26b43d0c9fa57d576 <12a2ea2d91bea9b1f8f0a6608433210d0abd1291"
-    },
-    {
-      "id": "f4b82be3-5239-3d49-96d9-6daa4e24f57b",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "fe5a013f-1a4d-333f-bbb2-2d6355e86140",

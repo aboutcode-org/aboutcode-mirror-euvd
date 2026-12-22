@@ -3,12 +3,12 @@
   "enisaUuid": "ffca7d6e-a0be-3e69-ae90-fc6bd4c07fdb",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmount: refuse setns() with a shared fs_struct again\n\nmntns_install() refuses to switch the mount namespace of a task that\nshares its fs_struct, since root and cwd of the others would move to a\nnamespace they are not in.  It looks at nsset->fs for that.  If more\nthan the mount namespace is asked for, that is a private copy made by\nprepare_nsset(), which has one user by definition; commit_nsset() then\nwrites root and cwd of the copy to the fs_struct of the task.\n\nA thread of a process with two threads, pidfd of a task in another\nmount namespace:\n\n\tsetns(pidfd, CLONE_NEWNS)\t\t\t-EINVAL\n\tsetns(pidfd, CLONE_NEWNS | CLONE_NEWUTS)\t0\n\nand after the second call the other thread, still in the old mount\nnamespace, has lost its cwd (/tmp became /) and sees the mounts of the\nother namespace under /.\n\nLook at the fs_struct that is going to be changed.  The second call then\nfails with -EINVAL like the first one.",
   "datePublished": "Nov 30, 2026, 1:17:35 PM",
-  "dateUpdated": "Nov 30, 2026, 1:17:35 PM",
+  "dateUpdated": "Dec 21, 2026, 8:59:39 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/3e6b5d49e7dcd666b24ac69ebf2f7b259a80bbf5\nhttps://git.kernel.org/stable/c/d2568eff8b4b743f4ba69517139874193fa67053\nhttps://git.kernel.org/stable/c/431f2f11e6b0931808e3646554630075c7a32b83\nhttps://git.kernel.org/stable/c/f49d140326bc3019eaabd10d17c6b90448c7eb88\nhttps://git.kernel.org/stable/c/b41c74168f4b1ffe0823992e40caf69f8d68f16a\nhttps://git.kernel.org/stable/c/0aba8e759cfcdc6242348dc82b97c96405f90762\nhttps://git.kernel.org/stable/c/06ec699318fe3a1747bd49ccd8af577db2fd8419\nhttps://git.kernel.org/stable/c/948e604aca8af30490accf7d46d44814ffa26f80\n",
   "aliases": "GHSA-pqr4-pjr5-f6hp\nCVE-2026-99844\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "00c92a0f-ce46-33bf-81b4-ca91646ffd50",
@@ -49,6 +49,16 @@
         }
       },
       "product_version": "patch: 6.18.63"
+    },
+    {
+      "id": "3b4f7a58-63e5-3509-a564-e3acaf0a5ffe",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "495db9c9-fe81-3cc3-88ae-8a1b94473681",
@@ -139,16 +149,6 @@
         }
       },
       "product_version": "patch: 0"
-    },
-    {
-      "id": "bfd9f9f6-ab8d-34e5-b531-1481a2dd8b7f",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "c1ace63c-a976-32d3-a13e-896753adc911",

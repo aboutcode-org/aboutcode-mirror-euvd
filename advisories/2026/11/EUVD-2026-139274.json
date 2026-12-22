@@ -3,12 +3,12 @@
   "enisaUuid": "fd4e1adc-4e31-3be2-bc2e-198bac554852",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nARM: mvebu: fix Cortex-A9 errata selection for Armada 38x\n\nArmada 38x uses Cortex-A9 r4p1, but MACH_ARMADA_38X selects the\nworkaround for erratum 720789, which was fixed in r2p0, and omits\nworkarounds for errata that still affect r4p1.\n\nDrop ARM_ERRATA_720789 and select ARM_ERRATA_754322 for faulty MMU\ntranslations following an ASID switch and ARM_ERRATA_764319 for\nunexpected undefined instruction exceptions when reading debug\nregisters. Also select ARM_ERRATA_764369 when SMP is enabled to work\naround cache maintenance by MVA failing to reach other agents.\n\nThe Cortex-A9 r4 Software Developers Errata Notice (ARM UAN 0009D)\nlists these errata in sections 2.3.3, 2.5.10 and 2.3.4, respectively.",
   "datePublished": "Nov 30, 2026, 1:35:57 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:57 PM",
+  "dateUpdated": "Dec 21, 2026, 8:24:20 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/20c369ac20999a3c513e7e1b64b8c8c7478c833a\nhttps://git.kernel.org/stable/c/89960736782d353fd3da4518a50857b4e407d9c6\nhttps://git.kernel.org/stable/c/90e8d20403160e36d548cbf991020cd4ae8b3724\nhttps://git.kernel.org/stable/c/d1314a548b90b00e0385b7ee63efe3c79ee96d60\nhttps://git.kernel.org/stable/c/9897804cb90a8441b7a6f122d3acbb07d23b0616\nhttps://git.kernel.org/stable/c/fbc7a85dc3329f64b90ef23c9eaa03cd21c0e47b\nhttps://git.kernel.org/stable/c/12b5f9b52e04a5d828344dd2e57b6880cb443522\nhttps://git.kernel.org/stable/c/76e67df8bc1cb72157368c3669119e64cdb0a6a6\n",
   "aliases": "GHSA-pc8j-5q9x-27cc\nCVE-2026-139568\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "0d354572-fea1-3260-a502-bae7787891c0",
@@ -121,6 +121,16 @@
       "product_version": "9aa30f1c13d1df2fc82ef0d0fd506306d8c8cef2 <12b5f9b52e04a5d828344dd2e57b6880cb443522"
     },
     {
+      "id": "970f1c2c-28c5-30ce-9862-fcb5ba2999fd",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "bc6380db-856a-3c21-bd6e-4f4c05541d84",
       "product": {
         "name": "Linux",
@@ -169,16 +179,6 @@
         }
       },
       "product_version": "9aa30f1c13d1df2fc82ef0d0fd506306d8c8cef2 <90e8d20403160e36d548cbf991020cd4ae8b3724"
-    },
-    {
-      "id": "da263ab8-d0b3-3547-8317-7fc58c28f992",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "e5b51b90-5d76-30be-a719-18d4a0634615",

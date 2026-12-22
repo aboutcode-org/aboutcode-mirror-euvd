@@ -3,12 +3,12 @@
   "enisaUuid": "d8a8989c-eece-3f9b-ba99-e10338264ac7",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvmet-tcp: only wait for in-capsule data for inline SGLs\n\nnvmet-tcp decides whether to wait for in-capsule data using only the\nwrite direction and SGL length.  A write using a transport SGL can fit\nwithin inline_data_size without carrying any in-capsule data.  The\nresponse path then withholds its R2T, leaving the command stuck.\n\nIf request initialization fails, the same length-only test both\nwithholds the error response and attempts to drain inline data that\nwill never arrive.  This can also consume the following PDU as data\nor a digest.\n\nRequire an offset data-block SGL in both checks.  Share a helper that\nonly uses command and port fields, as the completion callback can run\nbefore nvmet_req_init() has finished.",
   "datePublished": "Dec 7, 2026, 1:27:27 AM",
-  "dateUpdated": "Dec 7, 2026, 1:32:14 AM",
+  "dateUpdated": "Dec 21, 2026, 8:39:53 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/21991b190a2f65d902e23af4fbcac91e8c535b49\nhttps://git.kernel.org/stable/c/dc91da78087df2ee3bcfdc9ff81e2eb1c6550b60\nhttps://git.kernel.org/stable/c/02a0d692572f94220673dad6e8adabb73b176bd7\nhttps://git.kernel.org/stable/c/8362a79c8f1b591f5156bc4d5c55df3ce6f3b148\nhttps://git.kernel.org/stable/c/e5293314b07fd3831f2bb3c66dee243e0a261289\nhttps://git.kernel.org/stable/c/9dac3b1aa2a99e126a5504b7f5bc781c8b2771e0\n",
   "aliases": "CVE-2026-143514\nGHSA-j7mg-f87p-h72x\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.4,
   "enisaIdProduct": [
     {
       "id": "229c67ed-9fa9-33ec-86da-4ed955ff3a78",
@@ -121,6 +121,16 @@
       "product_version": "872d26a391da92ed8f0c0f5cb5fef428067b7f30 <e5293314b07fd3831f2bb3c66dee243e0a261289"
     },
     {
+      "id": "d80af47f-4fb8-327d-a283-2f17555fffe5",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "dff073ab-ca2a-3b07-8bb1-652cd572cf2c",
       "product": {
         "name": "Linux",
@@ -139,16 +149,6 @@
         }
       },
       "product_version": "patch: 6.6.164"
-    },
-    {
-      "id": "e766edfa-9839-3818-a306-b41e6f707388",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
     }
   ],
   "enisaIdVendor": [

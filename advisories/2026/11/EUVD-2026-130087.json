@@ -3,12 +3,12 @@
   "enisaUuid": "c28933b8-6df7-37c6-aa24-746bc4044827",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\novl: always encode the origin fh when index is enabled\n\nOn an overlay with index=on,nfs_export=on, copy up of a directory\ncrashes the kernel once an LSM has started to deny CAP_DAC_READ_SEARCH\nto the mounter, the task that mounted the overlay. The mount and the LSM\npolicy change require root. After that, any user who can write to a\ndirectory that exists only in a lower layer triggers the oops by doing\nso.\n\nBefore a file or directory that exists only in a lower layer is changed\nfor the first time, overlayfs copies it to the writable upper layer.\nThis is called copy up.\n\nOn copy up, ovl_get_origin_fh() encodes the file handle of the lower\ninode, called the origin. It returns NULL if ovl_can_decode_fh() says\nthat the lower filesystem cannot decode handles. Whether the callers can\nhandle NULL depends on the index option:\n\n- Without an index, NULL is fine: the callers store an empty origin\n  xattr.\n- With index enabled, overlayfs keeps entries for copied up inodes in an\n  internal index directory. The name of an index entry is derived from\n  the handle, so ovl_get_origin_fh() must return a handle or an error.\n\nThe mount only enables the index if ovl_can_decode_fh() succeeds for all\nlayers, but the result can change later. The function checks the export\noperations of the filesystem and capable(CAP_DAC_READ_SEARCH). Copy up\nruns with the mounter's credentials, and an LSM can start to deny the\ncapability to those credentials after the mount. ovl_get_origin_fh()\nthen returns NULL with index enabled.\n\nThis goes wrong in two callers:\n\n- With nfs_export=on, copy up of a directory creates an index entry for\n  the directory. ovl_create_index() passes the NULL handle to\n  ovl_get_index_name_fh(), which dereferences it.\n- If the result changes while mount(2) is still running,\n  ovl_get_indexdir() passes a NULL from ovl_get_origin_fh() to\n  ovl_verify_set_fh() in the same way.\n\nBefore the commit in the Fixes tag, these two callers encoded the handle\nthemselves, without consulting ovl_can_decode_fh().\n\nReproduced with a BPF LSM program that started to deny the capability\nafter the mount. An unprivileged touch in a directory that had not been\ncopied up yet oopsed in ovl_get_index_name_fh(). With this patch the\ntouch succeeds and the directory gets its index entry.\n\nFix this by calling ovl_can_decode_fh() in ovl_get_origin_fh() only when\nindex is disabled.",
   "datePublished": "Nov 19, 2026, 2:40:23 PM",
-  "dateUpdated": "Nov 19, 2026, 2:40:23 PM",
+  "dateUpdated": "Dec 21, 2026, 8:52:36 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/1795ca6571199008f67afa9e88cddf199ddde9ca\nhttps://git.kernel.org/stable/c/4a58c0d62bd23173dee3f337f623d3e14b6c9dd4\nhttps://git.kernel.org/stable/c/b050952bc4e3409c655a4abcd987131bd77ef570\nhttps://git.kernel.org/stable/c/5ccb1e71dfea95a9789967c34d68a2b7c048303e\nhttps://git.kernel.org/stable/c/949f9d8a5580c77a45fa759123367682aba4d173\n",
   "aliases": "CVE-2026-99421\nGHSA-mrg7-v4wg-hf5p\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.16,
   "enisaIdProduct": [
     {
       "id": "0c92e49c-0d21-345e-8ba6-19a00457d36f",
@@ -91,16 +91,6 @@
       "product_version": "patch: 7.3.2"
     },
     {
-      "id": "a2d9fc68-affd-379d-bd60-6436a6114265",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "a63f17eb-392b-397b-9e40-f62db49fb256",
       "product": {
         "name": "Linux",
@@ -119,6 +109,16 @@
         }
       },
       "product_version": "26423e18cd6f709ca4fe7194c29c11658cd0cdd0 <1795ca6571199008f67afa9e88cddf199ddde9ca"
+    },
+    {
+      "id": "d0ae14d1-b65a-3d1f-b1ea-47c56af9e53f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "df379a0c-b746-38d5-b5fc-f3c009dc7f8c",

@@ -3,13 +3,23 @@
   "enisaUuid": "5f0cac49-ce2d-38b7-a47b-07713b15c47b",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: dsa: mv88e6xxx: fix 88E6171 statistics type\n\nThe 88E6171 uses the 6095 statistics operations, which advertise and name\nBANK0 and PORT counters. Its stats_type bitmap instead selects BANK0 and\nBANK1. Since statistics collection started using that bitmap, it has\nwritten a different set of counters from the one advertised to ethtool.\n\nFor this chip, get_sset_count() accounts for 30 BANK0 counters, three\nPORT counters and five ATU/VTU counters. Collection instead writes 30\nBANK0 counters, 26 BANK1 counters and five ATU/VTU counters: 61 entries\nrather than the advertised 38. This mislabels the tail of the returned\nstatistics and writes past the advertised statistics buffer.\n\nSelect BANK0 and PORT counters to match the chip's statistics operations\nand restore the filter used before the bitmap was introduced. Tested on\nan EA4500, where the two-bridge forwarding and multicast snooping tests\nnow pass their hardware counter checks.",
   "datePublished": "Nov 30, 2026, 1:32:10 PM",
-  "dateUpdated": "Nov 30, 2026, 1:32:10 PM",
+  "dateUpdated": "Dec 21, 2026, 8:17:52 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/7cca825a3b318dc2dec4d2a30e55a570d241c95a\nhttps://git.kernel.org/stable/c/33ee2f54ccf57bdad9d748dfe6ba154d2bdfc14d\nhttps://git.kernel.org/stable/c/df66431f39426b685f6693f0731cd5881c51679c\n",
   "aliases": "CVE-2026-139164\nGHSA-vhjg-wrfx-fhpw\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
+    {
+      "id": "0e2287bb-480d-3894-93ab-021a5cd94a2d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "13cbb02c-0d16-3f98-845f-6ea24bea18e2",
       "product": {
@@ -79,16 +89,6 @@
         }
       },
       "product_version": "5595e3613ea768b81f600d37ea6880983339f21a <33ee2f54ccf57bdad9d748dfe6ba154d2bdfc14d"
-    },
-    {
-      "id": "e718ddb8-be79-3049-8d16-423835a91240",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     }
   ],
   "enisaIdVendor": [

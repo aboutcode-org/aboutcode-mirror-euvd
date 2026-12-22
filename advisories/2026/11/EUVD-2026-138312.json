@@ -3,12 +3,12 @@
   "enisaUuid": "e4481bb8-ee0c-368d-ad3a-3d19e2b5ec87",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nhwmon: (corsair-cpro) Make wait_input_report_lock IRQ safe\n\nccp_raw_event() is the HID ->raw_event() callback and takes\nwait_input_report_lock with a plain spin_lock(). This callback can run\nin very different contexts depending on the transport: from process\ncontext (e.g. uhid, via a write() to /dev/uhid) with softirqs and\ninterrupts enabled, and from URB completion, which is softirq context\nfor HCDs using HCD_BH and hard interrupt context for HCDs that do not\n(e.g. OHCI, UHCI).\n\nTaking the lock from process context with softirqs enabled while the\nsame lock is also taken from softirq context can deadlock if the\nsoftirq interrupts the lock holder on the same CPU. Lockdep reports:\n\n  WARNING: inconsistent lock state\n  inconsistent {SOFTIRQ-ON-W} -> {IN-SOFTIRQ-W} usage.\n  ...\n   spin_lock include/linux/spinlock.h:347 [inline]\n   ccp_raw_event+0x51/0x110 drivers/hwmon/corsair-cpro.c:161\n   __hid_input_report+0x41c/0x580 drivers/hid/hid-core.c:2175\n   hid_irq_in+0x492/0x710 drivers/hid/usbhid/hid-core.c:287\n   __usb_hcd_giveback_urb+0x378/0x540 drivers/usb/core/hcd.c:1657\n   dummy_timer+0xa91/0x4cc0 drivers/usb/gadget/udc/dummy_hcd.c:2023\n\nFor the same reason, the spin_lock_bh() in send_usb_cmd() is not\nsufficient when ccp_raw_event() is called from hard interrupt context.\n\nUse spin_lock_irqsave() in ccp_raw_event(), since it may be called with\ninterrupts already disabled, and spin_lock_irq() in send_usb_cmd(),\nwhich always runs in process context.",
   "datePublished": "Nov 30, 2026, 1:23:12 PM",
-  "dateUpdated": "Nov 30, 2026, 1:23:12 PM",
+  "dateUpdated": "Dec 21, 2026, 8:11:09 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/1e627fc2354771ebe5193ba44d3e988e15b33502\nhttps://git.kernel.org/stable/c/7ecbad169fc16814458b2bae20f150ca436fc965\nhttps://git.kernel.org/stable/c/2a6ca31b18b67749b90abc1c16aae88a4801d723\nhttps://git.kernel.org/stable/c/8f01928d0bee1f9e42fc7db420fa4df4a7e25edb\nhttps://git.kernel.org/stable/c/c20e2c5505e8c39e889f6a9c34fd4a97a6851d7c\nhttps://git.kernel.org/stable/c/2affbfaa1db576a7612ae11d5ca8b97f8fd30bdd\nhttps://git.kernel.org/stable/c/11e2624fff7a12c82d48679d64d560729c342172\nhttps://git.kernel.org/stable/c/e4fdc82f55cf0e3d5df5c88278da5baa76a109d1\n",
   "aliases": "GHSA-22qc-7hx8-g7m4\nCVE-2026-100028\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "0309e293-1ee2-3d27-9795-5df812548e1e",
@@ -89,16 +89,6 @@
         }
       },
       "product_version": "patch: 7.3.4"
-    },
-    {
-      "id": "49244ec8-82ff-3db3-a073-3525bfddfddd",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "4a711e39-bbcd-3a34-9346-73ab0732aad4",
@@ -239,6 +229,16 @@
         }
       },
       "product_version": "d02abd57e79469a026213f7f5827a98d909f236a <c20e2c5505e8c39e889f6a9c34fd4a97a6851d7c"
+    },
+    {
+      "id": "cbf3e586-6678-381c-96fa-ea5144da1f7d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "f702aa81-4fa5-3af5-bc67-dab52bc9b990",

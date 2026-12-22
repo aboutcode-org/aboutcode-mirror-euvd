@@ -3,12 +3,12 @@
   "enisaUuid": "1161bdd1-9495-3e15-89c0-2f1cd97805ab",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nscsi: mpi3mr: Fix out-of-bounds sense buffer access\n\nThe sense buffer address reported on completion is turned into a virtual\naddress with no range check, so an address outside the pool resolves to\nmemory that does not belong to it.\n\nCheck that it lies within the pool and is correctly aligned.",
   "datePublished": "Nov 30, 2026, 1:37:26 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:26 PM",
+  "dateUpdated": "Dec 21, 2026, 8:26:55 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/befb5b5345ff486f5bf76f8b16bec48c18571072\nhttps://git.kernel.org/stable/c/a041532d7b26398f367c84754553f4cde4eca14b\nhttps://git.kernel.org/stable/c/5b0fab6a892c9288431353bb68ae9449066fcff7\nhttps://git.kernel.org/stable/c/30cb9503dc7d59ed84e7d5b6d82ca067d1f382fa\nhttps://git.kernel.org/stable/c/20d97fa4b9c31273bf6d6b6943cdaf4a25690eb7\nhttps://git.kernel.org/stable/c/5cf2a4a4c7864971942bfd37ba965215f06f36cb\nhttps://git.kernel.org/stable/c/7fea128f6b829ad834f21834d2605d28a45b903d\n",
   "aliases": "GHSA-hr5j-q5g9-vfrh\nCVE-2026-139729\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.36,
   "enisaIdProduct": [
     {
       "id": "057ed188-ec66-3859-b8c3-6851dfe01834",
@@ -59,6 +59,16 @@
         }
       },
       "product_version": "824a156633dfdb0e17979a0d0bb2c757d1bb949c <befb5b5345ff486f5bf76f8b16bec48c18571072"
+    },
+    {
+      "id": "51312849-7e27-3f17-9032-4d9dd8001055",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "6217a2cc-82b3-3b4c-b88f-e245493dafa5",
@@ -159,16 +169,6 @@
         }
       },
       "product_version": "patch: 5.15.226"
-    },
-    {
-      "id": "f5b2b35b-0bd3-38be-87eb-2bc6a622770d",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     }
   ],
   "enisaIdVendor": [

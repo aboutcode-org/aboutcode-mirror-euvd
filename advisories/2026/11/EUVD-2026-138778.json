@@ -3,12 +3,12 @@
   "enisaUuid": "0eada5d1-6a14-3e23-b8b2-6a3ee7784547",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: cx231xx: preserve I2C transfer length\n\nThe I2C core stores message lengths in u16, but cx231xx truncates them to\nu8 when populating cx231xx_i2c_xfer_data. A 0x700-byte read therefore\nbecomes a zero-length request. USB treats zero-length control transfers as\nOUT regardless of bRequestType, so the IN control pipe trips the\nusb_submit_urb() direction warning.\n\nUse u16 for buf_size, matching both i2c_msg.len and\nVENDOR_REQUEST_IN.wLength. Oversized transfers then reach the existing\nURB_MAX_CTRL_SIZE check and return -EINVAL.",
   "datePublished": "Nov 30, 2026, 1:27:11 PM",
-  "dateUpdated": "Nov 30, 2026, 1:27:11 PM",
+  "dateUpdated": "Dec 21, 2026, 8:15:39 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/d923ec5bf89bc15d44f2f8e533a8d702dfe889e0\nhttps://git.kernel.org/stable/c/013ecc2e23c0dddb0d45dfff15b467997899cfa2\nhttps://git.kernel.org/stable/c/bb4d9bc83e524f33c9bfcb8a4aa6478b17f2c8ef\nhttps://git.kernel.org/stable/c/66f938eb5246f62cacc46ef3418af78651b0eaf5\nhttps://git.kernel.org/stable/c/af8382230b821b50fd01920043e54618b497d726\nhttps://git.kernel.org/stable/c/876ba0c13671407f7bd48791b84d5013a21188b0\nhttps://git.kernel.org/stable/c/af77a46d2303eeb6536701e76f5996ce53bd7972\nhttps://git.kernel.org/stable/c/a19c9502a69bbd42c18816b09cbefdeb4cb68066\n",
   "aliases": "GHSA-x847-jpx9-wcf9\nCVE-2026-139026\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "01bb3eab-d7b2-3fa6-907f-cb7797de8365",
@@ -41,6 +41,16 @@
       "product_version": "patch: 5.15.226"
     },
     {
+      "id": "14538fd8-5334-36d8-9ac1-8fc7e8f40295",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "2f12dcde-f0fd-3cd7-8993-dd430a9e4046",
       "product": {
         "name": "Linux",
@@ -49,16 +59,6 @@
         }
       },
       "product_version": "patch: 6.12.117"
-    },
-    {
-      "id": "35ed1b1b-fd3e-38d9-aaaa-f683ec40abf5",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "3bd6fe9c-30d0-3c8e-976b-ed0039c340aa",

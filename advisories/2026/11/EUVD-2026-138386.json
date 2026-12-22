@@ -3,12 +3,12 @@
   "enisaUuid": "2ac3bb2d-8b1b-3c6d-9536-71739b2a6654",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nceph: Fix xattr buffer leak in __send_cap()\n\n__prep_cap() takes a reference on the xattr blob via ceph_buffer_get()\nand also grabs a reference to the old xattr blob returned by\n__ceph_build_xattrs_blob(). These references are normally dropped in\n__send_cap() after the cap message has been sent, but when ceph_msg_new()\nfails, __send_cap() requeues the cap and returns early without dropping\nthem, leaking both buffers on every allocation failure.\n\nRelease arg->old_xattr_buf and arg->xattr_buf on the ceph_msg_new()\nfailure path before returning.",
   "datePublished": "Nov 30, 2026, 1:18:05 PM",
-  "dateUpdated": "Nov 30, 2026, 1:18:05 PM",
+  "dateUpdated": "Dec 21, 2026, 9:00:35 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/66e7c02930b6d3e473ca87965dc4749b3f20ce3b\nhttps://git.kernel.org/stable/c/e1145588ceaed15486ff938e2cb53a50ea791d77\nhttps://git.kernel.org/stable/c/1cd2b04669ee1eb8826d5e51bde682fb930cc022\nhttps://git.kernel.org/stable/c/d2a4bb38201694294052d1ffe3ce4630d3693a99\nhttps://git.kernel.org/stable/c/0ef457d642a492d1e8ec62ed168de1f9e2534b05\nhttps://git.kernel.org/stable/c/112f3dba7af4da07c95151e6236213ba7c6b00c9\nhttps://git.kernel.org/stable/c/dabe2280fa8dd8d84ebaaf5fb5c45b6d778fc6c1\nhttps://git.kernel.org/stable/c/e51cf76e7275d1bb5ad2d529bb00feade632dadc\n",
   "aliases": "CVE-2026-99898\nGHSA-jv4v-3mx3-jx42\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
     {
       "id": "1127addb-276c-31dd-a494-632c4ce2c474",
@@ -49,16 +49,6 @@
         }
       },
       "product_version": "16d68903f56ae277446cc2d24ab18db835363eda <112f3dba7af4da07c95151e6236213ba7c6b00c9"
-    },
-    {
-      "id": "41ab8ab1-a102-3cee-af34-c7a05c23fa63",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "47b802bd-b985-3947-afbb-7af130e36da1",
@@ -109,6 +99,16 @@
         }
       },
       "product_version": "16d68903f56ae277446cc2d24ab18db835363eda <1cd2b04669ee1eb8826d5e51bde682fb930cc022"
+    },
+    {
+      "id": "6dfb9dd3-ee45-350b-9b92-685afd331a7f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "7d5f7f63-a070-3f29-a62d-2405fc35a3db",

@@ -3,12 +3,12 @@
   "enisaUuid": "36a02148-5b49-3edc-af7c-1d5fa3b37612",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nvhost: fix dirty logging for in-order used ring entries\n\nWith VIRTIO_F_IN_ORDER, one used ring element can represent multiple\nbuffers, so vhost_add_used_n_in_order() can write consecutive elements to\nnonadjacent slots. Dirty logging combines the initial slot with a length\nbased on the final position, which can miss written elements or log past\nthe end of the ring.\n\nReplay nheads[] after the write barrier and log the written slots,\ncoalescing adjacent elements and splitting at gaps and wraps.",
   "datePublished": "Dec 3, 2026, 9:21:56 AM",
-  "dateUpdated": "Dec 3, 2026, 9:21:56 AM",
+  "dateUpdated": "Dec 21, 2026, 8:37:00 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/b4087898db0c27d632414cd3270f27164715f19c\nhttps://git.kernel.org/stable/c/5bdb6364085ca00854439fa75ff44204bd7bb537\nhttps://git.kernel.org/stable/c/bfcde6b64769bc168037b8bd882de4def4b2b3f4\n",
   "aliases": "CVE-2026-143333\nGHSA-m5hh-2cwf-pw6m\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.35,
   "enisaIdProduct": [
     {
       "id": "0ca3ef80-ca86-3e8c-ad06-76bee93538c9",
@@ -41,14 +41,14 @@
       "product_version": "67a873df0c410915275f735fedb401b9637d6faf <bfcde6b64769bc168037b8bd882de4def4b2b3f4"
     },
     {
-      "id": "234a0fe7-67b7-3d9c-ba16-9038d318af44",
+      "id": "3d0279dc-1b74-3e19-8063-bf18d13aca4a",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc2"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "7ac5e4b4-04c1-36f8-9e44-921eef14cb0c",

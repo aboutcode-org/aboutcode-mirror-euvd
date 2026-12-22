@@ -3,12 +3,12 @@
   "enisaUuid": "84f9e164-e2b4-3e81-9c89-8707e127da7a",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: fix mac_len of skbs copied by generic XDP\n\nskb_pp_cow_data() copies the header fields of the old skb with\nskb_copy_header(). skb_copy_header() does not copy mac_len.\n\nGeneric XDP uses skb_pp_cow_data() for programs with frags support.\nAfter such a program, the skb can have mac_len 0.\ncpu_map_generic_redirect() and tc ingress then get the position of the\nEthernet header wrong.\n\nCopy mac_len in skb_pp_cow_data(), as dev_map_generic_redirect() does\nafter skb_copy().",
   "datePublished": "Dec 3, 2026, 9:20:35 AM",
-  "dateUpdated": "Dec 3, 2026, 9:20:35 AM",
+  "dateUpdated": "Dec 21, 2026, 8:35:07 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/24982032f1d9849adb22ffe570d1cbfb381a378f\nhttps://git.kernel.org/stable/c/e56eefcd48eafb8b65690a6bd226b5c1f55b60c1\nhttps://git.kernel.org/stable/c/98ef41482363a4be954ebfa3df0c9268a4556461\nhttps://git.kernel.org/stable/c/71578e43b8a6723025579a08a707f4975a3cd567\n",
   "aliases": "GHSA-pq68-w7pp-2cxv\nCVE-2026-143215\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "1fe669aa-09f5-3b02-87de-71370467fe3a",
@@ -41,14 +41,14 @@
       "product_version": "patch: 6.12.120"
     },
     {
-      "id": "6af134c5-b55d-3e69-9aff-5c166e859f8c",
+      "id": "84d2afcc-b9e1-30f4-8b70-c3e881e3f2d9",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc3"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "859c9f6a-c036-3c92-847a-323ca931552f",

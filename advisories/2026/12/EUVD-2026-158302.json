@@ -3,12 +3,12 @@
   "enisaUuid": "2b4b2f4c-eace-32ca-b724-f8b47f131e03",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nKEYS: trusted: Update static calls before init\n\nGiven that the static calls are updated only after ->init() returns, an\nadded trusted key can race with the callback initializations. This can\nultimately lead into null dereference as static_call() is used unchecked.\n\nAddress the bug by updating the static calls before invoking ->init(), and\nroll back on failure.",
   "datePublished": "Dec 16, 2026, 3:19:17 PM",
-  "dateUpdated": "Dec 16, 2026, 3:19:17 PM",
+  "dateUpdated": "Dec 21, 2026, 8:45:31 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/ab53cd1eabd7c87bfa8febe9ac531ba8148f9144\nhttps://git.kernel.org/stable/c/1032dc003a4e978ae78da0f28c5bfb076d22b5d6\nhttps://git.kernel.org/stable/c/36055cb8c1d37f7d35d2bc60372b91223b99ff3c\nhttps://git.kernel.org/stable/c/37f8e87923a53a5735ea8ccb8e3211b4ac42e838\nhttps://git.kernel.org/stable/c/2ef1a3ce843da291888afc07c978c3875ca3ca58\nhttps://git.kernel.org/stable/c/f8b462c497549e9991299156ed0e019eae8524f1\n",
   "aliases": "GHSA-3482-g93w-25h3\nCVE-2026-145973\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
     {
       "id": "143d4758-0b5a-3080-a420-305276a60145",
@@ -51,6 +51,16 @@
       "product_version": "f009347417a3d1188206b00991a78b1ac3736a6e <1032dc003a4e978ae78da0f28c5bfb076d22b5d6"
     },
     {
+      "id": "577b51c5-9c79-3820-b216-df4b9d1287d3",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "589e07f0-e578-342c-b7bf-5d948dab609f",
       "product": {
         "name": "Linux",
@@ -89,16 +99,6 @@
         }
       },
       "product_version": "e0cecc2aa28d6734410f838530e594846e565d87"
-    },
-    {
-      "id": "7dcbd3b9-adf7-3a16-8091-82d2725ead18",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
     },
     {
       "id": "97db0fea-56e2-3e4e-aa1d-bc6053816c10",

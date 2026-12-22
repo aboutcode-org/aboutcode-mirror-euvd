@@ -3,12 +3,12 @@
   "enisaUuid": "e1b24c46-ac08-3649-b499-335f74303e96",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ninet: frags: limit the truesize of a reassembly queue\n\nThe truesize of fragments in a reassembly queue is only bounded by\nthe per netns ipfrag_high_thresh sysctl, which has no upper limit.\n\ninet_frag_reasm_finish() sums the truesize of all fragments in an int.\nIf this sum reaches 2^32, it wraps, and the final sk_wmem_alloc\nadjustment of the socket owning the reassembled skb can cancel its own\nreference, leading to a use-after-free of this socket.\n\nThis can be triggered from an unprivileged user/network namespace,\nraising ipfrag_high_thresh and using padded TUN packets, which keep\na large truesize after being trimmed by ip_rcv_core().\n\nTrack the sum of the truesize of fragments in each queue, and refuse\na fragment that would make it bigger than INT_MAX / 2. Callers kill\nthe queue on this error. This bound is far above the needs of\nlegitimate traffic.",
   "datePublished": "Nov 20, 2026, 5:50:49 AM",
-  "dateUpdated": "Nov 23, 2026, 8:06:20 AM",
+  "dateUpdated": "Dec 21, 2026, 8:57:16 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/86bc36effeec87a95b7c6f3cde686161dde21fd9\nhttps://git.kernel.org/stable/c/68515ac2255aa58428b1ae703fd5a20a25fafcf0\nhttps://git.kernel.org/stable/c/85b53c900b50a89bd8fea826f55cf2f7cdd3985c\nhttps://git.kernel.org/stable/c/b3a7ab213d05f3a5e48e98cab291d190fbb1e201\nhttps://git.kernel.org/stable/c/4d820b22f2ed9f7c919e5e623782dc936ba9a50d\nhttps://git.kernel.org/stable/c/4bf5dee2b4ad14094360e01a1e0847636efa1519\nhttps://git.kernel.org/stable/c/b7f84486c44c2ce03dffe5f09a42a38acbaa1551\nhttps://git.kernel.org/stable/c/3ae20e4697eb969104fe4b1e98a675f0100382b6\n",
   "aliases": "CVE-2026-99709\nGHSA-49mw-7vr5-f369\n",
   "assigner": "Linux",
-  "epss": 0.16,
+  "epss": 0.18,
   "enisaIdProduct": [
     {
       "id": "02105578-40d9-3427-95e0-9a406b42a696",
@@ -71,16 +71,6 @@
       "product_version": "6.9"
     },
     {
-      "id": "65d872e1-7316-34ad-a83e-c21dad0316e3",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
-    },
-    {
       "id": "6e027357-c591-31bf-b39f-be9ecb4f0e2f",
       "product": {
         "name": "Linux",
@@ -109,6 +99,16 @@
         }
       },
       "product_version": "18685451fc4e546fc0e718580d32df3c0e5c8272 <3ae20e4697eb969104fe4b1e98a675f0100382b6"
+    },
+    {
+      "id": "7ee2a9a0-6da7-39f7-ac21-5dd49b1306ca",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "84fc1f8f-bf06-3cbf-90ac-a582e41278b7",

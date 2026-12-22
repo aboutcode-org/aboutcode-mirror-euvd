@@ -3,14 +3,14 @@
   "enisaUuid": "94c264dd-4dd1-32ed-958c-35c29134d6b1",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nKVM: arm64: vgic: Linearise AP list pruning process\n\nThe algorithm used to prune IRQs sitting in the AP list has a quadratic\ncomplexity, as any concurrent change in the list results in a restart of\nthe processing. The locking is also rather complicated, as we have to\ntake the locks for both source and target vcpus, plus the per-irq lock.\n\nWhile this has served us well so far, people are finding new and amusing\nways to abuse the locking and perform a DoS on the host. Not fun.\n\nInstead, switch to a linear approach where potentially moved IRQs are\ntaken off the AP list and then dispatched onto their new targets. This\nsimplifies the locking (only one vcpu lock at any given time), and only\nthe interrupts that have been changed during that process are evaluated\nagain. This allows the pruning process to converge much quicker.",
   "datePublished": "Dec 16, 2026, 4:03:46 PM",
-  "dateUpdated": "Dec 19, 2026, 12:22:07 PM",
+  "dateUpdated": "Dec 21, 2026, 8:49:32 AM",
   "baseScore": 7.1,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:C/C:N/I:N/A:H",
   "references": "https://git.kernel.org/stable/c/e35a674018d507bcf3e380ef6df75a183772e542\nhttps://git.kernel.org/stable/c/cfbc97a1da85f7fe400dacb341a31ed5c706be2e\nhttps://git.kernel.org/stable/c/4a1c1d8f4c4a2a785253aa077a346e9d61eea18c\nhttps://git.kernel.org/stable/c/3e7ff772e5580897694b9a3ba45fcd282e4661b5\nhttps://git.kernel.org/stable/c/16c66d3dd43963d5470340053428db4379356c93\nhttps://git.kernel.org/stable/c/504fa43c028d491fd772eb9c264d56bd68a75460\n",
   "aliases": "GHSA-r2hq-4hrv-m2qj\nCVE-2026-146224\n",
   "assigner": "Linux",
-  "epss": 0.24,
+  "epss": 0.31,
   "enisaIdProduct": [
     {
       "id": "076441ad-ff74-3f08-972a-714a20382c76",
@@ -53,16 +53,6 @@
       "product_version": "patch: 6.6.165"
     },
     {
-      "id": "214db8bb-5fc9-31a4-955c-9b29a5dc09d1",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
-    },
-    {
       "id": "27c519fd-affa-3aae-98af-6196551ae12b",
       "product": {
         "name": "Linux",
@@ -101,6 +91,16 @@
         }
       },
       "product_version": "0919e84c0fc1fc73525fdcedefab89ea8460f697 <16c66d3dd43963d5470340053428db4379356c93"
+    },
+    {
+      "id": "3df5b570-f9c4-3b93-84ee-d7ed53ac1e2e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "916c1d28-a149-3ae1-be1a-67827b092a29",

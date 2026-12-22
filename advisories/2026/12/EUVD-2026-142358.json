@@ -3,12 +3,12 @@
   "enisaUuid": "4f9d6861-dd33-3f6a-92f6-4f4ec9aa2ab8",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ni2c: designware: queue only one read command for block reads\n\ni2c_dw_xfer_msg() pre-queues up to rx_fifo_depth read commands based\non the initial msg.len. For I2C_M_RECV_LEN transfers the real length\nis unknown until the first byte arrives and i2c_dw_recv_len() runs.\nWhen a large initial length is passed, the surplus pre-queued reads\nleave rx_outstanding non-zero after i2c_dw_recv_len() adjusts\nmsg.len, so the completion condition is never met and the transfer\ntimes out. In a loop, this repeatedly times out the controller and\ndisrupts unrelated driver-bound devices on the same adapter.\n\nQueue only one read command while I2C_M_RECV_LEN is pending.\ni2c_dw_recv_len() re-enables TX_EMPTY, and the rest are queued once\nthe device-reported length is known.",
   "datePublished": "Dec 3, 2026, 3:31:55 AM",
-  "dateUpdated": "Dec 3, 2026, 3:31:55 AM",
+  "dateUpdated": "Dec 21, 2026, 8:30:49 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/a5032ea3dd7be41ef9d6b372e843709eac94bfdc\nhttps://git.kernel.org/stable/c/91be27bd71ad3c8ddc388923036c0c9620fb77d5\nhttps://git.kernel.org/stable/c/3a97a6961a2711b7a3ef6c6a431ed2f60464c59e\nhttps://git.kernel.org/stable/c/c4e5888e7962832d93498665395bc20a84fca8a1\nhttps://git.kernel.org/stable/c/e73b545330ef7420f7e6269e9d8bcf7c88df29c7\nhttps://git.kernel.org/stable/c/25a82a59738578a2ad4175b604e59a63ba8e6d32\nhttps://git.kernel.org/stable/c/963db85cbe0aa9385d73a76aafda8869f39f015a\nhttps://git.kernel.org/stable/c/73dae605cad7921800677d982bfaeb81cc930dec\n",
   "aliases": "CVE-2026-142948\nGHSA-gcmr-jc2v-gggr\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.29,
   "enisaIdProduct": [
     {
       "id": "15e62645-741f-32b4-9e5d-2fd50c7b8e77",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "c3ae106050b949d6c776c5434046c888a5a6298a <a5032ea3dd7be41ef9d6b372e843709eac94bfdc"
-    },
-    {
-      "id": "1e518b90-0349-3fae-9593-7122c1a4ca3a",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "1e5d4d44-fe79-3b73-b58a-2c0b4fbe4b48",
@@ -79,6 +69,16 @@
         }
       },
       "product_version": "patch: 6.1.193"
+    },
+    {
+      "id": "6b18957c-fad2-3c7d-9f8a-2211a369cb63",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "71dd1020-184f-384b-8f8d-081506e58926",

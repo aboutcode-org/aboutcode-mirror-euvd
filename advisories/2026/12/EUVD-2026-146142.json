@@ -3,12 +3,12 @@
   "enisaUuid": "223ba174-d058-3eea-bdd2-ed4c058bd950",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nperf: Prevent duplicate sigtrap task work enqueue\n\nThe sigtrap handling in __perf_event_overflow() checks\nevent->pending_work before calling task_work_add(), but only sets\npending_work after the task work has been queued.\n\nThis leaves a window where an NMI can interrupt task_work_add() and\nre-enter __perf_event_overflow() for the same (software/tracepoint)\nevent. Since pending_work is still zero, the nested invocation can\nenqueue the same pending_task again.\n\nThe re-entrant call path looks like this:\n\n  __perf_event_overflow()\n    task_work_add()\n      <NMI>\n        __perf_event_overflow()\n          task_work_add()\n\nThe nested invocation may enqueue pending_task before the outer\ninvocation does. When the outer invocation resumes, it inserts the\nsame task work entry again, potentially creating a cycle in the task\nwork list.\n\nAs a result, perf_pending_task() may be executed repeatedly, leading\nto unbalanced event reference counting.\n\nFix this by atomically claiming pending_work with cmpxchg_local()\nbefore calling task_work_add(). This ensures that only one invocation\ncan enqueue the task work, even when another overflow occurs\nre-entrantly from an NMI.\n\nNotably: sigtrap events must be per-task, meaning that the there is no\nconcurrency, only re-entrancy.\n\n[peterz: clarify and rewrite]",
   "datePublished": "Dec 7, 2026, 1:37:43 AM",
-  "dateUpdated": "Dec 7, 2026, 1:37:43 AM",
+  "dateUpdated": "Dec 21, 2026, 8:42:27 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/dd933f4d07d99ae53432b300bd229952a84ccc1d\nhttps://git.kernel.org/stable/c/fdd9379a1301951a8ffb8951b5335b4295b975c5\nhttps://git.kernel.org/stable/c/198c0d563279b2aaef2de60ad2ed5cc0632528f5\nhttps://git.kernel.org/stable/c/e4c5112f01816b0ac6d74724545eca1195788c38\n",
   "aliases": "GHSA-vgpj-q6wf-jfgf\nCVE-2026-143674\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "04613c08-7c85-3e7c-a95b-9fbe2cb8912c",
@@ -51,6 +51,16 @@
       "product_version": "patch: 6.18.67"
     },
     {
+      "id": "2f61b560-0b62-31ac-b4ee-cf2e2c6cf07c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "56b99446-2f30-3a3b-9bfc-4b3a46904ae4",
       "product": {
         "name": "Linux",
@@ -59,16 +69,6 @@
         }
       },
       "product_version": "c5d93d23a26012a98b77f9e354ab9b3afd420059 <e4c5112f01816b0ac6d74724545eca1195788c38"
-    },
-    {
-      "id": "71ce0863-71ba-348d-b13f-ad1f745d5adf",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
     },
     {
       "id": "7a2a3f6f-65f4-3f7d-bf09-07232da01d43",

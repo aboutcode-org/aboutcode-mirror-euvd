@@ -3,12 +3,12 @@
   "enisaUuid": "8efa4ace-2e3a-3510-96a6-604c09b3cba0",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\niommufd: Fix event queue release use-after-free\n\niommufd_eventq_fops_release() drops the file's users reference before\nreading eventq->ictx. Once that reference is dropped, IOMMU_DESTROY in\nanother thread can remove and free the event queue, so the later load\naccesses freed memory.\n\nRead ictx while the users reference still pins the event queue, then\ndrop the reference and put the saved context. The context reference\ntaken by iommufd_eventq_init() keeps ictx valid until the put. Fault and\nvEVENTQ file descriptors share this release path.",
   "datePublished": "Nov 19, 2026, 2:44:16 PM",
-  "dateUpdated": "Nov 19, 2026, 2:44:16 PM",
+  "dateUpdated": "Dec 21, 2026, 8:54:10 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/e4ed15ae7111ef97c92092998b8fcdbfb25f4fdf\nhttps://git.kernel.org/stable/c/439c23b897c8787f2d0c292ba9c1a2ee75595c0d\nhttps://git.kernel.org/stable/c/3e0bb6b07a95f730a36f65d959708606ca0d78ce\nhttps://git.kernel.org/stable/c/440ca8a4b69f40088065b9e05ef11373292a254e\n",
   "aliases": "CVE-2026-99515\nGHSA-2xw9-ccxx-3qrv\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "040f2180-698a-3a3f-9b53-ce4477b60723",
@@ -29,6 +29,16 @@
         }
       },
       "product_version": "patch: 6.12.117"
+    },
+    {
+      "id": "52da01f7-636b-3d0a-86ef-8d0641cdaf03",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "5b42c2f8-8e0e-309a-9727-4f932aea431d",
@@ -79,16 +89,6 @@
         }
       },
       "product_version": "patch: 7.3.2"
-    },
-    {
-      "id": "c5fbb1bb-0634-3af4-84f1-56d049b7ef72",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "c9c8af19-2113-3672-974f-4eea3cb792dc",

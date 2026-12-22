@@ -3,12 +3,12 @@
   "enisaUuid": "25ea517c-cce5-3285-90e3-0dea35d4aa7e",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nALSA: seq: oss: Skip events until fully initialized\n\nWhen an OSS sequencer device is opened, it creates a sequencer port,\nthen further initializes the internal states like a timer instance,\netc.  Since the sequencer port is published, an event can be already\ndelivered, and this may hit unexpected event handling, which can\neventually cause a NULL dereference (like the timer start/stop event\ntriggered before the timer initialization).\n\nFor avoiding such a race, introduce a simple guard and skips the event\nprocessing until the port is fully initialized.\nAt releasing the device, in turn, clear this guard, so that any input\nevents will be discarded during the teardown.",
   "datePublished": "Nov 30, 2026, 1:23:20 PM",
-  "dateUpdated": "Nov 30, 2026, 1:23:20 PM",
+  "dateUpdated": "Dec 21, 2026, 8:11:23 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/52a651073a97c80cabc535db4f5f89a11ac1d178\nhttps://git.kernel.org/stable/c/85e77d9438204f1a53e92167a0ac5959934fa89d\nhttps://git.kernel.org/stable/c/446e98dfcd4cda82fa5fa3b9723f008353a0ac13\nhttps://git.kernel.org/stable/c/a9b7d6f67ef03ce84c4e3e3b97a3a606d017971c\nhttps://git.kernel.org/stable/c/00b7c7d7a6168ccece7a5bd84331326987ead645\nhttps://git.kernel.org/stable/c/3c4c6b318e7f52fa44a9ae2bfab03b9e9c782be1\nhttps://git.kernel.org/stable/c/fe221b7537a7be45b71c07e11b2900e774cd03e4\nhttps://git.kernel.org/stable/c/68d4a6ea6cc6091a05836f783bc17d525d266d0b\n",
   "aliases": "GHSA-mjp6-f6wj-7j3j\nCVE-2026-100042\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
     {
       "id": "08be042b-afc8-3fbc-80fe-53a3d468a42d",
@@ -49,6 +49,16 @@
         }
       },
       "product_version": "patch: 7.3.4"
+    },
+    {
+      "id": "28225ddb-64fd-32cb-8f22-3dbcd74d4980",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "2b78618a-b11f-3c31-93f4-d4806d9e25eb",
@@ -139,16 +149,6 @@
         }
       },
       "product_version": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 <68d4a6ea6cc6091a05836f783bc17d525d266d0b"
-    },
-    {
-      "id": "a05c5369-7fb8-3b06-8c03-fdd184b954ce",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "c596d4b1-1cb9-3ae9-82d7-5a58e4a20813",

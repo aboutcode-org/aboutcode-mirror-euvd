@@ -3,12 +3,12 @@
   "enisaUuid": "2667941c-c3af-3c45-803e-058b31c78bee",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nusb-storage: alauda: check the return value of alauda_read_map()\n\nalauda_ensure_map_for_zone() ignores the value alauda_read_map()\nreturns. On failure lba_to_pba[zone] and pba_to_lba[zone] are left NULL,\nand both callers dereference them immediately:\n\n  pba = MEDIA_INFO(us).lba_to_pba[zone][lba_offset];\n\nalauda_read_map() returns USB_STOR_TRANSPORT_ERROR when either kcalloc()\nfails or an alauda_get_redu_data() transfer fails, so one failed bulk\ntransfer is enough to reach the NULL dereference.\n\nReturn that value from alauda_ensure_map_for_zone() and check it in\nalauda_read_data() and alauda_write_lba().",
   "datePublished": "Nov 30, 2026, 1:37:19 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:19 PM",
+  "dateUpdated": "Dec 21, 2026, 8:26:44 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/a643ef9014acc597b843f3011936eba2c187386a\nhttps://git.kernel.org/stable/c/c585734f503e4598b4431fe8839299ceb2161abf\nhttps://git.kernel.org/stable/c/19df4993a515f6482b5b917ad2612f5a901ac756\nhttps://git.kernel.org/stable/c/da375f848ee8f40f3f0b9648e126139eaabebd2c\nhttps://git.kernel.org/stable/c/964e4009031e3bea6498122543fe3c007c1ff758\nhttps://git.kernel.org/stable/c/65c6ed7ecedfe97cf38f30e66b82c29e0f1efc58\nhttps://git.kernel.org/stable/c/777cb1f8d2876ff6ee5baff19afc119699563b57\nhttps://git.kernel.org/stable/c/eb882419790c6710646904c6b25132189152cf33\n",
   "aliases": "CVE-2026-139717\nGHSA-7rv3-xf56-88hf\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
     {
       "id": "084bde19-d5e4-3c30-96a9-b8d0545b0a6d",
@@ -39,16 +39,6 @@
         }
       },
       "product_version": "e80b0fade09ef1ee67b0898d480d4c588f124d5f <a643ef9014acc597b843f3011936eba2c187386a"
-    },
-    {
-      "id": "3a2c8d31-3046-3fb6-b7ba-d97f935f9901",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "4a054e3a-8400-3ee2-8adf-de9b53005586",
@@ -99,6 +89,16 @@
         }
       },
       "product_version": "patch: 6.12.119"
+    },
+    {
+      "id": "8e26f1fd-8842-3fa0-ab9b-8f002346c7c3",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "a6765970-a07c-389b-8003-9d24ffa80540",

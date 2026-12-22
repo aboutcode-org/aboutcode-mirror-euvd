@@ -3,14 +3,14 @@
   "enisaUuid": "f760408c-31c7-3792-a400-1d5f3f6b087b",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nksmbd: pin parent dentries in SMB2 CREATE ACL path\n\nsmb2_open() and smb_inherit_dacl() read a child's d_parent without a\ndentry reference. A concurrent SMB request can move the child and\nremove the parent while CREATE uses its inode for permission, status,\nand ACL inheritance work. A remote SMB race with concurrent opener and\nmover connections on a writable KSMBD acl_xattr share triggered an\n8-byte slab-use-after-free read in get_cached_acl on tmpfs and ext4\nKASAN guests. With oops=panic, it also caused an Oops and kernel panic\non an ext4 guest.\n\nTake a parent dentry reference around each parent inode or ACL access\nin these paths and release it when the operation completes. Treat a\nnegative parent dentry as -ENOENT for the affected operation.\n\nOn a tmpfs KASAN QEMU guest, two 3,000-round reproducer instances\ncompleted without a KASAN report or Oops; SMB remained reachable. On\nan ext4 non-KASAN QEMU guest with oops=panic, a 2,000-operation no-race\ncontrol and two 5,000-round reproducer instances completed without an\nOops or panic. An SMB health probe still succeeded.\n\nOpenAI Codex assisted with finding the bug, generating the SMB race\nreproducer, drafting this fix and changelog, and running the tests.",
   "datePublished": "Dec 7, 2026, 1:40:19 AM",
-  "dateUpdated": "Dec 7, 2026, 12:31:47 PM",
+  "dateUpdated": "Dec 21, 2026, 8:44:40 AM",
   "baseScore": 8.8,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
   "references": "https://git.kernel.org/stable/c/72cf184a64efa1fc79613e33c3a7be642ed7a2bf\nhttps://git.kernel.org/stable/c/19dd3461ee0ee4f2cefe345394bb495b02b3efdc\nhttps://git.kernel.org/stable/c/6a81299878ff576ea819f248523774b434f59df2\nhttps://git.kernel.org/stable/c/0856b6cecd650eb1bceb293df1636c1aca72ac9e\nhttps://git.kernel.org/stable/c/5422dc4869b1fc71984708e87155c448242a1802\nhttps://git.kernel.org/stable/c/0383a66dabd7aa06237b9b24713c03656abeffe4\n",
   "aliases": "GHSA-hfv9-24cw-qx82\nCVE-2026-145918\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.93,
   "enisaIdProduct": [
     {
       "id": "25de33a3-bf7a-3572-bfbf-c823ff7076e7",
@@ -123,14 +123,14 @@
       "product_version": "patch: 6.12.121"
     },
     {
-      "id": "da917961-6e72-3168-aa4d-d709dc40935f",
+      "id": "de66bf65-2117-3199-8047-c9ad95c10caf",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc3"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "ef7c4ead-ddf0-3396-8359-d372b18d0a62",

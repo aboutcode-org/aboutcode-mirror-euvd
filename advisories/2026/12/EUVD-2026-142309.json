@@ -3,12 +3,12 @@
   "enisaUuid": "c436700c-fb1b-34ac-a353-6dca0bd344d0",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nHID: wacom: fix wacom_intuos_irq NULL pen_input deref\n\nCurrently, wacom_intuos_irq() passes the parent of wacom_wac's\npen_input to the dev_dbg() in the unknown report path. However,\npen_input can be NULL on interfaces without a pen, causing a\nNULL pointer dereference.\n\nGet the HID device from the enclosing struct wacom and use hid_dbg()\ninstead.",
   "datePublished": "Dec 3, 2026, 3:25:48 AM",
-  "dateUpdated": "Dec 3, 2026, 3:25:48 AM",
+  "dateUpdated": "Dec 21, 2026, 8:30:02 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/d7e6b3ad0190c598d4ddcfff6d541b2015cf72e5\nhttps://git.kernel.org/stable/c/61b88e98a45383d518512f4f2e4dae9693d3eee4\nhttps://git.kernel.org/stable/c/c4394669a41526cc5054a8a8ebb2bab0935fc5c8\nhttps://git.kernel.org/stable/c/bf660aedd4aefe161f7e6c46742294c667a8436e\nhttps://git.kernel.org/stable/c/17907ee916dde97b42b183e26ccb7b8daff77c3a\nhttps://git.kernel.org/stable/c/db45a3a1819717fea563572e30c1603543fe5a9c\nhttps://git.kernel.org/stable/c/c7420333023a3577f8541a0385155a256c8a3de9\nhttps://git.kernel.org/stable/c/2f985de0afbe9366af9d322ea20589712c1dc8fe\n",
   "aliases": "CVE-2026-142900\nGHSA-cw64-vwfr-6mwq\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
     {
       "id": "08803446-d797-3949-99fa-9426c31184b5",
@@ -51,16 +51,6 @@
       "product_version": "eb71d1bb270ef6b2a9c1bfaa7818e1e75b3d4546 <d7e6b3ad0190c598d4ddcfff6d541b2015cf72e5"
     },
     {
-      "id": "219b1098-7004-378b-bab1-9627f6e78af2",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "2228e012-6d55-3c05-a10d-54e5299b5483",
       "product": {
         "name": "Linux",
@@ -79,6 +69,16 @@
         }
       },
       "product_version": "eb71d1bb270ef6b2a9c1bfaa7818e1e75b3d4546 <bf660aedd4aefe161f7e6c46742294c667a8436e"
+    },
+    {
+      "id": "3620bf36-379c-3cfc-9e41-b0993d4d8f66",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "4ee00060-17d4-399b-8459-2e6efc8c3d48",

@@ -3,12 +3,12 @@
   "enisaUuid": "80e043c9-5a76-3047-ad33-10fcd79f0fc8",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nfuse: don't drop destination page cache on a zero byte copy reply\n\n__fuse_copy_file_range() clears the destination page cache after the\nserver replies:\n\n\ttruncate_inode_pages_range(inode_out->i_mapping,\n\t\t\t\t   ALIGN_DOWN(pos_out, PAGE_SIZE),\n\t\t\t\t   ALIGN(pos_out + bytes_copied, PAGE_SIZE) - 1);\n\nA server may legitimately reply that it copied nothing, eg if the source\nfile turns out to be shorter than the size the kernel has cached for it.\n\nIf pos_out is 0 as well, the end of the range is ALIGN(0, PAGE_SIZE) - 1,\nwhich is -1. lend is a uoff_t and truncate_inode_pages_range() takes -1\nas its end of file sentinel, so rather than clearing nothing it drops\nevery folio in the destination mapping.\n\nThat is not only a cache drop. truncate_cleanup_folio() calls\nfolio_cancel_dirty(), and fuse_writeback_range() only wrote back\n[pos_out, pos_out + len - 1], so dirty data elsewhere in the destination\nfile is discarded without ever reaching the server.\n\nSkip the call when the server copied nothing, since there is nothing\nstale to clear in that case.",
   "datePublished": "Nov 30, 2026, 1:26:43 PM",
-  "dateUpdated": "Nov 30, 2026, 1:26:43 PM",
+  "dateUpdated": "Dec 21, 2026, 8:14:48 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/d4dfc65120fe73189b2b42143ed6ee8b8e93283a\nhttps://git.kernel.org/stable/c/49b519ebdb95850f1e932aeb02ebd56e37fcf81f\nhttps://git.kernel.org/stable/c/0567d02ce0f555d2dd4834454e4fe81bd54a7764\nhttps://git.kernel.org/stable/c/dbc16179d423856a091cc63b88ec8b6ba4cde829\nhttps://git.kernel.org/stable/c/103a14a30f4e0c6da43016a52c2abc6e1f921e79\nhttps://git.kernel.org/stable/c/81f311ccfd77de3596e841af149dd06183a832ec\nhttps://git.kernel.org/stable/c/ac8661910ebee46daafa4be0b4da057fbe7d026b\nhttps://git.kernel.org/stable/c/f7585e1ce3418ec282485854b3d8d31c6a961e37\n",
   "aliases": "CVE-2026-138976\nGHSA-43x2-m4f2-3m88\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "009f66ac-325d-35f4-adfe-6399b4fd9a7d",
@@ -59,16 +59,6 @@
         }
       },
       "product_version": "patch: 0"
-    },
-    {
-      "id": "227036e0-252b-3993-81f3-598f5afaa4f1",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "241d62f9-1de5-3997-a179-6d39fd81dc23",
@@ -199,6 +189,16 @@
         }
       },
       "product_version": "patch: 5.10.275"
+    },
+    {
+      "id": "e3b05ecc-eef5-3a5c-82a2-faa5970e5808",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "f3a4330e-fcbc-33d6-a7c7-d5ce459c96e9",

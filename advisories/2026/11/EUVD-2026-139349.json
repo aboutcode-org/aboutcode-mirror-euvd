@@ -3,12 +3,12 @@
   "enisaUuid": "8a5db4a0-494f-374f-ac19-2d6bd83bdd0a",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nRDMA/mlx5: Guard steering anchor resource destruction on create error\n\nThe steering anchor resources are shared between anchors with the same\npriority and are protected by rule_goto_table_ref.\n\nWhen steering anchor creation succeeds but uverbs_copy_to() fails, the\nerror path drops the reference acquired for the new anchor. However, it\nunconditionally calls mlx5_steering_anchor_destroy_res(), even when\nother anchors are still using the shared resources.\n\nThis can destroy the shared flow table, flow groups, and rules while\nexisting anchors still hold references to them, resulting in a\nuse-after-free when those anchors are subsequently cleaned up.\n\nOnly destroy the shared resources when dropping the reference makes\nrule_goto_table_ref zero, consistent with the existing cleanup path.",
   "datePublished": "Nov 30, 2026, 1:36:39 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:39 PM",
+  "dateUpdated": "Dec 21, 2026, 8:25:32 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/afbc6bff250f559dc9819d3f31dbe937b2aca484\nhttps://git.kernel.org/stable/c/39d752171624b537daf283d5a41f5300e6888632\nhttps://git.kernel.org/stable/c/d15ce29a39c451ed8bcd5ef372e49c34243c4491\nhttps://git.kernel.org/stable/c/a6fb382415a32629042aacbd85fcb0cdadd248e9\nhttps://git.kernel.org/stable/c/eb5d045307b4e1cb1a3235c7c8edbdd45ff45523\nhttps://git.kernel.org/stable/c/193aaf5b57f05d9f0403cfdaff3eda3b8d11ec13\n",
   "aliases": "CVE-2026-139643\nGHSA-cv2p-pchp-vgc5\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "02fcce81-88bd-3dfc-9118-6c113e5d5b58",
@@ -91,16 +91,6 @@
       "product_version": "patch: 7.3.6"
     },
     {
-      "id": "9792b3de-e22b-3290-b6da-8f5b0ac1d3de",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "9d93a842-c179-3a09-b4e3-61bd9c4bf4a4",
       "product": {
         "name": "Linux",
@@ -159,6 +149,16 @@
         }
       },
       "product_version": "6.1.35 <6.1.193"
+    },
+    {
+      "id": "d5aa21d2-4c2b-3248-a529-60ecbaa2571f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "e18b8b2d-f267-3b48-8347-1c0b27c0160d",

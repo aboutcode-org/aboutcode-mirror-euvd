@@ -3,12 +3,12 @@
   "enisaUuid": "fc3c7b98-d774-3c6e-ac1b-68191667538f",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/memory-tiers: unregister empty tiers outside memory_tier_lock\n\nWhen offlining a node's last memory empties its tier,\nclear_node_memory_tier() calls device_unregister() while holding\nmemory_tier_lock. A concurrent sysfs read can hold a kernfs active\nreference and block in nodelist_show() on that mutex. device_unregister()\nthen waits in kernfs_drain() for the read to finish and release its active\nreference, while the reader waits for the offlining task to release the\nmutex.\n\nReturn the node's former tier from clear_node_memory_tier(), making the\nhelper more similar to set_node_memory_tier(), which also returns a\nmemory_tier pointer. Let the caller unlink an empty tier under\nmemory_tier_lock before rebuilding demotion targets, then unregister its\ndevice after dropping the lock.",
   "datePublished": "Nov 20, 2026, 5:49:59 AM",
-  "dateUpdated": "Nov 23, 2026, 8:05:29 AM",
+  "dateUpdated": "Dec 21, 2026, 8:56:13 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/f46708be38c3dba2d7f15a153ebb468e17d11652\nhttps://git.kernel.org/stable/c/4bbe0324ed925f55374dde24f27ac991c7d30c1f\nhttps://git.kernel.org/stable/c/b93a1f2c709ca410dda586cf57500c6a8bce3c7c\nhttps://git.kernel.org/stable/c/d2e234d06d77fdaf8a7c1c2fd4effac861b8c9ec\nhttps://git.kernel.org/stable/c/c6b97a2688e01a6bd323a7d7db1566e7bbc0b424\nhttps://git.kernel.org/stable/c/500624f28eca441e35f978979ccfb373202fefd3\n",
   "aliases": "GHSA-5q6r-9mrp-cmvr\nCVE-2026-99644\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "03a25ffe-e8a7-3676-b589-c912ff99bef4",
@@ -51,14 +51,14 @@
       "product_version": "patch: 0"
     },
     {
-      "id": "af211917-1609-342f-bfe8-fb0cbe7ce42b",
+      "id": "60753b99-4bfb-31e6-97b1-6f91dbf5cbc6",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc2"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "d3b9c848-c40a-3ee0-b162-342e410a815d",

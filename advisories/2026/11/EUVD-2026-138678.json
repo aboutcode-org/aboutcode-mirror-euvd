@@ -3,14 +3,14 @@
   "enisaUuid": "1826bbcc-5868-3b29-993b-4cc2d64265d7",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nblk-mq: don't bring back flags of a completed request\n\nThe timeout handler sets and clears RQF_TIMED_OUT in a request it only\nholds a reference to, with a plain read-modify-write, while the\ncompletion clears flags in rq_flags the same way. If the two interleave,\nblk_mq_finish_request() runs twice with the flags back: the zone write\nplug reference is dropped twice and the scheduler's ->finish_request()\nis called again.\n\nChange RQF_TIMED_OUT with cmpxchg, so the handler never writes back a\nflag that changed under it.",
   "datePublished": "Nov 30, 2026, 1:31:48 PM",
-  "dateUpdated": "Dec 1, 2026, 5:41:24 AM",
+  "dateUpdated": "Dec 21, 2026, 8:17:13 AM",
   "baseScore": 7.0,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
   "references": "https://git.kernel.org/stable/c/6c681181a9adf301550d5539b52b07d0e13292ad\nhttps://git.kernel.org/stable/c/a41beacd62449f29337419f40967e0e63ef06b0b\nhttps://git.kernel.org/stable/c/5d1abbe56e767959389a14f9f894c7817b64bdca\nhttps://git.kernel.org/stable/c/01686e7fffa83df2b36707ef7df2484e984b8e3b\nhttps://git.kernel.org/stable/c/47947572ad14c01872b60e91084954e0b0ebcadb\nhttps://git.kernel.org/stable/c/9531230ee1fcb8eca2c9cbb9bf02651cbf798842\n",
   "aliases": "GHSA-pfj7-2vc9-cq2v\nCVE-2026-139124\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.29,
   "enisaIdProduct": [
     {
       "id": "029fe2c5-b26e-34a1-b769-e3b86eab7e71",
@@ -21,6 +21,16 @@
         }
       },
       "product_version": "patch: 7.3.6"
+    },
+    {
+      "id": "1c7dd589-14eb-35f7-9ae1-b9f9c01a3eaf",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "28058555-2479-3fcc-9dad-ab5c49ada6b2",
@@ -151,16 +161,6 @@
         }
       },
       "product_version": "e5c0ca13659e9d18f53368d651ed7e6e433ec1cf <a41beacd62449f29337419f40967e0e63ef06b0b"
-    },
-    {
-      "id": "da0c38ca-a8f5-3cf8-aaf9-8a2f5a756cb6",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     }
   ],
   "enisaIdVendor": [

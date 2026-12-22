@@ -3,12 +3,12 @@
   "enisaUuid": "a6cbd9e7-b684-31e1-bb49-d7f0f4cc3909",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nceph: fix off-by-one NUL termination in decode_encrypted_symlink()\n\ndecode_encrypted_symlink() allocates enclen + 1 bytes but writes the NUL\nterminator at sym[declen + 1] instead of sym[declen].  A malicious MDS can\nreport symlink_len == 0 for an encrypted inode, and base64_decode() returns\n0 for a zero-length input, so the store lands one byte past a kmalloc(1)\nallocation.\n\nTerminate at sym[declen], which is always within the allocation.\n\n  BUG: KASAN: slab-out-of-bounds in ceph_fill_inode (fs/ceph/inode.c:996)\n  Write of size 1 at addr ffff888020aad361 by task kworker/0:0/9\n  Workqueue: ceph-msgr ceph_con_workfn\n  Call Trace:\n   kasan_report (mm/kasan/report.c:595)\n   ceph_fill_inode (fs/ceph/inode.c:996 fs/ceph/inode.c:1277)\n   ceph_fill_trace (fs/ceph/inode.c:1716)\n   ceph_con_process_message (net/ceph/messenger.c:1424)\n   ceph_con_v1_try_read (net/ceph/messenger_v1.c:1430)\n   ceph_con_workfn (net/ceph/messenger.c:1576)\n   ...\n  The buggy address belongs to the object at ffff888020aad360\n   which belongs to the cache kmalloc-8 of size 8\n  The buggy address is located 0 bytes to the right of\n   allocated 1-byte region [ffff888020aad360, ffff888020aad361)",
   "datePublished": "Nov 30, 2026, 7:52:21 AM",
-  "dateUpdated": "Nov 30, 2026, 7:52:21 AM",
+  "dateUpdated": "Dec 21, 2026, 8:59:14 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/a6b751f04e3383273f3f788136320485636ae48e\nhttps://git.kernel.org/stable/c/b3c32a18d13eca0a7dedb71992e043a2070ced72\nhttps://git.kernel.org/stable/c/9275d246bb6f0796dc7e83f587f3b9bd63f4c31a\nhttps://git.kernel.org/stable/c/a59568451161ece882e7847591edf9dce7fae287\nhttps://git.kernel.org/stable/c/4da259ea8bf4bd6a91a63f33630a26592d2353f8\n",
   "aliases": "CVE-2026-99821\nGHSA-87vx-qpvj-54jq\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.29,
   "enisaIdProduct": [
     {
       "id": "1a11ab37-542c-36bc-97cc-6a2f5ca2500e",
@@ -29,6 +29,16 @@
         }
       },
       "product_version": "patch: 6.12.119"
+    },
+    {
+      "id": "2140d4fb-e92e-3c52-8c09-258fabcc5ac5",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "3b1770ee-2359-3275-ba34-689ab468406d",
@@ -119,16 +129,6 @@
         }
       },
       "product_version": "79f2f6ad878c1f2cb9edc674c6a263ff2ef6d1fd <9275d246bb6f0796dc7e83f587f3b9bd63f4c31a"
-    },
-    {
-      "id": "de74d190-1479-3f15-9af7-c12bf63706db",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     }
   ],
   "enisaIdVendor": [

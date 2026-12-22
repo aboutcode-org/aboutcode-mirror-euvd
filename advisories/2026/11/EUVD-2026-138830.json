@@ -3,12 +3,12 @@
   "enisaUuid": "c3b3698f-8a67-3d70-90c5-3780627107b0",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: rc: Add missing locking for keymap\n\nWhen the rc_map for an rc_dev gets updated, locking is required but is\nmissing in places. A concurrent scancode lookup and a call to\nrc_{register,unregistered}_device() could result in a use-after-free;\nthis could happen if IR is decoded during those function calls.\n\nAdd lockdep assertions where locks are required.\n\nir_free_table() should only be called for non-TX devices else we will\nuse a spinlock without iniitializing it.",
   "datePublished": "Nov 30, 2026, 1:27:41 PM",
-  "dateUpdated": "Nov 30, 2026, 1:27:41 PM",
+  "dateUpdated": "Dec 21, 2026, 8:16:29 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/1c4fc29cdc100535d9b697deaf5541d208f22491\nhttps://git.kernel.org/stable/c/a2fe2e2f5ffa5180144d5be9f8504023a2a304f2\nhttps://git.kernel.org/stable/c/77a3708e5ca3cf460fc25f2d07caf828eb440162\nhttps://git.kernel.org/stable/c/ab9567336171e46ce9e03ee126902b3fd7901baa\n",
   "aliases": "CVE-2026-139078\nGHSA-25h9-f59p-3rv6\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.36,
   "enisaIdProduct": [
     {
       "id": "1739e7af-c3e6-341d-b03d-4b4c33b376e4",
@@ -61,6 +61,16 @@
       "product_version": "patch: 7.3.4"
     },
     {
+      "id": "51b866e4-a5dd-3241-84ec-4b2b96255379",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "671e8f37-fd90-3fd3-b6b5-b556c2955896",
       "product": {
         "name": "Linux",
@@ -79,16 +89,6 @@
         }
       },
       "product_version": "patch: 6.18.66"
-    },
-    {
-      "id": "7eed118a-b08e-39f2-96e3-533b5a4e7ac9",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "85b0c432-82f5-385c-b12e-73aeb7cb8491",

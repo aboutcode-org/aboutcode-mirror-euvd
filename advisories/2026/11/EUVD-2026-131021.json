@@ -3,7 +3,7 @@
   "enisaUuid": "64eaebd0-ddd1-34ee-b75f-bf3591d1e627",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvme-tcp: Validate the queue state under the queue lock in the address attribute\n\nReading the \"address\" sysfs attribute calls kernel_getsockname() on the\nadmin queue socket, which can race with the queue teardown during\nconnection error recovery: a reader can observe NVME_TCP_Q_LIVE set,\nthen block on the queue lock while nvme_tcp_free_queue() releases the\nsocket and clears queue->sock without holding the lock.  Once the\nreader acquires the lock it dereferences the NULL socket pointer.\n\nCommit 76d54bf20cdc (\"nvme-tcp: don't access released socket during\nerror recovery\") had the queue liveness check inside the lock.\nCommit 782373ba2766 (\"nvme: tcp: avoid race between queue_lock lock\nand destroy\") moved it back out because the lock itself is destroyed\nin nvme_tcp_free_queue(), so a reader arriving late trips\nmutex_destroy().\n\nCheck the queue liveness inside the queue lock, and clear queue->sock\nunder the same lock.  The teardown clears NVME_TCP_Q_LIVE under the\nlock well before the socket is released, so a reader either sees the\nbit cleared or a socket that cannot be released while it holds the\nlock.  To also close the lock lifetime race, the queue locks are now\nowned by the controller: they are initialized with the queue array and\nonly destroyed when the controller is freed, which cannot happen while\na sysfs attribute read is still in progress.  The queue count is\ncomputed by the NVME_TCP_OPT_NR_QUEUES() macro from the original\nconnect options for both initialization and destruction, as reconnects\nmay shrink ctrl->queue_count.",
   "datePublished": "Nov 20, 2026, 5:49:05 AM",
-  "dateUpdated": "Nov 30, 2026, 12:08:50 PM",
+  "dateUpdated": "Dec 21, 2026, 8:55:04 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/e3155f53e79ede67688eeaa19bdcb152b84648a8\nhttps://git.kernel.org/stable/c/f8a4276c7021d14ebc4dba7244b2514ae1d1d72c\nhttps://git.kernel.org/stable/c/0af6a8aede3121bc9662111665294731daddb13a\nhttps://git.kernel.org/stable/c/2eeeaa9c1ff0c429096acc2947c296db6a56f96d\n",
   "aliases": "GHSA-w5fw-v3cr-9x6p\nCVE-2026-99571\n",
@@ -111,16 +111,6 @@
       "product_version": "782373ba27660ba7d330208cf5509ece6feb4545 <e3155f53e79ede67688eeaa19bdcb152b84648a8"
     },
     {
-      "id": "c6acd9d9-80b6-377f-a02a-c334433f0555",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "cf12a898-a6ea-3e40-af7b-43be7e2989a8",
       "product": {
         "name": "Linux",
@@ -149,6 +139,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "ebdb7754-9fc1-3aa7-b202-a148d5bcb380",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "f2aca354-d606-39f5-a021-02947f747376",

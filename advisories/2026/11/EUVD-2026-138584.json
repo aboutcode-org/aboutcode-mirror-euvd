@@ -3,12 +3,12 @@
   "enisaUuid": "65414e16-e084-3393-9b38-46942d366168",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\naoe: pull in the headers each received packet type reads\n\naoenet_rcv() only pulls the AoE and ATA headers into the skb head when\nthe packet is long enough to hold both.  A shorter packet goes through\nunpulled, and aoenet_rcv() reads the AoE header from it anyway.  CFG\nresponses go on to aoecmd_cfg_rsp(), which reads the config header\nafter it, and ATA responses get queued for ktiocomplete(), which\nskb_pull()s both headers.  Ethernet pads frames to 60 bytes, so this\nmostly takes a virtual link, but nothing stops a short frame from\ngetting here.\n\nPull the AoE header up front and drop the packet if it isn't there,\nthen pull the ATA or config header in the switch arm that hands the\npacket on, so each path gets the headers it reads.  This also replaces\nthe open-coded __pskb_pull_tail() with pskb_may_pull().",
   "datePublished": "Nov 30, 2026, 1:25:51 PM",
-  "dateUpdated": "Nov 30, 2026, 1:25:51 PM",
+  "dateUpdated": "Dec 21, 2026, 8:13:16 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/e48fa985058d78d2285b4af3b27d989fc6e6d32c\nhttps://git.kernel.org/stable/c/62d96044c4e694b45beb546c1cd72c1cd280bd67\nhttps://git.kernel.org/stable/c/7765a628d32728bd3b827e6d38ae4b33df118242\nhttps://git.kernel.org/stable/c/62d2dd207c7a51933655eab9a6e49ab050760a1d\nhttps://git.kernel.org/stable/c/b625937a77b0e1e3d430f13251adfa60ba7e8a7b\nhttps://git.kernel.org/stable/c/deea0b755ccba3491ccb957aa7343888c73ecfce\nhttps://git.kernel.org/stable/c/4b47d1c4af6bc4564943080332f69bce9ec3349f\nhttps://git.kernel.org/stable/c/e1274a6bc40a4618f6fbaebbdc51cca865d51bed\n",
   "aliases": "CVE-2026-138881\nGHSA-xgpx-896j-q6gw\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
     {
       "id": "087f6ac9-2920-3603-b6db-e8b47989631c",
@@ -49,6 +49,16 @@
         }
       },
       "product_version": "patch: 7.3.4"
+    },
+    {
+      "id": "46866d49-9488-3285-a8c2-2ee665f3a04a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "4c5b928a-c3d7-35f2-a26c-539478ad53f9",
@@ -109,16 +119,6 @@
         }
       },
       "product_version": "patch: 0"
-    },
-    {
-      "id": "967cb7ce-8fa7-39ec-a36e-dec704b3f11a",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "a149d83b-3a3a-3405-86bc-15339a871f2e",

@@ -3,12 +3,12 @@
   "enisaUuid": "5baed83a-079a-3858-b5d2-22f21f84e0b4",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nksmbd: avoid races between named-pipe operations\n\nRPC IPC replies are matched by pipe handle. READ, WRITE, TRANSCEIVE and\nCLOSE on the same pipe all use that handle. The session RPC lock protects\nthe handle table, but is dropped before a pipe I/O request waits for its\nreply. Another operation, including CLOSE, can issue a request with the\nsame handle while that wait is still in progress.\n\nThese requests have no separate IPC correlation ID, so overlapping waits\ncan interfere with reply delivery. CLOSE can also release the handle\nbefore an earlier operation finishes. Protecting table access alone does\nnot provide the serialization or lifetime needed by an active pipe.\n\nSerialize operations per pipe and keep its state and handle alive until\nall users finish. Avoid holding the session table lock across IPC waits,\nso a blocked pipe does not hold up unrelated pipes. This also provides\nthe lifetime needed to retain unread replies in the following patch.\n\nRecheck cancellation, connection release and session teardown after taking\nthe pipe lock, and mark a removed pipe closed before waiting for its active\noperation. Close all session RPC pipes on logoff after the other requests\nhave drained; keeping the TCP connection open must not retain old handles.\nUse standard SMB2 error replies for failed pipe operations while preserving\nthe selected status.",
   "datePublished": "Nov 30, 2026, 1:32:11 PM",
-  "dateUpdated": "Dec 2, 2026, 9:21:40 AM",
+  "dateUpdated": "Dec 21, 2026, 8:17:53 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/dbb4b1d59549a3000d4ba4aca0d0abd05066bd79\nhttps://git.kernel.org/stable/c/a43e0718a4abed7f859a67bd7b154acf213589fa\n",
   "aliases": "GHSA-rx97-gj53-x22w\nCVE-2026-139165\n",
   "assigner": "Linux",
-  "epss": 0.19,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "14ea62bf-2b7e-309d-a4dd-eefd63056288",
@@ -31,14 +31,14 @@
       "product_version": "patch: 0"
     },
     {
-      "id": "b9320679-e769-32fa-b5f5-bba8be8d6dbc",
+      "id": "7f8b23fa-9afa-3e6d-b321-8c319366f18a",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "c604e303-cf2c-378c-b437-ae81501aa8f3",

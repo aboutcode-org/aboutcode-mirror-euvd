@@ -3,15 +3,25 @@
   "enisaUuid": "a5a252eb-1070-3925-b611-50461e35f299",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nscsi: target: iscsi: Check for existing sessions only after authentication\n\nIn the operational-negotiation path (CSG=1), iscsi_target_handle_csg_one()\ncalls iscsi_target_check_for_existing_instances() before\niscsi_conn_authenticated(). An initiator can therefore send a first Login\nPDU with CSG=1, TSIH=0 and no CHAP exchange, carrying the InitiatorName and\nISID of an existing session. The target reinstates that session, which\ntears down the legitimate initiator's connection. Only afterwards does it\nreject the login with AUTH_FAILED.\n\niscsi_check_for_session_reinstatement() matches on ISID, InitiatorName and\nSessionType only. The InitiatorName is not secret, and open-iscsi ISIDs are\na fixed OUI followed by a small session counter. A remote peer with no\ncredentials can thus repeatedly disconnect a CHAP-authenticated session and\nkeep its I/O failing.\n\nThe comment above iscsi_target_check_for_existing_instances() already\nstates the intended invariant:\n\n  NOTE: We check for existing sessions or connections AFTER the initiator\n  has been successfully authenticated in order to protect against faked\n  ISID/TSIH combinations.\n\nThe security-negotiation path (CSG=0) honours this, calling the check only\nonce authentication completes. Move the CSG=1 call below the authentication\ncheck so both paths behave the same. When authentication is not required,\niscsi_conn_authenticated() returns true and behaviour is unchanged.",
   "datePublished": "Dec 7, 2026, 1:27:20 AM",
-  "dateUpdated": "Dec 7, 2026, 12:30:09 PM",
+  "dateUpdated": "Dec 21, 2026, 8:39:46 AM",
   "baseScore": 7.5,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
   "references": "https://git.kernel.org/stable/c/3ba55540ce15d6a7810a8820204f7fbbecfa872c\nhttps://git.kernel.org/stable/c/ce1411700946fee25d55d706bf01c288b7bb1313\nhttps://git.kernel.org/stable/c/be1064825b714218a7f1069fc87a8bab16e3f227\nhttps://git.kernel.org/stable/c/0de8dc44cf5f0cb6f76e0d512397a7684c90a243\nhttps://git.kernel.org/stable/c/17738e8bb3cc40f2197bf8857f78a2e0016c6145\nhttps://git.kernel.org/stable/c/48d3b732e5ad3fffe74e033d9a3cf47ebaa314b0\n",
   "aliases": "CVE-2026-143507\nGHSA-5p7x-g737-vc93\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.81,
   "enisaIdProduct": [
+    {
+      "id": "026effc8-cc49-338e-a174-4c01ee51eac8",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "4c91345d-d1eb-37b3-beaf-d465737a484a",
       "product": {
@@ -51,16 +61,6 @@
         }
       },
       "product_version": "patch: 6.1.194"
-    },
-    {
-      "id": "adaedd11-3fca-386f-a633-07944efb807a",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
     },
     {
       "id": "b31d73b5-f3a0-382c-a0a2-b8e263240f8b",

@@ -3,14 +3,14 @@
   "enisaUuid": "a35d2ab0-12ac-34bc-b55c-db6c5491311a",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nice: xsk: fix leaking Rx buffers in multi-buffer path\n\nice_clean_rx_irq_zc() consumes a descriptor without freeing its buffer\nwhen a frag has zero length or when xsk_buff_add_frag() fails, which\nhappens if the frags array is full or the fill ring has duplicates.\nSuch buffers are lost to user space until the socket is closed.\n\nFree the buffer in both cases. xp_free() skips a duplicate already\nfreed with the frame.",
   "datePublished": "Dec 3, 2026, 9:20:47 AM",
-  "dateUpdated": "Dec 14, 2026, 10:23:12 AM",
+  "dateUpdated": "Dec 21, 2026, 8:35:22 AM",
   "baseScore": 7.5,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
   "references": "https://git.kernel.org/stable/c/96c091520ccd2b957f80f82a6b67ef012797e451\nhttps://git.kernel.org/stable/c/b280265bf8f70bed6690dc73bdd016f8f59a8f50\nhttps://git.kernel.org/stable/c/edd05899dcb27c7d884c4fb5164472f6cc5ae740\nhttps://git.kernel.org/stable/c/d28040c946d5d976759edbb9bc332fa903f46590\nhttps://git.kernel.org/stable/c/8b7bd01b9c56c0d1f65d0e2ad304b775e0d709e3\n",
   "aliases": "CVE-2026-143231\nGHSA-28w8-25qw-w6m7\n",
   "assigner": "Linux",
-  "epss": 0.53,
+  "epss": 0.55,
   "enisaIdProduct": [
     {
       "id": "0070f37c-aa0c-3e8d-a7d1-7b14c71a094f",
@@ -21,6 +21,16 @@
         }
       },
       "product_version": "patch: 7.3.7"
+    },
+    {
+      "id": "14f5edaa-e7b6-3a43-971a-5ce7dd5e2078",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "1a7b969b-82d5-3ce7-a1d8-223d07be102c",
@@ -81,16 +91,6 @@
         }
       },
       "product_version": "1bbc04de607babfca7374d374960e20ebb20813f <8b7bd01b9c56c0d1f65d0e2ad304b775e0d709e3"
-    },
-    {
-      "id": "b2988940-851e-3edd-840b-86b5d910f136",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
     },
     {
       "id": "bd701ca2-cd03-3458-905b-16e26846fdad",

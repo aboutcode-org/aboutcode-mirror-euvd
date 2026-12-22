@@ -3,12 +3,12 @@
   "enisaUuid": "f03afdc7-2ce1-3965-a7e8-29a058b2e684",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\naccel/amdxdna: Fix possible use-after-free when freeing device BO\n\nWhen the DRM file descriptor is closed, amdxdna_client_cleanup() frees\nthe client structure. If device BOs are still alive, freeing them may\naccess abo->client and result in a use-after-free.\n\nMove amdxdna_gem_heap_free(), which accesses abo->client, before clearing\nabo->client in the BO close callback. Also track the heap BOs referenced\nby device BOs so they can be accessed without dereferencing abo->client.",
   "datePublished": "Nov 30, 2026, 1:37:52 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:52 PM",
+  "dateUpdated": "Dec 21, 2026, 8:27:39 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/c5b28fa97ba089db6a892e2af4bc6200ce451723\nhttps://git.kernel.org/stable/c/6a1f6cb7593aebcdb4f9022410622128fb23b1a1\n",
   "aliases": "GHSA-xqgh-cx7r-gfg5\nCVE-2026-139774\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.35,
   "enisaIdProduct": [
     {
       "id": "1998584f-d637-3752-95c8-64969baabb7e",
@@ -51,6 +51,16 @@
       "product_version": "3f63f071bf82b44b9847b28ee9f3d98d973d327e"
     },
     {
+      "id": "691feed9-2f4a-3dc3-92a6-7c01b395a103",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "8cc75403-c822-3625-a501-9ea70b5f6170",
       "product": {
         "name": "Linux",
@@ -59,16 +69,6 @@
         }
       },
       "product_version": "dbc8fd7a03cbc0704e8e558a448015f620547a02 <6a1f6cb7593aebcdb4f9022410622128fb23b1a1"
-    },
-    {
-      "id": "9ed38637-cf10-35d2-82d6-81c2983f284d",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "a107079d-9d28-3c48-936a-211f0d090352",

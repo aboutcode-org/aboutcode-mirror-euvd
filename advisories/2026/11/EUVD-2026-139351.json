@@ -3,12 +3,12 @@
   "enisaUuid": "24e35d9e-9f9a-372e-adcc-c48f2d6f76ed",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncrypto: ccp - kill v3 IRQ tasklet during teardown\n\nOn PCI devices using MSI-X, ccp_irq_handler() schedules irq_tasklet. The\nteardown paths release the IRQ but do not drain a tasklet that was\nalready queued, so it can access ccp after the device-managed allocation\nhas been released.\n\nKill the tasklet after releasing the IRQ in both the initialization\nerror path and ccp_destroy().",
   "datePublished": "Nov 30, 2026, 1:36:40 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:40 PM",
+  "dateUpdated": "Dec 21, 2026, 8:25:34 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/d0acd7081488cabc30032ec255b68065c33392db\nhttps://git.kernel.org/stable/c/102f5a8dad7718572e70c195c849a42bb84b099b\nhttps://git.kernel.org/stable/c/92f135498477dfc5965a94fc78b5b727b3771586\nhttps://git.kernel.org/stable/c/f57da76e4548b1494798b27fa799360c2f176bf8\nhttps://git.kernel.org/stable/c/690bae9fb05ce246447c9dc8e7bff649363264a1\nhttps://git.kernel.org/stable/c/f923a7f104bf2db1d178e8ea474a31614df21c0f\nhttps://git.kernel.org/stable/c/f1adaa09e9c15c000a860f2961fb6ce0d5b719af\nhttps://git.kernel.org/stable/c/b72a639bdee6e07d8091718ac3e451d9c5cba1b5\n",
   "aliases": "CVE-2026-139645\nGHSA-gcf3-vrrc-wxcx\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.18,
   "enisaIdProduct": [
     {
       "id": "1ae93694-7677-315c-8f95-e3f98e614749",
@@ -161,6 +161,16 @@
       "product_version": "7b537b24e76a1e8e6d7ea91483a45d5b1426809b <f1adaa09e9c15c000a860f2961fb6ce0d5b719af"
     },
     {
+      "id": "a8a4e301-8a28-39a8-9b66-5a25d720dc9a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "ab1e8d35-0eeb-3078-9e03-d7a1f6cae986",
       "product": {
         "name": "Linux",
@@ -219,16 +229,6 @@
         }
       },
       "product_version": "7b537b24e76a1e8e6d7ea91483a45d5b1426809b <b72a639bdee6e07d8091718ac3e451d9c5cba1b5"
-    },
-    {
-      "id": "e537fc54-0c0e-3e67-b9a3-4e752200a2d6",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "e7317fe2-6af1-36bc-80f9-f5b5d8553c29",

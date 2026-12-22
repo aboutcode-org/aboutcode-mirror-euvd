@@ -3,12 +3,12 @@
   "enisaUuid": "dad439e9-4c04-387b-9572-95d1418814c0",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nslimbus: messaging: fix leaked PM vote on tid allocation failure\n\nIn slim_do_transfer(), when a transaction needs a tid and\nslim_alloc_txn_tid() fails, the function returns directly instead of\njumping to slim_xfer_err. The runtime PM vote taken earlier with\npm_runtime_get_sync() is then never released, leaving the controller\npermanently powered up.\n\nAs txn->tid is still 0 at that point, jumping to slim_xfer_err drops\nthe vote exactly like it is done for other failed transactions.",
   "datePublished": "Nov 30, 2026, 1:25:32 PM",
-  "dateUpdated": "Nov 30, 2026, 1:25:32 PM",
+  "dateUpdated": "Dec 21, 2026, 8:12:44 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/8404a5dd7212028e1ac15891994f18296bf6a8c9\nhttps://git.kernel.org/stable/c/330e54deab2f316de2ed8f3725d5261428e6e264\nhttps://git.kernel.org/stable/c/c11cac82c1230ac607f5d872e02c224d461798a5\nhttps://git.kernel.org/stable/c/e200e98a99a7e5a253a753e5ed573381321a8d1b\nhttps://git.kernel.org/stable/c/6575ea340c78380552d9bf62d12cf08d110ccbf9\nhttps://git.kernel.org/stable/c/f307ab1738e77d7e7c8b23406ceecce584de5d49\nhttps://git.kernel.org/stable/c/fd3c45407873f0ec4c939eada01615b158676286\nhttps://git.kernel.org/stable/c/c26cc979e28f5193310e4379e14aa6417375c565\n",
   "aliases": "GHSA-9vv9-pcw3-v85j\nCVE-2026-138848\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "0eefa5c7-8202-3f90-b24f-648251b8af23",
@@ -151,6 +151,16 @@
       "product_version": "patch: 0"
     },
     {
+      "id": "b15a1753-5f90-3ea6-b813-5e77e826db7c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "c3489ec9-2284-33e5-aec3-dbea453ce633",
       "product": {
         "name": "Linux",
@@ -169,16 +179,6 @@
         }
       },
       "product_version": "d3062a21093093bc77a8ebf1b555e380993993e7 <330e54deab2f316de2ed8f3725d5261428e6e264"
-    },
-    {
-      "id": "e9e88a38-52c2-3aeb-b275-2a85d1f144a1",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "f41dc0ec-db49-3ace-a5ab-0886204337a6",

@@ -3,12 +3,12 @@
   "enisaUuid": "6b728e43-52d2-3744-8355-faaf0af7e2b0",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nACPI: video: Fix backlight unregistration ordering\n\nIn acpi_video_dev_unregister_backlight(), the sysfs interface of the\ncooling class device may access the brightness object under the\nbacklight device's ACPI companion, so that object cannot be freed\nbefore unregistering the cooling class device.\n\nAdjust the code to take that into account.\n\n[ rjw: Fixed the Fixes: tag ]",
   "datePublished": "Nov 30, 2026, 1:37:07 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:07 PM",
+  "dateUpdated": "Dec 21, 2026, 8:26:23 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/a1a309d193c2be1d7e6efeffce1305f804c1efac\nhttps://git.kernel.org/stable/c/5ec766c29cc5c6cce9a10e0a595c6570a645a947\nhttps://git.kernel.org/stable/c/0d3b5c265e8b6d5f6c0a5f6b20841bc03bb89ab8\nhttps://git.kernel.org/stable/c/55831666a36df72e9b4e415e52a241b8abb327bc\nhttps://git.kernel.org/stable/c/f50da94435c403e9980604652ecccca7396d1587\nhttps://git.kernel.org/stable/c/9938f80b7d7f31c13514f9a62f296da2c2a02bdb\nhttps://git.kernel.org/stable/c/f0de36889ed8c6535c0cbf58746cf7534c78dfa1\nhttps://git.kernel.org/stable/c/46577d36611953d1b99e86493289cfc824116ad2\n",
   "aliases": "CVE-2026-139696\nGHSA-rhhw-w5ww-f994\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "062e9829-2de9-306c-9051-df1dda52de31",
@@ -29,16 +29,6 @@
         }
       },
       "product_version": "67b662e189f469c6d373f81d76b0ef0495940e99 <55831666a36df72e9b4e415e52a241b8abb327bc"
-    },
-    {
-      "id": "15769d4f-ad06-355f-ae80-982643d9f39c",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "181c3cd5-3af4-3ef0-b403-a92773961580",
@@ -129,6 +119,16 @@
         }
       },
       "product_version": "3.13"
+    },
+    {
+      "id": "95dd3619-1850-3497-9968-c0cf9650f354",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "9ae84273-758a-3841-8102-ddae93dc10d7",

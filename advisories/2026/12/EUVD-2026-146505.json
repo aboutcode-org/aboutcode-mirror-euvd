@@ -3,12 +3,12 @@
   "enisaUuid": "42dc269b-98a9-3750-8430-8d623f6a6fd1",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nrust_binder: push BR_TRANSACTION_COMPLETE before BR_FAILED_REPLY\n\nWhen building a reply fails in Thread::reply_inner(), BR_FAILED_REPLY is\ndelivered to the caller before BR_TRANSACTION_COMPLETE is pushed to the\nreplying thread's work list.\n\nIn a nested transaction, the caller can wake up upon receiving\nBR_FAILED_REPLY and send an outer reply to the replying thread before\nBR_TRANSACTION_COMPLETE is queued. This causes the outer BR_REPLY to\narrive ahead of BR_TRANSACTION_COMPLETE, which is not legal. This leads\nto userspace tripping on an assertion.\n\nThus, push BR_TRANSACTION_COMPLETE in Thread::reply_inner() before\ndelivering BR_FAILED_REPLY to the caller.\n\nAs a nice side effect, this lets us remove the now-unused\nBR_TRANSACTION_COMPLETE error path in Thread::transaction().",
   "datePublished": "Dec 7, 2026, 1:40:17 AM",
-  "dateUpdated": "Dec 7, 2026, 1:40:17 AM",
+  "dateUpdated": "Dec 21, 2026, 8:44:38 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/c8407690b1aac45b16265c622df7e4e0b10a7631\nhttps://git.kernel.org/stable/c/f2922378bde1f20798691e6c9c4806e8a91f82b7\nhttps://git.kernel.org/stable/c/ff9de8571f05e8f62f9cbe29f38e0aedda9389cf\n",
   "aliases": "CVE-2026-145916\nGHSA-mh4r-g65r-p5ww\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.35,
   "enisaIdProduct": [
     {
       "id": "25974a25-d32b-3dee-9f09-c9e2ce62b535",
@@ -19,6 +19,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "2cf3db89-250a-3f9b-95f0-ebf218b70aa2",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "42dbb9ae-3fef-377c-9bc3-2464f94aa893",
@@ -79,16 +89,6 @@
         }
       },
       "product_version": "6.18"
-    },
-    {
-      "id": "fba99bd9-b138-3da5-bfa5-34b942a7d49c",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
     }
   ],
   "enisaIdVendor": [

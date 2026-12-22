@@ -3,12 +3,12 @@
   "enisaUuid": "a8af63b7-1c01-3d39-b801-33401d0cdd41",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nkho: check fdt_phys in is_kho_boot()\n\nis_kho_boot() is called early in boot before the linear memory map is\ninitialized, so calling phys_to_virt() via kho_get_fdt() there is\ninvalid.\n\nOn arm64 (and similarly in upcoming riscv64 support), this triggers\nBUG_ONs in debug builds, such as:\n\n  kernel BUG at ./arch/arm64/include/asm/memory.h:377!\n  Internal error: Oops - BUG: 00000000f2000800 [#1] SMP\n  Call trace:\n   is_kho_boot+0x2c/0x38 (P)\n   efi_init+0x94/0xf8\n   setup_arch+0xf0/0x240\n   start_kernel+0x84/0x490\n   __primary_switched+0x88/0x98\n\nUse kho_in.fdt_phys in is_kho_boot() directly instead of translating it\nto a virtual address.\n\n[Pasha: massaged the changelog]",
   "datePublished": "Dec 16, 2026, 3:17:49 PM",
-  "dateUpdated": "Dec 16, 2026, 3:17:49 PM",
+  "dateUpdated": "Dec 21, 2026, 8:45:15 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/b14d99a4a1b3e1049ee98b1f4fae18731c1a2b5d\nhttps://git.kernel.org/stable/c/174f2251875bd179bdef4f80f47638bb759d74b5\nhttps://git.kernel.org/stable/c/58c5852ca96c58cdfdb9646870b217fc54d06a97\n",
   "aliases": "CVE-2026-145957\nGHSA-8rmm-q3w6-9m32\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.35,
   "enisaIdProduct": [
     {
       "id": "1449c990-8bbd-3bbb-af58-533f32865c6d",
@@ -31,16 +31,6 @@
       "product_version": "d6d5116391857fc78fad9aa42317b36e4ce17b58 <58c5852ca96c58cdfdb9646870b217fc54d06a97"
     },
     {
-      "id": "5435ce69-f71a-31f9-ace6-2c7d88947e7a",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
-    },
-    {
       "id": "73329f49-68dc-3293-9245-87d1105c4789",
       "product": {
         "name": "Linux",
@@ -49,6 +39,16 @@
         }
       },
       "product_version": "patch: 6.18.66"
+    },
+    {
+      "id": "85a60f41-eb7c-36bb-b327-a8b8c056de2a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "a15792e4-01f6-3882-91c1-4cf0cd7e9ed6",

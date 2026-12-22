@@ -3,12 +3,12 @@
   "enisaUuid": "094ede72-c039-3295-929e-2e77058ef31f",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet/mlx5e: TC, use the owner eswitch for encap neigh updates\n\nEncap entries are kept in the encap table of the eswitch of the flows\nthat use them, while the neigh hash entry is attached to the out_dev\nuplink. The neigh update and neigh-used paths took the eswitch from\nnetdev_priv(e->out_dev), assuming out_dev is always the uplink of the\nowner eswitch.\n\nSince MPESW peer flows were added, an encap entry of one eswitch can\nroute through the uplink of another eswitch. A neigh update on that\nuplink then:\n- takes the wrong encap_tbl_lock,\n- adds the slow path rule to the other eswitch's FDB chains, where it\n  shares a match with the origin flow's rule, while the flow later\n  removes it from its own eswitch chains. This unbalances the fs_chains\n  refcount (\"Couldn't find table\", leaked flow tables on unload) and\n  with HWS, which emulates same-match NO_APPEND rules with a single\n  pending rule, fails the origin's slow path update with -EEXIST,\n- allocates the packet reformat on the other device, which the owner\n  eswitch FDB rejects on HWS.\n\nRecord the owner eswitch uplink priv in the encap entry and use it for\nflow updates and entry release, keeping out_dev for neigh handling.",
   "datePublished": "Dec 16, 2026, 4:02:28 PM",
-  "dateUpdated": "Dec 16, 2026, 4:02:28 PM",
+  "dateUpdated": "Dec 21, 2026, 8:47:20 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/dd23173bf98a258525b6ca5199e6fb259b9ec5c5\nhttps://git.kernel.org/stable/c/37f4fca4af73c08a4d36dbf4fc188883ebe46637\nhttps://git.kernel.org/stable/c/4d3eca9f38261d56ac9313aebbf25467827a2bad\nhttps://git.kernel.org/stable/c/0e302650deb5145c7416de1068da957988e1f5a0\nhttps://git.kernel.org/stable/c/3de4ad91efcdc0a406331adeedd316b7f0a83ace\n",
   "aliases": "CVE-2026-146087\nGHSA-xv9q-qc6h-hm45\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "1cc6d081-069b-3492-9b69-b072c8dde36c",
@@ -39,6 +39,16 @@
         }
       },
       "product_version": "patch: 6.6.165"
+    },
+    {
+      "id": "77aa2fa2-5984-3c5d-b7ee-f6cdc5c71f9c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "84e7ae30-5bcd-3302-a1e6-e446af117fc5",
@@ -109,16 +119,6 @@
         }
       },
       "product_version": "patch: 0"
-    },
-    {
-      "id": "d76f7462-a483-38d0-a63a-13d6f6b8b880",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
     },
     {
       "id": "e00006a7-cad1-3367-81e0-ec7abd29388a",

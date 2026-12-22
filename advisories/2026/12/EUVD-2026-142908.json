@@ -3,7 +3,7 @@
   "enisaUuid": "67b142d5-f385-3b86-9e50-99644b86f93f",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet/mlx5e: TC, Fix double free of branch in failure\n\nWhen allocating the false branch fails in parse_branch_ctrl(), the\nalready allocated true branch is freed but attr->branch_true is left\npointing to it. The caller parse_tc_actions() fails the flow, and\nfree_flow_post_acts(), mlx5_free_flow_attr_actions() which calls again\nfree_branch_attr() on attr->branch_true.\n\nClear the pointer after freeing it.\n\nThis bug is theoretical and was compile tested only.",
   "datePublished": "Dec 3, 2026, 9:21:04 AM",
-  "dateUpdated": "Dec 6, 2026, 12:39:47 AM",
+  "dateUpdated": "Dec 21, 2026, 8:35:48 AM",
   "baseScore": 7.8,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
@@ -113,16 +113,6 @@
       "product_version": "f86488cb4685bbb885057afa0b61bb8afc1d6bb1 <31f9b43a3bb3d2201eadd147440252d0912dab21"
     },
     {
-      "id": "e4778966-0225-329a-98af-1b08ce031635",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
-    },
-    {
       "id": "f14b66bc-b827-3e92-8363-7418410e81e8",
       "product": {
         "name": "Linux",
@@ -131,6 +121,16 @@
         }
       },
       "product_version": "patch: 6.12.120"
+    },
+    {
+      "id": "fda6f9b0-d410-35cf-ba23-b9b7bf33382c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

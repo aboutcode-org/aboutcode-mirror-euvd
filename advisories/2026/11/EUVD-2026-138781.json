@@ -3,12 +3,12 @@
   "enisaUuid": "459d4bbc-b607-3e9e-920d-c34ca2cf822a",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\npower: supply: bq27xxx: synchronize work cancellation on suspend\n\nThe poll work requeues itself via mod_delayed_work() while the device\nis not removed. cancel_delayed_work() does not wait for a callback\nthat is already running, so a poll racing with suspend can keep\nissuing I2C transfers after suspend returns and requeue itself into\nearly resume.\n\nUse cancel_delayed_work_sync() to quiesce polling before suspend\ncompletes, as the teardown path already does.",
   "datePublished": "Nov 30, 2026, 1:27:12 PM",
-  "dateUpdated": "Nov 30, 2026, 1:27:12 PM",
+  "dateUpdated": "Dec 21, 2026, 8:15:42 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/3a5b603cfda397359a3ab51f4df53c34b4e66af9\nhttps://git.kernel.org/stable/c/4f2e159190dd54431de795adacfbbbf01c817b6f\nhttps://git.kernel.org/stable/c/a5ed5aa7236f3dbdd65e255953000102805ff53e\nhttps://git.kernel.org/stable/c/f0ff5673aa07ded2bb383ac526c1faee4fe9ca07\n",
   "aliases": "CVE-2026-139029\nGHSA-xw8f-5fjj-8m74\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "1f38caad-b5b3-3172-a992-9dff9fcd669a",
@@ -71,6 +71,16 @@
       "product_version": "dfcb264a01a9199e8338a548731baf5bbe77ef19 <3a5b603cfda397359a3ab51f4df53c34b4e66af9"
     },
     {
+      "id": "7c086226-4420-358c-b873-68fc8009f824",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "8278aa59-09a9-385f-85ac-41c458836607",
       "product": {
         "name": "Linux",
@@ -89,16 +99,6 @@
         }
       },
       "product_version": "dfcb264a01a9199e8338a548731baf5bbe77ef19 <a5ed5aa7236f3dbdd65e255953000102805ff53e"
-    },
-    {
-      "id": "a37ec637-b6a2-3a56-a766-ba098a1bb2a3",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "e04b38f5-7634-3082-b7ab-2e938f97bdbd",

@@ -3,12 +3,12 @@
   "enisaUuid": "df3831ac-69d2-3069-b287-69cc875446ad",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Bound the nesting that the BTF show code follows\n\nbtf_struct_show() and btf_array_show() recurse for every nested struct\nand array.  MAX_RESOLVE_DEPTH bounds one resolve walk when BTF is loaded,\nnot the nesting: a member whose type is resolved already is not walked\nagain, so BTF that defines its types from the inside out can nest them as\ndeep as it has types.\n\nWhoever may load BTF, with CAP_BPF or a BPF token, can give such a type\nto the value of a map.  Reading the file of that map in bpffs then\noverruns the kernel stack: with a few hundred levels the stack guard page\nis hit and the kernel panics.\n\nStop at 32 levels.  That is MAX_RESOLVE_DEPTH, and __btf_show_indent()\nhas as many columns.  Nothing is shown for a member that lies deeper, and\nthe status becomes -E2BIG, which bpf_snprintf_btf() and\nbpf_seq_printf_btf() return.  The types of an x86_64 defconfig kernel nest\n14 deep.",
   "datePublished": "Nov 30, 2026, 1:33:33 PM",
-  "dateUpdated": "Nov 30, 2026, 1:33:33 PM",
+  "dateUpdated": "Dec 21, 2026, 8:20:11 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/3a59b5615c75bd737e1e5c93653c18522e773bfd\nhttps://git.kernel.org/stable/c/be380aa90cabe89a93f8308017d8d9329e7bee74\nhttps://git.kernel.org/stable/c/223bd268d8a86711dd98610899486eb6e0889c67\nhttps://git.kernel.org/stable/c/4b6487fc895e70889f58db1291618e7cd390458b\nhttps://git.kernel.org/stable/c/1e1df9e7ae908e576cd32227b554fbfedfb51653\nhttps://git.kernel.org/stable/c/696b05fe5397637dee8c69deec988030b59e688d\nhttps://git.kernel.org/stable/c/72ea9edd9eae351ba1b32ab98be5cedc0fe6cb75\nhttps://git.kernel.org/stable/c/13ac7c05bc45d3445b580da186548dd3487fae4e\n",
   "aliases": "GHSA-c5g5-wjrg-gw6x\nCVE-2026-139309\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "0d5468cd-a4a1-349d-a259-0a4d25d7989f",
@@ -141,14 +141,14 @@
       "product_version": "b00b8daec828dd59af7d1f7a42acd6e5867f80c6 <72ea9edd9eae351ba1b32ab98be5cedc0fe6cb75"
     },
     {
-      "id": "7238b8b6-5295-3c83-b62d-b17806043dac",
+      "id": "7f8578d4-e403-3569-a6a2-3deb9bb352d0",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "8592cf55-097c-3ae1-82e5-c9e168a62a80",

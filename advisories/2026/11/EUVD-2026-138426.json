@@ -3,12 +3,12 @@
   "enisaUuid": "c4be10ce-36df-35ef-8bbd-23fff24a253e",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nscsi: ufs: bsg: Clear the reply buffer before use\n\nThe reply buffer is allocated once per tag and reused. Requests that\ncomplete with a positive status do not fill all of it, so user space\nreceives bytes from an earlier request on the same tag.\n\nClear the whole reply buffer on entry to ufs_bsg_request().",
   "datePublished": "Nov 30, 2026, 1:18:27 PM",
-  "dateUpdated": "Nov 30, 2026, 1:18:27 PM",
+  "dateUpdated": "Dec 21, 2026, 9:01:18 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/62aafe2a31d5b40eaa85856b8b5a947912077f90\nhttps://git.kernel.org/stable/c/9965e689045a21ee31833791e254ef044c5b9673\nhttps://git.kernel.org/stable/c/3d59b8c275abc021f8613892d1721485d3b0b295\nhttps://git.kernel.org/stable/c/a7b428766a3e5205735a983618d718f07b66fc2e\nhttps://git.kernel.org/stable/c/061264243d07092cbaccd067ffe78c9d76ac8c1b\nhttps://git.kernel.org/stable/c/a3e6b9d63f4545f2e2c6522eb7b180a607420ef7\nhttps://git.kernel.org/stable/c/230b5c5c36216cbc6876e702c96bbe601249a1a5\nhttps://git.kernel.org/stable/c/2e63ac76cc08ea376ba61fef52f7b7849e35024d\n",
   "aliases": "GHSA-g5rj-mgwj-5rg9\nCVE-2026-99938\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.33,
   "enisaIdProduct": [
     {
       "id": "19cfe31b-9ad9-3068-80b3-fa798082741e",
@@ -151,16 +151,6 @@
       "product_version": "patch: 5.15.226"
     },
     {
-      "id": "afc0f41d-4f7e-362a-8e16-748b24338d25",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "bfeff9af-1239-3306-8095-f42a583ebcfc",
       "product": {
         "name": "Linux",
@@ -169,6 +159,16 @@
         }
       },
       "product_version": "95e34bf930eaee51dab23495342b148cd0ee2ba1 <230b5c5c36216cbc6876e702c96bbe601249a1a5"
+    },
+    {
+      "id": "c2734d65-7f7b-3313-938d-4ef465efadaa",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "d12ebe44-a48b-3f92-9a95-592ea7b84fd1",

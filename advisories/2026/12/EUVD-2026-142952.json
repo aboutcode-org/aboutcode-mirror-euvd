@@ -3,13 +3,23 @@
   "enisaUuid": "03fb3897-6686-3c3a-81bc-39b9d0762d38",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nvhost-scsi: do not count PI bytes in the data length\n\nvhost_scsi_handle_vq() moves pi_bytesout or pi_bytesin into the\nprotection sgl and subtracts those bytes from exp_data_len.  The length\npassed to TCM is still exp_data_len + prot_bytes.\n\nprot_bytes comes from virtio_scsi_cmd_req_pi.  With\nVIRTIO_SCSI_F_T10_PI negotiated, vhost reads that header and does not\ncheck that the CDB is a READ or WRITE.  sbc_check_prot() replaces\ndata_length from the CDB only when the protect field is non-zero.\ntarget_cmd_size_check() leaves a write's data_length unchanged when the\nCDB size is smaller, so a command that does not get that replacement\nkeeps a data_length larger than the data sgl.\n\nThe KASAN report is a MODE SELECT whose header had pi_bytesout set.\nThe data sgl held only the parameter list.  spc_emulate_modeselect()\nwalked data_length and read the next physical page.\n\nPass the data sgl length.  Protected READ and WRITE still take their\nlength from the CDB in sbc_check_prot().\n\nKASAN reports:\n\n  BUG: KASAN: use-after-free in spc_emulate_modeselect+0x145/0x380 [target_core_mod]\n  Read of size 1\n\n  spc_emulate_modeselect\n  __target_execute_cmd\n  target_execute_cmd\n  vhost_scsi_write_pending\n  transport_generic_new_cmd\n  __target_submit\n  target_queued_submit_work\n  process_one_work\n  worker_thread\n  kthread\n  ret_from_fork\n  ret_from_fork_asm",
   "datePublished": "Dec 3, 2026, 9:21:33 AM",
-  "dateUpdated": "Dec 14, 2026, 10:23:35 AM",
+  "dateUpdated": "Dec 21, 2026, 8:36:30 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/ee1b758a7b1ccb92201d08921ee1b9c0f844344f\nhttps://git.kernel.org/stable/c/dd5dfd4ef197f3661456e6fb24e58e4aeecf707b\nhttps://git.kernel.org/stable/c/925b07da5ad500ac9fd9f74a433f0d379468e19c\nhttps://git.kernel.org/stable/c/54d08cd013c1777bccb43c1c27a81c51f39b3ef5\nhttps://git.kernel.org/stable/c/c4e6a85413f76a2152679567c59aef5168ea9d09\nhttps://git.kernel.org/stable/c/1f5bc40e33d8b3e5e3b89047956099b0c19f1d3d\n",
   "aliases": "GHSA-8vwg-6267-23gj\nCVE-2026-143302\n",
   "assigner": "Linux",
-  "epss": 0.29,
+  "epss": 0.36,
   "enisaIdProduct": [
+    {
+      "id": "23a544e3-b7b5-3195-b25a-67a20f217c9f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "351b53fe-a762-3476-9933-16a4ebb43923",
       "product": {
@@ -39,16 +49,6 @@
         }
       },
       "product_version": "9f977ef7b671f6169eca78bf40f230fe84b7c7e5 <1f5bc40e33d8b3e5e3b89047956099b0c19f1d3d"
-    },
-    {
-      "id": "5b8e4313-7cc5-38db-bc48-38369e1942e9",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
     },
     {
       "id": "5bf5d0ad-e861-3d5a-bad9-b427f86f3a50",

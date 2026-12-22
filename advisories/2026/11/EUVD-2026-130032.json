@@ -3,12 +3,12 @@
   "enisaUuid": "00ea78ad-8393-3e10-a778-a743bb4a4a75",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nNFSv4/flexfiles: Use the full 64-bit stripe_unit\n\nff_layout_alloc_lseg() decodes stripe_unit as the 64-bit value the\nprotocol defines and struct nfs4_ff_layout_segment stores it as one, but\nboth consumers narrow it back to 32 bits: nfs4_ff_layout_calc_dss_id()\ndivides with do_div(), which casts the divisor, and ff_layout_pg_test()\ncopies it into a u32 first.  A stripe_unit that does not fit is silently\ntruncated, so the client stripes on a unit the server did not specify --\nor divides by zero, if the low 32 bits happen to be clear.\n\nDivide by the full value, with div64_u64() and div64_u64_rem().",
   "datePublished": "Nov 19, 2026, 2:23:10 PM",
-  "dateUpdated": "Nov 19, 2026, 2:38:07 PM",
+  "dateUpdated": "Dec 21, 2026, 8:51:51 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/43b9e0c39eed665be2267329b5c041ba2b2a997c\nhttps://git.kernel.org/stable/c/2e58e4f9a8dcab90d384d5888ffec38c8718ea05\nhttps://git.kernel.org/stable/c/0cc1191538b1523dfe944eedc799fdd146c05fbf\n",
   "aliases": "CVE-2026-99374\nGHSA-fwhm-x9wq-rwhc\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "076e6f29-6bc8-3ade-ae1c-5c826f49e4f2",
@@ -51,14 +51,14 @@
       "product_version": "20b1d75fb840cc27490028a5b13914e22375f273 <2e58e4f9a8dcab90d384d5888ffec38c8718ea05"
     },
     {
-      "id": "b2c19209-2766-380a-9e31-593312af2de3",
+      "id": "7e29bde7-eaad-3db4-aad8-7307c7a1a698",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "c01aeb36-d2e9-3f85-a85d-6ab3b50f7e7f",

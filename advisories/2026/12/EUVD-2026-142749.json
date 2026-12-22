@@ -3,12 +3,12 @@
   "enisaUuid": "aceb7d6a-0f91-3458-8574-f0434eda6a49",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnetfs: don't hang a read whose retry is abandoned\n\nWhen ->prepare_read() fails while retrying a read, or a subrequest can't\nbe allocated, netfs_retry_read_subrequests() marks the remaining\nsubrequests failed without reissuing them.  If none was reissued in that\npass, nothing is in progress any more to wake the collector, which\nreturned after the retry, so an offloaded read (readahead, async direct\nI/O) never completes and its folios stay locked.\n\nWake the collector after abandoning, so it collects the failed\nsubrequests and completes the request.",
   "datePublished": "Dec 3, 2026, 9:19:39 AM",
-  "dateUpdated": "Dec 3, 2026, 9:19:39 AM",
+  "dateUpdated": "Dec 21, 2026, 8:33:47 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/98fe784a273bf2ae56522b73588deadace2d92af\nhttps://git.kernel.org/stable/c/cf8b4ac1598dc8d598d41193086ecc398402de9f\nhttps://git.kernel.org/stable/c/d1bb754ab9e775b0fbb2743d3df425c25a561114\n",
   "aliases": "GHSA-2h2c-85vg-8m82\nCVE-2026-143132\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "0b53ef38-91c4-3d15-a00d-eeca68cf8425",
@@ -19,6 +19,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "214f611c-1ef1-35cf-a9d7-d054e4329b18",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "57ae6ece-5ee9-32cd-92bf-5cba98dd6251",
@@ -79,16 +89,6 @@
         }
       },
       "product_version": "6.14"
-    },
-    {
-      "id": "f72cfdb9-9758-35e2-ad05-6eb3b00aa71b",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
     }
   ],
   "enisaIdVendor": [

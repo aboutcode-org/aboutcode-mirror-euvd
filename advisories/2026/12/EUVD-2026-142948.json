@@ -3,23 +3,13 @@
   "enisaUuid": "9373af76-febd-3fbd-960b-19edcac8d899",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nvhost-scsi: fix page reference leak in misaligned I/O fallback\n\niov_iter_get_pages2() returns a byte count that excludes the offset into\nthe first page, but also returns a reference to that page in pages[].\n\nOn the misaligned-I/O fallback, vhost_scsi_revert_map_iov_to_sgl() puts\npages already added to the SG list. The cleanup loop starts at\npages[npages], but accounts for its first page as PAGE_SIZE bytes\nrather than PAGE_SIZE - offset. If the remaining data starts at a\nnon-zero offset, it can finish one page early and leave a page reference\nbehind.\n\nUse PAGE_SIZE - offset for the first remaining page and clear offset for\nlater pages, as in the mapping loop. Without this, each affected request\nleaks one page reference.",
   "datePublished": "Dec 3, 2026, 9:21:31 AM",
-  "dateUpdated": "Dec 3, 2026, 9:21:31 AM",
+  "dateUpdated": "Dec 21, 2026, 8:36:26 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/44ad9732ef903b64caf87e79ce07bd26f49b4dc6\nhttps://git.kernel.org/stable/c/7738c87c414ed16c8e5daf6d3b96cf2f9e613dbc\nhttps://git.kernel.org/stable/c/058fc59326af3350c6e830858e56d2aeecabe0a2\n",
   "aliases": "CVE-2026-143298\nGHSA-496x-789r-2xf8\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
-    {
-      "id": "1f49651c-281b-3b0e-9b36-98076cb19bae",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
-    },
     {
       "id": "35019fbc-f12c-3a38-9373-349c6a697861",
       "product": {
@@ -79,6 +69,16 @@
         }
       },
       "product_version": "bca939d5bcd00d6faea99c47eafd60bed573ef03 <7738c87c414ed16c8e5daf6d3b96cf2f9e613dbc"
+    },
+    {
+      "id": "e96e3875-3a5b-3e41-854c-172eb976b110",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "f50ef07b-dbfc-3e77-ac0c-5726b6594ce2",

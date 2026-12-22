@@ -3,12 +3,12 @@
   "enisaUuid": "08b850f4-0cb1-33b8-965e-17e78c09c8dd",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nksmbd: fix session reference leak on compounded SESSION_SETUP\n\nA compound request can place SESSION_SETUP after another command. That\nearlier command leaves a reference to its session in work->sess.\nsmb2_sess_setup() then overwrites work->sess with the session it looks up\nor creates, and the dispatcher later puts work->sess only once. The\ninherited reference is never dropped. That leaks the session, together\nwith its setup connection and socket, and every repeat of the compound\nleaks another.\n\n  unreferenced object (size 512):\n    __kmalloc_cache_noprof+0x32c/0x3a0\n    ksmbd_smb2_session_create+0xf6/0x9c0 [ksmbd]\n    smb2_sess_setup+0xda4/0x6280 [ksmbd]\n    handle_ksmbd_work+0x88c/0x1cb0 [ksmbd]\n\nSave the inherited session on entry. After the request has been\nprocessed, release it once, but only when smb2_sess_setup() has replaced\nwork->sess with its own session or cleared it. Do this after\nksmbd_conn_unlock() so the put does not run under srv_mutex. An error path\nmay instead leave the inherited session in work->sess. Keep it there, so\nthe dispatcher still puts it and the error response is still signed or\nencrypted with it as before.",
   "datePublished": "Nov 19, 2026, 2:44:54 PM",
-  "dateUpdated": "Nov 23, 2026, 8:04:03 AM",
+  "dateUpdated": "Dec 21, 2026, 8:54:33 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/a259b8f25de7b50d43fb94b29489d98848bba580\nhttps://git.kernel.org/stable/c/964c39f41c837fc2de221dcb860ff6451e17deae\nhttps://git.kernel.org/stable/c/84deaeff31f4bdf5fee5c8dd1e3a4a49c3ffc05d\nhttps://git.kernel.org/stable/c/b2d710b12e86fd4cf02be090651fa6ea8683fc29\nhttps://git.kernel.org/stable/c/38cddb9f7c9102f23652d198748c658072cf0df5\nhttps://git.kernel.org/stable/c/db30f8f330fc73304edfe595dc5a6f5e17ba97f2\nhttps://git.kernel.org/stable/c/03bd8f5279e490e15e0c0f0fa388ffbd2fbacd65\n",
   "aliases": "CVE-2026-99539\nGHSA-42jx-q75f-j6j5\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "0a3c7725-1fe9-3bfc-829b-3888f2f095d6",
@@ -31,16 +31,6 @@
       "product_version": "patch: 6.18.61"
     },
     {
-      "id": "217436c6-af26-35bf-a0db-977382b5b579",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "2203b711-f4d0-36cc-be20-ea7151ea09f1",
       "product": {
         "name": "Linux",
@@ -59,6 +49,16 @@
         }
       },
       "product_version": "6.11.5 <6.12"
+    },
+    {
+      "id": "58b7cb7b-6319-3d79-90a0-69ca6174bc88",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "64df917c-7353-3909-8a15-6e5e1716fbea",

@@ -3,12 +3,12 @@
   "enisaUuid": "b3da76f0-219e-32be-b3b5-38ea423e86be",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nASoC: codecs: wsa883x: disable runtime PM on unbind\n\nProbe enables runtime PM but nothing disables it on unbind, or when\nregistering the component fails. A pending autosuspend can then run\nwsa883x_runtime_suspend() after the devm-managed regmap is freed, and\ndereference NULL, as seen on wsa884x.\n\nUse devm_pm_runtime_enable() so runtime PM is disabled before the regmap\nis freed.",
   "datePublished": "Nov 30, 2026, 1:32:25 PM",
-  "dateUpdated": "Nov 30, 2026, 1:32:25 PM",
+  "dateUpdated": "Dec 21, 2026, 8:18:17 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/bbfe74dd8c290bf04a2fed182116edeb18a5208c\nhttps://git.kernel.org/stable/c/fea2de22695b7998da577930324eff56cd201234\nhttps://git.kernel.org/stable/c/07729d07556644ac1e2da38e388835ed797e045a\nhttps://git.kernel.org/stable/c/8e6d33c0339978d685b98506a232853015197398\nhttps://git.kernel.org/stable/c/c13289e91312a21228a4dbe28262f8fdcda562fc\nhttps://git.kernel.org/stable/c/ea63182d71956dc33c6f08dc4171f1052f8409a9\n",
   "aliases": "GHSA-mpc8-wvc5-f8mv\nCVE-2026-139191\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "20ea34c3-64f1-3b8c-b678-b19906ebcaa1",
@@ -121,16 +121,6 @@
       "product_version": "patch: 6.1.193"
     },
     {
-      "id": "b1c86d12-7e59-3747-831a-d6da26ae1ae0",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "c4c51a82-47ad-3baa-a9d1-63688fe04d07",
       "product": {
         "name": "Linux",
@@ -149,6 +139,16 @@
         }
       },
       "product_version": "43b8c7dc85a14f36048a27bb6c627fd49144a8d1 <fea2de22695b7998da577930324eff56cd201234"
+    },
+    {
+      "id": "f43d0f3c-97a4-306e-b638-619d1a581ff2",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

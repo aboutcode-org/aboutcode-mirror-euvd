@@ -3,12 +3,12 @@
   "enisaUuid": "7337e002-bbf6-376b-8f0d-fb4f66fddd5c",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nscsi: aic79xx: Fix NULL pointer dereference in device reset\n\nSince commit c67e63800446 (\"scsi: aic79xx: Do not reference SCSI command\nwhen resetting device\") the device reset SCB has no SCSI command, but\nahd_linux_dev_reset() still sets its residual, and ahd_abort_scbs(), which\ncompletes it, sets its status. Seen on an AIC-7902 when a failing disk\ntriggered a device reset, which killed the SCSI error handler:\n\n  BUG: kernel NULL pointer dereference, address: 0000009c\n  EIP: ahd_linux_dev_reset.cold+0xee/0x26e\n\nAdd NULL command checks to the accessors in aic79xx_osm.h. Also skip\nautosense for an SCB without a command and complete it with ahd_done()\nright away: the REQUEST SENSE path can clear SCB_DEVICE_RESET, after which\nahd_done() would dereference the missing command.",
   "datePublished": "Nov 20, 2026, 5:51:32 AM",
-  "dateUpdated": "Nov 20, 2026, 5:51:32 AM",
+  "dateUpdated": "Dec 21, 2026, 8:58:18 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/8eba199dce256eaa2ee3da460588f2ba5494a4d5\nhttps://git.kernel.org/stable/c/856e3bf320c777b4676d58166745d1c96670574e\nhttps://git.kernel.org/stable/c/dab8971b78d13d0aaca40e96feb6188b85d3c752\nhttps://git.kernel.org/stable/c/f057a8bfeb6ff89c65e95540b8700a53c66d4a31\n",
   "aliases": "CVE-2026-99766\nGHSA-fmjw-w9g2-gjqm\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "096635f4-866d-30af-9962-4f9a66e8fc08",
@@ -91,6 +91,16 @@
       "product_version": "patch: 6.18.64"
     },
     {
+      "id": "72f4bc29-cfa6-3e12-8849-f3158c5edbdc",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "8c42bcf3-6db3-3cec-9ce4-a223513969f7",
       "product": {
         "name": "Linux",
@@ -99,16 +109,6 @@
         }
       },
       "product_version": "6.7"
-    },
-    {
-      "id": "f22132d0-407f-3fb6-8f2b-6a4dc6a94e90",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
     }
   ],
   "enisaIdVendor": [

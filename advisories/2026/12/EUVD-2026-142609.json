@@ -3,7 +3,7 @@
   "enisaUuid": "5ebb04d8-aaa2-3972-9b87-ee3e817ebb91",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nUSB: serial: garmin_gps: fix deadlock on reset request\n\nThe garmin_gps driver has a reset feature that is supposed to reset the\ndevice when writing a private reset request packet. The reset is however\ndone synchronously from the write() callback (and without holding the\nrequired device lock) which leads to a deadlock in the line discipline\nwhen hanging up the port as part of disconnect.\n\nSwitch to using the asynchronous reset interface while dropping the\nredundant and synchronous stopping of the interrupt urb (write()\ncallbacks are supposed to be atomic and USB core, USB serial core and\nthe driver itself will unlink and kill all URBs during disconnect).",
   "datePublished": "Dec 3, 2026, 9:17:25 AM",
-  "dateUpdated": "Dec 6, 2026, 12:34:35 AM",
+  "dateUpdated": "Dec 21, 2026, 8:31:32 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/9e0d604e2665b0114cd7fd3d3eaf4aa60a327b67\nhttps://git.kernel.org/stable/c/60c0177a6334dcb4f32a71cde33e09c127ba9d9e\nhttps://git.kernel.org/stable/c/aa7ff7a7c9ca35ec4646c617cab67249e82f860e\nhttps://git.kernel.org/stable/c/d6d8ef5e3e15b18212c35015cd7d66091ef71625\nhttps://git.kernel.org/stable/c/48cd1b9dc290c443bd3234b79e1e5b99aafea373\nhttps://git.kernel.org/stable/c/d3f51974d4e74f08e7740db155e37518d19d8b6e\nhttps://git.kernel.org/stable/c/58a3212ce0a3ec89b214eb6a04610466e2522831\nhttps://git.kernel.org/stable/c/ab89a9dab02d9553eb0cc27fd3e4a4998acbc8e9\n",
   "aliases": "GHSA-7f33-2j9x-5vq8\nCVE-2026-142993\n",
@@ -61,6 +61,16 @@
       "product_version": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 <d3f51974d4e74f08e7740db155e37518d19d8b6e"
     },
     {
+      "id": "6f426f88-fac9-392b-9b7d-2d2160340314",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "763752d3-4850-36f5-9557-2d23c8ee679c",
       "product": {
         "name": "Linux",
@@ -99,16 +109,6 @@
         }
       },
       "product_version": "patch: 6.12.120"
-    },
-    {
-      "id": "9f774df2-bee5-3ed9-9d3f-b1566ed98be4",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
     },
     {
       "id": "a7a2f39f-ad1f-3eef-b629-78db7bd3cc27",

@@ -3,12 +3,12 @@
   "enisaUuid": "befa75fd-be18-3193-ae58-3059ba43598c",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmemory: tegra: Shut down Tegra210 EMC timers before teardown\n\nThe training and refresh timers can outlive the EMC state on removal\nor probe failure after clock attachment, causing use-after-free.\n\nShut down both timers before detaching the clock provider and releasing\nthe timing tables to wait for callbacks and prevent rearming. Initialize\nthem before clock attachment, since set_rate() can start training.",
   "datePublished": "Dec 7, 2026, 1:40:05 AM",
-  "dateUpdated": "Dec 7, 2026, 1:40:05 AM",
+  "dateUpdated": "Dec 21, 2026, 8:44:27 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/c866053d8a3e54e06b699db641d6cd1df78ed73e\nhttps://git.kernel.org/stable/c/bf5b69414a3f0076665e8074fc5f7a5eaec69ad3\nhttps://git.kernel.org/stable/c/879c896a3cd4be06ce4eb9d633f3232cbcf6fe2a\nhttps://git.kernel.org/stable/c/55ce22abc84d8197aa6ad833e8081a95ba5e79ec\nhttps://git.kernel.org/stable/c/b029c29e550a4790a835cb7ec0bd22af1bd0e1fd\nhttps://git.kernel.org/stable/c/c5f343c189aa30285e7c73dbf2f185720467794b\n",
   "aliases": "CVE-2026-145904\nGHSA-492c-7336-hw3f\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.32,
   "enisaIdProduct": [
     {
       "id": "07a13e6b-26ba-3f29-a78c-aaf98496fd6f",
@@ -29,6 +29,16 @@
         }
       },
       "product_version": "5.9"
+    },
+    {
+      "id": "0c6f46ab-714e-3ab4-b74c-f2c086cd2d0a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "1d14f852-bcd5-3839-90f3-09d2d0f06e82",
@@ -139,16 +149,6 @@
         }
       },
       "product_version": "patch: 6.18.67"
-    },
-    {
-      "id": "f861cb02-27c7-3286-8590-dca097520d86",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
     }
   ],
   "enisaIdVendor": [

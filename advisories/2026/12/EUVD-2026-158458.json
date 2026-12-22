@@ -3,12 +3,12 @@
   "enisaUuid": "bea22a29-fcbc-367d-b3e4-47132f336615",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwatchdog: arm_smc_wdt: Set .owner = THIS_MODULE in watchdog_ops\n\nwatchdog_open() calls try_module_get(wdd->ops->owner) to prevent the\nwatchdog driver module from being unloaded while /dev/watchdog is open,\nand watchdog_release() calls module_put(wdd->ops->owner). Because\ntry_module_get(NULL) succeeds without incrementing any module reference\ncount, omitting .owner = THIS_MODULE allows the module to be unloaded\nwhile the watchdog character device is open.\n\nSet .owner = THIS_MODULE in smcwd_ops and smcwd_timeleft_ops, found with\nClang's require_explicit_initialization attribute.",
   "datePublished": "Dec 16, 2026, 4:02:35 PM",
-  "dateUpdated": "Dec 16, 2026, 4:02:35 PM",
+  "dateUpdated": "Dec 21, 2026, 8:47:32 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/8bef1216e90d25b017dc8f7e0222f8a4e5bf99e3\nhttps://git.kernel.org/stable/c/9bad06841f7c7d312d98475213ac196fd57cdcc1\nhttps://git.kernel.org/stable/c/b1789b8e6666b14fd530899605a39b1fdc44ebbf\nhttps://git.kernel.org/stable/c/e0510e5774dd52eeaa6bab83f5183fb128ae7651\nhttps://git.kernel.org/stable/c/7dd8e7bf02f6cf6940a67ff54c6c2db862cd6ecd\nhttps://git.kernel.org/stable/c/8cc8b1b3b062ad9031f1cb444763666f349c9eaf\n",
   "aliases": "CVE-2026-146099\nGHSA-5jrw-68ff-785w\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "0ac61625-3c22-3925-9a2e-ab1cfe6f5bf4",
@@ -29,16 +29,6 @@
         }
       },
       "product_version": "patch: 6.12.122"
-    },
-    {
-      "id": "2026a57b-6bfb-3118-8ab3-54046b699de6",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
     },
     {
       "id": "3907fb25-2967-36a7-9328-054c45d1c78f",
@@ -89,6 +79,16 @@
         }
       },
       "product_version": "72a9e7fea5866fc471fda78f05f166595c8c6ba6 <e0510e5774dd52eeaa6bab83f5183fb128ae7651"
+    },
+    {
+      "id": "99be5e42-e874-3634-8f12-3166d55bde66",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "ae7de914-51f6-348e-98b7-d44068c9a04b",

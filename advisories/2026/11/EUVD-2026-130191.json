@@ -3,23 +3,13 @@
   "enisaUuid": "96df09ec-6049-3af1-bf6e-3721210fa0f1",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: au0828: fix use-after-free in bulk_timeout timer on disconnect\n\nstart_urb_transfer() arms dev->bulk_timeout, whose callback\nau0828_bulk_timeout() queues dev->restart_streaming; that work in turn\ncalls start_urb_transfer() and re-arms the timer.\n\nau0828_dvb_unregister() cancels restart_streaming on disconnect but does\nnot sync bulk_timeout. au0828_usb_release() then frees dev with kfree(),\nso a timer still armed or pending at that point can fire after the free\nand dereference dev through timer_container_of().\n\nSync the timer with timer_shutdown_sync() before cancel_work_sync().  The\ntimer callback queues the work, so the timer must be stopped first; the\nshutdown variant is needed because the work re-arms the timer through\nstart_urb_transfer().  The dvb->frontend == NULL early return guards the\nregister-failure path where the timer was never set up.\n\nThis bug was found by static analysis.",
   "datePublished": "Nov 19, 2026, 2:44:10 PM",
-  "dateUpdated": "Nov 23, 2026, 8:03:44 AM",
+  "dateUpdated": "Dec 21, 2026, 8:54:07 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/f6828fdabb07a9738419792273886d5b7d096757\nhttps://git.kernel.org/stable/c/ca99be2c3c5e8794444fd4a5ce324c7672b0aa68\nhttps://git.kernel.org/stable/c/cb104ec7111aec9f9c19775422d70f917b39e947\nhttps://git.kernel.org/stable/c/0cfc8c1884451c4c3839dfeb1e0e2b008bc00efc\nhttps://git.kernel.org/stable/c/95a1f45a82e51ff23bd82c0529bfd817c8ec437f\nhttps://git.kernel.org/stable/c/5e30e92df3a0fb3985f3686536065219c28dd65d\nhttps://git.kernel.org/stable/c/521030837bee352515d5ea57cc6a29581db3506e\n",
   "aliases": "GHSA-vc9m-pwhf-h4pp\nCVE-2026-99512\n",
   "assigner": "Linux",
-  "epss": 0.21,
+  "epss": 0.24,
   "enisaIdProduct": [
-    {
-      "id": "2080dd76-ca6b-3f2e-ad50-87f9429ce1e1",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
     {
       "id": "3165aa1b-e321-3f48-84b4-61dc36f8187b",
       "product": {
@@ -169,6 +159,16 @@
         }
       },
       "product_version": "53460c53b7619c14e8564a3ba2c60fc27f303f6b <521030837bee352515d5ea57cc6a29581db3506e"
+    },
+    {
+      "id": "f8da7756-876e-3d13-8823-5297d35cb856",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

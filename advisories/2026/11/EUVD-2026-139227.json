@@ -3,12 +3,12 @@
   "enisaUuid": "f1385264-f108-3e60-ab6b-8343c36f3834",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nNFS: filelayout: calculate dense stripe width in 64 bits\n\nfilelayout_get_dense_offset() calculates the stripe width from the\nstripe unit and count, where both values are provided by the server.\nTheir product is stored on 32 bits, and can wrap to zero despite\npassing individual checks. For example, a 1 GiB stripe unit (0x40000000)\nand four stripes (4) cause the following div_u64() to raise a divide\nerror during the first read through the dense layout.\n\nUpdate u32 to u64 and use div64_u64() instead of div_u64().\nstripe_unit is a u32 and stripe_count is limited to 4096, so the\nproduct cannot overflow a u64.",
   "datePublished": "Nov 30, 2026, 1:35:31 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:31 PM",
+  "dateUpdated": "Dec 21, 2026, 8:23:35 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/2023ecd92fc3c594a6677fd72be8c1a843b67781\nhttps://git.kernel.org/stable/c/23f2d1abde4d905edfaecc85fa03a117d5c74719\nhttps://git.kernel.org/stable/c/6c00e4a99060a04132e3dd26a8aaf52b332b6cdf\nhttps://git.kernel.org/stable/c/f73e551d4023f1018669a879ab365153b497a375\nhttps://git.kernel.org/stable/c/3823b7bf79a9955a9e1c66b856e455e46df2c83f\nhttps://git.kernel.org/stable/c/f816bfe5cf8ffbc4953b2050207053ea8a3125a6\nhttps://git.kernel.org/stable/c/4e33aa616a4d15372302dc71069383aa81d92ba8\nhttps://git.kernel.org/stable/c/9ba13ef0e3ad033d3ddbaeb740b12d135a88363d\n",
   "aliases": "CVE-2026-139521\nGHSA-wg95-5wh3-8h24\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.18,
   "enisaIdProduct": [
     {
       "id": "09edf1ca-d0d9-3724-bbd9-9067addc79ba",
@@ -161,14 +161,14 @@
       "product_version": "patch: 6.1.193"
     },
     {
-      "id": "ccf4d756-8d75-37d8-ba5d-4516f8cce52c",
+      "id": "d3e106c9-60a4-37d5-ad1d-23e64e92e327",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "e93dfa07-d8e6-369b-802a-428909ae1056",

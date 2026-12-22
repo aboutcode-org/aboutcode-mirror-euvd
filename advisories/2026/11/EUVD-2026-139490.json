@@ -3,7 +3,7 @@
   "enisaUuid": "d71e5513-bc3d-3eb0-8f99-eac458551ba0",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nASoC: qcom: q6apm: clear g_apm on driver removal\n\nThe global g_apm pointer is set during apm_probe() but never cleared\nin apm_remove(). After the driver is removed the devm-managed struct\nq6apm is freed, leaving g_apm dangling. A subsequent call to\nq6apm_is_adsp_ready() dereferences the freed pointer.\n\nClear g_apm in apm_remove() before the component is unregistered so\nthat q6apm_is_adsp_ready() returns false instead of triggering a\nuse-after-free.",
   "datePublished": "Nov 30, 2026, 1:37:58 PM",
-  "dateUpdated": "Dec 3, 2026, 3:33:10 AM",
+  "dateUpdated": "Dec 21, 2026, 8:27:49 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/d8b1b4641ab94f11c242d607ce0eb50c690ae35f\nhttps://git.kernel.org/stable/c/2b81ec95d370c1c29cad60d3bc0a6df0783177cb\nhttps://git.kernel.org/stable/c/7287dcff7fc65900bee9725d393bfc72f65c26ce\nhttps://git.kernel.org/stable/c/fdf83caaf9661d9e88c75cad2cbc41af3286108f\nhttps://git.kernel.org/stable/c/1b289b08de93766bfc3dac37ecfad5ddc0fc97eb\nhttps://git.kernel.org/stable/c/be2172758f2b7c801ae80b9c8d1510b31eeffdaa\n",
   "aliases": "GHSA-274w-9x5w-f3mj\nCVE-2026-139784\n",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "patch: 7.3.6"
-    },
-    {
-      "id": "0c024bac-eb93-38ed-9c71-3ea6fd156cf4",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "121ffb3c-3f97-3086-b882-76289fe52de7",
@@ -119,6 +109,16 @@
         }
       },
       "product_version": "f66412c9263d478fa2bdcd60f56b808aebb9c5a9 <d8b1b4641ab94f11c242d607ce0eb50c690ae35f"
+    },
+    {
+      "id": "b8dadcf7-5d8c-3bd5-8643-a80ce4fc51ac",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "d0a495ff-515a-35a7-94a1-6f53835503fd",

@@ -3,12 +3,12 @@
   "enisaUuid": "b409fc20-6c31-39b0-9f14-8656e9e5fb5d",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nice: xsk: free stashed Rx frame when cleaning the ring\n\nice_clean_rx_irq_zc() stashes a partially received multi-buffer frame\nin rx_ring->xsk, with its frags on pool->xskb_list. next_to_clean is\nalready past its buffers, so ice_xsk_clean_rx_ring(), which walks\nnext_to_clean..next_to_use, misses the frame, and ice_vsi_cfg_rxq()\nlater clears the pointer via ring->xdp.data.\n\nThe buffers are lost to user space and, as the pool outlives the ring\nacross ifdown/ifup or a reset, the stale frags are taken as frags of\nthe next frame. Before commit 93f53db9f9dc (\"ice: switch to Page\nPool\"), the frame was tracked by rx_ring->first_desc and leaked the\nsame way.\n\nFree the stashed frame when cleaning the ring.",
   "datePublished": "Dec 3, 2026, 9:20:44 AM",
-  "dateUpdated": "Dec 14, 2026, 10:23:10 AM",
+  "dateUpdated": "Dec 21, 2026, 8:35:18 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/3d0ca0b1c5f8e3348dcb51172308dfaf417a014d\nhttps://git.kernel.org/stable/c/07b3780bc417adb1520917e12ef02fcd3de05df7\nhttps://git.kernel.org/stable/c/816bb1819892fa400a652b46940eda6d02d0a295\nhttps://git.kernel.org/stable/c/63140d3a351079f6dc2b257f89a0fe68c8b9626d\nhttps://git.kernel.org/stable/c/d5e7a86b7cd6c38a628635baace7eb2fdce14a43\n",
   "aliases": "GHSA-686w-g522-cj7v\nCVE-2026-143227\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "06480960-e107-3915-89e8-959b663b0bd9",
@@ -31,14 +31,14 @@
       "product_version": "patch: 6.6.165"
     },
     {
-      "id": "23e801b2-e1ad-3202-8a9d-acc08e6ace82",
+      "id": "40e1246e-3492-3bea-81a0-497f881a4539",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc3"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "5bfb1cb6-2173-37a4-9d36-e9d2151e94c2",

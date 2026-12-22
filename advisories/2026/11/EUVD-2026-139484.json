@@ -3,12 +3,12 @@
   "enisaUuid": "07ee044d-af17-3cc0-a266-8f82f84f66b4",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nregulator: fixed: reject incompatible platform devices\n\nThe fixed regulator driver expects non-DT platform devices to provide\ntheir configuration through platform_data as a struct fixed_voltage_config.\n\nAn explicitly bound driver can bypass the normal platform device/driver\nmatching and attach the fixed regulator driver to an unrelated platform\ndevice. This causes the driver's platform_data to be interpreted as a\nstruct fixed_voltage_config even though it contains data for a different\ndevice.\n\nReject non-DT platform devices whose name does not match the fixed\nregulator driver before accessing their platform data.",
   "datePublished": "Nov 30, 2026, 1:37:55 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:55 PM",
+  "dateUpdated": "Dec 21, 2026, 8:27:43 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/e454eedb10f2af3ba842f8814dd599e6d0ea3594\nhttps://git.kernel.org/stable/c/266559c59b59e189c29e065ac00d1c88bc8e7372\nhttps://git.kernel.org/stable/c/d50f97567955178ad6da06742461668c08bcf0b4\nhttps://git.kernel.org/stable/c/1d349aa916bd6a9697d34dba821f988322943276\nhttps://git.kernel.org/stable/c/267da60b7157192439344a5c2ea45444f39f229b\nhttps://git.kernel.org/stable/c/e9261524561614c4ad5fd1e9f007f9593ea1a45c\nhttps://git.kernel.org/stable/c/8eb49d677eeedc90470514fcf0f3d03db87480ce\nhttps://git.kernel.org/stable/c/f7396c2dbbc1bed6c2c554d1ddf80d16e4780a7d\n",
   "aliases": "CVE-2026-139778\nGHSA-h2q7-c656-p7v7\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.41,
   "enisaIdProduct": [
     {
       "id": "0505ee68-8a82-3ec9-9e04-68dbd2925f16",
@@ -69,16 +69,6 @@
         }
       },
       "product_version": "4b74ff6512492dedea353f89d9b56cb715df0d7f <d50f97567955178ad6da06742461668c08bcf0b4"
-    },
-    {
-      "id": "4bb65b8d-954d-36e7-9c31-2e63d169e1e7",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "53df8fc7-3d17-3570-83fc-02a6d0517940",
@@ -159,6 +149,16 @@
         }
       },
       "product_version": "4b74ff6512492dedea353f89d9b56cb715df0d7f <8eb49d677eeedc90470514fcf0f3d03db87480ce"
+    },
+    {
+      "id": "d14d17b4-e476-3d9b-ba25-d4e64bd0e1c8",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "f13d0cda-e39e-3def-95ef-c47681400697",

@@ -3,13 +3,23 @@
   "enisaUuid": "e57c4798-c815-31fd-8819-bdb6745747f4",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nttm/pool: Don't leak LRU list on shutdown\n\nTTM pool was changed from a regular list to an lru list in the\nreferenced fixes commit. list_lru_init allocates state and it needs to\nbe freed unlike a simple list.\n\nFound using the igt@core_hotunplug and kmemleak.",
   "datePublished": "Dec 7, 2026, 1:38:53 AM",
-  "dateUpdated": "Dec 7, 2026, 1:38:53 AM",
+  "dateUpdated": "Dec 21, 2026, 8:43:27 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/ee5f9ff00f711db73f0167b5fb8b0e9403bfac3c\nhttps://git.kernel.org/stable/c/5ffdc8f8361387a1b11553e5c95cd589c67a51f2\n",
   "aliases": "GHSA-wmr3-6mc7-rf2c\nCVE-2026-143735\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.27,
   "enisaIdProduct": [
+    {
+      "id": "109c446f-41d1-307a-8c4e-ab17f9b40be3",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "2d9f6981-d478-3093-8471-47fd0befe4f5",
       "product": {
@@ -59,16 +69,6 @@
         }
       },
       "product_version": "patch: 7.3.8"
-    },
-    {
-      "id": "eeae41ec-04b6-3cc1-99a0-beb9558647e0",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
     }
   ],
   "enisaIdVendor": [

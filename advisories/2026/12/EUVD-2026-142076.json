@@ -3,12 +3,12 @@
   "enisaUuid": "0db60d55-a0db-3ff2-85c9-51cc752e3bdf",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nscsi: ufs: bsg: Reject UIC commands with a non-zero result byte\n\nufs_bsg_request() passes the user-supplied UIC argument2 unchanged,\nincluding the result byte (bits 7:0) that only the host controller\nwrites. A non-zero value triggers the WARN_ON_ONCE() in\nufshcd_dispatch_uic_cmd() and corrupts the reported result. Found by\nsyzkaller.\n\nReject UIC commands that have the result byte set with -EINVAL.",
   "datePublished": "Dec 3, 2026, 3:20:44 AM",
-  "dateUpdated": "Dec 3, 2026, 3:20:44 AM",
+  "dateUpdated": "Dec 21, 2026, 8:28:52 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/8d5b5284da8b92df044fec1739d754143639ba51\nhttps://git.kernel.org/stable/c/ae521f87d8be470316271cdc7e756df72725ec77\nhttps://git.kernel.org/stable/c/a510df6b6c4836222b3dd783487ea47028a252a8\nhttps://git.kernel.org/stable/c/a59c6ed53ffcc50af065c4d0a973af3380753a20\nhttps://git.kernel.org/stable/c/d18cf19c92e2fafda2e581029f49f17a01244a02\nhttps://git.kernel.org/stable/c/420e4a8f2a274effc4959b8bcfabed0d831bb7f1\nhttps://git.kernel.org/stable/c/fab642b4b94e195052562ae21737acd6d4d303bf\nhttps://git.kernel.org/stable/c/1ae42513205a38b811afedb6797f9f9c4de37b90\n",
   "aliases": "GHSA-56gg-m62p-69pf\nCVE-2026-142826\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
     {
       "id": "07e6a806-d0c7-3049-b3cd-d9124ef890d4",
@@ -41,16 +41,6 @@
       "product_version": "e77044c5a8422e4e139f0a2ac5d49f4075779594 <d18cf19c92e2fafda2e581029f49f17a01244a02"
     },
     {
-      "id": "1659276d-df96-3ca7-9eb7-51b758e88f38",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "288a06b1-f6d0-353f-97c8-ee0c5665c8a8",
       "product": {
         "name": "Linux",
@@ -69,6 +59,16 @@
         }
       },
       "product_version": "patch: 6.1.193"
+    },
+    {
+      "id": "3dacae09-6a83-3592-9252-470a671ad82f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "44a1af59-18f9-3d95-833e-20464eaf388c",

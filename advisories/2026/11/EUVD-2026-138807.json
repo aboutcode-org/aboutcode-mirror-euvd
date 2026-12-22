@@ -3,12 +3,12 @@
   "enisaUuid": "84d20770-4396-3ffb-84ad-18b70cb4661a",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nARM: imx: Fix suspend/resume crash with Clang CFI\n\nThe suspend code that runs from OCRAM is copied there with fncpy(),\nwhich does not copy the kCFI type hash preceding the function. With\nCONFIG_CFI=y the indirect call through imx6_suspend_in_ocram_fn\ntherefore panics.\n\nKeep the call covered by CFI instead of exempting it:\n\n- Add SYM_TYPED_FUNC_START_ALIGNED(), a variant of\n  SYM_TYPED_FUNC_START() that aligns the function entry rather than\n  the type hash preceding it, and use it to declare imx6_suspend():\n  fncpy() requires the entry point of the function it copies to be\n  8-byte aligned. The macro lives in arch/arm/include/asm/linkage.h\n  since the requirement comes from arm's fncpy().\n\n- Add a cfi_type member at the end of struct imx6_cpu_pm_info, which\n  directly precedes the OCRAM copy of the function. It fits in the\n  struct's tail padding, so no sizes or offsets change. Fill it using\n  cfi_get_func_hash(), putting the hash where the caller's CFI check\n  expects it: four bytes before the function entry.\n\nAlso mark ccm_base, suspend_ocram_base and imx6_suspend_in_ocram_fn\nas __ro_after_init: they are only written during __init, and the\nfunction pointer in particular should not be writable afterwards.",
   "datePublished": "Nov 30, 2026, 1:27:26 PM",
-  "dateUpdated": "Dec 2, 2026, 9:21:33 AM",
+  "dateUpdated": "Dec 21, 2026, 8:16:07 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/6922b35cb2bbbe0522031cd811796adc1693180c\nhttps://git.kernel.org/stable/c/bc439f8c590e5b90473a48b39dcbc07259ce9327\nhttps://git.kernel.org/stable/c/242757d109bd5c9b8fb7194fb4d44625be0b859a\n",
   "aliases": "CVE-2026-139055\nGHSA-24xh-2w5j-xw6r\n",
   "assigner": "Linux",
-  "epss": 0.35,
+  "epss": 0.39,
   "enisaIdProduct": [
     {
       "id": "0faa79c0-3f71-3409-a646-ab4c16fc6121",
@@ -51,16 +51,6 @@
       "product_version": "patch: 7.3.4"
     },
     {
-      "id": "6fe3e10c-a5de-3e08-83d6-70e689af79e7",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "903d45bb-ffe4-3b6e-8330-fad9463d6ccb",
       "product": {
         "name": "Linux",
@@ -89,6 +79,16 @@
         }
       },
       "product_version": "1a4fec49efe5273eb2fcf575175a117745f76f97 <6922b35cb2bbbe0522031cd811796adc1693180c"
+    },
+    {
+      "id": "f62eda62-5f2d-396e-ac48-61b69b79c338",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

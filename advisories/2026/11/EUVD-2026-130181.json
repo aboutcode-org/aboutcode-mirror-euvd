@@ -3,13 +3,23 @@
   "enisaUuid": "081e5f42-afe6-3d37-b5eb-7ad2e8809d25",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nASoC: audio-graph-card2: Fix use-after-free in audio_graph2_link_c2c()\n\nof_graph_get_next_port() consumes the reference of its prev argument.\nport0 is only borrowed from the caller's iterator, so the call drops a\nreference the function does not own, and port0 is dereferenced again\nafterwards. Pass an extra reference, as graph_count_c2c() does, so the\nreference the callee consumes is the one taken here.",
   "datePublished": "Nov 19, 2026, 2:43:54 PM",
-  "dateUpdated": "Nov 19, 2026, 2:43:54 PM",
+  "dateUpdated": "Dec 21, 2026, 8:53:59 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/fd0dd0ee82ef62b8b4bda1ffceb361946f403404\nhttps://git.kernel.org/stable/c/85db2c35fd93bc6604e4d7abe4701d6587bc15a3\nhttps://git.kernel.org/stable/c/5ea495bccfd746b063bc6702064f167467717b41\n",
   "aliases": "CVE-2026-99504\nGHSA-xjjr-fvxc-j652\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
+    {
+      "id": "28c89af1-e760-32e5-9195-6e7fd42e33b9",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "47539aa7-3ba4-312b-97a2-65c684b9f572",
       "product": {
@@ -49,16 +59,6 @@
         }
       },
       "product_version": "5f281c3e82b1203c40cf6ead009ffb5b09db056b <85db2c35fd93bc6604e4d7abe4701d6587bc15a3"
-    },
-    {
-      "id": "bcaff8f0-22e1-3ed3-bdba-e19c2a94801a",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "d55ddde1-0197-316b-baf8-61dd9daa8c80",

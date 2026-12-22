@@ -3,22 +3,22 @@
   "enisaUuid": "5e891da9-42a2-357c-8edd-8e1d6865ba57",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nNFSD: Set nn->cld_net before registering the cld pipe\n\nrpc_mkpipe_dentry() instantiates the pipe's dentry before it returns,\nso the cld pipe can be opened as soon as nfsd4_cld_register_net() has\nrun. __nfsd4_init_cld_pipe() does not store the new cld_net in\nnn->cld_net until after that call. cld_pipe_downcall() reaches the\ncld_net only through that pointer and takes cn_lock without checking\nit, so a write() that lands in the window oopses.\n\nStore nn->cld_net once @cn is fully initialized and before the pipe is\nregistered, and clear it again when registration fails.",
   "datePublished": "Nov 19, 2026, 2:22:26 PM",
-  "dateUpdated": "Nov 19, 2026, 2:37:25 PM",
+  "dateUpdated": "Dec 21, 2026, 8:51:38 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/2cdbc244cf895a436f04def419df3bb257e42608\nhttps://git.kernel.org/stable/c/c12f04f29dac29fba1f4eafe54455d48b4ca8df0\nhttps://git.kernel.org/stable/c/d67360912543356aca6fc39e4bb286e08d1c77af\nhttps://git.kernel.org/stable/c/14996e662f3b734427e2d645cacffc27b779f7d1\n",
   "aliases": "GHSA-2542-8f75-76ww\nCVE-2026-99360\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
-      "id": "235ab875-d294-3a49-9026-d22f22b96c35",
+      "id": "2db7e73e-3223-3b43-be9d-3b2152b37c86",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "409bf6fa-3171-3a61-b05a-5080acfbfff3",

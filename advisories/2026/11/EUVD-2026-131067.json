@@ -3,12 +3,12 @@
   "enisaUuid": "c86a4c7e-8701-3f1b-8d91-6699e018d77f",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\narm64: mm: validate /dev/mem mmap ranges without overflow\n\nAn arm64 syzkaller reproducer creates a FUSE character device with\nmajor:minor 1:1, so opening it uses the /dev/mem file operations. It\nmaps one page from offset 0xfffffffffffff000 at user address zero.\nThe next openat() with a NULL pathname triggers a synchronous external\nabort (SEA, ESR 0x96000010) in strncpy_from_user() via do_getname(),\npanicking the kernel.\n\nvalid_mmap_phys_addr_range() checks the exclusive end by adding the\nmapping size to the starting address. For this offset, the sum wraps\nto zero and passes the PHYS_MASK test, allowing an out-of-range PFN to\nreach remap_pfn_range(). The inclusive-end overflow check in\nmmap_mem_prepare() does not catch it because the end is ULONG_MAX.\n\nReject starting PFNs outside PHYS_MASK and compare the inclusive length\nagainst the remaining physical range without overflowing. This also\nallows mappings that end exactly at PHYS_MASK, which the old check\nincorrectly rejects.\n\n[catalin.marinas@arm.com: changed the check to look more like __access_ok()]",
   "datePublished": "Nov 20, 2026, 5:49:38 AM",
-  "dateUpdated": "Nov 23, 2026, 8:05:12 AM",
+  "dateUpdated": "Dec 21, 2026, 8:55:47 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/9ed663f51fa2d0a8a7c4754780809e35da7e5a41\nhttps://git.kernel.org/stable/c/99abd25b9037219ef82c937ff5d1f7c35615bc89\nhttps://git.kernel.org/stable/c/90ff5803ad3b85f1cfd07d427cc6b7d5f2d0d950\nhttps://git.kernel.org/stable/c/bfcefa665475d737539dbecff57ab1749d81ab2e\nhttps://git.kernel.org/stable/c/db6607fd74263ead8df644b98ff25fac74d86f0e\nhttps://git.kernel.org/stable/c/fddf55af2d078f4186c5ab4f07383c8599b14640\nhttps://git.kernel.org/stable/c/c9a54fc8147f45020badd9001d4ed234c74b9526\nhttps://git.kernel.org/stable/c/b0958b1397fb5ffdb995c0ccc74349841929c08d\n",
   "aliases": "CVE-2026-99617\nGHSA-m2xv-m32c-qqv9\n",
   "assigner": "Linux",
-  "epss": 0.2,
+  "epss": 0.23,
   "enisaIdProduct": [
     {
       "id": "07072cc6-4070-392b-a184-3447c78bbc45",
@@ -111,14 +111,14 @@
       "product_version": "patch: 6.12.118"
     },
     {
-      "id": "9c64ef21-5252-3d46-baab-b828d94222ec",
+      "id": "ae45e8ca-3cd3-3ecb-ba92-41dc53406246",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc2"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "c0a67aa6-ae27-367a-8270-dbce107c52a0",

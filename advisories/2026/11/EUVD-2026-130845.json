@@ -3,12 +3,12 @@
   "enisaUuid": "f0bd455a-0863-3b6b-bab5-b4c0f95cbdaa",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/rmap: handle device-exclusive entries in folio_referenced_one()\n\npage_vma_mapped_walk() can return non-present device-exclusive entries,\nbut folio_referenced_one() passes them to PTE young-bit accessors that\nrequire present PTEs.\n\nWe must neither call clear_flush_young_ptes_notify() nor\nfolio_pte_batch() with non-present entries. For example, clearing the\nyoung bit on non-present PTEs can corrupt the entry: on arm64\nPTE_AF overlaps the swap type, so clearing it turns a device-exclusive\nentry into an ordinary swap entry.\n\nfolio_pte_batch() will VM_WARN_ON_FOLIO.\n\nApply the same approach as the previous fixes to e.g., damon_ptep_mkold():\ntreat these entries as old from the CPU's perspective and obtain their\nyoung state through the MMU notifier.\n\nSkip PTE batching and MGLRU look-around for non-present entries, and\ndon't modify non-present PTEs.",
   "datePublished": "Nov 20, 2026, 5:51:04 AM",
-  "dateUpdated": "Nov 23, 2026, 8:06:37 AM",
+  "dateUpdated": "Dec 21, 2026, 8:57:36 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/ba808003b93676600006ee0a0f75103a17b822fe\nhttps://git.kernel.org/stable/c/d272ee353e03c4f9afa56a0931526961613d554b\nhttps://git.kernel.org/stable/c/8e2f27af10a191bf32094e52ffefc9964b34d177\nhttps://git.kernel.org/stable/c/1b0ce69587787c0f3e15545309b201285fd81c61\nhttps://git.kernel.org/stable/c/4e2c3931ed1eb86e75ef27d5ba0a71ef576ebae8\nhttps://git.kernel.org/stable/c/9075e5fbad71e00a73cddef901a2a08ad7b51af5\nhttps://git.kernel.org/stable/c/f3c493d2f42b5f44a5c134d8d7ea7f960caf5e2c\n",
   "aliases": "CVE-2026-99729\nGHSA-xc7x-48gc-522j\n",
   "assigner": "Linux",
-  "epss": 0.16,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "093bbbed-9177-3867-be57-9170c59f1db9",
@@ -111,14 +111,14 @@
       "product_version": "b756a3b5e7ead8f6f4b03cea8ac22478ce04c8a8 <d272ee353e03c4f9afa56a0931526961613d554b"
     },
     {
-      "id": "846fea5d-ebbc-3373-b8a6-c8ce1bb55c21",
+      "id": "82673b78-c9ed-38b6-b63f-c62e6e9257c3",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc2"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "8a1d60b5-65f8-34e3-8868-9e2b80693e80",

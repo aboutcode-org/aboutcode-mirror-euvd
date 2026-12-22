@@ -3,12 +3,12 @@
   "enisaUuid": "6610b786-db85-3cd6-b45a-f47c03cfcf02",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nscsi: mpi3mr: Fix NULL pointer dereference on PCI error recovery\n\nOn a frozen PCI channel the driver unmaps the register window and frees the\ninterrupts, but leaves the firmware event workqueue running. An event\nhandler that is already in flight can still reach the register window after\nit has been unmapped.\n\nStop event processing and drain the queue first, and start it again when\nthe channel resumes.",
   "datePublished": "Nov 30, 2026, 1:37:20 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:20 PM",
+  "dateUpdated": "Dec 21, 2026, 8:26:46 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/f6f60ed8ad05bf352c3046f78ef0cab0f5499d71\nhttps://git.kernel.org/stable/c/e10d30c317782a55a33b8b346c0efbcd8f69de77\nhttps://git.kernel.org/stable/c/503a28f2d80229dcda54abda53df976a19b9b658\nhttps://git.kernel.org/stable/c/2ba1d12b2629827fdb1116eb3c9f8566911f2034\n",
   "aliases": "GHSA-g2f6-73rv-9g7g\nCVE-2026-139719\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "0a82e0b5-f37d-3ef1-afc7-594e06bd32e2",
@@ -41,14 +41,14 @@
       "product_version": "30bafe1774f0aa17d3247466a2d51ce1351c3331 <2ba1d12b2629827fdb1116eb3c9f8566911f2034"
     },
     {
-      "id": "71afe6a5-fd89-305a-ad70-bafb0eb90bab",
+      "id": "55a9504c-9560-3552-b192-c26f31ae7cfa",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "7486e5d8-e2b9-30f3-8a05-c9a3fe4471db",

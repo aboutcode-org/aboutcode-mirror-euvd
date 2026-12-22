@@ -3,12 +3,12 @@
   "enisaUuid": "db5e06e1-cb33-324c-983c-999374e72251",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nRDMA/mlx5: Set WQ event handler before firmware RQ insertion\n\ncreate_rq() inserts the RQ into dev->qp_table.tree, making it visible to\nrsc_event_notifier() before rwq->core_qp.event was assigned. A firmware\nWQ_CATAS_ERROR event in that window finds a NULL event pointer.\n\nMove the assignment before create_rq().",
   "datePublished": "Nov 30, 2026, 1:36:12 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:12 PM",
+  "dateUpdated": "Dec 21, 2026, 8:24:47 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/f90c9f79c4363a1b6ca40bc8903e655d033bdd40\nhttps://git.kernel.org/stable/c/b8612992507418f0a4fed6b3049006c1eb53c9eb\nhttps://git.kernel.org/stable/c/3422e2d07396b19b22b1682dcde8b2df9dc4e470\nhttps://git.kernel.org/stable/c/9d4cbcabe94b326f700557b63f246f43759fec11\nhttps://git.kernel.org/stable/c/f5f6f17a726f29ba7fb4471e7fdc079b83a79d33\nhttps://git.kernel.org/stable/c/d9209a51b0befd74b41b22ff126d21a38f89a8f9\nhttps://git.kernel.org/stable/c/6d92321cc794f388080d63862448454387be6c07\nhttps://git.kernel.org/stable/c/28c559d1e25de46bb6dd39e6fa1e93ea6abdf1f6\n",
   "aliases": "GHSA-p5wc-w3r7-wg78\nCVE-2026-139596\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.18,
   "enisaIdProduct": [
     {
       "id": "253c96ce-f1da-3c5c-bee7-3c85429d03e5",
@@ -39,6 +39,16 @@
         }
       },
       "product_version": "patch: 5.15.226"
+    },
+    {
+      "id": "481e7aa8-e79e-3ce3-be5c-f6cd85804df4",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "4b131f09-45a1-38dc-a5a9-24f7c12697fe",
@@ -89,16 +99,6 @@
         }
       },
       "product_version": "patch: 5.10.275"
-    },
-    {
-      "id": "693b17e6-8e6d-3721-b8be-f47a36fa9c50",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "71cd94d9-9dd4-35c4-a99f-bf47b0bd404b",

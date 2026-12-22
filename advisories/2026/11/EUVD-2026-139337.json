@@ -3,12 +3,12 @@
   "enisaUuid": "27f7f3ca-3c67-30b8-b4c6-f3a98a3d19bf",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmfd: intel_quark_i2c_gpio: Manage the fixed-rate clock\n\nThe I2C clock is allocated by clk_register_fixed_rate(), but cleanup uses\nclk_unregister(), leaving the fixed-rate provider allocation behind.\n\nManage the provider with devm_clk_hw_register_fixed_rate() and its lookup\nwith devm_clk_hw_register_clkdev(). Managed resources release the lookup\nbefore the provider, after the MFD children have been removed.\n\nRemove the manual clock cleanup and the private structure that only\nstored the clock and lookup pointers.\n\nThis issue was identified during our ongoing static-analysis research while\nreviewing kernel code.",
   "datePublished": "Nov 30, 2026, 1:36:32 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:32 PM",
+  "dateUpdated": "Dec 21, 2026, 8:25:21 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/44be878e528403a5071cad3b48fbec8bc4118fe8\nhttps://git.kernel.org/stable/c/41891a4b9e0df9b5472232433d40fe0e3bd52713\nhttps://git.kernel.org/stable/c/3461a265d320785cef1fb52f2d89a5ab61be55ae\nhttps://git.kernel.org/stable/c/c6481666349b23cd1793d353bc37e34815f45bb5\nhttps://git.kernel.org/stable/c/27a68321f7b12c06190ecbbe5a5c55e931715151\nhttps://git.kernel.org/stable/c/d11987d62a80fd041fb911c742e467fc58dd6c45\nhttps://git.kernel.org/stable/c/72ced17fa98c6e8dd68503d060a22dbe1dcffb8d\nhttps://git.kernel.org/stable/c/14a7cf1a3730c7c2393ef5a226e90baf61aa8a9f\n",
   "aliases": "CVE-2026-139631\nGHSA-w576-cjq2-gwqg\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "04abe19c-fdaa-3261-a250-1f4ee3bcdbbf",
@@ -111,16 +111,6 @@
       "product_version": "60ae5b9f5cdd80c529eda13bfdd600a0fc857afb <72ced17fa98c6e8dd68503d060a22dbe1dcffb8d"
     },
     {
-      "id": "7cc61f58-aeb4-3ef7-b4b4-475658cdd189",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "90c37f9c-1ab7-35ad-af01-54c079edf307",
       "product": {
         "name": "Linux",
@@ -159,6 +149,16 @@
         }
       },
       "product_version": "patch: 5.15.226"
+    },
+    {
+      "id": "bdfbad0f-ddc8-389f-9bc2-fe19306571a3",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "c576950d-0426-3b7d-9a9b-27ee2d8b46fe",

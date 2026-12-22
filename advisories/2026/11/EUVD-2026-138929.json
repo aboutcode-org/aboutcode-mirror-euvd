@@ -3,12 +3,12 @@
   "enisaUuid": "26d5d68a-62e1-3596-872f-85dcc403800f",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvme-fabrics: reset io_queues before computing the queue mapping\n\nnvmf_set_io_queues only sets the io_queues entries of the queue types it\nhands out, but the array is reused on every reconnect.  When the\ncontroller grants fewer queues on a reconnect, stale entries survive and\nnvmf_map_queues maps CPUs to hardware contexts that don't exist anymore,\nwhich crashes blk_mq_map_swqueue with a NULL pointer dereference.  E.g.\nwith nr_io_queues=8, nr_write_queues=8 and nr_poll_queues=8, 24 queues\nare mapped 8/8/8 (default/read/poll).  If the controller grants only 16\nqueues on the reconnect, the poll map still starts at hardware context\n16.\n\nClear the array before computing the new mapping.",
   "datePublished": "Nov 30, 2026, 1:32:45 PM",
-  "dateUpdated": "Nov 30, 2026, 1:32:45 PM",
+  "dateUpdated": "Dec 21, 2026, 8:18:49 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/94498c0363440da72de04cd8a3bff6465f4f4886\nhttps://git.kernel.org/stable/c/8bf33026231edefd87bbedbf21f4cf57924732ee\nhttps://git.kernel.org/stable/c/7cd360c2fb439e60c777c00f2d49e6bbecbe83b0\nhttps://git.kernel.org/stable/c/2cde8f0ce90d3b78e74c6aed54c22374505552d2\nhttps://git.kernel.org/stable/c/0402ae823759c4dc695596f00a039dfd078b2e37\nhttps://git.kernel.org/stable/c/9588769af5fc8ac12290d48ce1014a78916681fc\n",
   "aliases": "GHSA-28vw-g285-wjcj\nCVE-2026-139224\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "017ee4d2-e96b-381f-b070-d159b15a167e",
@@ -111,16 +111,6 @@
       "product_version": "5651cd3c43368873d0787b52acb2e0e08f3c5da4 <9588769af5fc8ac12290d48ce1014a78916681fc"
     },
     {
-      "id": "9421df68-3720-3664-9161-6aa40f5aa860",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "a601bab9-c120-3577-8795-0690cefc7f7b",
       "product": {
         "name": "Linux",
@@ -129,6 +119,16 @@
         }
       },
       "product_version": "5.2"
+    },
+    {
+      "id": "b142b7b2-b796-3bad-b417-bb83916d8718",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "dbb70852-1007-30aa-bec7-5920d1067c60",

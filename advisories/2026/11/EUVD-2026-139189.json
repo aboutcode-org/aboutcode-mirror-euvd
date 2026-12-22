@@ -3,12 +3,12 @@
   "enisaUuid": "4a37e275-542d-3616-8339-3af0df4184a0",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: mt76: keep beacons from queueing the scan work during an abort\n\nmt76_abort_scan() clears beacon_wait and then cancels the scan work. A\nscan work that runs at that time can set beacon_wait again when it\nmoves to a NO_IR or radar channel. After the cancel, a beacon on that\nchannel makes mt76_scan_rx_beacon() queue the work again. The work then\nruns without dev->mutex while mt76_scan_phy_complete() removes the scan\nlink, so mt76_scan_send_probe() can use the removed link. Reachable via\nmac80211 cancel_hw_scan, chanctx changes, interface removal and the\nmt7996 reset work.\n\nDisable the scan works instead of cancelling them, so that no beacon\ncan queue them until the abort completes the scan. Enable them again\nwith dev->mutex held, so that a scan that mt76_hw_scan() starts after\nthe abort can always queue its work.",
   "datePublished": "Nov 30, 2026, 1:35:10 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:10 PM",
+  "dateUpdated": "Dec 21, 2026, 8:22:59 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/096e2e2964b519420b0c93f67c7e603f8635f8cc\nhttps://git.kernel.org/stable/c/49701802948aadc573d84840853e04c9f1cf6777\n",
   "aliases": "GHSA-m2vj-54f9-w27m\nCVE-2026-139483\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
     {
       "id": "0eb457e2-ba0c-30fd-9d62-0eeac2996b67",
@@ -91,14 +91,14 @@
       "product_version": "7.1"
     },
     {
-      "id": "dc57ba19-9c2c-36be-8a11-927e3845c70b",
+      "id": "e89d50ee-e2f5-3532-a0e5-402d328a6863",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "f4e8cefb-4090-3ca6-acbd-b421ab1ce925",

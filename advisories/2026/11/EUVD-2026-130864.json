@@ -3,12 +3,12 @@
   "enisaUuid": "036b1c0a-74a9-3340-a16a-9d0db8757b53",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nksmbd: revert fsids on durable reconnect and replay failure\n\nOn a durable handle reconnect or a request replay, smb2_open() switches\nto the SMB user's fsids before calling ksmbd_vfs_getattr(). If that call\nfails, the code jumps to err_out2 and skips ksmbd_revert_fsids() at\nerr_out1. The user's credentials then stay installed on the shared ksmbd\nworker. Later work on that worker, including other users' requests, runs\nwith the first user's fsuid, fsgid and supplementary groups.\nksmbd_free_work_struct() also warns, because work->saved_cred is still\nset.\n\nJump to err_out1 instead. No path is held at this point, so skipping the\npath_put() at err_out is correct.",
   "datePublished": "Nov 20, 2026, 5:51:19 AM",
-  "dateUpdated": "Nov 23, 2026, 8:06:54 AM",
+  "dateUpdated": "Dec 21, 2026, 8:57:58 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/9e3b6a97af5340171f51237511afbac62a932b90\nhttps://git.kernel.org/stable/c/559711f3182f3e17884795bf988cf7cff21e1a9a\nhttps://git.kernel.org/stable/c/fd4f7aa999077a6b0cda4834835aacffb63c634d\nhttps://git.kernel.org/stable/c/bd7142a1d60c8aeb203e007515e077bcded88769\nhttps://git.kernel.org/stable/c/539223f18026448f67d33d09719c355b91db7fd0\n",
   "aliases": "CVE-2026-99748\nGHSA-v7p3-389v-p463\n",
   "assigner": "Linux",
-  "epss": 0.16,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "13170330-2fca-355a-b19d-a8d14a20fd98",
@@ -29,16 +29,6 @@
         }
       },
       "product_version": "6.9"
-    },
-    {
-      "id": "1ec80ade-b9a9-355d-a221-47cae8c7b8c1",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
     },
     {
       "id": "266026d7-81d1-35aa-afab-4ad403daead8",
@@ -119,6 +109,16 @@
         }
       },
       "product_version": "patch: 7.3.5"
+    },
+    {
+      "id": "e77225ea-99d8-3d25-a8ec-9f97c13784d2",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "ed99ca92-2b67-3e7a-9829-787db4610375",

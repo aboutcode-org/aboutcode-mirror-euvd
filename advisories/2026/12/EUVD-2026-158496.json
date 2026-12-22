@@ -3,12 +3,12 @@
   "enisaUuid": "ffdab697-2617-3293-9f74-3e1a3c008d4b",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nBluetooth: hci_event: Terminate a PA sync nobody accepts\n\nThe accept mask of hci_le_pa_sync_established_evt() starts from\nhdev->link_mode, which has HCI_LM_ACCEPT set by default, so a PA sync no\nISO socket accepted is never terminated. This happens when the listening\nsocket closes while the sync is pending. Every later sync to that source\nthen fails until it stops advertising:\n\n    < LE Periodic Advertising Create Sync  50:1E:2D:A1:5F:1C\n      (listening socket closed)\n    > LE Periodic Advertising Sync Established  Status: Success\n      (no LE Periodic Advertising Terminate Sync)\n    < LE Periodic Advertising Create Sync  50:1E:2D:A1:5F:1C\n    > Command Status  ACL Connection Already Exists (0x0b)\n\nOnly ISO can accept a PA sync, so start from 0 and let\nhci_proto_connect_ind() decide. Terminate only an established sync. A\nfailed sync has no handle, so the handle in its event means nothing and\ncan be the handle of another sync. The NXP IW612 Bluetooth chip, for\nexample, reports a cancelled create with handle 0.",
   "datePublished": "Dec 16, 2026, 4:02:55 PM",
-  "dateUpdated": "Dec 19, 2026, 12:58:59 PM",
+  "dateUpdated": "Dec 21, 2026, 8:48:08 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/30908c5b6052be0348fbb9a627b5e6279a4473b2\nhttps://git.kernel.org/stable/c/347f0b28b3a62cc60f75ef998a3b5e9dec81be42\nhttps://git.kernel.org/stable/c/bfab5453f8d7482611de85883b755621782ed39f\nhttps://git.kernel.org/stable/c/00065866be2038c4ea095a60cec7e470ede154c3\nhttps://git.kernel.org/stable/c/52dc8b08b079845cc1266759b3847168e092b400\nhttps://git.kernel.org/stable/c/4d4a9dd600dfdb958465771cdcc6e470f7363c37\n",
   "aliases": "CVE-2026-146137\nGHSA-rqpg-mg2v-xf64\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "09bfd996-c3c5-3ed5-838e-4c2c19946712",
@@ -29,16 +29,6 @@
         }
       },
       "product_version": "patch: 6.12.122"
-    },
-    {
-      "id": "1e19cad1-79b4-37fe-80d7-b0f4acb033f9",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
     },
     {
       "id": "36949836-11ad-33ce-b50b-472b9f9c0019",
@@ -119,6 +109,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "9cf7b28d-92b5-33d9-a0e0-0da8d480200e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "e4325d2b-74da-3396-89b0-10591e5b8f49",

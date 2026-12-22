@@ -3,12 +3,12 @@
   "enisaUuid": "22fb0a36-80f8-3b97-a3ba-c49dcace8f4e",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet/mlx5e: Block E-Switch mode changes during IPsec policy creation\n\nEswitch mode changes can tear down the IPsec context while policy\ncreation is accessing it. The mode-blocking reference acquired when\ncreating a flow table comes too late: the table lookup already accesses\nthe IPsec context before taking that reference.\n\nTake a temporary mode-blocking reference before checking the IPsec\ncontext and validating the policy. This gets dropped after successful\nsetup, when the flow table holds its own reference.\n\nThe temporary reservation must allow reuse of existing IPsec tables.\nFor example:\n1. An offloaded inbound IPsec policy is added on the uplink.\n2. A TC flower rule is added on a VF representor.\n3. Another uplink policy is added using the same RX tables.\n\nThe third policy reuses the first policy's tables, so it must not be\nrejected merely because esw->user_count is nonzero. Add a check_users\nargument to mlx5_eswitch_block_mode(). Pass false for temporary policy\nreservations and true when creating the first table (rx_get()/tx_get()).\n\nTemporary reservations take mode_lock and check operation ownership\nwithout requiring eswitch user_count to be zero.\n\nmlx5e_xfrm_add_state() needs the same early mode reservation and is\nhandled in the next patch.\n\nThis was found by Sashiko, during review of the last patch in the\nseries. No reproduction attempted, as it seems quite a tricky race to\nsuccessfully trigger.",
   "datePublished": "Dec 3, 2026, 9:20:30 AM",
-  "dateUpdated": "Dec 14, 2026, 10:23:05 AM",
+  "dateUpdated": "Dec 21, 2026, 8:34:59 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/6aea36f56522df0d511209d6b1ab673f625bfa20\nhttps://git.kernel.org/stable/c/cc5cb61b0234466b1f099a63d713502bf6b7e313\nhttps://git.kernel.org/stable/c/634d60f0857ec4183f5c2c1c35caf1cd39718ab1\nhttps://git.kernel.org/stable/c/36a2ab7fe7622f3411c5aa376e868a0e03b9b805\nhttps://git.kernel.org/stable/c/d9e4ac08ea892da54c5aa7ae4a368f2d09db589c\n",
   "aliases": "CVE-2026-143207\nGHSA-78g5-gwrm-wp4g\n",
   "assigner": "Linux",
-  "epss": 0.16,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "09d4b67e-8d81-3d2a-9b38-bdebd13df970",
@@ -61,6 +61,16 @@
       "product_version": "6.2"
     },
     {
+      "id": "73825adb-292c-3ed3-9ee6-e7dc390129eb",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "8c1858da-dfa8-3023-ad51-32d00ef4df1c",
       "product": {
         "name": "Linux",
@@ -69,16 +79,6 @@
         }
       },
       "product_version": "a5b8ca9471d394459152a2a7f8f5f8227ae3e3c0 <cc5cb61b0234466b1f099a63d713502bf6b7e313"
-    },
-    {
-      "id": "90300f77-b1d8-39ed-8909-8cb1431e710c",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
     },
     {
       "id": "a7561284-4222-34ec-b227-b32b6e74de95",

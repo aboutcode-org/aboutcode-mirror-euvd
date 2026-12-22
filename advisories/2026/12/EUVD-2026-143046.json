@@ -3,12 +3,12 @@
   "enisaUuid": "95cbb000-3289-3a9c-a1c0-23d4543d49ff",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet/9p/usbg: fix descriptor cleanup use-after-free\n\nusb9pfs_free_func() frees the f_usb9pfs object before calling\nusb_free_all_descriptors().  The usb_function passed to the latter is\nembedded in the freed object, so removing the function from a gadget\ndereferences freed memory.\n\nThe failing teardown sequence is:\n\n  configfs unlink\n    usb9pfs_free_func()\n      kfree(usb9pfs)\n      usb_free_all_descriptors(f)\n        dereference the embedded usb_function\n\nKASAN reported:\n\n  BUG: KASAN: slab-use-after-free in usb_free_all_descriptors+0x138/0x190\n  Read of size 8 at addr ffff888106a73088 by task poc/95\n  Call Trace:\n   usb_free_all_descriptors+0x138/0x190\n   config_usb_cfg_unlink+0x1f0/0x2f0\n   configfs_unlink+0x321/0x6f0\n\nFree the descriptors before freeing their containing object.",
   "datePublished": "Dec 3, 2026, 9:22:37 AM",
-  "dateUpdated": "Dec 3, 2026, 9:22:37 AM",
+  "dateUpdated": "Dec 21, 2026, 8:38:01 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/86f0c26e4263ffc1667694e4f3920d1b46e73e9d\nhttps://git.kernel.org/stable/c/54b98356b92082c59766205d600a273f434c94e4\nhttps://git.kernel.org/stable/c/c1495c9ae0601cd0f31cf7705a2e8f2beeca8f8c\nhttps://git.kernel.org/stable/c/0955472fff1e9f9e410a0300136924ebc8bd7a16\n",
   "aliases": "CVE-2026-143396\nGHSA-w3v5-6fx6-4v5f\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.28,
   "enisaIdProduct": [
     {
       "id": "013baf91-383f-3307-bf7e-02e0c54929d6",
@@ -71,6 +71,16 @@
       "product_version": "a3be076dc174d9022a71a12554feb4c97b5c4d5c <c1495c9ae0601cd0f31cf7705a2e8f2beeca8f8c"
     },
     {
+      "id": "bf4997f2-fd60-32c5-b9f6-60b0e916ee61",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "cd2068dd-670d-3e38-9f78-c9c42f9243c4",
       "product": {
         "name": "Linux",
@@ -79,16 +89,6 @@
         }
       },
       "product_version": "patch: 6.12.120"
-    },
-    {
-      "id": "f9bc1c45-a470-3a62-a6f0-288952dfb992",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
     },
     {
       "id": "fdcfc9be-850d-310b-bacc-db402b5ab87a",

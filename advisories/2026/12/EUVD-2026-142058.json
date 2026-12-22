@@ -3,12 +3,12 @@
   "enisaUuid": "7410fd64-f6ec-3c26-b674-8d18ac55454d",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nHID: logitech-dj: validate unnumbered keyboard reports\n\nThe HID core invokes raw_event callbacks before validating the report\nlength.  For an unnumbered keyboard report, logi_dj_raw_event() uses the\nsecond byte as temporary storage while prepending a report ID.  A one-byte\nreport therefore makes both the initial write and the later restoration\naccess data beyond the received report.\n\nReject unnumbered keyboard reports that do not provide the temporary byte.\n\nCommit 47669bec44fe (\"HID: asus: refactor the two workqueues and init\nsequence\") added the same kind of raw_event length validation to hid-asus.",
   "datePublished": "Dec 3, 2026, 3:17:39 AM",
-  "dateUpdated": "Dec 3, 2026, 3:17:39 AM",
+  "dateUpdated": "Dec 21, 2026, 8:28:35 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/e77448e2ee9eb9db9437867f6864f4af633f2aad\nhttps://git.kernel.org/stable/c/06a7f74be3e1bd1194ed068a92a769d17ea75c7e\nhttps://git.kernel.org/stable/c/a588db7b31452e994408d67d14373b7048f057ff\nhttps://git.kernel.org/stable/c/6e08d8d75a6023c8258ede089fdf922eb6333d78\nhttps://git.kernel.org/stable/c/78d8c658721b1333549c4bce0fe3c33f8b542e35\nhttps://git.kernel.org/stable/c/bf3e9e06e850c78673b373f3a6bb4baaf2949d66\nhttps://git.kernel.org/stable/c/28d0c18328218cc1a5ea7341bd457c658aca0f73\nhttps://git.kernel.org/stable/c/c2deafcb4c8227771f768d77ed3c0a489250e9b2\n",
   "aliases": "GHSA-286h-h22h-9rm5\nCVE-2026-142808\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
     {
       "id": "19db249c-d717-36e6-8711-b0c96dfb14bc",
@@ -61,16 +61,6 @@
       "product_version": "5.2"
     },
     {
-      "id": "6040335e-00fb-384a-9018-6acb687733ed",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "615994fb-8460-37dc-a9fc-e3fbddfd9ac6",
       "product": {
         "name": "Linux",
@@ -79,6 +69,16 @@
         }
       },
       "product_version": "patch: 5.10.275"
+    },
+    {
+      "id": "6aa19c50-341d-3c4d-a2f2-01939b0e6dbb",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "743ee327-c538-370b-a7dd-a51511186c67",

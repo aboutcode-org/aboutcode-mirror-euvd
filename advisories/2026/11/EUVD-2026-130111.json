@@ -3,12 +3,12 @@
   "enisaUuid": "9cc797dd-24ff-33cd-8ddd-70e50d2b4213",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\npower: supply: pf1550: drain IRQ work before unregistering supplies\n\nThe VBUS work calls power_supply_changed(), but its managed\ncancellation is registered before the supplies. Cleanup can therefore\nunregister a supply while IRQ-triggered work is still pending.\n\nCommit 838767f50747 (\"power: supply: pf1550: Fix use-after-free in\npower_supply_changed()\") moved IRQ requests after supply registration,\nbut left work cancellation before the supplies. That change protects\nthe direct IRQ callbacks, while this fix drains the work they queue.\n\nRegister the three work items after both supplies and before the IRQs.\nCleanup then frees the IRQ producers, drains the work, and unregisters\nthe supplies.\n\nThe teardown ordering issue was found by static analysis.",
   "datePublished": "Nov 19, 2026, 2:41:33 PM",
-  "dateUpdated": "Nov 19, 2026, 2:41:33 PM",
+  "dateUpdated": "Dec 21, 2026, 8:53:02 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/2a3ac39a7a260895d794e0a175e9b9a8d2acd207\nhttps://git.kernel.org/stable/c/4856b49317ccd4ce96a0e8970df7d13ce8975a02\n",
   "aliases": "GHSA-33pw-fj3x-x9x2\nCVE-2026-99445\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.16,
   "enisaIdProduct": [
     {
       "id": "1dc6545e-681e-3b25-98e9-eda771d2b247",
@@ -51,14 +51,14 @@
       "product_version": "4b6b6433a97d5863b5340fc87f866d784fdf0783 <4856b49317ccd4ce96a0e8970df7d13ce8975a02"
     },
     {
-      "id": "8ae6e3f1-1d2e-3637-84a2-799b472ecf8d",
+      "id": "b66a1360-3248-3e55-8a86-d772318edc0b",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "d1c4673a-2b0b-3034-9d9e-75b97e6d344b",

@@ -3,23 +3,13 @@
   "enisaUuid": "0b70d294-246d-333a-b865-89962bc9a0c0",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: pci: hws: only init channels the device actually has\n\nhws_probe() initializes max_channels (always 4) control handlers, but\nregister/unregister only walk cur_max_video_ch (1 or 2 on smaller\nchips). The extra handlers are never freed.\n\nInitialize the same number of channels that cleanup uses.",
   "datePublished": "Nov 30, 2026, 1:27:23 PM",
-  "dateUpdated": "Nov 30, 2026, 1:27:23 PM",
+  "dateUpdated": "Dec 21, 2026, 8:16:01 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/079615bb524a3f118b1c82fdf49c2596eae6f340\nhttps://git.kernel.org/stable/c/ad5390c35ccf98cec66ef1009351305f25b5a757\n",
   "aliases": "GHSA-mpgq-hjc2-9qjr\nCVE-2026-139048\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
-    {
-      "id": "262b63d3-2eb3-3799-886b-393aa1dfbdc7",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
     {
       "id": "2e07e700-9dac-38a9-84db-8c6f96a3ad8f",
       "product": {
@@ -59,6 +49,16 @@
         }
       },
       "product_version": "patch: 7.3.4"
+    },
+    {
+      "id": "c196644e-1c80-34a1-a958-35ebbffc44ce",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "ecd31882-e267-3eb9-bf6e-e449dda33781",

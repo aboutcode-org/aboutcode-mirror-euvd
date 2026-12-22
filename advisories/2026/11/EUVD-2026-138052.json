@@ -3,12 +3,12 @@
   "enisaUuid": "7a4d4a3a-79e9-39cd-a071-ffd6ca36f0f0",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nntfs3: fix out-of-bounds read in ntfs_read_mft()\n\nntfs_read_mft() walks the attributes of an MFT record and, for each\nFILE_NAME attribute, compares the resident on-disk name with the name\nbeing looked up.  The only size check before the compare is\nrsize >= SIZEOF_ATTRIBUTE_FILENAME, which covers the fixed header up to\nand including name_len, but not the variable-length name that follows it.\n\nname_len comes straight from disk and is not validated against the\nresident data_size.  A crafted image can set name_len large while keeping\ndata_size at the header size, so ntfs_cmp_names_cpu() reads name_len\nle16 characters past the end of the MFT record buffer:\n\n  BUG: KASAN: slab-out-of-bounds in ntfs_cmp_names_cpu (fs/ntfs3/upcase.c:84)\n  Read of size 2 at addr ffff888031879c00 by task a.out\n   ntfs_cmp_names_cpu (fs/ntfs3/upcase.c:84)\n   ntfs_iget5 (fs/ntfs3/inode.c:209)\n   dir_search_u (fs/ntfs3/dir.c:265)\n   ntfs_lookup (fs/ntfs3/namei.c:85)\n   __lookup_slow (fs/namei.c:1915)\n   lookup_slow (fs/namei.c:1932)\n   path_lookupat (fs/namei.c:2278)\n   vfs_statx (fs/stat.c)\n   vfs_fstatat (fs/stat.c)\n   __do_sys_newfstatat (fs/stat.c)\n\n  Allocated by task:\n   mi_init (fs/ntfs3/record.c)\n   ntfs_iget5 (fs/ntfs3/inode.c)\n   dir_search_u (fs/ntfs3/dir.c)\n   ntfs_lookup (fs/ntfs3/namei.c)\n\nCheck that the name fits in the resident data before using it.",
   "datePublished": "Nov 30, 2026, 7:52:20 AM",
-  "dateUpdated": "Nov 30, 2026, 7:52:20 AM",
+  "dateUpdated": "Dec 21, 2026, 8:59:12 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/feeddef5523d56e9a0d101181d5645d6881d3830\nhttps://git.kernel.org/stable/c/a0340f7bc98d5eef1654201f881b6893b457f9dc\nhttps://git.kernel.org/stable/c/c0c73f63c47ee44fc7e07708217e8b7aaf816ab4\nhttps://git.kernel.org/stable/c/39ee57c2f55a5720c5a6de2b16de358fb53e0089\nhttps://git.kernel.org/stable/c/f47f4fb45607062c46dd15b4b37b6b527d556f14\nhttps://git.kernel.org/stable/c/5193cdc5e113df0198d1074fd268fc3c8e912284\nhttps://git.kernel.org/stable/c/7a374d9be8267834dc534e55f01e5e01765cab4c\n",
   "aliases": "CVE-2026-99819\nGHSA-7m8w-w3wp-69qh\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.28,
   "enisaIdProduct": [
     {
       "id": "0b20444b-84e1-353e-b5c7-82e647dc6398",
@@ -111,6 +111,16 @@
       "product_version": "patch: 7.3.6"
     },
     {
+      "id": "b48ebd89-ee70-3145-ae78-fbe51c9d9b90",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "b78b0df3-6c13-3a1f-89cb-01d007c37164",
       "product": {
         "name": "Linux",
@@ -139,16 +149,6 @@
         }
       },
       "product_version": "patch: 0"
-    },
-    {
-      "id": "e3451bc0-c8aa-3438-adc1-3736a1d986b3",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "f23d74e8-b316-35d6-90b9-695ca9c223e2",

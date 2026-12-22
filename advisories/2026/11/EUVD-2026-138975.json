@@ -3,12 +3,12 @@
   "enisaUuid": "faee1371-8949-3ac9-9047-02374ec47a6e",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncgroup/cpuset: Properly disabling partition when partition state switching fails\n\nBefore commit 103b08709e8a (\"cgroup/cpuset: Fail if isolated and nohz_full\ndon't leave any housekeeping\"), the partition state can be freely switched\nfrom \"root\" to \"isolated\" and vice versa. After that commit, the switch\nfrom \"root\" to \"isolated\" can fail if it exhausts all the housekeeping\nCPUs. Later on, the switch from \"isolated\" to \"root\" can also fail if\nsome of the partition CPUs are boot-time isolated by \"isolcpus\".\n\nA local or remote partition is made invalid when the switch fails.\nHowever there are 2 problems with the existing invalidation code.\n\n 1) Both the subpartitions_cpus and isolated_cpus are not properly\n    updated.\n 2) In the case of remote partition with remote_partition flag set, it\n    is not cleared.\n\nFix this by calling the proper partition disabling function in this case.\n\nOn an x86 test system with boot option \"isolcpus=10 cgroup_debug\" set\nand more than 16 cores, the following commands were executed after boot.\n\n  # cd /sys/fs/cgroup\n  # echo +cpuset > cgroup.subtree_control\n  # cat cpuset.cpus.isolated\n  10\n  # mkdir A\n  # echo 10-12 > A/cpuset.cpus\n  # echo isolated > A/cpuset.cpus.partition\n  # cat A/cpuset.cpus.partition\n  isolated\n\nBefore the patch:\n\n  # echo root > A/cpuset.cpus.partition\n  # cat A/cpuset.cpus.partition\n  root invalid (partition config conflicts with housekeeping setup)\n  # cat cpuset.cpus.isolated .__DEBUG__.cpuset.cpus.subpartitions\n  10-12\n  10-12\n\nAfter the patch:\n\n  # echo root > A/cpuset.cpus.partition\n  # cat A/cpuset.cpus.partition\n  root invalid (partition config conflicts with housekeeping setup)\n  # cat cpuset.cpus.isolated .__DEBUG__.cpuset.cpus.subpartitions\n  10",
   "datePublished": "Nov 30, 2026, 1:33:11 PM",
-  "dateUpdated": "Nov 30, 2026, 1:33:11 PM",
+  "dateUpdated": "Dec 21, 2026, 8:19:33 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/52e75bbfc1942e275b71eb7402acdfbb65ece5c1\nhttps://git.kernel.org/stable/c/5ba729165a9ec590b0a3fde98c24cd063711b89a\nhttps://git.kernel.org/stable/c/db27a748a399e24af715c54c12a7e928e32d15b0\n",
   "aliases": "CVE-2026-139270\nGHSA-gjpf-xp2h-2j6x\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "10d2af5a-dc70-3983-9c85-a58f38f25565",
@@ -61,16 +61,6 @@
       "product_version": "4a74e418881f26cdeae1011453acd66cedc8ad2c <52e75bbfc1942e275b71eb7402acdfbb65ece5c1"
     },
     {
-      "id": "e8487413-e2c5-3518-baf3-30a5629c4869",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "ec94269c-3d93-30f4-b0c9-18320e851d33",
       "product": {
         "name": "Linux",
@@ -89,6 +79,16 @@
         }
       },
       "product_version": "patch: 6.18.66"
+    },
+    {
+      "id": "ffc76492-9e78-3c66-a044-2b96ce39de0d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

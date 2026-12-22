@@ -3,12 +3,12 @@
   "enisaUuid": "4fa703f7-0d72-3afc-bbab-b3d39084e47c",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\npowerpc64/bpf: fix percpu private stack leak on JIT failure\n\nThe existing conditional statement in bpf_int_jit_compile() frees the\npercpu private stack at out_addrs only when the image buffer was never\nallocated.\n\nIf bpf_jit_build_body() fails during a code-generation pass, the\nimage buffer has already been allocated, so !image is false and the\npercpu stack is not freed.\n\nBecause JIT compilation failed, fp->jited remains at 0. The subsequent\nbpf_jit_free() path only frees priv_stack_ptr when fp->jited is set, so\nfreeing is skipped here too, leaking the percpu allocation.\n\nFix implements freeing the private stack whenever fp->jited was not set,\ni.e. compilation did not succeed, instead of keying off !image. !fp->jited\nalready covers the !image case, since image is only NULL on early-failure\npaths where fp->jited is likewise 0.",
   "datePublished": "Nov 30, 2026, 1:26:24 PM",
-  "dateUpdated": "Nov 30, 2026, 1:26:24 PM",
+  "dateUpdated": "Dec 21, 2026, 8:14:15 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/67511cced5a1b9e4f1787b0ea1e53ca076f42639\nhttps://git.kernel.org/stable/c/24affb84d98e6b37b276aa57e5dd25ad93458cea\n",
   "aliases": "GHSA-9p88-wrrr-hv7g\nCVE-2026-138942\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
     {
       "id": "04090e5c-7d03-36c3-b78d-18c4f256d401",
@@ -21,14 +21,14 @@
       "product_version": "patch: 0"
     },
     {
-      "id": "268dda79-6e1d-3ce3-9b50-56b6afa572a4",
+      "id": "58b3122a-516c-3eb1-b3b8-022303a07e8e",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "5ee75b90-3067-3d47-bacd-d5b807d6390d",

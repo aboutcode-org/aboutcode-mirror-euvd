@@ -3,12 +3,12 @@
   "enisaUuid": "a67bbe2b-4d88-3c93-a4e4-8c90d2e7d374",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: microchip-isc: do not touch WB registers when not streaming\n\nisc_s_awb_ctrl() called isc_update_awb_ctrls() unconditionally, writing\nthe white balance registers even when the device is runtime suspended;\non many ARM platforms accessing the unclocked registers is an external\nabort. The write was also done without awb_lock, racing isc_awb_work(),\nwhich holds it so the DMA done IRQ cannot latch a half-updated pipeline.\n\nWrite the registers only while streaming and not stopping, under\nawb_lock, and update the profile there. The isc->stop check covers the\nwindow where isc_stop_streaming() has gated the clocks but vb2 still\nreports streaming. Otherwise the new values stay cached and\nisc_configure() programs them at the next stream start.",
   "datePublished": "Nov 30, 2026, 1:27:17 PM",
-  "dateUpdated": "Nov 30, 2026, 1:27:17 PM",
+  "dateUpdated": "Dec 21, 2026, 8:15:50 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/f29cdac8aaaee519b2583fbaee064a6d483b1839\nhttps://git.kernel.org/stable/c/54ff46664a946c1dd5b6f1dcedcb0e0b92e3b6d4\nhttps://git.kernel.org/stable/c/f6906dcdc5722b77243f4dc1ce07a0832738ef88\nhttps://git.kernel.org/stable/c/0726aa97ce80bb6fd002b80904c6e9cc7fc6c55b\nhttps://git.kernel.org/stable/c/cb323f0650b92b1cf606d3ab83d41c1673c94fea\nhttps://git.kernel.org/stable/c/a517178cce67bb52562300d41cf648f4c5a23777\nhttps://git.kernel.org/stable/c/3954e37821eb997694e55d8a6b2ae5211e193445\nhttps://git.kernel.org/stable/c/d8983c47d4d95eb1ed889dbb7516d3738fa854d8\n",
   "aliases": "GHSA-fg3q-xv97-j8x9\nCVE-2026-139037\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.37,
   "enisaIdProduct": [
     {
       "id": "09ed1e52-483b-3fef-b4cf-7e84c5b94ce0",
@@ -79,6 +79,16 @@
         }
       },
       "product_version": "4e52889f48fedfa5f2e443dc8490550cb49fbdc3 <a517178cce67bb52562300d41cf648f4c5a23777"
+    },
+    {
+      "id": "5d835ea0-7499-3cb2-a4d4-f0bbb15c9b4d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "766e2c94-a727-3b09-a614-64135cbf6c70",
@@ -169,16 +179,6 @@
         }
       },
       "product_version": "5.7"
-    },
-    {
-      "id": "eab03fb1-3680-32d2-be91-835102ece9a9",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "f38475e3-1d79-393d-9891-2b3240c44975",

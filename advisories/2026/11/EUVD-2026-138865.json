@@ -3,12 +3,12 @@
   "enisaUuid": "bc20e5aa-6b76-316b-96c3-9025f3e3528a",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\niio: potentiometer: x9250: reject devices without match data\n\nA device bound through driver_override need not match an entry in the\ndriver tables. In that case spi_get_device_match_data() returns NULL,\nbut x9250_probe() later dereferences the result while naming the IIO\ndevice.\n\nReject devices without match data before enabling the regulators.",
   "datePublished": "Nov 30, 2026, 1:26:35 PM",
-  "dateUpdated": "Nov 30, 2026, 1:26:35 PM",
+  "dateUpdated": "Dec 21, 2026, 8:14:34 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/cd57aee351d06ab228d1c0ebec7917055f6f81b7\nhttps://git.kernel.org/stable/c/384d81172104ec346940c254e262f82795ea880e\nhttps://git.kernel.org/stable/c/b46ccd625f991caf8d47929c1c2aebae4ada9754\nhttps://git.kernel.org/stable/c/83fd3f6d2899dc1c0aa18310001466473de235da\nhttps://git.kernel.org/stable/c/d13716e3defd5b8cec3ee2c27f4d9b7e01314067\n",
   "aliases": "CVE-2026-138962\nGHSA-9g7m-w925-xj36\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "59a8e1d3-0e92-38dc-9dfe-18889bd5023f",
@@ -59,6 +59,16 @@
         }
       },
       "product_version": "66bfc528a6fd5225e59ea4bbca0665aad38f1567 <cd57aee351d06ab228d1c0ebec7917055f6f81b7"
+    },
+    {
+      "id": "7499cb09-cb0c-37b6-a5e1-085374f00bd7",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "831095b7-3c9e-36ed-92d9-b2793b32d069",
@@ -119,16 +129,6 @@
         }
       },
       "product_version": "66bfc528a6fd5225e59ea4bbca0665aad38f1567 <384d81172104ec346940c254e262f82795ea880e"
-    },
-    {
-      "id": "f77c8bb7-f44c-372b-915e-a4eec6378be7",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     }
   ],
   "enisaIdVendor": [

@@ -3,12 +3,12 @@
   "enisaUuid": "7009dbbe-08ff-329e-a313-20b12d472ba0",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nKVM: nVMX: Process each host MSR entry at most once when unwinding failed VM-Entry\n\nAdd a missing \"break\" in the inner for-loop of the open coded mess that\nunwinds MSRs back to the pre-VM-Enter state when VMLAUNCH/VMRESUME VM-Fails\ndue to a consistency check that is caught by hardware but missed by KVM.\nI.e. move on to the next MSR in the VM-Entry load list after performing a\nwrite using a value found in the VM-Exit load list.  Processing *every*\nmatching entry in the VM-Exit load list makes the processing quadratic,\nwhich is problematic if the load lists are full of MSRs that are expensive\nto emulate.  E.g. writing APIC_BASE triggers kvm_recalculate_apic_map() and\na whole pile of unnecessary work.\n\nFunctionally, arbitrarily restoring the value of the first matching entry\nis \"fine\", because none of this is architecturally correct: the load lists\nare never supposed to have been used in the first place.  In practice, it's\nlikely a moot point as no well-behaved VMM will have multiple, diverging\nentries in the load lists.",
   "datePublished": "Nov 20, 2026, 5:50:50 AM",
-  "dateUpdated": "Nov 23, 2026, 8:06:22 AM",
+  "dateUpdated": "Dec 21, 2026, 8:57:18 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/011a2aad81c656fc9130803d2bd08f40f961389b\nhttps://git.kernel.org/stable/c/f0f8aa94ca2e5375c588fdc4328812b489c38c71\nhttps://git.kernel.org/stable/c/7e1214410887f4ba5b839f63a541be08ae47606e\nhttps://git.kernel.org/stable/c/78c9a691e11de3ad19a1b7ffc088eaa38a243e6c\nhttps://git.kernel.org/stable/c/05fae367c6878d08f54a7c5bb6986a5e57e9bd1c\nhttps://git.kernel.org/stable/c/42b98982aedf40f5076bf045bf359df4dea09468\nhttps://git.kernel.org/stable/c/6a4697ec81693f8db41a1c3ba81f3b9b2510879f\nhttps://git.kernel.org/stable/c/c33ef9d334059f7cb167569ed7b4779752fe4425\n",
   "aliases": "GHSA-fx59-jr66-r73h\nCVE-2026-99711\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.18,
   "enisaIdProduct": [
     {
       "id": "02c70b18-4329-3b13-80cb-e2fa1785c29c",
@@ -171,16 +171,6 @@
       "product_version": "patch: 6.18.64"
     },
     {
-      "id": "9fa74cb4-1282-3f2d-a51c-d0d9e7ac14ae",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
-    },
-    {
       "id": "a9ea2a00-ce21-38c2-9ad0-f3d91350b75d",
       "product": {
         "name": "Linux",
@@ -229,6 +219,16 @@
         }
       },
       "product_version": "bd18bffca35397214ae68d85cf7203aca25c3c1d <05fae367c6878d08f54a7c5bb6986a5e57e9bd1c"
+    },
+    {
+      "id": "e89c8dbe-c3ba-3a84-8846-0e34b9965571",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

@@ -3,12 +3,12 @@
   "enisaUuid": "960dbbc0-6da5-396a-b8be-d3af50c75c8f",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/memory: constrain generic_access_phys() to page boundary\n\nThis patch addresses an issue in generic_access_phys() where accessing\nmemory across page boundaries in PFNMAP VMAs assumes physical pages are\ncontiguous, which can lead to accessing unintended physical memory or\nexceeding VMA boundaries.\n\ngeneric_access_phys() improperly validates the memory access range: it\nonly validates the start address using follow_pfnmap_start() and passes\nPAGE_ALIGN(len + offset) to ioremap_prot().\n\nThis poses two problems:\n1. In PFNMAP VMAs, consecutive virtual pages are not guaranteed to be\n   physically contiguous, and individual PTEs may have different access\n   permissions or writability.\n2. The mapping may cross VMA boundaries if len extends beyond vma->vm_end.\n\nConstrain the access in generic_access_phys() to at most the current page\nboundary (PAGE_SIZE - offset) and map only a single PAGE_SIZE via\nioremap_prot().  Since the caller __access_remote_vm() already loops over\nthe requested length and handles partial transfers, it will naturally\niterate over the remaining pages.\n\nAlso add a missing (resource_size_t) cast during PFN re-validation to\navoid truncation on 32-bit PAE systems.",
   "datePublished": "Nov 30, 2026, 1:25:43 PM",
-  "dateUpdated": "Nov 30, 2026, 1:25:43 PM",
+  "dateUpdated": "Dec 21, 2026, 8:13:03 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/eb4334c7cebb4812126bc5dbb8e91c4d63b3d784\nhttps://git.kernel.org/stable/c/14375f7daba0afb67c10d56e5f4af694ad18d928\nhttps://git.kernel.org/stable/c/defac975e1fbd1cae022bf26657299f87105fd9e\nhttps://git.kernel.org/stable/c/f52d13f04994b2cbeba4a1d27cf16d6aaa89e3ba\nhttps://git.kernel.org/stable/c/61b405ef3e35b5890365090ab6a377855e9a9b71\nhttps://git.kernel.org/stable/c/94a138ce5baed8233c0d541fd14ac6d58bf1da8c\nhttps://git.kernel.org/stable/c/ae0298a5fbeff32951c0d31398ccec97ec6aa0ea\n",
   "aliases": "GHSA-q75j-8gqj-rf9w\nCVE-2026-138867\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "04eb75ac-7d75-3363-9976-2e5f83c50d72",
@@ -69,6 +69,16 @@
         }
       },
       "product_version": "3.12.39 <3.13"
+    },
+    {
+      "id": "6068905f-dba5-3267-a48b-8afd8c01b617",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "636879db-4696-3197-a383-38111be59205",
@@ -219,16 +229,6 @@
         }
       },
       "product_version": "3.19.2 <3.20"
-    },
-    {
-      "id": "c1e42f42-b810-34c6-8f61-21e301043c1f",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "d13a558a-3a54-3d80-9383-15db6b24635c",

@@ -3,12 +3,12 @@
   "enisaUuid": "2178b470-f9df-3ec2-b5e6-88c33070f5ca",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nKVM: arm64: Turn vcpu->arch.pause into a counter\n\nWe have situations where we can call kvm_arm_halt_guest() without\nholding config_lock, which means that halt and resume can overlap in\nfunny ways when called from separate contexts, and result in situations\nwhere a vcpu is resumed while other parts of KVM assume it is halted.\nConsequences are left to the imagination of the reader.\n\nFix this sorry situation by turning kvm_vcpu_arch::pause into an\natomic counter, which makes the races described above harmless.",
   "datePublished": "Nov 30, 2026, 1:23:33 PM",
-  "dateUpdated": "Nov 30, 2026, 1:23:33 PM",
+  "dateUpdated": "Dec 21, 2026, 8:11:44 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/2e86fbc88a34d93081ec749be557c0c25fc8be29\nhttps://git.kernel.org/stable/c/55343e8e8af6cfc37c8b2b37147f11b333427d93\nhttps://git.kernel.org/stable/c/28591ca55193d81a1bfb5af8d62b44e81c82a8e5\nhttps://git.kernel.org/stable/c/e88af15b7fe07ed60b3acda1a7894ddeca9e482c\nhttps://git.kernel.org/stable/c/872d4852c71bd605bcaf1c38501485777419ef92\nhttps://git.kernel.org/stable/c/a2045078fe85918054462348c3e3ee9d628a125b\nhttps://git.kernel.org/stable/c/ce46af845eb296dbc9f451376932d026587c3eaf\nhttps://git.kernel.org/stable/c/e64309198eda29415a95113def92aa40196cd422\n",
   "aliases": "GHSA-m46h-vfj9-vggf\nCVE-2026-100064\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
     {
       "id": "03caba5a-8d8a-3829-86c0-5fdb1dfe26c0",
@@ -141,14 +141,14 @@
       "product_version": "3b92830ad41b2fe377e0765322e8aefd0ab8388d <28591ca55193d81a1bfb5af8d62b44e81c82a8e5"
     },
     {
-      "id": "c200bdb1-fdf5-3394-9670-335c58aa06c2",
+      "id": "8ef2b2f7-ed53-3b82-ad0c-a0862686fd3f",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "d0dcd916-e065-39fe-b473-14bdf6b274c2",

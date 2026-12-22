@@ -3,13 +3,23 @@
   "enisaUuid": "2572986e-ef3b-37a2-92cf-20db06c82798",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nUSB: serial: io_edgeport: fix NULL-deref on early status\n\nThe driver submits the interrupt-in URB during probe or on first port\nopen, which on completion may submit the bulk-in URB before all ports\nhave been opened and their waitqueues have been initialised.\n\nIf a (malicious) device sends a status message for a port that has not\nyet been opened this may lead to a NULL-pointer dereference in the\nbulk-in completion handler when attempting to wakeup blocked tasks.\n\nMove waitqueue initialisation from open() to port_probe() to address\nthis.",
   "datePublished": "Dec 3, 2026, 9:16:57 AM",
-  "dateUpdated": "Dec 6, 2026, 12:33:55 AM",
+  "dateUpdated": "Dec 21, 2026, 8:31:08 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/5a4375a70fa6a7f0565a00402ed8ee94eeaf4678\nhttps://git.kernel.org/stable/c/abd545b7f14f9533359ceee64827ca63432499f4\nhttps://git.kernel.org/stable/c/bb1c8d616d5dfb4d5e395c20cc62636bd9488b9a\nhttps://git.kernel.org/stable/c/50a3759f65fd328f8f5322a3290da802d7b639e1\nhttps://git.kernel.org/stable/c/7f8c538ce08431996c94410c48b1d1c273d8981f\nhttps://git.kernel.org/stable/c/3fb35324b57e6f46d8e6eefcfa9cfc4d22735b19\nhttps://git.kernel.org/stable/c/d2825ac981cc51d72e9ce65085aa1a2cda9b1570\nhttps://git.kernel.org/stable/c/ae22e9b6412e5dc99e1cf8bd13c6176d44c7d42e\n",
   "aliases": "CVE-2026-142968\nGHSA-hg3r-3h8m-m64m\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.18,
   "enisaIdProduct": [
+    {
+      "id": "0a89d6a6-1bb8-3aff-ab0a-aabda7260009",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "0c8ea37f-8e61-3411-9cfa-c7f226349c0e",
       "product": {
@@ -89,16 +99,6 @@
         }
       },
       "product_version": "2.6.12"
-    },
-    {
-      "id": "4fd5172c-f5f6-39a3-b90f-88b737d7e3c2",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
     },
     {
       "id": "6438bfc5-a512-3635-8ad1-6a06ec5d44b9",

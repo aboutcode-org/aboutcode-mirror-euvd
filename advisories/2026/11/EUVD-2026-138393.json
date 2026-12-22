@@ -3,12 +3,12 @@
   "enisaUuid": "6067a78e-1929-3bf1-bb98-9e504072212d",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nceph: avoid pending truncate during nonblocking cap acquire\n\nReadahead acquires caps while the folios are locked.  This can\ndeadlock when processing a pending truncate; truncate_pagecache() can\nthen attempt to a folio that is already locked.\n\nReturn -EAGAIN instead when `NON_BLOCKING` is set, causing the\nreadahead to be abandoned.",
   "datePublished": "Nov 30, 2026, 1:18:09 PM",
-  "dateUpdated": "Nov 30, 2026, 1:18:09 PM",
+  "dateUpdated": "Dec 21, 2026, 9:00:45 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/1741dffeacd9f232ddfa15425e269d96f1076138\nhttps://git.kernel.org/stable/c/018ecdd982783c7727dc931d00e20ba6383098ab\nhttps://git.kernel.org/stable/c/cf6933757f7ae45004aed4fcb759a995d0eac463\nhttps://git.kernel.org/stable/c/eafaf78e96f044434df92d27db088a860610c0e3\nhttps://git.kernel.org/stable/c/5c4d3a1f50545607a841be707e144f49ede855a1\nhttps://git.kernel.org/stable/c/740fdcbc94f8bfd48121dac42a07c0b87a3fb261\nhttps://git.kernel.org/stable/c/979b7ed4457a04c5a41c36f86052ecc6b76c67d9\n",
   "aliases": "CVE-2026-99905\nGHSA-p662-26fc-2p7c\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.32,
   "enisaIdProduct": [
     {
       "id": "0a3d36d2-1755-3d58-a065-ce4c73d9eda4",
@@ -39,6 +39,16 @@
         }
       },
       "product_version": "patch: 6.18.63"
+    },
+    {
+      "id": "37cde400-6e4e-3a80-98ff-002d0cc609da",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "4c3a6ae1-3029-3894-be80-400320cf5a4b",
@@ -99,16 +109,6 @@
         }
       },
       "product_version": "49870056005ca9387e5ee31451991491f99cc45f <979b7ed4457a04c5a41c36f86052ecc6b76c67d9"
-    },
-    {
-      "id": "72cf3a7b-29ac-357f-8eae-6fe0250aef66",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "8167ce2c-7d47-302e-99e7-30ad2e3ef5ef",

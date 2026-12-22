@@ -3,12 +3,12 @@
   "enisaUuid": "6cf85c78-efae-30b4-bdc2-b51456cb6402",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: bcm4908_enet: release the TX ring on stop\n\nbcm4908_enet_stop() disables the TX DMA but leaves the ring as it is:\nthe skbs that poll_tx() has not freed yet stay mapped and are never\nfreed, and the descriptors the DMA has not sent yet keep\nDMA_CTL_STATUS_OWN. The skbs, the socket memory they hold and their\nmappings leak. The next open starts the indexes from 0 again over\nthose descriptors, so the DMA may send stale frames from before the\nstop, and if the first descriptor still has OWN, start_xmit() stops\nthe queue before it enables the DMA, with nothing left to wake it.\n\nWait for the TX DMA channel to stop, as is already done for RX, then\nunmap and free the skbs between read_idx and write_idx and leave the\nring empty, so that nothing can free them a second time. If the\nchannel does not stop in time, leave the skbs alone rather than free\nthem while the DMA may still read them. Clear the TX descriptors when\nthe ring is initialised. A descriptor that start_xmit() is about to\nuse then never carries OWN, so drop the check that stopped the queue\non one. The RX helper's timeout warning said TX; make it say RX.\n\nFound by reading the code; I have not seen these on the hardware.",
   "datePublished": "Dec 7, 2026, 1:39:19 AM",
-  "dateUpdated": "Dec 7, 2026, 1:39:19 AM",
+  "dateUpdated": "Dec 21, 2026, 8:43:47 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/ad77278379c944f0b11423e81a3cf7527b6fdbea\nhttps://git.kernel.org/stable/c/e6efb3e4b2f17a5c0a770dd87a1b3bc29959c4c2\nhttps://git.kernel.org/stable/c/1c167aff2f180e2e14235ff311f31502d5eda3e2\nhttps://git.kernel.org/stable/c/9c1781380c493b2f88849b49b85f4a5b26d288bb\nhttps://git.kernel.org/stable/c/249e331927912344aa6d7a7637be1109e453204a\nhttps://git.kernel.org/stable/c/e2785f0ff0a210158933221e86ea5bd066992870\n",
   "aliases": "GHSA-88j7-gwrj-vr6v\nCVE-2026-143756\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.3,
   "enisaIdProduct": [
     {
       "id": "0401cca1-49c5-38af-b7f3-e828a07e4e8e",
@@ -31,6 +31,16 @@
       "product_version": "4feffeadbcb2e5b11cbbf191a33c245b74a5837b <e2785f0ff0a210158933221e86ea5bd066992870"
     },
     {
+      "id": "294ed889-47c0-3992-a6a9-849b3d028063",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "3b31e6e5-4ccd-3253-88bd-f01a5aebbadf",
       "product": {
         "name": "Linux",
@@ -39,16 +49,6 @@
         }
       },
       "product_version": "4feffeadbcb2e5b11cbbf191a33c245b74a5837b <e6efb3e4b2f17a5c0a770dd87a1b3bc29959c4c2"
-    },
-    {
-      "id": "41152179-ac9a-3c44-ac53-84e3e9d43a7c",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
     },
     {
       "id": "4494acad-a48f-32af-82bf-7810e8595345",

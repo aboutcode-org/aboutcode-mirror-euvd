@@ -3,13 +3,23 @@
   "enisaUuid": "5eb09710-42fa-3564-83b9-315bd5a501aa",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nf2fs: flush SIT journal during filesystem resize\n\nDuring a filesystem resize, SBI_IS_RESIZEFS prevents new SIT entries\nfrom being added to the journal and forces existing entries to the SIT\narea. However, f2fs_flush_sit_entries() returns early when there are no\nnew dirty sentries, leaving existing journal entries behind.\n\nAfter the main area shrinks, a later checkpoint can access a journal\nentry whose segment number is outside the new geometry and trigger\nf2fs_bug_on().\n\nOnly take the zero-dirty fast path when entries may be written back to\nthe journal. This lets resize drain existing entries through\nremove_sits_in_journal() even when there are no new dirty sentries.",
   "datePublished": "Nov 30, 2026, 1:23:10 PM",
-  "dateUpdated": "Nov 30, 2026, 1:23:10 PM",
+  "dateUpdated": "Dec 21, 2026, 8:11:04 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/032933049312b7bd8adaef8c1ea621f1ed3522b4\nhttps://git.kernel.org/stable/c/8e39b0b84a8ff6dd7b0952cda3e3abc37c73df70\nhttps://git.kernel.org/stable/c/c98e405a5621863663b718bfdb982ed08f356ed6\nhttps://git.kernel.org/stable/c/8ec81bc7a843ddbb397c374cb41ce2704e25c126\nhttps://git.kernel.org/stable/c/5beff8567fdb1a3ff6e1c34c07901e0a52464ed3\nhttps://git.kernel.org/stable/c/9738228aeaf27ed26b9815b79dde9574e124148d\nhttps://git.kernel.org/stable/c/01632055d9671ee367f28c518be32b91df7e5b05\nhttps://git.kernel.org/stable/c/a6ede405455106bf42164ec96fd84008c5aabdd9\n",
   "aliases": "CVE-2026-100023\nGHSA-6qwv-47vh-6369\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
+    {
+      "id": "0979271f-7a7d-3ad5-868c-f34b9a3f2efa",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "2acd75c4-86de-35f0-b3e5-5c5b894f507b",
       "product": {
@@ -59,16 +69,6 @@
         }
       },
       "product_version": "04f0b2eaa3b3ee243df6040617b4bfbbc0404854 <5beff8567fdb1a3ff6e1c34c07901e0a52464ed3"
-    },
-    {
-      "id": "5da1714c-6df4-379f-8809-b441207b3fd8",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "6478b822-4959-3821-bccc-339338ac4d49",

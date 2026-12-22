@@ -3,12 +3,12 @@
   "enisaUuid": "10f722ad-c6ab-3d33-b6ab-cdb96d0e1c98",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmailbox: mtk-cmdq: Fix runtime PM leak in cmdq_mbox_flush()\n\npm_runtime_get_sync() leaves the runtime PM usage counter incremented\neven when it fails, but cmdq_mbox_flush() returns the error without\ndropping it.  The same happens when the GCE thread does not drain in\ntime and the function bails out with -EFAULT.\n\nUndo the reference on both error paths.",
   "datePublished": "Nov 30, 2026, 1:25:28 PM",
-  "dateUpdated": "Nov 30, 2026, 1:25:28 PM",
+  "dateUpdated": "Dec 21, 2026, 8:12:37 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/429b2ad4a81710e2c9d9544c3de897db18ecf5e0\nhttps://git.kernel.org/stable/c/35ee206bdab6cb32e69798da9a29a68bceb1d593\nhttps://git.kernel.org/stable/c/b840ba611e00cea98d0fa64b0d645b7ccabcd3e6\nhttps://git.kernel.org/stable/c/18e3e979826795b62e8916743bec4de660e7cb22\n",
   "aliases": "GHSA-v5v7-h6hh-736q\nCVE-2026-138841\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "35c436df-65a4-3941-93b1-fbf6d1f16896",
@@ -61,16 +61,6 @@
       "product_version": "patch: 6.12.117"
     },
     {
-      "id": "86d3e036-44af-3a96-9bcf-646312b8867e",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "993de509-c3ea-369b-8145-fb5e7987ec02",
       "product": {
         "name": "Linux",
@@ -99,6 +89,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "d781b43d-0ad1-370f-9452-7bf78a9b28d5",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "fefb2602-f68c-33d1-aa33-fadb6425cd77",

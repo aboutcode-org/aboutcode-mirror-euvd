@@ -3,12 +3,12 @@
   "enisaUuid": "de8bd886-5343-3197-96ac-94a9d2059961",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ngpio: virtuser: fix interrupt leak and UAF\n\nWhen configuring interrupt handlers for GPIOs requested by virtual\nusers, we never verify if an interrupt has been previously requested and\njust leak it if it was.\n\nWe also never free the interrupts at device unbind. This is both a leak\nand a potential UAF bug.\n\nWe use atomic_t for the irq field for now reason, it can't be modifying\nor read from atomic context. Let's repurpose the existing consumer_lock\nmutex and serialize access to the irq field. Let's add sanitization of\ninput and schedule a tear-down action.",
   "datePublished": "Dec 3, 2026, 9:18:32 AM",
-  "dateUpdated": "Dec 3, 2026, 9:18:32 AM",
+  "dateUpdated": "Dec 21, 2026, 8:32:32 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/1d82149635177c4a87f603853d58c3105df25242\nhttps://git.kernel.org/stable/c/e7c506ae22ca46ecadcf05d408977965c0ecdb90\nhttps://git.kernel.org/stable/c/1e94d6b3c7c9bad8acfe9a1e9fe1f34ee4354fa5\nhttps://git.kernel.org/stable/c/24cafd9580627f9f066296f4a6ce1b282a3f425d\n",
   "aliases": "GHSA-62gh-q7c4-x69v\nCVE-2026-143055\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.3,
   "enisaIdProduct": [
     {
       "id": "2448a5fb-8a00-31b3-9c82-41c727dbadcb",
@@ -71,16 +71,6 @@
       "product_version": "6.11"
     },
     {
-      "id": "88c613a1-339b-3db2-a024-a199f923bd09",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
-    },
-    {
       "id": "96b47ac1-d2e4-3f19-bba2-d961ab22f209",
       "product": {
         "name": "Linux",
@@ -99,6 +89,16 @@
         }
       },
       "product_version": "patch: 7.3.7"
+    },
+    {
+      "id": "bc768a6d-7192-3149-bf50-f4b511f4215b",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "be733f5c-c71d-3c75-9d05-39c0f14952d3",

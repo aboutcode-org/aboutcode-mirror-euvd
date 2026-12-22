@@ -3,12 +3,12 @@
   "enisaUuid": "893ada26-d068-3727-98a8-ee60ec863c67",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbnxt_en: don't leave an XDP program installed when the open fails\n\nbnxt_xdp_set() stores the new program and drops the reference on the old\none before reopening the NIC.  If bnxt_open_nic() then fails, ndo_bpf()\nreturns an error with the new program still in bp->xdp_prog.  The caller\ntreats the error as \"nothing was installed\" and drops its own reference,\nso bp->xdp_prog is left pointing at a freed program and the next XDP\nupdate dereferences it:\n\n  BUG: unable to handle page fault for address: ff78ecc80ddd1038\n  RIP: 0010:__bpf_prog_put+0x5/0x80\n  Call Trace:\n   bnxt_xdp_set+0xad/0x1b0 [bnxt_en]\n   dev_xdp_propagate+0x36/0xa0\n   bond_xdp_set+0xeb/0x2d0 [bonding]\n   dev_xdp_install+0x1b1/0x350\n   bpf_xdp_link_update+0xc5/0x1b0\n   link_update+0x104/0x1e0\n   __sys_bpf+0x662/0xcf0\n\nSeen on a 6.12 based kernel after bnxt_alloc_mem() failed an order-4\nallocation on a fragmented host:\n\n  bnxt_en 0000:a0:00.1 ens4f1np1: nic open fail (rc: fffffff4)\n  bond1: (slave ens4f1np1): Error -12 calling ndo_bpf\n\nBonding is not required to hit this; a plain XDP attach on a bnxt\ninterface takes the same path.\n\nRestore the previous program when an attach or a replace fails, and\nrecompute the page-mode and XDP TX ring configuration from it.  The\nconfiguration matters because bnxt_init_one_rx_ring() only assigns\nrxr->xdp_prog in page mode, and __bnxt_set_rx_skb_mode() derives\ndev->max_mtu from the installed program.  Release the old program only\nonce the change has been committed.\n\nA detach is not undone.  dev_xdp_detach_link() clears the core's record\nof the program even when the driver returns an error, so putting the\nprogram back would leave the driver running a program the core has\nalready dropped.  If the reopen fails during a detach, bnxt_xdp_set()\ntherefore returns 0 with the device closed; bnxt_open_nic() has already\nlogged the failure.\n\nFound in a crash dump; the change was not tested on hardware.",
   "datePublished": "Nov 30, 2026, 1:23:10 PM",
-  "dateUpdated": "Nov 30, 2026, 1:23:10 PM",
+  "dateUpdated": "Dec 21, 2026, 8:11:05 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/4d3b1a25c3d075a844c3f62171ca4e6d839bf0b0\nhttps://git.kernel.org/stable/c/7aef64156a6b78cdf6a1dc2b73a709f173c0cc1c\nhttps://git.kernel.org/stable/c/c6669e9d4d2eb4540d0749db4707c06d4b770237\nhttps://git.kernel.org/stable/c/1cf920ef0ba00bf754cd7aca4d67965a344300fd\nhttps://git.kernel.org/stable/c/cefdb9e57ac0067918c8c9f8424f495304766a82\nhttps://git.kernel.org/stable/c/90d4cad8854fb79d6a5e1860f75f8dfab032fc9b\nhttps://git.kernel.org/stable/c/04ffad0d08eb55c6b2d458c861d9f912444ebbfd\nhttps://git.kernel.org/stable/c/78731b46967e3e7102b5cd5062bef185f3404b5c\n",
   "aliases": "CVE-2026-100024\nGHSA-rxr4-68gj-4fj3\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "0abf643e-08f5-33c0-9fe9-74259c295a4e",
@@ -59,6 +59,16 @@
         }
       },
       "product_version": "patch: 6.6.163"
+    },
+    {
+      "id": "314cb392-a596-3fa0-a6fe-143600b6550f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "50c1a4e1-762d-324c-9526-fa3f05a7a0f1",
@@ -179,16 +189,6 @@
         }
       },
       "product_version": "patch: 6.12.118"
-    },
-    {
-      "id": "fa6f8364-6a92-382d-910f-f7f7c67029c0",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     }
   ],
   "enisaIdVendor": [

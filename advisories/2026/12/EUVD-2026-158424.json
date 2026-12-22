@@ -3,12 +3,12 @@
   "enisaUuid": "6c361142-c426-3575-bf95-37d43d9f2698",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nlib/buildid: Check the file type before __kernel_read()\n\nfreader_fetch() consumes a TCP socket's data, or blocks until data arrives,\nwhen a sleepable caller fetches the build ID of a VMA that maps the socket.\n\nIn sleepable context freader_fetch() reads with __kernel_read(), which\ncalls the ->read_iter() of whatever file the caller passes, and nothing\nchecks the file type. mmap() of a TCP socket gives a VMA whose vm_file\nis the socket, and the ->read_iter() of a socket is recvmsg():\n\n    do_procmap_query() or bpf_get_stack_sleepable()\n      build_id_parse_file(vma->vm_file)\n        freader_fetch(r, 0, 18)\n          __kernel_read()\n            sock_read_iter()\n              sock_recvmsg()  /* no MSG_PEEK, blocks unless O_NONBLOCK */\n\nThe fix used here is to fail a sleepable fetch unless the file is a\nregular file or a block device.",
   "datePublished": "Dec 16, 2026, 4:02:17 PM",
-  "dateUpdated": "Dec 16, 2026, 4:02:17 PM",
+  "dateUpdated": "Dec 21, 2026, 8:46:59 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/e38d708502c185a8357cb966cd92524c90134e57\nhttps://git.kernel.org/stable/c/0b3df64a8732dbef0fcd5faf25db1172f0335934\nhttps://git.kernel.org/stable/c/f29746add43d1b39e0e2addbb4b5f5f8db67ee83\nhttps://git.kernel.org/stable/c/03b36597131397fc5db78306b3fae5e7513b0cfc\n",
   "aliases": "CVE-2026-146065\nGHSA-xv2j-3f57-9xcg\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "154aaee3-c522-3101-9f7f-b16a78c0898f",
@@ -49,6 +49,16 @@
         }
       },
       "product_version": "patch: 6.12.122"
+    },
+    {
+      "id": "5873aa9e-d598-30d6-bace-cc4db202e441",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "5ad926de-07b2-3f8e-a172-c886c9d22e7e",
@@ -99,16 +109,6 @@
         }
       },
       "product_version": "6.12.67 <6.12.122"
-    },
-    {
-      "id": "eed9355f-4072-3d88-b0e4-5a6b14fc3131",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
     },
     {
       "id": "f84e951c-ce19-3531-ad8a-e3d997fbacf8",

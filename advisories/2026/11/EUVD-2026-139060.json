@@ -3,7 +3,7 @@
   "enisaUuid": "6fb1d18b-9b0a-3886-b744-78580eb02947",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nRDMA/rxe: Hold netdev reference for transmit skbs\n\nrxe_init_packet() assigns skb->dev from an RCU-protected GID attribute\nwithout holding a netdev reference. If the netdev is unregistered before\nthe skb is freed, subsequent accesses to skb->dev are unsafe.\n\nHold a reference with dev_hold() when the skb is initialized and release\nit from the transmit destructor or via rxe_put_skb() on error paths that\nrun before the destructor is installed.\n\nskb->dev can change on the TX path (VLAN/bond/tunnel, ip_finish_output2,\netc.), so put must use the same netdev that was held. Stash that pointer\nin skb_shinfo()->destructor_arg: skb->cb is already used by\nrxe_pkt_info and is rewritten by IP control blocks.\n\nTo avoid blocking netdev unregistration on held skbs, flush all QPs to\nthe error state on NETDEV_GOING_DOWN and NETDEV_UNREGISTER so pending TX\nwork is drained and references can be dropped.",
   "datePublished": "Nov 30, 2026, 1:33:59 PM",
-  "dateUpdated": "Dec 2, 2026, 9:21:42 AM",
+  "dateUpdated": "Dec 21, 2026, 8:20:55 AM",
   "baseScore": 7.0,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
@@ -41,16 +41,6 @@
         }
       },
       "product_version": "4.17"
-    },
-    {
-      "id": "1e6578cc-2a70-357f-9855-64710489f9e2",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "222600f7-a63c-3f21-98c7-eb955ad85b1b",
@@ -131,6 +121,16 @@
         }
       },
       "product_version": "43c9fc509fa59d602f9c303d02b33db015022881 <e04100461ab819f13350de4c51c324f1c2223f0c"
+    },
+    {
+      "id": "ed52da1f-e05a-34d8-a04c-e6329edd775d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

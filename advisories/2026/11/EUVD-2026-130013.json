@@ -3,14 +3,14 @@
   "enisaUuid": "db1d0f24-27ea-3b45-9064-7beac134f719",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nSUNRPC: fix oversized GSS proxy token copy\n\ngss_read_proxy_verf() allocates one page per token chunk, but it copies the\nentire linear head of an RPC request into in_token->pages[0]. A UDP datagram\ncan leave more than PAGE_SIZE bytes in the linear head, so a large\nRPCSEC_GSS INIT token overwrites following pages.\n\nCopy the linear head in page-sized chunks before switching to the request\npage array. The linear head itself can span multiple pages.",
   "datePublished": "Nov 19, 2026, 2:22:17 PM",
-  "dateUpdated": "Nov 23, 2026, 8:01:50 AM",
+  "dateUpdated": "Dec 21, 2026, 8:51:33 AM",
   "baseScore": 8.1,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
   "references": "https://git.kernel.org/stable/c/a192eb3af6461502b7dc28d0f9b31d8f7591a5e5\nhttps://git.kernel.org/stable/c/9ddb4c22c43144fa2bf52848ad2bc485997d9e2c\nhttps://git.kernel.org/stable/c/b71755674f473f5405b39a598b35d3b44e362a75\nhttps://git.kernel.org/stable/c/97dc03ca9f8e58ef7d5a87b7e2c6635c02869cb2\nhttps://git.kernel.org/stable/c/213fba11c0508f2e7d37ce8592072eed28ca0171\nhttps://git.kernel.org/stable/c/1cc4b3089eabec479b9cce2d6999ab2263d7def2\nhttps://git.kernel.org/stable/c/147a30e2e482c9764acf529ba22916cf1212d7ed\nhttps://git.kernel.org/stable/c/62319c2534b603b416fa2aa2f3ef18c311f75010\n",
   "aliases": "GHSA-x6wj-89wv-c85m\nCVE-2026-99355\n",
   "assigner": "Linux",
-  "epss": 0.21,
+  "epss": 0.57,
   "enisaIdProduct": [
     {
       "id": "1e87d395-2e0b-39a0-8d57-3610f8edfe81",
@@ -91,6 +91,16 @@
         }
       },
       "product_version": "patch: 5.10.275"
+    },
+    {
+      "id": "5fe4e2c7-191c-3a6a-b133-2f5f0d3855d4",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "8710fba7-aa55-31e5-ba0c-7913f8733c0b",
@@ -221,16 +231,6 @@
         }
       },
       "product_version": "66ed7b413d31c6ff23901ac4443b1cc1af2f6113"
-    },
-    {
-      "id": "fef88b8e-22f7-3490-b824-c8c5daf6189b",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     }
   ],
   "enisaIdVendor": [

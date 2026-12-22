@@ -3,12 +3,12 @@
   "enisaUuid": "93c5a947-bf9b-316c-a4a6-e716088344d8",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nBluetooth: hci_sync: invoke destroy callbacks outside lock\n\nhci_cmd_sync_clear() cancels queued command-sync entries while holding\ncmd_sync_work_lock. Cancellation invokes entry->destroy(), and\nadd_ext_adv_params_complete() takes hdev->lock. In the opposite direction,\nle_conn_complete_evt() holds hdev->lock while hci_update_passive_scan()\nqueues work and acquires cmd_sync_work_lock. This creates the circular\nlocking dependency reported by lockdep during controller teardown.\n\nDetach the queued entries to a local list under cmd_sync_work_lock, then\nrun the cancellation callbacks after releasing the mutex. This keeps\nqueue updates serialized without invoking callbacks under the mutex.\n\nTesting:\n- Lockdep-enabled QEMU baseline: reproducer completed twice and emitted\n  the circular-locking warning once.\n- Patched QEMU kernel: reproducer completed five times with no such\n  warning.\n- Bluetooth ECDH and SMP self-tests passed in both kernels.\n- Both kernels built; baseline build logged a timestamp clock-skew\n  warning. checkpatch.pl --strict reported no errors or warnings.",
   "datePublished": "Dec 16, 2026, 4:02:58 PM",
-  "dateUpdated": "Dec 16, 2026, 4:02:58 PM",
+  "dateUpdated": "Dec 21, 2026, 8:48:13 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/838f20820dc30d74d41fdc47af9f0b1396ebd442\nhttps://git.kernel.org/stable/c/22000b7ad6b81d2af6c5b3e86723e8513074ea47\nhttps://git.kernel.org/stable/c/0fde707326eac662fa707421a1926dca36fc6b4c\nhttps://git.kernel.org/stable/c/781bfb5719fde432a920bc0938b270ca013fa2fe\nhttps://git.kernel.org/stable/c/54518c1aa9d341ef63d4f0ddeb888504024fdb7d\nhttps://git.kernel.org/stable/c/f99caa0d2467c1b7f467a8acb8fc8dd006e48a8f\n",
   "aliases": "GHSA-h3f7-364p-gc2p\nCVE-2026-146142\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "0c6baa9a-93ac-3d43-99e9-4cee89b4e261",
@@ -81,16 +81,6 @@
       "product_version": "patch: 6.18.68"
     },
     {
-      "id": "877b6cce-b5c4-305f-9c89-98a30719ac2a",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
-    },
-    {
       "id": "8986d985-5f58-3b43-bf50-bcff913793d4",
       "product": {
         "name": "Linux",
@@ -139,6 +129,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "cfbb5a46-60c9-3860-bb38-a53e05186843",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "e05896df-5a9c-39be-b130-51f35fe363a5",

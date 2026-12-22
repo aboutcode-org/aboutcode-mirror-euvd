@@ -3,12 +3,12 @@
   "enisaUuid": "acd7ace7-39c9-3ca4-affc-e7e654a2ca87",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: ath6kl: don't take RTNL in del_virtual_intf\n\ncfg80211 already holds the RTNL here, so this will\njust deadlock. Remove the extra RTNL acquisition.\n\nOddly enough this was all true even back when the\nlocking here was added, so this is just a revert\nof a broken ~13 year old commit.",
   "datePublished": "Nov 30, 2026, 1:35:01 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:01 PM",
+  "dateUpdated": "Dec 21, 2026, 8:22:43 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/eae94e0b73dc3696b1aa28a488578e466b6dd17f\nhttps://git.kernel.org/stable/c/b7590cf030c0e0978a2a5d418145486dce28cbb7\nhttps://git.kernel.org/stable/c/0c0c33e9da1251043d1be9cc1ec103660e6adc0c\nhttps://git.kernel.org/stable/c/1eea26e1d42174264e14d80f14c24fd957615e89\nhttps://git.kernel.org/stable/c/e1aebf8c5d2d3c0b35fc0c9c16885418c9664803\nhttps://git.kernel.org/stable/c/a32ac355e91178ad405fb09f7c578f4bb402e41e\nhttps://git.kernel.org/stable/c/c641c34d407d175969a7746831d57a2c74d4ab35\nhttps://git.kernel.org/stable/c/97aab70a03df478ffefcf890ed4be258c0240bcb\n",
   "aliases": "CVE-2026-139467\nGHSA-52f2-qfjj-4qww\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "1b571a6c-c7c5-3f3a-b064-bd499b819f80",
@@ -19,6 +19,16 @@
         }
       },
       "product_version": "patch: 6.6.163"
+    },
+    {
+      "id": "27362b56-46bb-3d9c-a8a2-236a73badf5a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "2af4a7f3-b526-3f65-84d4-23b7592ac758",
@@ -179,16 +189,6 @@
         }
       },
       "product_version": "patch: 7.3.6"
-    },
-    {
-      "id": "f11cd40d-844e-3f5b-b187-45951b3e4e9e",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     }
   ],
   "enisaIdVendor": [

@@ -3,12 +3,12 @@
   "enisaUuid": "1faaaf1f-8b86-3993-ae9c-5d7502015f93",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/xe/dma-buf: Validate BOs on export to charge the exporter\n\nxe_gem_prime_export() calls ttm_bo_setup_export() to make sure the\nexporter is charged for the memory backing an exported BO. However,\nthat only populates a TTM_PL_SYSTEM tt. A BO that has been evicted, or\nthat has deferred backing, will instead get its memory allocated when\nthe importer maps it. For p2p imports this happens through\nxe_bo_validate() in xe_dma_buf_map(), so the importer, not the\nexporter, is charged for the allocation.\n\nCall xe_bo_validate() at export time instead, so that the BO is moved\ninto its preferred placement and the exporter is charged.\n\nDo the purgeable checks and the validation in the same\nxe_validation_guard() transaction, to avoid locking the BO twice.\n\nThe commit message and code was drafted using LLM.\n\n(cherry picked from commit 451162b9f6570d19da1c5944aa0a0e3e8f17773d)",
   "datePublished": "Dec 7, 2026, 1:37:26 AM",
-  "dateUpdated": "Dec 7, 2026, 1:37:26 AM",
+  "dateUpdated": "Dec 21, 2026, 8:42:12 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/4919b85baaa9e07007e50b769161b0e494d0b11b\nhttps://git.kernel.org/stable/c/c4d20650fc69015052c207818e2ee52f8738fd50\nhttps://git.kernel.org/stable/c/22e05ee854e1bdacebcfa36ecd3f33ec80cf897a\n",
   "aliases": "GHSA-3vq3-fc45-jq63\nCVE-2026-143658\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "0f84472f-40d8-3f15-8b71-1974224532e4",
@@ -41,16 +41,6 @@
       "product_version": "91494dee1091a14d91da6bcb39e12a907765c793 <c4d20650fc69015052c207818e2ee52f8738fd50"
     },
     {
-      "id": "57cf765d-d755-33c2-9cd2-9f1f3595c4e4",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
-    },
-    {
       "id": "67d753b1-bdc1-3aed-84fb-9bd1b8a38236",
       "product": {
         "name": "Linux",
@@ -59,6 +49,16 @@
         }
       },
       "product_version": "6.18"
+    },
+    {
+      "id": "6c29da0a-c2e4-3314-afe9-7aea60096b36",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "92607f7d-9252-326d-8665-114c98a9c8ad",

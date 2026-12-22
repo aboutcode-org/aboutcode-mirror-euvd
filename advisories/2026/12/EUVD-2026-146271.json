@@ -3,23 +3,13 @@
   "enisaUuid": "b9593f5b-111f-3b01-8af8-7e07314de3bf",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet/mlx5: HWS, Handle NULL in vport destination action creation\n\nmlx5hws_action_create_dest_vport() can return NULL. If this\nhappens, xa_insert() will insert a NULL entry into the xarray.\nThe next mlx5hws_action_create_dest_vport() failure will try to\ninsert NULL again, but xa_insert() will return -EBUSY, because\nwe already have NULL entry. In such case the code will go into\nerror flow of action creation, and eventually will cause NULL\ndereference at hws_action_destroy_hws().\n\nThe issue was discovered by code inspection.",
   "datePublished": "Dec 7, 2026, 1:39:00 AM",
-  "dateUpdated": "Dec 7, 2026, 1:39:00 AM",
+  "dateUpdated": "Dec 21, 2026, 8:43:34 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/65a910172e0c267d91ec7a6de9fbfc75d58d7ee5\nhttps://git.kernel.org/stable/c/373eb2e4ad67f34cd974b6b2659b0def241623ac\nhttps://git.kernel.org/stable/c/c0ec15a586556c11583d8e336c3963c231c379c3\n",
   "aliases": "CVE-2026-143742\nGHSA-qqqc-54xv-34qm\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.29,
   "enisaIdProduct": [
-    {
-      "id": "08208085-de6b-3618-a0de-78c758d09eae",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
-    },
     {
       "id": "17d0343a-59b9-3240-9ed0-a30e706c6936",
       "product": {
@@ -89,6 +79,16 @@
         }
       },
       "product_version": "patch: 6.18.67"
+    },
+    {
+      "id": "fae07d5b-3dba-30c8-86a7-d66987777268",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

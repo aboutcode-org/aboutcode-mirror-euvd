@@ -3,13 +3,23 @@
   "enisaUuid": "ad580b84-48e7-3936-9613-2d372c085d2d",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ngpiolib: don't report -ENOMEM for a requested line without a label\n\ngpiod_request_commit() sets GPIOD_FLAG_REQUESTED, calls ->request() and\nonly then sets the label. A line in between has no label, so\ngpiochip_dup_line_label() passes NULL to kstrdup() and returns\nERR_PTR(-ENOMEM), which for_each_hwgpio() then passes to kfree():\n\n  BUG: unable to handle page fault for address: ffcc73074355ffc8\n  Call Trace:\n   gpio_sim_dbg_show\n   gpiolib_seq_show\n   seq_read_iter\n\nReturn NULL for such a line, as for an unrequested one.\n\nReproduced with gpio-sim: reading /sys/kernel/debug/gpio in a loop while\nlines are requested and released oopses within seconds; with this\nchange, 100000 cycles pass.",
   "datePublished": "Nov 30, 2026, 1:18:31 PM",
-  "dateUpdated": "Nov 30, 2026, 1:18:31 PM",
+  "dateUpdated": "Dec 21, 2026, 9:01:26 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/32eb5deaba546813b1aa59484e5150e7b44b0775\nhttps://git.kernel.org/stable/c/930132f707c7ea67bc9cb8099ef784195cb6ca8c\nhttps://git.kernel.org/stable/c/ed99cc40d65a23c2294fb022b020efd57c2c8b07\nhttps://git.kernel.org/stable/c/dae739137441667d67fbfcc4d303a0ecc6618662\n",
   "aliases": "GHSA-jfmg-ccwj-v7hg\nCVE-2026-99945\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
+    {
+      "id": "002b4d1b-6dae-3030-a9d9-f7246ecb9cf2",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "0964c851-ddc1-3baf-bc29-0293fcfce50e",
       "product": {
@@ -79,16 +89,6 @@
         }
       },
       "product_version": "patch: 6.18.63"
-    },
-    {
-      "id": "c9390005-3e1d-3764-9f40-598604141bc1",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "dc9ba535-92a1-3b63-95bf-df0de87e10dd",

@@ -3,12 +3,12 @@
   "enisaUuid": "6796f00a-664c-3f80-8213-a18c30667399",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmctp i3c: Fix locking in an error path\n\nIf netdev_alloc_skb() fails, mctp_i3c_read() jumps to a label that\nunlocks mi->lock although that mutex has not been locked yet. Fix this\nby returning -ENOMEM directly. This bug has been detected by the Clang\nthread-safety analyzer.",
   "datePublished": "Dec 3, 2026, 9:21:34 AM",
-  "dateUpdated": "Dec 3, 2026, 9:21:34 AM",
+  "dateUpdated": "Dec 21, 2026, 8:36:30 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/052137494752eb5281a38030250c8b989c62099f\nhttps://git.kernel.org/stable/c/f3e4b795f381979f8805321ef30a0dd389518529\nhttps://git.kernel.org/stable/c/d3d8e7e445634f324c6597908075ca98bf0af033\nhttps://git.kernel.org/stable/c/750eb5ab457e62e221a9c8521e2274f14c85b387\n",
   "aliases": "GHSA-p944-2v9x-8932\nCVE-2026-143303\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.3,
   "enisaIdProduct": [
     {
       "id": "42b5a7ee-6808-36a0-a2d7-934273959e29",
@@ -71,14 +71,14 @@
       "product_version": "patch: 6.18.66"
     },
     {
-      "id": "bee92939-43a8-3d3d-99bb-dafc340be121",
+      "id": "c47b5769-2173-3047-ac8e-3ede82dddae4",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc2"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "cf87f03e-8c87-3bba-99e0-4ef2237ed03d",

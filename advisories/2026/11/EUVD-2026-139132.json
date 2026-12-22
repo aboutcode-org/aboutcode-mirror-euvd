@@ -3,12 +3,12 @@
   "enisaUuid": "53b0d6f3-d393-3fb7-bdab-a5f389a3ef05",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: ath12k: Fix NAPI resource leaks in AHB external IRQ paths\n\nCurrently, NAPI instances and their associated netdevs allocated for AHB\nexternal IRQ groups are not released when external IRQ configuration\nfails. They are also not freed when arch_init() fails after\nath12k_ahb_config_irq() succeeds during probe, or when the driver is\nunloaded.\n\nFix this by adding a common cleanup helper to release the NAPI instances\nand associated netdevs. Call it from the external IRQ configuration error\npath, probe error path, and driver cleanup path.\n\nTested-on: IPQ5332 hw1.0 AHB WLAN.WBE.1.6-01275-QCAHKSWPL_SILICONZ-1\n\n[renamed label err_free_irq]",
   "datePublished": "Nov 30, 2026, 1:34:39 PM",
-  "dateUpdated": "Nov 30, 2026, 1:34:39 PM",
+  "dateUpdated": "Dec 21, 2026, 8:22:05 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/b3101cb2147ae94fb09465fd2861d970facdfc35\nhttps://git.kernel.org/stable/c/066c952c0d126f5e4798bda50a58f2f7c578a12b\nhttps://git.kernel.org/stable/c/ebc938ba1d5ff33652013b99c7b9a74f05690336\n",
   "aliases": "CVE-2026-139427\nGHSA-76rm-gwqc-xg48\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "00286a4b-a9a4-3e96-9843-d5f610fbe868",
@@ -21,14 +21,14 @@
       "product_version": "6.16"
     },
     {
-      "id": "1c1f03e9-a5eb-3aac-a2d9-35f5a3524cb5",
+      "id": "10bd1a83-5969-3ec2-88df-987d0a31d489",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "28d5c8a2-382f-31b6-afa8-48098ef858d7",

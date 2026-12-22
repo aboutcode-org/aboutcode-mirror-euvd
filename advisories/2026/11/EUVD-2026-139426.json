@@ -3,12 +3,12 @@
   "enisaUuid": "d982df3d-2df0-3229-aabc-534071cbfe10",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nscsi: mpi3mr: Fix use-after-free of the firmware event workqueue\n\nThe enqueue path reads the workqueue pointer before taking the event lock,\nwhile the remove path clears that pointer and destroys the workqueue while\nholding it. The enqueue can therefore reach queue_work() after the\nworkqueue is gone.\n\nMove the check inside the lock.",
   "datePublished": "Nov 30, 2026, 1:37:21 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:21 PM",
+  "dateUpdated": "Dec 21, 2026, 8:26:47 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/776f05fca39bb355105d52f2a30f337c57fc82c3\nhttps://git.kernel.org/stable/c/b0ab03f7f53ad4d132f4699c35419eea0af02966\nhttps://git.kernel.org/stable/c/72c5c15bdd8c6e6604d5cd25f164ba6e017ef47e\nhttps://git.kernel.org/stable/c/37adaa93a57fedd6d14895e75733dbdbce45bba5\nhttps://git.kernel.org/stable/c/ec106dc1770ea0aa3ad9ef265f4ddf7d0e9744c0\nhttps://git.kernel.org/stable/c/ea349c98f52037d2f73a27893096d41a0a8428b0\nhttps://git.kernel.org/stable/c/c94c746e6c80439a4a9a0e1e20f2dae62a4d57ef\n",
   "aliases": "GHSA-4997-g282-gfpq\nCVE-2026-139720\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "00398a36-76b8-3f10-a836-21e1d66a1cb1",
@@ -81,6 +81,16 @@
       "product_version": "patch: 0"
     },
     {
+      "id": "77525263-359c-3567-a732-5bef9c761801",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "7b5ba0ff-a2b4-3658-8edf-bf4ba7cf32ed",
       "product": {
         "name": "Linux",
@@ -119,16 +129,6 @@
         }
       },
       "product_version": "patch: 6.18.65"
-    },
-    {
-      "id": "c1cfa16e-ccc4-301b-92a6-b026c0df7abf",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "d82e6b94-a7f5-39a9-83c3-4173caa12641",

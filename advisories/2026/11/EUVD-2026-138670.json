@@ -3,12 +3,12 @@
   "enisaUuid": "85b29e4e-9f0e-39cf-971d-7df539cd2dcf",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrbd: take req_lock to skip the initial sync as peer\n\n_drbd_set_state() must be called with req_lock held. drbd_adm_new_c_uuid()\ndoes, receive_uuids() on the peer doesn't, so a concurrent state change\ngets lost: the device is Secondary again, or its failed disk UpToDate,\nwhile the work for the lost change is already queued.",
   "datePublished": "Nov 30, 2026, 1:31:43 PM",
-  "dateUpdated": "Nov 30, 2026, 1:31:43 PM",
+  "dateUpdated": "Dec 21, 2026, 8:17:05 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/74b0c372f825198be92fd409c68fafbfef033c53\nhttps://git.kernel.org/stable/c/ca866e68905ff7a436f48de95c02570f51127553\nhttps://git.kernel.org/stable/c/e2b1704635d109ecd58f9647f8346715636477a8\nhttps://git.kernel.org/stable/c/c49d12d90c06bc7479a15390b885d8c2ea669c7d\nhttps://git.kernel.org/stable/c/352f718cbebbe04e7fd5259c0bd34b690fec21ca\nhttps://git.kernel.org/stable/c/bd6707e6fcbe7b90507bb81423aa0dacf280e236\nhttps://git.kernel.org/stable/c/7bffd0c804ff390cf8f7f4edc22511d55d4bf60f\nhttps://git.kernel.org/stable/c/bf7fff620c890a7ee0b444f1c7e9f0d1263a30ac\n",
   "aliases": "CVE-2026-139116\nGHSA-2c7h-6mm5-3v8g\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.38,
   "enisaIdProduct": [
     {
       "id": "0fd9b856-c732-3db6-9c07-4daf87dae771",
@@ -49,16 +49,6 @@
         }
       },
       "product_version": "b411b3637fa71fce9cf2acf0639009500f5892fe <7bffd0c804ff390cf8f7f4edc22511d55d4bf60f"
-    },
-    {
-      "id": "6d3e2045-12cf-301c-8fa8-0cbdd5d62243",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "6f0db62e-ea70-39e4-a5e0-c8a080d22488",
@@ -129,6 +119,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "a0b94fee-5117-3312-abe1-782ad3f97ce0",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "a8e201be-16d2-3ac5-88d8-3a988b8a149a",

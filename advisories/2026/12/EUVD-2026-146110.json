@@ -3,12 +3,12 @@
   "enisaUuid": "9350805b-ae4b-3335-b5b6-d4f61a5c2cd7",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/vc4: Fix off-by-one in the shader record BO handle check\n\nvalidate_gl_shader_rec() accepts a shader BO handle equal to\nexec->bo_count, reading one entry past the end of exec->bo[] and\nusing it as a GEM object.\n\nReject handles that aren't below exec->bo_count.",
   "datePublished": "Dec 7, 2026, 1:37:08 AM",
-  "dateUpdated": "Dec 7, 2026, 1:37:08 AM",
+  "dateUpdated": "Dec 21, 2026, 8:41:56 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/60efd7dffca49618fb52823830f02f25661702ee\nhttps://git.kernel.org/stable/c/e0ad47e4ae41168ddf8b6dd4d2ce8405477d30f1\nhttps://git.kernel.org/stable/c/d9d38400c31fd3a75374fed30255bb0b8d661cca\nhttps://git.kernel.org/stable/c/3f2d04ed5c8704c1bfb042f7d760001a622b51ff\nhttps://git.kernel.org/stable/c/61d03864ad2727e8b6e1d4049aaa75dc02efcf03\nhttps://git.kernel.org/stable/c/1fbbd14add401c70c178f0fa13016a3a53ef0de5\n",
   "aliases": "GHSA-65wv-p73x-g6wv\nCVE-2026-143642\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "21b0644f-77fd-3873-b53d-b18f83258d4d",
@@ -91,6 +91,16 @@
       "product_version": "patch: 6.6.164"
     },
     {
+      "id": "605c9392-06f9-3702-a9f7-eb964c88c4b8",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "84b08d14-8437-315d-85a3-acf1a4c3179e",
       "product": {
         "name": "Linux",
@@ -139,16 +149,6 @@
         }
       },
       "product_version": "patch: 6.1.194"
-    },
-    {
-      "id": "f52635bd-c9ed-378a-b979-8ec11c12eac9",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
     }
   ],
   "enisaIdVendor": [

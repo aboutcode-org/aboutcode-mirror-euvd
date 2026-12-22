@@ -3,23 +3,13 @@
   "enisaUuid": "bde55108-2e40-33f7-9e54-38ee8aa734c8",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: mt76: mt7996: do not reuse the deflink of a removed station link\n\nmt7996_mac_sta_init_link() puts a new link in msta->deflink whenever\nthe station has no primary link. A removed link keeps its msta_link\nuntil the station is removed, and the station has no primary link\nafter one mt7996_mac_sta_change_links() call removes all of its links\nand adds others. If the removed\nprimary link was in msta->deflink, the new link then overwrites it:\nboth link slots point to the same msta_link, and the WTBL index of the\nremoved link is lost, so mt7996_mac_sta_remove() never returns it to\nwcid_mask.\n\nUse msta->deflink only if no link slot of the station points to it,\nand allocate the msta_link otherwise. Choose the primary link as\nbefore.",
   "datePublished": "Nov 30, 2026, 1:35:12 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:12 PM",
+  "dateUpdated": "Dec 21, 2026, 8:23:04 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/c60af436ffb7b77226cfaa7cdb38282c2895ea03\nhttps://git.kernel.org/stable/c/51773d5196a0b85884ad245aa788370c4c8ac58d\n",
   "aliases": "GHSA-9xmj-wv39-vv6h\nCVE-2026-139488\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
-    {
-      "id": "00884079-c0b8-3c24-b63f-4f2f8e207fdf",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
     {
       "id": "0bb90b89-63bc-3a98-83d1-4bfa1680dc26",
       "product": {
@@ -69,6 +59,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "fe718495-b157-39c6-a07c-f4b8e66b2f2e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

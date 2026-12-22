@@ -3,12 +3,12 @@
   "enisaUuid": "8de6afc6-6e50-324f-8422-04d5d875b1e0",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nscsi: target: core: Disable protection processing for zero-block transfers\n\nA READ(10) with its TRANSFER LENGTH field set to zero on a PI-enabled LUN\ncan select TARGET_PROT_DIN_STRIP while leaving cmd->prot_length at\nzero. transport_generic_new_cmd() then allocates an empty protection\nscatterlist, causing a target-side Oops, which can also lead to\nuse-after-free during subsequent iSCSI connection cleanup. A logged-in\niSCSI initiator can trigger this on a FILEIO LUN with protection\ninformation enabled.\n\nAfter validating PROTECT, reset the protection operation, type and checks\nfor zero-block commands in sbc_check_prot(). This avoids the empty\nallocation and prevents backends and fabrics from selecting PI processing\nwithout a protection payload. Preserve the existing data-length adjustment\nfor commands carrying PI over the wire.\n\nThe issue was discovered and fixed by Qihoo 360's Tulongfeng multi-agent\nsystem.",
   "datePublished": "Dec 16, 2026, 4:02:09 PM",
-  "dateUpdated": "Dec 16, 2026, 4:02:09 PM",
+  "dateUpdated": "Dec 21, 2026, 8:46:45 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/19c44c7bd6b826f67220c5298e67f1175409b143\nhttps://git.kernel.org/stable/c/7cb77820a4ff700e71ffe20cd4b5ae3aea8700e0\nhttps://git.kernel.org/stable/c/60130094236fc258ee4e0bc0ca090d9001a31d8a\nhttps://git.kernel.org/stable/c/b228dbf02a4f9f7948343abbc4c3099b72ef4544\nhttps://git.kernel.org/stable/c/6e6afa773ac628872a36e05a3713cf90592ee7dd\nhttps://git.kernel.org/stable/c/6b745a4ae88a38871421eef2fd995cd308abce0a\n",
   "aliases": "CVE-2026-146050\nGHSA-pgf4-r35w-phm5\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "0c0402b8-79cb-3e62-bed3-07d9e559ef3b",
@@ -121,16 +121,6 @@
       "product_version": "5835812f13e56483f2c4907664bb43b0a78546b6 <19c44c7bd6b826f67220c5298e67f1175409b143"
     },
     {
-      "id": "c384af91-5fc5-336a-a1ee-f7dc1dfe08e4",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
-    },
-    {
       "id": "c6213f9e-f494-3ca8-91b8-9faca00e4716",
       "product": {
         "name": "Linux",
@@ -149,6 +139,16 @@
         }
       },
       "product_version": "4.2"
+    },
+    {
+      "id": "eb7e80e4-c3bb-3e7f-9a19-54b76456f7ec",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

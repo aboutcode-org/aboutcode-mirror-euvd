@@ -3,12 +3,12 @@
   "enisaUuid": "ff89ea76-33d6-31e1-9c56-0643ed991eef",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nblock: don't lose the status of a failed flush request\n\nflush_end_io() stores the status in fq->rq_status for whoever drops the\nlast reference to finish the flush sequence. blk_mq_put_rq_ref() calls\nit with BLK_STS_OK from tag iterators and the timeout handler and\noverwrites an error the real completion stored. With two extra\nreferences, reading /sys/block/<disk>/inflight is enough for that, a\nfailed flush completes everything waiting on it with success and fsync()\nlies to the application.\n\nOnly store a status that is an error.",
   "datePublished": "Nov 30, 2026, 1:31:49 PM",
-  "dateUpdated": "Nov 30, 2026, 1:31:49 PM",
+  "dateUpdated": "Dec 21, 2026, 8:17:16 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/98b2dabb092e2ce8591d977b45efc47d665bd5fe\nhttps://git.kernel.org/stable/c/a1babfa5627cc95ae51d12aad8215d02ed3be444\nhttps://git.kernel.org/stable/c/ea7cddd9f8cadb075b9fc9cb40f62f9dae8e7ccd\nhttps://git.kernel.org/stable/c/60c6f63a062ccf84b27b997be11cf305c5a4ae33\nhttps://git.kernel.org/stable/c/204a406cd53537cb89a75582c3264c471e842577\nhttps://git.kernel.org/stable/c/67c43ceaa29e9b904216651697adf20445b219fc\n",
   "aliases": "GHSA-vv63-w974-576j\nCVE-2026-139127\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.32,
   "enisaIdProduct": [
     {
       "id": "044b4ede-11f1-3c05-8954-b8a6b92835a0",
@@ -41,14 +41,14 @@
       "product_version": "5.12.17 <5.13"
     },
     {
-      "id": "5bf42c39-e538-38c2-9a5b-53132724e28e",
+      "id": "2ac18229-7f4a-312f-b1f8-64b4b30217cb",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "60426ac0-27a2-3888-aa0a-90caf71157e3",

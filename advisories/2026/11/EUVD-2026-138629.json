@@ -3,14 +3,14 @@
   "enisaUuid": "7b808aea-74af-3304-adde-1ae9775097a7",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndm: fix a bug in dm_accept_partial_bio\n\ndm-writecache doesn't work in pmem mode - mkfs.ext4 and the following\nfsck.ext4 fail with data corruption reported.\n\nThe commit 7dd76d1feec7 (\"dm: improve bio splitting and associated IO\naccounting\") introduced a latent bug in dm_accept_partial_bio - it set\ntio->io->sectors = n_sectors;. This is incorrect, according to the\ndiagram in the source code at dm_accept_partial_bio, it should be the\nsize of regions 1+2, not the region 2 alone.\n\nThe latent bug become real bug with the commit 8b211aaccb91 (\"dm: add two\nstage requeue mechanism\").\n\ndm-writecache in pmem mode is the only target that actually advances bio\nwith bio_advance and then calls dm_accept_partial_bio (so, the region 1\nis non-empty). All the other targets call dm_accept_partial_bio with\nregion 1 empty, so bug went unnoticed for so long.",
   "datePublished": "Nov 30, 2026, 1:26:16 PM",
-  "dateUpdated": "Dec 1, 2026, 5:40:44 AM",
+  "dateUpdated": "Dec 21, 2026, 8:14:00 AM",
   "baseScore": 7.1,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:L",
   "references": "https://git.kernel.org/stable/c/423436c324664aa98dcfca2042832eba3a9c746d\nhttps://git.kernel.org/stable/c/182b0763365ddf3a7254a6df7a125ebb361499a2\nhttps://git.kernel.org/stable/c/ae3cf25c6fbed9ad71d5cdb5409d0f5f9bdd9d51\nhttps://git.kernel.org/stable/c/affc1ebd65f517897f1c092fb87f2c42f0fc41f5\nhttps://git.kernel.org/stable/c/16802c8e3d7f63833f8bb96d159450544c529e50\nhttps://git.kernel.org/stable/c/a279804752e6c767b7f9ecbb32a15bdfd2b80aea\n",
   "aliases": "GHSA-829c-v38f-759f\nCVE-2026-138926\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.41,
   "enisaIdProduct": [
     {
       "id": "05ec4266-49b3-3fbf-84a4-53ef789bb213",
@@ -73,6 +73,16 @@
       "product_version": "6.0"
     },
     {
+      "id": "36608b1f-a43c-3ac0-b15e-0cc134b4d9b4",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "67d44b2e-879a-35b3-affd-0d1c0ee66823",
       "product": {
         "name": "Linux",
@@ -121,16 +131,6 @@
         }
       },
       "product_version": "8b211aaccb915bbf4f4a68f1910c4de701df393b <affc1ebd65f517897f1c092fb87f2c42f0fc41f5"
-    },
-    {
-      "id": "d4822aee-cccf-3ed9-afbe-a27eef2b92fd",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "de80a28e-c70c-31ab-a312-edb31ed3452f",

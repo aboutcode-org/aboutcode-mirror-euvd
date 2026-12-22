@@ -3,12 +3,12 @@
   "enisaUuid": "6ea932b0-1634-3e5a-a6fb-6359eee90780",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nALSA: hda: Reject codec reset on ASoC (ext_ops) buses\n\nWriting to the reconfig or clear sysfs nodes of a codec handled by ASoC\n(SOF via hdac_hda, AVS via codecs/hda) hangs the writer.\n\nsnd_hda_codec_reset() sets card->shutdown and calls\ndevice_release_driver(). With ext_ops the driver unbind unregisters the\nASoC component, which unbinds and frees the whole ASoC card:\n- snd_card_disconnect() returns early as card->shutdown is already set,\n  so the card's child devices are not removed and snd_card_free() waits\n  for the card release forever.\n- Even without that, freeing the card removes the codec's hwdep device,\n  which owns the sysfs node the reset was issued from, deadlocking in\n  kernfs while waiting for the active write to finish.\n\nThe legacy HDA driver keeps the card across a driver rebind, ASoC does\nnot, so the reset cannot be supported there. Return -EOPNOTSUPP and skip\nthe misleading \"codec is being used\" messages in the callers.",
   "datePublished": "Nov 30, 2026, 1:17:55 PM",
-  "dateUpdated": "Nov 30, 2026, 1:17:55 PM",
+  "dateUpdated": "Dec 21, 2026, 9:00:17 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/bdf82e1e3f592ddb311736801a546d9489be6489\nhttps://git.kernel.org/stable/c/7e7174e076265f1b9c47465b80dc2ffe5bcb8753\nhttps://git.kernel.org/stable/c/9e48f7fa5dffb4f05fc8fdb4851a946fcf45a7d9\nhttps://git.kernel.org/stable/c/ecf162478713c8688ee7377b599bedd580764ef0\nhttps://git.kernel.org/stable/c/151957c54443a1b7d4e9e03e7fd65c852ea43b9c\nhttps://git.kernel.org/stable/c/db13dbefa22eef5d20173766d7e1e71a1f9dc7dc\nhttps://git.kernel.org/stable/c/be351c87b1208ff469163c2627957de1ce655d1a\nhttps://git.kernel.org/stable/c/a4311e9447bbb219044db38897f95be112f46a8a\n",
   "aliases": "GHSA-m45w-848h-hgr5\nCVE-2026-99880\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
     {
       "id": "0f40314a-ee74-3661-b5b6-2a3a6341b024",
@@ -29,16 +29,6 @@
         }
       },
       "product_version": "patch: 6.18.63"
-    },
-    {
-      "id": "211867a7-0416-377f-8b25-7daae7330103",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "39bce912-3991-38af-ad5f-9a927cfc7970",
@@ -149,6 +139,16 @@
         }
       },
       "product_version": "6bae5ea9498926440ffc883f3dbceb0adc65e492 <bdf82e1e3f592ddb311736801a546d9489be6489"
+    },
+    {
+      "id": "d25afe86-4522-362e-bd0a-555e85f237b2",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "e1b61d3b-c8be-3d5a-9a6b-0d319ea09c6c",

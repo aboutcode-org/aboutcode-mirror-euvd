@@ -3,12 +3,12 @@
   "enisaUuid": "878b7b1a-ab03-35ea-8353-3f39bbade6c0",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nleds: ktd2692: Pass context to regulator cleanup\n\nregulator_disable_action() retrieves the driver context from device\ndriver data.  However, ktd2692_parse_dt() registers the action before\nktd2692_probe() stores the context with platform_set_drvdata().\n\nIf devm_add_action_or_reset() cannot allocate the action, it invokes the\ncallback immediately.  A later probe failure also invokes it during\nmanaged-resource unwinding.  Both paths dereference a NULL context.\n\nPass the already allocated context directly to the action and retain the\ndevice pointer in it for error reporting.  The context is allocated before\nthe action is registered, so reverse-order devres unwinding keeps it alive\nthrough the callback.\n\nThis issue was identified during our ongoing static-analysis research while\nreviewing kernel code.",
   "datePublished": "Dec 3, 2026, 3:21:01 AM",
-  "dateUpdated": "Dec 3, 2026, 3:21:01 AM",
+  "dateUpdated": "Dec 21, 2026, 8:29:22 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/a752f0d93af0488f5151f60ae3369830225d8425\nhttps://git.kernel.org/stable/c/1ad96082583e58a8b8848129ff83d4bb74d7702d\nhttps://git.kernel.org/stable/c/721a8d471d288febdb35536e1ff30478b0d392b0\nhttps://git.kernel.org/stable/c/2e47c7d093080463eb46fafce7278baf2db5bcd2\nhttps://git.kernel.org/stable/c/3b5ca1a674e9b0145201e4b2b8b47ea174c47d27\nhttps://git.kernel.org/stable/c/63e6c760dab0a59772e55cd7268fdbf4b9025421\nhttps://git.kernel.org/stable/c/ae1b1eb10dcf4be87f859a38d1ec06d691308232\nhttps://git.kernel.org/stable/c/c73e9f04445f361d5f19ca2edfde742ce18348ef\n",
   "aliases": "GHSA-qq63-f2qm-62qj\nCVE-2026-142857\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.37,
   "enisaIdProduct": [
     {
       "id": "0568566f-59fb-355a-8000-504a49e28da3",
@@ -311,14 +311,14 @@
       "product_version": "patch: 0"
     },
     {
-      "id": "f917bda4-3936-37e2-9598-4fc434058bd3",
+      "id": "f644aa01-98f8-38cf-8246-be8821d88ea5",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

@@ -3,23 +3,13 @@
   "enisaUuid": "23f91725-ca4d-3f6b-b31e-c3b968d4c734",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: mt76: fix memory leak in USB TX path\n\nWhen errors occur in mt76u_tx_queue_skb(), the skb is not properly\nfreed, leading to memory leaks. This happens when:\n- The queue is full\n- tx_prepare_skb() drops zero-length frames (such as WMM NULL frames)\n  to prevent hardware TX hangs\n- Buffer setup fails\n\nFix by properly releasing the skb with ieee80211_tx_status_ext() when\nthe queue is full or tx_prepare_skb() fails, and using\nmt76_tx_complete_skb() when mt76u_tx_setup_buffers() fails (since\ntx_prepare_skb() has already succeeded and may have allocated resources\nthat need cleanup)",
   "datePublished": "Nov 30, 2026, 1:25:54 PM",
-  "dateUpdated": "Nov 30, 2026, 1:25:54 PM",
+  "dateUpdated": "Dec 21, 2026, 8:13:21 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/c86f258842b5c999b98257de6c4e83a88eb1d806\nhttps://git.kernel.org/stable/c/027f0e413bb348c99a0cd1029b2fce97f8ad0b09\nhttps://git.kernel.org/stable/c/5bbfc1573665571ea59a193d40543885cc28619c\nhttps://git.kernel.org/stable/c/001c88ed4a17ea6705b7c00cf00cdd73d60078e7\nhttps://git.kernel.org/stable/c/ad626a35bd7884de79d6a3c27e70089490787838\nhttps://git.kernel.org/stable/c/82856da2d3b6a30011f4db6ea5f34c13484e0ef8\n",
   "aliases": "CVE-2026-138886\nGHSA-rv3m-x563-gx7c\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.18,
   "enisaIdProduct": [
-    {
-      "id": "179e29ef-c6f2-3b2d-ad8d-534d22e50171",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
     {
       "id": "25024c84-5572-33fd-a8d7-342a66c12ea0",
       "product": {
@@ -49,6 +39,16 @@
         }
       },
       "product_version": "b40b15e1521f7764ea8c68d5a00ecc971b673d21 <ad626a35bd7884de79d6a3c27e70089490787838"
+    },
+    {
+      "id": "6c016eb6-a772-35bf-86f1-af34a4764987",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "81d4ce2a-2c1e-3331-a9d6-a7cefb9a55ba",

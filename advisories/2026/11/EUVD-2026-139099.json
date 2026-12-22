@@ -3,12 +3,12 @@
   "enisaUuid": "eb4dd1a9-a863-31eb-8948-17c5cee81bc8",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nspi: meson-spicc: fix invalid DMA unmap on mapping failure\n\nmeson_spicc_dma_unmap() decided whether a buffer had to be unmapped by\ntesting its DMA address for non-zero. On a mapping failure\ndma_map_single() returns DMA_MAPPING_ERROR (typically non-zero), so the\nerror path in meson_spicc_transfer_one() passed that error value to\ndma_unmap_single(), unmapping an address which was never mapped. The\nsame happened for t->rx_dma on TX mapping failure, which is not written\nat all.\n\nInitialize both addresses to DMA_MAPPING_ERROR before mapping and use\ndma_mapping_error() to decide, so only buffers which were actually\nmapped are unmapped.",
   "datePublished": "Nov 30, 2026, 1:34:21 PM",
-  "dateUpdated": "Nov 30, 2026, 1:34:21 PM",
+  "dateUpdated": "Dec 21, 2026, 8:21:33 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/6a8a2e45db5f556fa4d7a1613902ef6e7b69ec79\nhttps://git.kernel.org/stable/c/4978cf22bbce163a6209b60dc3c0955fb0c8db3b\nhttps://git.kernel.org/stable/c/9d71f9fe5b5de916bded51343138b09b1eb103ed\n",
   "aliases": "CVE-2026-139394\nGHSA-3p79-m6gr-32f4\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "0043fb97-9f5e-369b-b7cc-b3425f50d751",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "18197e98353d931fc7bb2bb9ec671d3aa407831d <6a8a2e45db5f556fa4d7a1613902ef6e7b69ec79"
-    },
-    {
-      "id": "345cd450-5500-38a0-905e-cca046b56b20",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "3fd57f7e-066d-3f90-b34e-718ce7bbfbb1",
@@ -69,6 +59,16 @@
         }
       },
       "product_version": "18197e98353d931fc7bb2bb9ec671d3aa407831d <4978cf22bbce163a6209b60dc3c0955fb0c8db3b"
+    },
+    {
+      "id": "bf8ffabc-1971-35ce-888c-c06f8a00543b",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "ca9519e1-18ff-3a46-9246-ba34bb094982",

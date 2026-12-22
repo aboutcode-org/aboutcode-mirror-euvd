@@ -3,13 +3,23 @@
   "enisaUuid": "fa54550e-f300-3971-840e-83f0425f2af7",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: gianfar: clear the pending Rx skb when freeing the Rx ring\n\ngfar_clean_rx_ring() keeps a frame that spans several Rx buffers in\nrx_queue->skb between NAPI polls. When the interface is stopped (close,\nMTU change, reset), free_skb_rx_queue() frees that skb but leaves the\npointer set, and nothing clears it when the rings are set up again.\n\nAfter the restart, gfar_clean_rx_ring() picks up the stale pointer. The\nfirst buffer it sees has RXBD_FIRST set, so the overrun handling frees\nthe skb a second time. By then the skb has usually been reallocated, so\nthe second free releases another owner's skb and data while they are\nstill in use.\n\nClear rx_queue->skb after freeing it.\n\nHit during development, as intermittent kernel panics in our automated\nregression on an NXP LS1021A board (eTSEC), in an L2 Ethernet traffic\ntest that shuts and re-enables ports. It was seen on 6.6, 6.12 and\n6.18 based kernels, crashing in unrelated places such as\nkmem_cache_alloc() called from build_skb() in gfar_poll_rx_sq().\nWith the fix, the same test ran 90 bounces with no warnings or crashes.",
   "datePublished": "Dec 7, 2026, 1:27:37 AM",
-  "dateUpdated": "Dec 7, 2026, 1:32:34 AM",
+  "dateUpdated": "Dec 21, 2026, 8:40:02 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/05937a0c18079cf7752cf7344a3d40cce0d2dca5\nhttps://git.kernel.org/stable/c/64404b65a5ffa4c462c53c53bf970ebd1b2b3308\nhttps://git.kernel.org/stable/c/dc2cac0c7d1956206099fae56061824324cfe86b\nhttps://git.kernel.org/stable/c/0e2aec986ad3ce65d9ec6abcf48ac929c96603d5\nhttps://git.kernel.org/stable/c/4eeee54b4e4cf8fc2a3ad9c2b5a614cd765a1858\nhttps://git.kernel.org/stable/c/c35761f43c582460b45429f51be5c2a0f07ed9af\n",
   "aliases": "GHSA-wmw3-82hg-ghq2\nCVE-2026-143524\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.39,
   "enisaIdProduct": [
+    {
+      "id": "003acb85-cab3-3241-b602-79267e12f7eb",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "23375c2d-e818-3553-8f49-9c68e8f800bb",
       "product": {
@@ -109,16 +119,6 @@
         }
       },
       "product_version": "75354148ce697266b57c13d051ddffa3bb75fc9e <4eeee54b4e4cf8fc2a3ad9c2b5a614cd765a1858"
-    },
-    {
-      "id": "a9f8d116-f1f1-3186-a7ef-f585ad59328e",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
     },
     {
       "id": "b529264e-d21a-36a9-84df-309cd2fb3671",

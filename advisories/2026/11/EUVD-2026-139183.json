@@ -3,13 +3,23 @@
   "enisaUuid": "2fb77bab-beb4-3026-af72-3c317897b524",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nALSA: info: Fix memory leak at card removal\n\nThe fix for potential deadlock at disconnection by the commit\nc7a606519533 (\"ALSA: info: Fix potential deadlock at disconnection\")\nclears card->proc_root pointer at snd_info_card_disconnect(), in order\njust to be sure.  But this leads to a memory leak of card->proc_root\ncontent that should have been released at a later call of\nsnd_info_card_free().\n\nFor addressing the memory leak, simply drop the card->proc_root\nclearance at snd_info_card_disconnect().\n\nSince card->proc_root might be still looked at in\nsnd_info_card_id_change() that may be running concurrently during the\nconnection procedure, add a sanity check there, too.",
   "datePublished": "Nov 30, 2026, 1:35:06 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:06 PM",
+  "dateUpdated": "Dec 21, 2026, 8:22:53 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/8e2a01649b529b4baa90c38af621f2ecf381860c\nhttps://git.kernel.org/stable/c/4b5567888516594bf2595ddd927a7bf664eb2cc1\nhttps://git.kernel.org/stable/c/d4b27352e4e1f764535ecce3bed36fa0f3b4e446\nhttps://git.kernel.org/stable/c/cc045f5e432e7c647737f2fa1c95b296ed070b4e\nhttps://git.kernel.org/stable/c/94b93c64b5ef07af6aca8efac7ada1a94cfcad5c\nhttps://git.kernel.org/stable/c/a3e8eec7692eac706ba0934fa18453e46acd1a08\n",
   "aliases": "CVE-2026-139477\nGHSA-fgm8-p4gf-cch9\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
+    {
+      "id": "0234ad3f-219a-3df9-a12f-47f955b6cc22",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "03c3e069-1395-33fc-9373-9aecad6d6379",
       "product": {
@@ -229,16 +239,6 @@
         }
       },
       "product_version": "6.1.64 <6.1.193"
-    },
-    {
-      "id": "c5ca0b35-a255-3154-9b27-9c3260241136",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "ce269cee-3ff0-3646-88a7-dcf86cc41bf4",

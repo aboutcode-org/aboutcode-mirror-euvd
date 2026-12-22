@@ -3,13 +3,23 @@
   "enisaUuid": "9b27cae1-cf17-3063-94b7-417231de0c47",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nublk: pin module while release work is pending\n\nublk_ch_release() takes a device reference and queues exit_work.  The VFS\nmodule reference held through the file operations is dropped after\n->release() returns.  A queued work item does not acquire its own module\nreference for the callback.\n\nConsequently, normal module removal can start while exit_work is pending or\nexecuting.  In addition to the worker callback itself, the final device put\ncan invoke ublk_cdev_rel(), which is also module code.\n\nTake a module reference while ->release() is still covered by the file\noperations reference and drop it only after the worker has completed its\nfinal device put.  A rearming worker retains the same reference.\n\nMerely canceling exit_work during module exit is insufficient.  The worker\nis the terminal path for the device reference taken by ublk_ch_release(),\nso its cancellation would strand that reference and skip the associated\ncleanup.",
   "datePublished": "Nov 30, 2026, 1:23:21 PM",
-  "dateUpdated": "Nov 30, 2026, 1:23:21 PM",
+  "dateUpdated": "Dec 21, 2026, 8:11:25 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/448dba9b2af31f445933a1f3026669619280f20c\nhttps://git.kernel.org/stable/c/20b5467b12954359dd65120cbccb63b4083b9931\nhttps://git.kernel.org/stable/c/afc9cde716b29ce814798d649a95f9128ba42b43\n",
   "aliases": "CVE-2026-100044\nGHSA-fp97-47qc-p5v4\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
+    {
+      "id": "1b6be210-75eb-367b-97ed-ab64acb6ecfd",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "1e5f9a51-9fd2-3eb4-aef7-5aabff3700ec",
       "product": {
@@ -49,16 +59,6 @@
         }
       },
       "product_version": "patch: 6.18.63"
-    },
-    {
-      "id": "36c7cfbf-890f-3f80-ba2d-1dd355260301",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "60b942a9-68c2-3e34-b1b9-f65978fe0541",

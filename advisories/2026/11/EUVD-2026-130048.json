@@ -3,12 +3,12 @@
   "enisaUuid": "639e8f20-ded8-3941-a587-15e98a165f29",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nxfs: fix correction of unwritten extents in quota file data fork\n\nLOLLM noticed a couple of problems with the code that fixes unwritten\nmappings in the quota file's data fork: first, we should zero the ondisk\ncontents as part of converting them to \"unwritten\" just in case we crash\nshortly after the conversion.  Second, and more importantly, it noticed\nthat we fail to resynchronize the iext tree cursor after modifying the\niext tree.  If the tree shape changes, we could be in a world of hurt.\nThird, we should force a quotacheck if we reset an ondisk dquot.  Fix\nall issues.",
   "datePublished": "Nov 19, 2026, 2:23:29 PM",
-  "dateUpdated": "Nov 19, 2026, 2:39:07 PM",
+  "dateUpdated": "Dec 21, 2026, 8:52:06 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/d81cc4b379f0ad4cad022896a174313fdba5a780\nhttps://git.kernel.org/stable/c/9702d68ad6264299994b188d2c835dd062a45217\nhttps://git.kernel.org/stable/c/696ef990e101edb4489782301f5a39cfc496bb9d\nhttps://git.kernel.org/stable/c/6f2792720673f569fa3e1f68181b9d6fd26802b5\n",
   "aliases": "GHSA-jpf7-f23f-7jf3\nCVE-2026-99390\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "296901a6-e817-3ab3-9aad-dda8f7fe5701",
@@ -91,14 +91,14 @@
       "product_version": "a5b91555403e3a09ae00bed85fc78b60801dda24 <9702d68ad6264299994b188d2c835dd062a45217"
     },
     {
-      "id": "e30038f3-6fed-31c5-b8a7-2a4126ad62f0",
+      "id": "e138712d-42b3-38ef-988e-b655aa80edab",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "effbac13-1ae9-3c4e-91fe-e1fa35892190",

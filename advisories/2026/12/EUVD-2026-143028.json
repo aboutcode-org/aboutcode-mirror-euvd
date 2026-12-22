@@ -3,12 +3,12 @@
   "enisaUuid": "113595d0-5dc3-3a7e-93f2-d1fb605b93c3",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbtrfs: zoned: fix double free of bitmaps on clone failure\n\nbtrfs_clone_dev_zone_info() duplicates the original orig_dev->zone_info\nwith kmemdup(), which also copies the seq_zones, empty_zones and\nactive_zones pointers. The clone then replaces them one by one with\nfresh bitmaps. If one of the allocations fails, the error path frees all\nthree pointers, including those not yet replaced, which still point to\nthe bitmaps owned by the original device.\n\nClear the three pointers right after kmemdup() so the error path only frees\nwhat this function allocated.",
   "datePublished": "Dec 3, 2026, 9:22:25 AM",
-  "dateUpdated": "Dec 6, 2026, 12:41:50 AM",
+  "dateUpdated": "Dec 21, 2026, 8:37:43 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/730b806b11115cbb924cfe391ac5dd53136fe298\nhttps://git.kernel.org/stable/c/ef4bc10e148e94820ada5bcb6e1cec1218198e47\nhttps://git.kernel.org/stable/c/d327f5adaf1af9cb399f988570f57e784481863d\nhttps://git.kernel.org/stable/c/1c1b485bf2a79180e41204ac93b73f4731bb3557\nhttps://git.kernel.org/stable/c/c8b32df27f50d28e3ef2601e0ef578e47dc72e12\nhttps://git.kernel.org/stable/c/8c66a6aa59a5df1d672d72b7cd379d897ff73200\n",
   "aliases": "GHSA-4jhv-gj8w-jrfg\nCVE-2026-143378\n",
   "assigner": "Linux",
-  "epss": 0.31,
+  "epss": 0.32,
   "enisaIdProduct": [
     {
       "id": "00ce5eaf-0f7d-3ef2-be8b-3516cbb18458",
@@ -101,6 +101,16 @@
       "product_version": "patch: 0"
     },
     {
+      "id": "6128c868-9fbe-3471-9750-d3ec03837228",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "7cb124bc-970e-3b1b-9a27-f0427a01a46e",
       "product": {
         "name": "Linux",
@@ -149,16 +159,6 @@
         }
       },
       "product_version": "patch: 6.12.120"
-    },
-    {
-      "id": "d7ec604f-5cb6-3867-a900-e91fe8edfb3f",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
     },
     {
       "id": "df12c2d4-ffbd-3fe5-9656-ed06344b7aca",

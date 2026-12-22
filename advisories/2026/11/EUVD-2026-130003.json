@@ -3,14 +3,14 @@
   "enisaUuid": "b94d88a6-b0c8-3f28-8852-09ffae2c59cd",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nKVM: nSVM: Reject KVM_SET_NESTED_STATE if L1 has EFER.LMA=1 && EFER.LME=0\n\nReject KVM_SET_NESTED_STATE if the incoming L1 host state has what is\neffectively an impossible EFER combination of LMA=1 but LME=0, i.e. if the\nstate says long mode is active but not enabled.  Unlike VMX, SVM doesn't\nhave an explicit consistent check for the illegal combination; presumably\nhardware simply ignores EFER.LMA if EFER.LME=0.\n\nUnfortunately, KVM doesn't ignore EFER.LMA in this case and consumes the\nillegal state when constructing the shadow MMU for L2.  E.g. if userspace\nalso clears CR4.PAE, then kvm_calc_cpu_role() will compute a role with 4 or\n5 levels of paging, but shadow_mmu_init_context() will wire up the MMU to\nuse the paging32 template, which maxes out its levels at 2.\n\nNote, the \"real badness\" is effectively the same as what happened with the\nnVMX bug fixed by commit 112e66017bff (\"KVM: nVMX: add missing consistency\nchecks for CR0 and CR4\").  Unfortunately, the sanity check added by commit\n72e2fb24a0b0 (\"KVM: x86/mmu: Bug the VM if a vCPU ends up in long mode\nwithout PAE enabled\") doesn't work for this case, since L2 state is active\nat the time of the page fault, but it's L1 that has the bad state.",
   "datePublished": "Nov 19, 2026, 2:21:53 PM",
-  "dateUpdated": "Nov 23, 2026, 8:01:40 AM",
+  "dateUpdated": "Dec 21, 2026, 8:51:23 AM",
   "baseScore": 7.8,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
   "references": "https://git.kernel.org/stable/c/db914162770d60faaff53b3ed68e4785ac219072\nhttps://git.kernel.org/stable/c/fb11e2b98cb543df5b7e955a991e72163d902fa9\nhttps://git.kernel.org/stable/c/bd10bd806e1a30a905a0595d6c5add3c2a05cc03\nhttps://git.kernel.org/stable/c/08cb539fdd19ea7093af55c6b97d4d7a198aa247\nhttps://git.kernel.org/stable/c/c0b29d523ef363d1d7ccfb3199f0126b22a61f66\nhttps://git.kernel.org/stable/c/98362865bb626bb5e76cede98555d7cd4fefc016\nhttps://git.kernel.org/stable/c/81c460713ca62fa33ee1241fda1ddaf099facb32\nhttps://git.kernel.org/stable/c/5dc500a354cc8e109df678076ae3488094649468\n",
   "aliases": "GHSA-2r95-vj92-8r98\nCVE-2026-99345\n",
   "assigner": "Linux",
-  "epss": 0.2,
+  "epss": 0.16,
   "enisaIdProduct": [
     {
       "id": "1dd246b0-42a9-381c-bf36-f184f94f4847",
@@ -71,6 +71,16 @@
         }
       },
       "product_version": "patch: 6.1.193"
+    },
+    {
+      "id": "770599f7-61fe-3c9c-ac14-b04df7015f43",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "877a7ed1-a6ef-3ccc-b65b-0e5c857fa40b",
@@ -151,16 +161,6 @@
         }
       },
       "product_version": "patch: 5.15.226"
-    },
-    {
-      "id": "bc27d2aa-edba-39fd-aaca-ed271cf4d8b4",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "f075c882-67c5-3bd5-9d78-2941342f2655",

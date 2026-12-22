@@ -3,12 +3,12 @@
   "enisaUuid": "a0a3d846-d0de-3b84-8ef0-036680da43f2",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nexfat: dirty all new pages when extending valid_size\n\nIn the current code, exfat_zero_new_range() does not mark non-uptodate\npages as dirty, which may cause some blocks within a page to not be\nwritten back.\n\nThis commit no longer checks each block in a non-uptodate page\nindividually. Instead, it reads the entire page back into the cache and\nthen writes it back as a whole. This allows concurrent writes and zeroing\noperations to be synchronized using the folio lock.",
   "datePublished": "Nov 30, 2026, 1:18:45 PM",
-  "dateUpdated": "Nov 30, 2026, 1:18:45 PM",
+  "dateUpdated": "Dec 21, 2026, 9:01:51 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/8f37990a1a23381fab5e101a322b9ee9377858fa\nhttps://git.kernel.org/stable/c/03ac97285b699954fa7bc24f8b6cdc1830c94d28\n",
   "aliases": "CVE-2026-99971\nGHSA-4cvw-w4rr-874v\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.29,
   "enisaIdProduct": [
     {
       "id": "0539051e-6ee5-396c-af76-d9161dfc95e9",
@@ -61,14 +61,14 @@
       "product_version": "24f20986b253c3e4eb13ebe3c2007d1d352408a6"
     },
     {
-      "id": "9971e25e-0823-3716-9038-dbe2daec2a26",
+      "id": "867239cd-9739-3b40-8b32-cdae87df589e",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "d3dff2ce-f49d-3f7f-a297-541570045f26",

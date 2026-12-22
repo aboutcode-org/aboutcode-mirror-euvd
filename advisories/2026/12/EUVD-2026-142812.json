@@ -3,12 +3,12 @@
   "enisaUuid": "e6c9a16b-0094-30d5-9744-98e3380ab78e",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\niio: accel: kxsd9: Fix potential use-after-free on removal\n\nUnregistering an IIO device with an active triggered buffer detaches its\npoll function. Freeing the poll function first can therefore make\niio_device_unregister() access freed memory.\n\nUnregister the device before cleaning up the triggered buffer.\n\nThis issue was found by our static analysis tool under development.",
   "datePublished": "Dec 3, 2026, 9:16:52 AM",
-  "dateUpdated": "Dec 6, 2026, 12:33:46 AM",
+  "dateUpdated": "Dec 21, 2026, 8:31:03 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/3417ed399119c53871ca908a26d43e7661eda8f8\nhttps://git.kernel.org/stable/c/4eafda6f8461e0186ad401574521ef5b92324a76\nhttps://git.kernel.org/stable/c/e165dbf2cd16c5635f0601066a265998d1f506ea\nhttps://git.kernel.org/stable/c/d8f04a9756bad1fc1a3e1eb9c95662967e2d494c\nhttps://git.kernel.org/stable/c/436a805cb13817a94390605cde25f1eefc6ae1e8\nhttps://git.kernel.org/stable/c/f21d404b1f7ac52a0e98cc6557f74cab721a2e42\nhttps://git.kernel.org/stable/c/bffe72f91259b9500823780c1d1bfc04ce70bded\nhttps://git.kernel.org/stable/c/fd7334314f63a3a2a4927f209b2ca0e33d111840\n",
   "aliases": "CVE-2026-142963\nGHSA-8273-7gxh-9wjv\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.18,
   "enisaIdProduct": [
     {
       "id": "1451f3ca-78bd-3332-83e6-4a143d3f72e2",
@@ -101,6 +101,16 @@
       "product_version": "patch: 6.1.194"
     },
     {
+      "id": "97f0312c-3fba-3a96-b2fd-f531304b6c24",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "995b348d-53b6-35ed-949f-8f6a22fad4b0",
       "product": {
         "name": "Linux",
@@ -109,16 +119,6 @@
         }
       },
       "product_version": "patch: 6.12.120"
-    },
-    {
-      "id": "a13abde1-f67f-33dc-ad8b-035076a2179a",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
     },
     {
       "id": "b09c7e70-0d19-33d5-bc5c-22ed74a72ff6",

@@ -3,7 +3,7 @@
   "enisaUuid": "d6030ac7-c36a-3e4f-b457-491bd70cc06c",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nusb: dwc3: gadget: Reject requests to a disabled endpoint\n\n__dwc3_gadget_ep_disable() releases the lock while giving back requests,\nand DWC3_EP_ENABLED is only cleared afterward. A function driver can\nqueue a new request in this window, and the driver would start a\ntransfer on an endpoint that is already disabled in hardware.\n\nClear DWC3_EP_ENABLED before giving back the requests, and reject\nrequests queued to an endpoint that is not enabled.",
   "datePublished": "Dec 3, 2026, 9:17:13 AM",
-  "dateUpdated": "Dec 6, 2026, 12:34:16 AM",
+  "dateUpdated": "Dec 21, 2026, 8:31:21 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/62f74126408ec0dd5ed082565b8787cf4ebb5db5\nhttps://git.kernel.org/stable/c/9aef3aebd8bf142efd7e29509ae5102b65eea12a\nhttps://git.kernel.org/stable/c/dbcecbb247d43bfcc9c3e1833879270a9145391c\nhttps://git.kernel.org/stable/c/4841f7eecd4fd3cc3e2018932515bfecbc977c2b\nhttps://git.kernel.org/stable/c/538d83fcd3c1914c04b54b4c9e381d6b3c7a93c5\nhttps://git.kernel.org/stable/c/5eb11b1647b0534b3a61a21473d77ebf4ffbed7c\n",
   "aliases": "CVE-2026-142982\nGHSA-r4h8-979r-58w7\n",
@@ -49,6 +49,16 @@
         }
       },
       "product_version": "72246da40f3719af3bfd104a2365b32537c27d83 <538d83fcd3c1914c04b54b4c9e381d6b3c7a93c5"
+    },
+    {
+      "id": "3336cd69-5383-3ab4-850f-0619ad693895",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "3d74c2da-6232-38c8-95ad-b909f93b87fe",
@@ -109,16 +119,6 @@
         }
       },
       "product_version": "72246da40f3719af3bfd104a2365b32537c27d83 <62f74126408ec0dd5ed082565b8787cf4ebb5db5"
-    },
-    {
-      "id": "b0e8e1e2-0cba-3003-9c4e-b68ab429d01c",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
     },
     {
       "id": "cc289b1e-8d7d-3741-97df-62904ff69cc8",

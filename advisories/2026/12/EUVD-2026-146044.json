@@ -3,12 +3,12 @@
   "enisaUuid": "46a6ef5a-5a48-368b-9555-e4749ba4fa51",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nipvs: reject FTP control ports as data ports\n\nThe FTP helper must not treat a configured control port as a data port.\nAccepting such a port can leave IPVS connections in a state that leads\nto recursive expiration and kernel stack exhaustion.\n\nReject zero and configured control ports before creating passive data\nconnections. For active mode, reject a zero client port and a derived\ndata port that is itself a configured control port.",
   "datePublished": "Dec 7, 2026, 1:28:34 AM",
-  "dateUpdated": "Dec 7, 2026, 1:35:17 AM",
+  "dateUpdated": "Dec 21, 2026, 8:40:53 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/954fac7b8edf111103ba7d9f4f8034a756987b02\nhttps://git.kernel.org/stable/c/dd32ac24c91b36d5b2afee88d92bc5cad451ccb7\nhttps://git.kernel.org/stable/c/bff457732948fb7762146715e0ba1167883dd493\nhttps://git.kernel.org/stable/c/47099b3e525b639ac6c1cd8c868fe5ac22b2765f\nhttps://git.kernel.org/stable/c/be95d81f0d73e65a66ac4e866128714322893a94\nhttps://git.kernel.org/stable/c/a107e150e105836bb5349cdee14541d4995009ea\n",
   "aliases": "CVE-2026-143577\nGHSA-w692-rj5c-p4gf\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.4,
   "enisaIdProduct": [
     {
       "id": "0c81f741-d4e7-3881-8874-0c893d6a8b3d",
@@ -31,6 +31,16 @@
       "product_version": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 <a107e150e105836bb5349cdee14541d4995009ea"
     },
     {
+      "id": "2daaccf0-4651-3571-b684-2d739df0ebd4",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "35a06db2-30fb-34a4-a2e7-3db67b84917b",
       "product": {
         "name": "Linux",
@@ -49,16 +59,6 @@
         }
       },
       "product_version": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 <954fac7b8edf111103ba7d9f4f8034a756987b02"
-    },
-    {
-      "id": "52f64896-ad90-3e61-8a06-5b72c818d840",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
     },
     {
       "id": "6a41f13d-12f3-3041-9d2b-50c0cae44523",

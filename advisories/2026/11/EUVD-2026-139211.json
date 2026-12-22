@@ -3,13 +3,23 @@
   "enisaUuid": "e3ab966a-2004-3d2f-b96f-378e4139df06",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: mm81x: validate n_channels in disabled channels response\n\nmm81x_mac_check_fw_disabled_chans() iterates over n_channels entries of\nthe firmware response without validating the response length against\nthe array size. A firmware response with n_channels larger than\nARRAY_SIZE(mors_s1ghz_channels) reads past the end of the response\nbuffer. To fix, make sure we validate the length prior to use.\n\n[slightly reword commit message]",
   "datePublished": "Nov 30, 2026, 1:35:22 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:22 PM",
+  "dateUpdated": "Dec 21, 2026, 8:23:20 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/956574857864824a571e682c25706748e1a8ee4f\nhttps://git.kernel.org/stable/c/ad130fe516914076f3fb11940b1bf9181de04425\n",
   "aliases": "CVE-2026-139505\nGHSA-fp53-f6fj-vww6\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
+    {
+      "id": "29e38b98-e1a8-35cb-a6df-f8466c2d4c17",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "3a861ba0-3807-3289-ae3c-c93b5020c17b",
       "product": {
@@ -19,16 +29,6 @@
         }
       },
       "product_version": "7.3"
-    },
-    {
-      "id": "567d43fe-84f9-36a8-9859-c5eb65c16c61",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "80c1335b-13ac-394e-a84d-9647dfc4d89f",

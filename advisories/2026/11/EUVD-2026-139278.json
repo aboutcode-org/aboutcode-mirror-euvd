@@ -3,12 +3,12 @@
   "enisaUuid": "7ed4d680-b80e-3a04-bbf6-b4f4f6c8f6d4",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nRDMA/siw: Fix length of first chunk in siw_try_1seg()\n\nWhen a short-single SGE payload crosses a page boundary, siw_try_1seg()\ncomputes the length of the first chunk as the amount that spills into\nthe second page instead of the amount left in the first page\n\n\tpart = bytes - (PAGE_SIZE - off);\n\nUse the remaining length of the first page as the first chunk.",
   "datePublished": "Nov 30, 2026, 1:35:59 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:59 PM",
+  "dateUpdated": "Dec 21, 2026, 8:24:24 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/b72d332d2800192c8e6c7dc0ac8d77c73869c50c\nhttps://git.kernel.org/stable/c/e7bb1949e7eb10f482334eacbdc24df477c4d55e\nhttps://git.kernel.org/stable/c/bd724bf29977bf3f066bf966a72a798090076f57\nhttps://git.kernel.org/stable/c/e6bd039515dbf9a0ec243af95aa49ab6b0ea38d8\nhttps://git.kernel.org/stable/c/8f0a5dddc8e5c6798b71a84a221fd49680095292\nhttps://git.kernel.org/stable/c/8752ce858b3b789948986791e72ccb8e4aa8f9ae\nhttps://git.kernel.org/stable/c/60b08fdff6a878423bb27ca3dba3ee629df13715\nhttps://git.kernel.org/stable/c/aac27aa8c5cfe3c3c6029b9c0f1113e0a53329de\n",
   "aliases": "CVE-2026-139572\nGHSA-892f-rghx-mvxx\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "06ea7f4f-c2b6-32bb-a162-48d713919469",
@@ -121,6 +121,16 @@
       "product_version": "b9be6f18cf9ed04dd8087cb9d69de6e90d8ceb08 <e7bb1949e7eb10f482334eacbdc24df477c4d55e"
     },
     {
+      "id": "b3403f5f-1089-3b75-981f-019557b4e5bd",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "c5b66cca-645c-3915-9ebe-9d8568c346c2",
       "product": {
         "name": "Linux",
@@ -149,16 +159,6 @@
         }
       },
       "product_version": "b9be6f18cf9ed04dd8087cb9d69de6e90d8ceb08 <b72d332d2800192c8e6c7dc0ac8d77c73869c50c"
-    },
-    {
-      "id": "d9452984-0007-3528-af75-13f95b05ecfe",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "e1bc110f-58aa-36a7-93c1-c59d7398dfb8",

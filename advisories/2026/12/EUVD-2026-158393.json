@@ -3,12 +3,12 @@
   "enisaUuid": "dfd59c14-0ea2-3a94-9725-df1460bab71c",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndm-integrity: don't attempt to commit journal on disabled device\n\nIf the device is disabled due to an error, we shouldn't attempt to flush\nthe journal. We jump straight to the label release_flush_bios, that will\ncall do_endio on all queued bios. do_endio will terminate the bios with\nthe error.\n\nThis fixes WARN_ON in the function pad_uncommitted reported by syzkaller.",
   "datePublished": "Dec 16, 2026, 3:17:37 PM",
-  "dateUpdated": "Dec 16, 2026, 3:17:37 PM",
+  "dateUpdated": "Dec 21, 2026, 8:44:56 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/6a6bb806aca0769dd2ca71a2be02680943aeb302\nhttps://git.kernel.org/stable/c/2897307f98c917017426e352bb94a998b93af310\nhttps://git.kernel.org/stable/c/b5fdf3d05c50ecc16366e6cf66556a5bbe2fa813\nhttps://git.kernel.org/stable/c/0d2e3d8667024f7ef822337ba9d065a33c4462c3\nhttps://git.kernel.org/stable/c/6b60c82ee5125f9e7088850fa290f1310a13951c\nhttps://git.kernel.org/stable/c/1bc26efb5dda9e01cfc1b9898f7488afdd874231\nhttps://git.kernel.org/stable/c/ff738a559c64849a5eab7485601bbaf63ec251c4\nhttps://git.kernel.org/stable/c/e5e03918fbec31f0c896f4f43c2bd2aadf35d43d\n",
   "aliases": "CVE-2026-145937\nGHSA-8g9c-4hw4-6p2g\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.38,
   "enisaIdProduct": [
     {
       "id": "2694761e-8d32-3610-aaee-6f2d53fb56c4",
@@ -81,6 +81,16 @@
       "product_version": "7eada909bfd7ac90a4522e56aa3179d1fd68cd14 <6b60c82ee5125f9e7088850fa290f1310a13951c"
     },
     {
+      "id": "71290806-32b3-30dc-9196-9904149a6e8c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "89dad05e-f700-3772-bff7-18b431b5869b",
       "product": {
         "name": "Linux",
@@ -119,16 +129,6 @@
         }
       },
       "product_version": "patch: 0"
-    },
-    {
-      "id": "baaa4979-a794-35be-a4d4-ae99cd8e5f22",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
     },
     {
       "id": "c29fdf85-b7be-305a-8777-38f1bb82543a",

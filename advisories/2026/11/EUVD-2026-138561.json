@@ -3,12 +3,12 @@
   "enisaUuid": "88617e9b-063d-387b-820a-5b8b3d5f545f",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsoc: fsl: dpio: Free the IRQ before releasing the I/O object\n\nThe DPIO interrupt handler accesses priv->io, but dpaa2_dpio_remove()\nreleases that object before tearing down the interrupts. The IRQ was\nrequested with devm_request_irq(), and unregister_dpio_irq_handlers()\nonly clears its affinity hint. fsl_mc_free_irqs() returns IRQ resources\nto the MC resource pool without freeing the handler. An interrupt can\ntherefore access the freed I/O object before devres releases the IRQ.\n\nExplicitly free the managed IRQ in unregister_dpio_irq_handlers() before\nreturning its resource to the pool, and perform IRQ teardown before\nreleasing the I/O object. This also waits for an in-flight handler while\nthe object is still valid.\n\nThis issue was identified during our ongoing static-analysis research\nwhile reviewing kernel code.",
   "datePublished": "Nov 30, 2026, 1:25:38 PM",
-  "dateUpdated": "Nov 30, 2026, 1:25:38 PM",
+  "dateUpdated": "Dec 21, 2026, 8:12:54 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/45f2a94f4feed5eb380feca4a91a67259c4db972\nhttps://git.kernel.org/stable/c/a799df8a618f8dc59b33e53368942f88ddc10610\nhttps://git.kernel.org/stable/c/f05ac5b76b5ee29c1b44234ac87e516e2697bafd\nhttps://git.kernel.org/stable/c/e628d0b0145c3a177f1c21f6879ed5405e87489b\nhttps://git.kernel.org/stable/c/af6c94650761ee506f069e5a9150cae7c6f4d1cc\nhttps://git.kernel.org/stable/c/c3575058ef57d31dc12c544cee9653289b851036\nhttps://git.kernel.org/stable/c/bf413f565ad9bef90ebfb91668de3ae28d3965a6\nhttps://git.kernel.org/stable/c/a7831c657c90e8f9165f6bbe0cc56262fee075e8\n",
   "aliases": "CVE-2026-138858\nGHSA-j6f8-rvr8-f2rm\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "252fe374-4276-338a-a024-05848f6855c2",
@@ -41,14 +41,14 @@
       "product_version": "patch: 5.10.275"
     },
     {
-      "id": "4ef03b06-5037-3753-a114-fd5eb1cca301",
+      "id": "3c960089-b0d1-352c-a216-91142b612c67",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "69665fc3-215b-3da6-a9f1-ed298f02b619",

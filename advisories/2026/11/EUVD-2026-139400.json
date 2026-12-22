@@ -3,12 +3,12 @@
   "enisaUuid": "9f428bfe-b509-3866-927d-85d7b8940466",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nf2fs: quota: fix stale lock holder on remount failure\n\nF2FS remount can fail while duplicating a journalled quota file name.\n\nf2fs_remount()\n- sbi->umount_lock_holder = current\n- kstrdup(F2FS_OPTION(sbi).s_qf_names[i])\n  : fails\n- free previously duplicated names\n- return -ENOMEM\n\nThe direct return leaves umount_lock_holder pointing at the failed\nremount context.  A later checkpoint may then wrongly treat another\ncontext as the s_umount lock holder.\n\nAdd a restore_holder cleanup path and use it before returning -ENOMEM.",
   "datePublished": "Nov 30, 2026, 1:37:06 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:06 PM",
+  "dateUpdated": "Dec 21, 2026, 8:26:21 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/36495467cf1f1ccf541a3d57a811b366faa7c273\nhttps://git.kernel.org/stable/c/c602d781630a5c55ddc4d414108aa7ff24e4de53\nhttps://git.kernel.org/stable/c/f69b6cbb7f9bdc681d5b11bcd8c5ba133f8ab3d6\nhttps://git.kernel.org/stable/c/3f140a60c92a5e2e9885adac70cd3686ba4ee19a\n",
   "aliases": "GHSA-8ffq-xx7v-263f\nCVE-2026-139694\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "0c83be99-6795-3edc-af2c-91c4ca6c5442",
@@ -91,14 +91,14 @@
       "product_version": "patch: 6.12.119"
     },
     {
-      "id": "b1ddd16b-b413-33b1-a332-16e9675a1390",
+      "id": "a1c02b48-cf5a-30b6-9aa3-6c8162c3c5aa",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "b1f416f7-38f2-3c47-8332-868c422524a3",

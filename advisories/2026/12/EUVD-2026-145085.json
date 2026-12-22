@@ -3,13 +3,23 @@
   "enisaUuid": "7e0ebda8-e56a-3144-a4ed-73270ade15b1",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncrypto: qat - avoid OOB read when stripping RSA leading zeros\n\nThe logical AND operator uses short-circuit evaluation: the first\noperand is always evaluated, while the second is evaluated only if\nthe first is true. Because the first operand dereferences a pointer,\nit may cause an out-of-bounds access before the bounds check in the\nsecond operand is evaluated.\n\nResolve this by checking the vlen prior to the pointer being dereferenced.",
   "datePublished": "Dec 5, 2026, 1:41:35 AM",
-  "dateUpdated": "Dec 5, 2026, 1:41:35 AM",
+  "dateUpdated": "Dec 21, 2026, 8:38:59 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/4bf23041536d02008610b152f3e93bee0aba872a\nhttps://git.kernel.org/stable/c/146ed488e74edaaebdee922f82901eafa2ae1c29\nhttps://git.kernel.org/stable/c/e27e3ede7a65e1a5e58e7a46b3e85d9cfb066c23\nhttps://git.kernel.org/stable/c/e4f4ed956733a562a77a515201d737eda14dbb52\nhttps://git.kernel.org/stable/c/a18c2bdb4686de91b24020e1590ee5e7d7886e2a\nhttps://git.kernel.org/stable/c/ae9ea939ad52e5f4dca93f49e5f62a1b88bf7cb5\nhttps://git.kernel.org/stable/c/39634fe8cee9833891290cf5174cf06472ecef83\nhttps://git.kernel.org/stable/c/ac508238898058f0b09b18a7891fb31279617781\n",
   "aliases": "GHSA-x9gq-v456-97rg\nCVE-2026-143456\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.29,
   "enisaIdProduct": [
+    {
+      "id": "15646bd4-817e-3be1-879f-4d8d1a1f8125",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "175ccc4a-446d-3c29-850c-eb11899bf81d",
       "product": {
@@ -109,16 +119,6 @@
         }
       },
       "product_version": "patch: 7.3.6"
-    },
-    {
-      "id": "7de8868e-3041-3e43-b20b-963cb80c3c1d",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "84980c03-96db-3105-b908-5576be9bc937",

@@ -3,12 +3,12 @@
   "enisaUuid": "394f6e74-7e2f-3ea0-817a-b21f14928c33",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nHID: wacom: Advertise SW_MUTE_DEVICE capability prior to registration\n\nInput subsystem guidelines require that device capabilities are advertised\nbefore the input device is registered.  The Wacom driver was violating\nthis by advertising the SW_MUTE_DEVICE capability post-registration in\nwacom_set_shared_values() (and duplicating it in device-specific setup\ncases).\n\nResolve this by moving the SW_MUTE_DEVICE capability setup to\nwacom_setup_touch_input_capabilities() for all touch devices that support\nit.\n\nFor generic touch devices whose capabilities depend on mute switch\nusages parsed from a sibling Pen/Pad interface, defer registration\nwith -EPROBE_DEFER until the sibling has parsed its descriptors and\ninitialized shared capabilities.",
   "datePublished": "Nov 19, 2026, 2:43:34 PM",
-  "dateUpdated": "Nov 23, 2026, 8:03:30 AM",
+  "dateUpdated": "Dec 21, 2026, 8:53:47 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/06e705c79a5e88b71044a778cb361e1a475a0bf1\nhttps://git.kernel.org/stable/c/0428166e57234e08e79134942010f4dc550131d7\nhttps://git.kernel.org/stable/c/16d8717209b0991fa71c0ee75b03294382df57ce\nhttps://git.kernel.org/stable/c/560dbe955f2f591fe3fbfd0aec8e01ac1e338e74\nhttps://git.kernel.org/stable/c/64a4b7b20f864687dc3da88bd2acfccdf8056ce6\nhttps://git.kernel.org/stable/c/1df501b62a2fa6bc24c74a8eefba61ffc1cf6bea\nhttps://git.kernel.org/stable/c/9970418ce814d13396778694a5170073449dcd34\nhttps://git.kernel.org/stable/c/ba16e5ffbaa10fde960918d69af5e49f2b3fdd5e\n",
   "aliases": "GHSA-7hhm-c99x-4jvm\nCVE-2026-99492\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "179de160-7e45-3f21-a00e-b3d6eef88bbc",
@@ -81,16 +81,6 @@
       "product_version": "patch: 6.1.193"
     },
     {
-      "id": "6473f874-c56d-3ad6-a986-d4e44a4e1e0b",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "6ddd1455-b58e-34d1-a701-731f27af3506",
       "product": {
         "name": "Linux",
@@ -99,6 +89,16 @@
         }
       },
       "product_version": "d2ec58aee8b1d68d309656a0561c81c12197a987 <64a4b7b20f864687dc3da88bd2acfccdf8056ce6"
+    },
+    {
+      "id": "7c878974-46e9-35cd-9527-5e8691d8c702",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "953331d2-07f9-3abc-8835-f6c1820581dc",

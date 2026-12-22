@@ -3,12 +3,12 @@
   "enisaUuid": "f81663f7-5f2c-39fb-a668-88abe505e07b",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmd/raid5: validate payload size before calculating payload_len\n\nCommit b0cc3ae97e89 (\"md/raid5: validate payload size before accessing\njournal metadata\") introduced a bounds check to verify that a given payload\nfits into the current metadata block. In order to calculate the payload\nsize, it has to access the members payload->header.type and payload->size,\nthe offset of which may already be past the end of the metadata block,\nbecause the loop condition only checks that the first byte of the payload\nis inside, and the payload entries have variable sizes. Later on,\npayload->checksum[0] and payload->checksum[1] are accessed without\nverifying that payload->size is large enough.\n\nAdd another check to make sure that payload->size can be safely\naccessed, and make sure that the checksum fields are accessible.\n\nThis issue has been found by AI (gemma4, Gemini) during a backport\nreview.",
   "datePublished": "Nov 30, 2026, 1:26:59 PM",
-  "dateUpdated": "Nov 30, 2026, 1:26:59 PM",
+  "dateUpdated": "Dec 21, 2026, 8:15:16 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/022bee23973a10e19f1cd260825d4bbca63eb3a1\nhttps://git.kernel.org/stable/c/ff790668336ec161eafa51856424df9c8532335c\nhttps://git.kernel.org/stable/c/62fb156158caacd865a6933fbb602597c3053e6f\nhttps://git.kernel.org/stable/c/f738b316264276c8456c5e7a706bd3f6ff157122\nhttps://git.kernel.org/stable/c/5c9a7eea926fdaed105da882e3bf3c5d11ea26f8\nhttps://git.kernel.org/stable/c/9e2913245294f1b8390b8b5ecee67485f18cb432\nhttps://git.kernel.org/stable/c/708060d87b092e107504df4390aa83c4687c445f\nhttps://git.kernel.org/stable/c/38c795105992bbaa3418dd39cbff7348ad17537c\n",
   "aliases": "GHSA-c62x-xg88-2qh7\nCVE-2026-139005\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "1292a67c-6117-3f25-a4c9-d7bdbef8d0e4",
@@ -111,16 +111,6 @@
       "product_version": "6.6.140 <6.6.163"
     },
     {
-      "id": "56f791a5-dc77-39ee-9783-5d267254516f",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "5848723e-d3da-3a9b-b27e-da411ebc168a",
       "product": {
         "name": "Linux",
@@ -149,6 +139,16 @@
         }
       },
       "product_version": "patch: 6.6.163"
+    },
+    {
+      "id": "6dde266f-eed7-3ec2-8185-3e1f5276c259",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "7061d964-39c9-3037-b813-65e388c5ffb7",

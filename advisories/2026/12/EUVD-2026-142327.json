@@ -3,12 +3,12 @@
   "enisaUuid": "e0e02083-215e-3702-b20e-2305d1149983",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/msm/a6xx: fix use-after-free of OPP in a6xx_pm_resume\n\nThe OPP reference obtained via dev_pm_opp_find_freq_ceil() is dropped\nwith dev_pm_opp_put() before being passed to dev_pm_opp_set_opp(). If\nthe reference count reaches zero, the OPP object may be freed, leading\nto a use-after-free when dev_pm_opp_set_opp() dereferences it.\n\nFix the order of calls: first use the OPP to set the required\nperformance state, then release the reference.\n\nPatchwork: https://patchwork.freedesktop.org/patch/757104/",
   "datePublished": "Dec 3, 2026, 3:25:58 AM",
-  "dateUpdated": "Dec 3, 2026, 3:25:58 AM",
+  "dateUpdated": "Dec 21, 2026, 8:30:20 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/1f0aa8ec63d2a9ee1d45412f5218114f956da75a\nhttps://git.kernel.org/stable/c/efcbc434273773e203aa7a674da2c2e3c434ef33\nhttps://git.kernel.org/stable/c/e17881b8b9283a4f446d7a8d10922e8c4f544019\nhttps://git.kernel.org/stable/c/6459d1895ca87a901e4e2abbec1a113845c7e908\nhttps://git.kernel.org/stable/c/8128ae7af6b4dc95e486c5c0a80839a069df578e\n",
   "aliases": "CVE-2026-142918\nGHSA-h3vx-p937-cfgw\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
     {
       "id": "0bfb95b3-6cbc-3495-834c-c168b586f061",
@@ -61,6 +61,16 @@
       "product_version": "5a903a44a98471cedf0021fac0a6a64bbe86943f <efcbc434273773e203aa7a674da2c2e3c434ef33"
     },
     {
+      "id": "8548acac-5fed-30c6-b291-637651dd3c63",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "85658c99-b4dc-35c0-94a8-1527fe73f57d",
       "product": {
         "name": "Linux",
@@ -109,16 +119,6 @@
         }
       },
       "product_version": "patch: 6.12.119"
-    },
-    {
-      "id": "f5e60b48-c724-397f-af9b-7807f21b8e66",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "fcf52f0a-b8dd-38cc-90a1-ba61d797a745",

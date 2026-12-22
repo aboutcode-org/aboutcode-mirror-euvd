@@ -3,12 +3,12 @@
   "enisaUuid": "b720be47-b498-32ba-a0da-139bc0095f3b",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: marvell: prestera: Fix skb leak on error in prestera_rxtx_xmit()\n\nprestera_rxtx_xmit() is invoked directly from prestera_port_xmit(), the\ndriver's .ndo_start_xmit() callback, whose return type is netdev_tx_t.\nWhen skb_cow_head() or prestera_dsa_build() fails, prestera_rxtx_xmit()\nreturns NET_XMIT_DROP (0x01) without freeing skb.\n\nBecause NET_XMIT_DROP (0x01) is less than NET_XMIT_MASK (0x0f),\ndev_xmit_complete() returns true and dev_hard_start_xmit() assumes the\ndriver has already consumed or freed the skb, leaking the packet buffer.\n\nFree the skb with dev_kfree_skb_any(), increment the core tx_dropped\ncounter via dev_core_stats_tx_dropped_inc() (so .ndo_get_stats64 reports\nthe software drop), and return NET_XMIT_DROP.\n\nFound by enabling Clang's -Wassign-enum on an x86_64 allyesconfig build,\nwith AI coding assistant help to audit the warning and prepare the fix.\nBuild-tested with LLVM=1 W=1 (-Werror); not runtime-tested on Prestera\nswitch hardware.",
   "datePublished": "Dec 16, 2026, 4:02:46 PM",
-  "dateUpdated": "Dec 16, 2026, 4:02:46 PM",
+  "dateUpdated": "Dec 21, 2026, 8:47:53 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/fcc60f217a55732bc40468d23b57a3b9ae57c4c6\nhttps://git.kernel.org/stable/c/084b5d040b31f43bc2872080e183043b660ad282\nhttps://git.kernel.org/stable/c/0e21e8ba5afe8f88236185fcbbed7a685d3e5a71\nhttps://git.kernel.org/stable/c/d52cd29bc199af18dc663743d43a051cd31fa47d\nhttps://git.kernel.org/stable/c/3d797c64ccbb119c66e62bfb703dbed1a2186062\nhttps://git.kernel.org/stable/c/ab65bae7b4d788b83dbe349ecc0b5dd7aa902b6f\n",
   "aliases": "CVE-2026-146121\nGHSA-h4x6-q8qv-gph4\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "10023125-768b-3f51-90d1-57756f0a54c3",
@@ -131,14 +131,14 @@
       "product_version": "patch: 6.1.195"
     },
     {
-      "id": "dc37c00c-fbd8-379e-9924-91865340e7fe",
+      "id": "ca33d52d-bcd6-36bf-a043-17678853fd4a",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc6"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "dfbc6ed1-7acf-3e12-abc5-3242276537d1",

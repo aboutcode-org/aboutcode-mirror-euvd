@@ -3,12 +3,12 @@
   "enisaUuid": "c7b2aab6-a9ae-3209-86e1-39e8a44f9906",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsit: fix UAF in ipip6_tunnel_del_prl()\n\nWhen flushing all potential router list (PRL) entries,\nipip6_tunnel_del_prl() called call_rcu(&x->rcu_head, prl_list_destroy_rcu)\nbefore clearing t->prl.\n\nA concurrent reader in isatap_chksrc() could enter an RCU read-side\ncritical section after call_rcu() but before t->prl is set to NULL,\nallowing prl_list_destroy_rcu() to free nodes while the reader traverses\nthem.\n\nClear t->prl using RCU_INIT_POINTER() before invoking call_rcu().\nAlso use rcu_assign_pointer() when unlinking individual entries.",
   "datePublished": "Nov 30, 2026, 1:37:15 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:15 PM",
+  "dateUpdated": "Dec 21, 2026, 8:26:37 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/6fef1c3882a4f2df646a47e2e11a115c1a150d42\nhttps://git.kernel.org/stable/c/d947a809518058bce240bb6f03cf9e411068d85d\nhttps://git.kernel.org/stable/c/cfbe43216ac8d9688b1e5aee62836443f5ac6eb8\nhttps://git.kernel.org/stable/c/b0c39808158b4a45ee88056cd68a76da9c7f4679\nhttps://git.kernel.org/stable/c/1d811edbd33c8a89b76a1f03453079acda1edf71\nhttps://git.kernel.org/stable/c/7603bbff6186e17893fbb1fb80ce7fde67f43714\nhttps://git.kernel.org/stable/c/4c543d838bde3faec52bd762d8469b9d1ad2ed2d\nhttps://git.kernel.org/stable/c/5145bb6a2c2683d541828f86d5321e0565f2e30c\n",
   "aliases": "GHSA-hhhg-r4mh-jfr7\nCVE-2026-139710\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
     {
       "id": "1ed2e3a8-02e8-3819-ac8c-dfe288aa9216",
@@ -69,6 +69,16 @@
         }
       },
       "product_version": "ef9a9d1183b36fbf3de327f44596533b770c3005 <5145bb6a2c2683d541828f86d5321e0565f2e30c"
+    },
+    {
+      "id": "60e575d1-a9ef-3c1d-aefa-6ce2722c47cc",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "6307c484-168c-3297-85b1-70c645dfbe2b",
@@ -179,16 +189,6 @@
         }
       },
       "product_version": "ef9a9d1183b36fbf3de327f44596533b770c3005 <b0c39808158b4a45ee88056cd68a76da9c7f4679"
-    },
-    {
-      "id": "bbf1836b-72ba-3c31-a093-452578a52d78",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     }
   ],
   "enisaIdVendor": [

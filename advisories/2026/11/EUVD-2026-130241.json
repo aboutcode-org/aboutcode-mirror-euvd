@@ -3,12 +3,12 @@
   "enisaUuid": "00555ccc-8488-30b2-96be-8110a3e3951f",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\npps: generators: fix use-after-free when closing a removed device\n\nThe cdev of a PPS generator is embedded in struct pps_gen_device, but\nnothing ties the lifetime of that structure to the cdev: pps_gen is\nfreed by the release function of its device, and an open file holds a\ndevice reference only until pps_gen_cdev_release() drops it.\n\nWhen the generator is unregistered while /dev/pps-genN is open, that\nput_device() drops the last reference and frees pps_gen, and __fput()\nthen calls cdev_put() on the freed cdev:\n\n  BUG: KASAN: slab-use-after-free in cdev_put+0x53/0x60\n  Read of size 8 at addr ffff88801383e138 by task ppsgen64/149\n  Call Trace:\n   cdev_put+0x53/0x60\n   __fput+0x745/0xad0\n   fput_close_sync+0xd9/0x1b0\n   __x64_sys_close+0x86/0xf0\n  ...\n  Freed by task 149:\n   kfree+0x25a/0x6d0\n   device_release+0xca/0x3c0\n   kobject_put+0x169/0x320\n   pps_gen_cdev_release+0x51/0x80\n   __fput+0x36a/0xad0\n\npps.c had the same bug, fixed in commit c79a39dc8d06 (\"pps: Fix a\nuse-after-free\").\n\nFix it the usual way: embed the struct device in pps_gen_device and\nregister both with cdev_device_add(). This makes the device the parent\nof the cdev, so the cdev holds a device reference until the last file\nis closed.",
   "datePublished": "Nov 19, 2026, 2:44:25 PM",
-  "dateUpdated": "Nov 19, 2026, 2:44:25 PM",
+  "dateUpdated": "Dec 21, 2026, 8:54:15 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/63dc56500a91591ad9b42e09ca4646b0a4d03406\nhttps://git.kernel.org/stable/c/3c94478114384d97795029160ceb539ade38cc43\nhttps://git.kernel.org/stable/c/d19552611cb2eb6329826871565e5309bec2f288\n",
   "aliases": "CVE-2026-99520\nGHSA-hmx4-328m-625c\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "1fc34374-4af6-3ff4-b8fe-5896f1488073",
@@ -39,6 +39,16 @@
         }
       },
       "product_version": "86b525bed2758878e788c9fb6b8fb281fd61bdb0 <d19552611cb2eb6329826871565e5309bec2f288"
+    },
+    {
+      "id": "878b211d-9502-3b12-bb2c-93d00f2bb816",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "98550f7c-69db-3203-956b-32755a5a5d25",
@@ -79,16 +89,6 @@
         }
       },
       "product_version": "86b525bed2758878e788c9fb6b8fb281fd61bdb0 <63dc56500a91591ad9b42e09ca4646b0a4d03406"
-    },
-    {
-      "id": "e09edf3c-4267-39c2-b2e4-843015b828d3",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     }
   ],
   "enisaIdVendor": [

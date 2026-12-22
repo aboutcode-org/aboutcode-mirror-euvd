@@ -3,12 +3,12 @@
   "enisaUuid": "e6744840-6f48-36b0-8c1e-794669fcac41",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmac802154: Cancel scan work synchronously during hardware teardown\n\nScan cleanup uses cancel_delayed_work(), which does not wait for a\nrunning scan worker. The worker can requeue itself after cancellation,\nleaving an active delayed-work timer when the PHY allocation is freed.\n\nCancel scan work synchronously before destroying the workqueue.",
   "datePublished": "Dec 16, 2026, 4:02:53 PM",
-  "dateUpdated": "Dec 16, 2026, 4:02:53 PM",
+  "dateUpdated": "Dec 21, 2026, 8:48:05 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/2bbaec3f93701aca68ebc6ce46258ecdfc0d5eaa\nhttps://git.kernel.org/stable/c/d2e85fe0f9f9c96ada1b6215e2955d86ff51648a\nhttps://git.kernel.org/stable/c/1a05455995d49b038b67f90e6c07d81c090a547a\nhttps://git.kernel.org/stable/c/b3250792038cadc8a68a7d81b3ce3b3068b7237a\nhttps://git.kernel.org/stable/c/f89a03c1e1db40791665512cf0262fcae6f52560\n",
   "aliases": "CVE-2026-146133\nGHSA-4ghx-9c35-4579\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "0644c627-8f84-3ef9-a181-d86ce81d9614",
@@ -61,6 +61,16 @@
       "product_version": "patch: 6.12.122"
     },
     {
+      "id": "9d33de7c-5316-3041-ab7c-b3ff2a4a204c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "a0dac3fe-225e-3bfc-8838-40f0d48a44cf",
       "product": {
         "name": "Linux",
@@ -89,16 +99,6 @@
         }
       },
       "product_version": "57588c71177f0bfc08509c2c3a9bfe32850c0786 <1a05455995d49b038b67f90e6c07d81c090a547a"
-    },
-    {
-      "id": "d0e9e7f9-300a-3676-97cf-5499988ec42a",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
     },
     {
       "id": "e043469e-6003-36d6-a9fe-18afe9fa5cf4",

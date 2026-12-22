@@ -3,7 +3,7 @@
   "enisaUuid": "52d826c5-18fc-30ab-a798-325e0dfbc65a",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ntracing/user_events: Don't free an event that a dynamic event still references\n\nAn eprobe takes a reference on the call of the event it attaches to,\nand kprobe, uprobe, fprobe and synth events all refuse to go away while\ntrace_event_dyn_busy() says such a reference exists. user_events never\nchecks it, so a user event can be freed under an eprobe:\n\n  echo 'u:test u32 a' >> dynamic_events\n  echo 'e:ep user_events/test a=$a' >> dynamic_events\n  echo '-:user_events/test u32 a' >> dynamic_events\n  echo '-:eprobes/ep' >> dynamic_events\n\nThe last write drops the reference on the freed call.\n\nIf the last fd of a non-persistent event closes while such a reference\nis held, the delayed destroy now fails. Mark the event persistent then,\nso it can still be deleted once the reference is gone instead of being\nleaked.\n\nReturn -EBUSY from destroy_user_event() in that case.",
   "datePublished": "Dec 7, 2026, 1:27:12 AM",
-  "dateUpdated": "Dec 14, 2026, 10:24:13 AM",
+  "dateUpdated": "Dec 21, 2026, 8:39:38 AM",
   "baseScore": 7.8,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
@@ -143,14 +143,14 @@
       "product_version": "7f5a08c79df35e68f1a43033450c5050f12bc155 <6cd1d1ac8a8364bc2fa6a1226bbe53ab3c21403b"
     },
     {
-      "id": "ebe9bb5c-7afc-358d-9715-5f7378ea782c",
+      "id": "d1d95369-c78a-33c8-b437-ee5be89603f8",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc4"
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

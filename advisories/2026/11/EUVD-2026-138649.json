@@ -3,12 +3,12 @@
   "enisaUuid": "a58423da-fe0b-32b2-9f8a-f8eed385f9b7",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ntcp: initialize mapped children before route lookup\n\nIPv4 passive opens on a dual-stack listener go through\ntcp_v4_syn_recv_sock() with tcp_v6_mapped_child_init() as the optional\ninitializer. The callback currently runs after the output route lookup.\nIf that lookup fails, tcp_done() destroys a clone whose pinet6 and\nipv6_fl_list still refer to the listener's state.\n\nWith the flowlabel list head in inet_sock, fl6_free_socklist() walks\nthe clone's list and RCU-frees its nodes without unlinking them from the\nlive listener. Subsequent flowlabel operations can use or free the nodes\nagain. Commit 858d2a4f67ff (\"tcp: fix potential race in\ntcp_v6_syn_recv_sock()\") moved the initializer before ehash insertion,\nbut did not cover this error path.\n\nInvoke the existing initializer after the IPv4 fields it consumes have\nbeen set, but before route lookup can fail. It needs neither the\ndestination nor sk_setup_caps(), and all later disposal paths remain\ncovered.",
   "datePublished": "Nov 30, 2026, 1:31:32 PM",
-  "dateUpdated": "Nov 30, 2026, 1:31:32 PM",
+  "dateUpdated": "Dec 21, 2026, 8:16:46 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/3509cbe37788164055e2fac9fd8b0d6a0a65ce48\nhttps://git.kernel.org/stable/c/5a26ce1b6be35d4d6f744279e76de639f2055412\nhttps://git.kernel.org/stable/c/ca5dec39bbfec68d2356bcd1e3dd5c0379c357e1\nhttps://git.kernel.org/stable/c/b7ff0e7a9ae3df2f123807a7e670bc348b1e1b9d\n",
   "aliases": "CVE-2026-139096\nGHSA-539p-w6qv-f2x9\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.36,
   "enisaIdProduct": [
     {
       "id": "120374c6-34a4-3a48-bbb8-6968d3c7e8c4",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "82c5acb68c6390b9b5c402cac484406ad9c3ba28 <5a26ce1b6be35d4d6f744279e76de639f2055412"
-    },
-    {
-      "id": "13c2b7df-c553-3031-9877-5c94b26e9bbd",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "15c70c3c-8048-3b7b-87f3-982429a45774",
@@ -49,6 +39,16 @@
         }
       },
       "product_version": "6.12.112 <6.12.119"
+    },
+    {
+      "id": "2172b750-5b4a-3175-9ea9-27ed5fe06e5e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "2fd2b004-1451-33bc-8c44-feb81f58081c",

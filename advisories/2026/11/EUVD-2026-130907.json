@@ -3,12 +3,12 @@
   "enisaUuid": "8fbfb67f-518d-3eab-8672-ce1189a4cf55",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nNFSD: stop registering with rpcbind after a failure in listener_set\n\nnfsd_nl_listener_set_doit() calls svc_xprt_create_from_sa() once for each\nrequested listener and passes flags of 0, so every listener registers with\nrpcbind on its own. A rpcbind that accepts the connection and never replies\ntherefore costs one timeout for each entry. With the cap of 1024 entries\nthe request can hold nfsd_mutex for about 34 minutes, which is roughly 17\ntimes the hung-task threshold.\n\nOne failure is enough to know that the next call will not fare better.\nRead svc_rpcb_failure_count() before the create loop, and pass\nSVC_SOCK_ANONYMOUS for the rest of the request once the count moves.",
   "datePublished": "Nov 20, 2026, 5:51:50 AM",
-  "dateUpdated": "Nov 20, 2026, 5:51:50 AM",
+  "dateUpdated": "Dec 21, 2026, 8:58:42 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/f21188d163fe7a6c930ef387af5937b9f7322725\nhttps://git.kernel.org/stable/c/d7515faec4d1b3c67c1c18ec28abad83d90ef8c1\nhttps://git.kernel.org/stable/c/76ca00a4eca507550af13118289169bc4b508b82\nhttps://git.kernel.org/stable/c/bf0f3a37e6ccb78ae80cc6eb2edde4f033c7574c\n",
   "aliases": "GHSA-h9hg-92qf-h5r4\nCVE-2026-99790\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.16,
   "enisaIdProduct": [
     {
       "id": "04859f5e-5f17-326b-930b-976374087ed3",
@@ -81,6 +81,16 @@
       "product_version": "patch: 0"
     },
     {
+      "id": "adb2df66-de75-391f-b17c-284bd31f81b1",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "adf1994f-69fc-389a-847d-1c6fafbbab18",
       "product": {
         "name": "Linux",
@@ -89,16 +99,6 @@
         }
       },
       "product_version": "16a471177496c8e04a9793812c187a2c1a2192fa <d7515faec4d1b3c67c1c18ec28abad83d90ef8c1"
-    },
-    {
-      "id": "ea55fe73-81db-30b0-a099-a4980bbd7c82",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "f4343af4-8500-337d-adc3-f28a7fc18187",

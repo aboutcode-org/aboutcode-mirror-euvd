@@ -3,7 +3,7 @@
   "enisaUuid": "52957393-bca5-3044-88c1-1c1327836bff",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nf2fs: return -EIO for a lost inode block after cp_error\n\nAfter cp_error, dirty node caches are dropped without being written.\nIf such an inode was never written, its NAT entry is still NEW_ADDR,\nand reading its inode block returns -ENOENT.\n\nf2fs_get_dnode_of_data() passes that -ENOENT up, and callers take it\nas a hole. Since the inode block is missing, the next offset can only\nadvance one block, so fiemap walks block by block up to maxbytes,\nabout 2^30 blocks, while holding the inode lock. It took hours in a\npower-off recovery test after shutdown and blocked unlink and umount\non the file.\n\nReturn -EIO instead of -ENOENT when the inode block itself is missing\nafter cp_error or shutdown. A missing direct or indirect node is still\nreported as -ENOENT.",
   "datePublished": "Nov 20, 2026, 5:49:08 AM",
-  "dateUpdated": "Nov 23, 2026, 8:04:34 AM",
+  "dateUpdated": "Dec 21, 2026, 8:55:08 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/8f86283856882d4e15b54d889b1c35a6c70c28dd\nhttps://git.kernel.org/stable/c/f90fa379296f67c8f8c0e0ddb21ba04bb7be46bb\nhttps://git.kernel.org/stable/c/9b862bcedc1bf4b40b2f73eef88f3fd371104f8a\nhttps://git.kernel.org/stable/c/9960426b20021e2a92916f7836b53ca53f4deeee\nhttps://git.kernel.org/stable/c/935bcf17f7052198a3ec82c55642c8e58f3a483c\nhttps://git.kernel.org/stable/c/86dfdf4f2aeaf68905e9b08752d72624a05dd471\nhttps://git.kernel.org/stable/c/53b12b63304b34a3850a901c4de3cc6ad08e0aee\n",
   "aliases": "CVE-2026-99575\nGHSA-cmvq-3q4w-f6q6\n",
@@ -121,16 +121,6 @@
       "product_version": "28607bf3aa6f9762b32dc7f1ed0488823c0651b8 <935bcf17f7052198a3ec82c55642c8e58f3a483c"
     },
     {
-      "id": "cd7650d8-828e-3a11-86f4-216dbabe5889",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "e67cc9fa-a62d-340c-902e-174dba44d469",
       "product": {
         "name": "Linux",
@@ -149,6 +139,16 @@
         }
       },
       "product_version": "28607bf3aa6f9762b32dc7f1ed0488823c0651b8 <53b12b63304b34a3850a901c4de3cc6ad08e0aee"
+    },
+    {
+      "id": "f62e2733-6e30-3372-91ea-5cc80f432f2e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "fc1f9522-d32d-32f0-9d8c-954c2f820e2b",

@@ -3,12 +3,12 @@
   "enisaUuid": "33459129-97f8-361e-9dc8-d79f0cc78bcd",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nALSA: FCP: avoid leaking uninitialized heap memory in fcp_ioctl_cmd()\n\nfcp_ioctl_cmd() allocates the request/response buffer with kmalloc(). If\nuserspace invokes FCP_IOCTL_CMD with opcode == FCP_USB_REBOOT,\nreq_size == 0, and resp_size > 0 (up to 4096 bytes), fcp_usb() returns 0\nearly on -ESHUTDOWN or -EPROTO without writing resp_data, and\nfcp_ioctl_cmd() copies uninitialized heap memory back to userspace.\n\nAllocate the buffer with kzalloc() and zero resp_data on the early-return\npath in fcp_usb().\n\nFound by LLM-assisted static analysis and compile-tested on x86_64.",
   "datePublished": "Dec 16, 2026, 4:02:34 PM",
-  "dateUpdated": "Dec 16, 2026, 4:02:34 PM",
+  "dateUpdated": "Dec 21, 2026, 8:47:30 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/cba5965129e9509c86b781ae72ce622d62d9827d\nhttps://git.kernel.org/stable/c/ade9c8146c26a7384fbfd5284929d9b18f6e168e\nhttps://git.kernel.org/stable/c/6649289ce691dfee787c3e5f3467f7cfd8bcec2b\n",
   "aliases": "GHSA-gppj-2q2c-7wcm\nCVE-2026-146097\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "29d03163-30df-3e18-8ce0-19d0f1a3c291",
@@ -61,14 +61,14 @@
       "product_version": "6.14"
     },
     {
-      "id": "9340bba1-2572-35d9-9a84-ba61d324fefa",
+      "id": "980c75aa-233d-38f2-a35f-036b3a34ee1a",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc6"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "faaf43a5-f0e5-374b-a44d-4865a05394b3",

@@ -3,14 +3,14 @@
   "enisaUuid": "adb3647a-6c1d-3823-9921-bf88972e49d8",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: mac80211: fix use-after-free when MLO link setup is rolled back\n\nRolling back an MLO link addition can free link containers while RCU\nreaders still hold pointers to them. ieee80211_vif_update_links()\npublishes new links before checking for duplicate addresses and calling\ndrv_change_vif_links(). If either fails, it restores the old pointers\nand frees the new containers without waiting for readers.\n\nDuring a non-MLO to MLO transition, the published link 0 replaces the\ndeflink, so existing link 0 users can acquire the new container. Readers\nsuch as ieee80211_csa_finish() and\nieee80211_obss_color_collision_notify() can also queue work embedded in\nthe link. If they queue after ieee80211_link_stop() cancels that work,\nit remains queued when the container is freed.\n\nWait for RCU readers after restoring the old pointers and before\nstopping the new links, so their work is queued before it is cancelled.",
   "datePublished": "Dec 3, 2026, 9:18:49 AM",
-  "dateUpdated": "Dec 14, 2026, 10:22:50 AM",
+  "dateUpdated": "Dec 21, 2026, 8:32:46 AM",
   "baseScore": 7.8,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
   "references": "https://git.kernel.org/stable/c/06723d91f74a712651fccd9a207da3185ea4395c\nhttps://git.kernel.org/stable/c/57f8594ba74c4ddb9cf0c120fa2c39691d045278\nhttps://git.kernel.org/stable/c/7319a48487c09f473a868d5df596b711352cc9a9\nhttps://git.kernel.org/stable/c/8154b50e8d2c2e9ced72e9d0e250966aa143c3ef\nhttps://git.kernel.org/stable/c/e96cb97a9fd6a213be25b119993ab931751d1f60\nhttps://git.kernel.org/stable/c/a155ef2ef79531c139244289c5b8f15c05d16a0e\n",
   "aliases": "GHSA-qh94-h9cc-9q62\nCVE-2026-143069\n",
   "assigner": "Linux",
-  "epss": 0.32,
+  "epss": 0.33,
   "enisaIdProduct": [
     {
       "id": "0d568296-d29e-3270-9562-00c9f1c5e18e",
@@ -31,16 +31,6 @@
         }
       },
       "product_version": "6.0"
-    },
-    {
-      "id": "29029291-babf-3dd9-91d6-ef2952f498af",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
     },
     {
       "id": "4ccfac64-6a42-3c79-ae36-9ff560357e2e",
@@ -71,6 +61,16 @@
         }
       },
       "product_version": "d3e2439b0f339de319d27118f6de365753081179 <e96cb97a9fd6a213be25b119993ab931751d1f60"
+    },
+    {
+      "id": "9408b90b-d11c-3381-aae2-512e1005e782",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "999e9cc8-1cfb-38a3-9557-b24717113cfa",

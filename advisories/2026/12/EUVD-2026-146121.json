@@ -3,12 +3,12 @@
   "enisaUuid": "a29021f7-9252-3cd1-97f2-914a7a2ff748",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/amdgpu: release the IMU firmware with the other GFX microcode\n\nThe IMU firmware of GFX11 and GFX12 is only released when loading the\nmicrocode fails. Every unload or unbind of such a device leaks it. On\nnavi31, binding and unbinding the device leaves:\n\n  unreferenced object 0xffff88810dd6cd80 (size 32):\n    comm \"modprobe\", pid 2891, jiffies 4294943088\n    backtrace:\n      _request_firmware+0x207/0xad0\n      request_firmware+0x3b/0x60\n      amdgpu_ucode_request+0x150/0x330 [amdgpu]\n      amdgpu_device_init+0x2d70/0xa650 [amdgpu]\n      amdgpu_driver_load_kms+0x1e/0x140 [amdgpu]\n\na struct firmware of 132352 bytes, the size of gc_11_0_0_imu.bin.\nRelease it in the free_microcode() functions; with that it's gone.\n\n(cherry picked from commit ae8aff53de906d98982e3dc3c691a72eb81c844b)",
   "datePublished": "Dec 7, 2026, 1:37:21 AM",
-  "dateUpdated": "Dec 14, 2026, 10:24:54 AM",
+  "dateUpdated": "Dec 21, 2026, 8:42:07 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/32cb5a63dbd84ac77cfda89e1f4cbeee069a6414\nhttps://git.kernel.org/stable/c/6ca18d79129a3f031a39d5694bbcf7204a7cb33b\nhttps://git.kernel.org/stable/c/6d2a3a6280b6f9c42ebb4327e6401984769e8515\nhttps://git.kernel.org/stable/c/51bed667176ffdd7b94d427972d1ffc8b3723b5f\nhttps://git.kernel.org/stable/c/8cd112dabf9ea0591a52e5da821ae6e173466681\nhttps://git.kernel.org/stable/c/85bea8c788852be6fd262381006dabd90946bda4\n",
   "aliases": "GHSA-2f29-v8cm-9hp3\nCVE-2026-143653\n",
   "assigner": "Linux",
-  "epss": 0.16,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "0391364b-3846-3c2d-87ee-4e3d2e09f68e",
@@ -61,16 +61,6 @@
       "product_version": "patch: 6.6.165"
     },
     {
-      "id": "57ce649f-c789-371a-aacc-3583b9dc7529",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
-    },
-    {
       "id": "7af9dada-22b3-33af-9d68-c723ebc5b5fa",
       "product": {
         "name": "Linux",
@@ -79,6 +69,16 @@
         }
       },
       "product_version": "289bcffb9d76f575995113dd48c09de7f2deb1d1 <6ca18d79129a3f031a39d5694bbcf7204a7cb33b"
+    },
+    {
+      "id": "8de0ae58-580b-3898-bd29-64e185fb9a18",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "962b3c0f-946a-3005-bb4c-5925a8fe2316",

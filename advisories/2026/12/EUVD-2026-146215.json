@@ -3,12 +3,12 @@
   "enisaUuid": "48b9ecf2-a42c-31f8-ba9e-43643c1c3f07",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nALSA: firewire-lib: Abort the FCP transaction on a bus reset\n\nWhen fcp_bus_reset() marks a transaction as STATE_BUS_RESET,\nfcp_avc_transaction() sleeps and resends the command, but leaves the\nstate as it is. The response to the resent command is then ignored, and\nthe next wait returns at once, so the loop keeps resending the command\nwithout a retry limit until sending fails.\n\nThe AV/C Digital Interface Command Set General Specification 4.2 says\nthat a target which detects a bus reset discards any AV/C transaction\nin progress without returning a response. So instead of resending, end\nthe transaction on a bus reset and return -EAGAIN, so that the caller\ncan start the sequence again. ERROR_DELAY_MS and <linux/delay.h> have no\nusers left after this, so drop them.\n\nFound with a static analysis tool and checked by hand.",
   "datePublished": "Dec 7, 2026, 1:26:59 AM",
-  "dateUpdated": "Dec 7, 2026, 1:31:19 AM",
+  "dateUpdated": "Dec 21, 2026, 8:39:26 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/f7ab621496a2115743ca6befe9973e37ad522f1f\nhttps://git.kernel.org/stable/c/4f6e46570d2354dc7157d9741f3b8b88dd46b1f7\nhttps://git.kernel.org/stable/c/e83c681656f8aa773d091e67adfa5c79e09ad5f3\nhttps://git.kernel.org/stable/c/67b2ad77221ae90a3cc32a333ca20dda7435ee46\nhttps://git.kernel.org/stable/c/8c11a0ce6f579d36628459f0b4dd2c91fc104731\nhttps://git.kernel.org/stable/c/5e8802bf480da76634a8ac929c29af7b7acde615\n",
   "aliases": "GHSA-mq93-vh8j-jqx8\nCVE-2026-143487\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "1214d451-9186-3bf8-968b-bc24a892f3ec",
@@ -59,6 +59,16 @@
         }
       },
       "product_version": "31ef9134eb52636d383a7d0626cbbd345cb94f2f <e83c681656f8aa773d091e67adfa5c79e09ad5f3"
+    },
+    {
+      "id": "5b4f757b-1a18-3c7f-8cf7-a729a680e90b",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "7442858f-49e1-36a4-b001-c2747a7ce600",
@@ -129,16 +139,6 @@
         }
       },
       "product_version": "patch: 6.6.164"
-    },
-    {
-      "id": "ed61e775-772b-32b4-81ba-7d42e04efde1",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
     },
     {
       "id": "fe4f229f-a2df-305a-a813-c6de0beb1237",

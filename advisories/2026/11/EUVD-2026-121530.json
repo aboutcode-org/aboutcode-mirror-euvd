@@ -3,12 +3,12 @@
   "enisaUuid": "6d2164eb-315e-3fc6-afab-28e8b04b8315",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nxen-netback: Fix XenBus connection failure cleanup\n\nxenvif_get_stats and xenvif_get_ethtool_stats capture vif->num_queues\nunder rcu_read_lock. We need to unpublish vif->num_queues before\nsynchronize_net to ensure that readers that come afterwards will not\nread a non-zero vif->num_queues and attempt to access invalid queues.\n\nThis is the same cleanup algorithm as used in backend_disconnect and\nadded in commit b17075d5c198 (\"xen-netback: fix race condition on XenBus\ndisconnect\").\n\nThis is XSA-531",
   "datePublished": "Nov 10, 2026, 6:16:53 PM",
-  "dateUpdated": "Nov 23, 2026, 8:00:54 AM",
+  "dateUpdated": "Dec 21, 2026, 8:50:28 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/a08833cf37ea98fbeda9979112932e2cb988446d\nhttps://git.kernel.org/stable/c/84076b0eac5fb7fa87da2bf10448d6b8204798f9\nhttps://git.kernel.org/stable/c/0c4940fd6f879511b414f711c6bf24b7ee39e913\nhttps://git.kernel.org/stable/c/a51681116574b35e81d3016888afbecf8bef3ed0\nhttps://git.kernel.org/stable/c/ade3082dcdee17c5767069883936d64ff83f6c9f\nhttps://git.kernel.org/stable/c/a97aa838903d15f865d80809f5198ff459c6634a\nhttps://git.kernel.org/stable/c/07aca7d25ce8578fedde49855983a01c537a782b\nhttps://git.kernel.org/stable/c/dc6d814562b65813556933dbda1015cef61dabf8\n",
   "aliases": "CVE-2026-99286\nGHSA-v4rj-whxc-qp2h\n",
   "assigner": "Linux",
-  "epss": 0.22,
+  "epss": 0.24,
   "enisaIdProduct": [
     {
       "id": "0cb9802d-02f5-34bd-ba54-7b4a92e61cec",
@@ -51,16 +51,6 @@
       "product_version": "5.10.274 <5.10.275"
     },
     {
-      "id": "4148253c-ff5f-3027-8409-69a11cfa9758",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 6.1.193"
-    },
-    {
       "id": "4e36fffb-59b5-3ce6-884c-cf2be43aa6ae",
       "product": {
         "name": "Linux",
@@ -91,16 +81,6 @@
       "product_version": "89e534265b62c94749639350200b10370564bb3a <a51681116574b35e81d3016888afbecf8bef3ed0"
     },
     {
-      "id": "7183430c-6eec-34bf-9004-472fdf29dddb",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "7.4-rc2"
-    },
-    {
       "id": "77219111-db31-3dd0-81c0-4004466204f4",
       "product": {
         "name": "Linux",
@@ -109,46 +89,6 @@
         }
       },
       "product_version": "ab9cdf1291be551da999510b30216a2886074d7a <84076b0eac5fb7fa87da2bf10448d6b8204798f9"
-    },
-    {
-      "id": "82afbf99-c1c7-3f72-b3b9-64ddb926dee1",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 6.6.163"
-    },
-    {
-      "id": "8a17d88d-a97b-3eab-8b50-2c67468f921e",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 5.10.275"
-    },
-    {
-      "id": "8c6f8446-2fac-39ae-934e-e5f49fdbec19",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 5.15.226"
-    },
-    {
-      "id": "a825f40e-8c3c-3128-ad23-4f78cd9f93c6",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
     },
     {
       "id": "ae0203df-52e5-350d-a8fc-ef770875f5ec",
@@ -179,16 +119,6 @@
         }
       },
       "product_version": "6.12.116 <6.12.117"
-    },
-    {
-      "id": "c357efa9-cb1b-30aa-8882-513493b6d97f",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 6.12.117"
     },
     {
       "id": "c7c51aca-41e1-36fb-ae3d-eb2d709f76d4",
@@ -229,36 +159,6 @@
         }
       },
       "product_version": "5.15.225 <5.15.226"
-    },
-    {
-      "id": "dec4dc0d-f60b-377a-b4c9-b2513c8e110b",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.3.4"
-    },
-    {
-      "id": "e36718c9-691b-365a-a300-f33db7054e07",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 0"
-    },
-    {
-      "id": "effff843-48e8-3a9b-a98b-000782406595",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 6.18.63"
     }
   ],
   "enisaIdVendor": [

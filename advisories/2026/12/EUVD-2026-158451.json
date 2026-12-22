@@ -3,13 +3,23 @@
   "enisaUuid": "87cbe3d3-0a67-3ed3-bc23-9c66b1e1841a",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsctp: keep the port of a bound socket when adding an address fails\n\nSince commit 29b99f54a8e6 (\"sctp: destroy bucket if failed to bind\naddr\"), sctp_do_bind() releases the port when sctp_add_bind_addr()\nfails. sctp_bindx_add() also calls it for each extra address of a\nsocket that is already bound, and possibly listening. There\nsctp_get_port_local() takes no new reference, but the failure path\nstill calls sctp_put_port(), which unhashes the port and clears\nbind_hash and inet_num while the socket keeps its other addresses and\nstays listening. listen(0) then writes through the NULL bind_hash, and\naccept() of a pending association oopses in sctp_clone_sock():\n\n  KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]\n  RIP: 0010:sctp_inet_listen (net/sctp/socket.c:8723)\n  Call Trace:\n   __sys_listen (net/socket.c:2016)\n   __x64_sys_listen (net/socket.c:2021)\n   do_syscall_64 (arch/x86/entry/syscall_64.c:61)\n\nRelease the port only when this call took it, that is, when the socket\nhad no bind_hash before.",
   "datePublished": "Dec 16, 2026, 4:02:31 PM",
-  "dateUpdated": "Dec 16, 2026, 4:02:31 PM",
+  "dateUpdated": "Dec 21, 2026, 8:47:25 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/3bc00fec00a3ac14a0aea200cc6ff4df51e52571\nhttps://git.kernel.org/stable/c/552787eaa737d7561d343231ceecf0d561dd892d\nhttps://git.kernel.org/stable/c/5550acd92407354d23205a18eb01f7e3256ab851\nhttps://git.kernel.org/stable/c/47874a183b44d6c8e0c21af4e552801f24407207\nhttps://git.kernel.org/stable/c/9fe5fa0cedb104b8beb85c2fd1385efa38694beb\nhttps://git.kernel.org/stable/c/a0c304e6db0f8e54831369725c305808e385e91e\n",
   "aliases": "CVE-2026-146092\nGHSA-x758-xfp6-7r3v\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
+    {
+      "id": "0ebbe32c-d764-367b-b6aa-1d2774082fbb",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "1712a590-5d0b-3169-8c4c-2bd5740969d8",
       "product": {
@@ -79,16 +89,6 @@
         }
       },
       "product_version": "patch: 6.6.165"
-    },
-    {
-      "id": "91d0187c-d78a-3117-890b-c18ae90cdc4e",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
     },
     {
       "id": "cb86450b-2370-36f9-8e3a-5c532ef77eaf",

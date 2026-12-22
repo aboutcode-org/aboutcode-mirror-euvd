@@ -3,12 +3,12 @@
   "enisaUuid": "b7a433df-5ea6-3d31-8f40-6d6bfcfbf72b",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nblk-mq: keep sharing tags fairly after a queue update\n\nA hctx only gets BLK_MQ_F_TAG_QUEUE_SHARED from\nblk_mq_add_queue_tag_set(). The hctxs blk_mq_update_nr_hw_queues()\nallocates for queues that joined long ago never get it, so they aren't\ncounted in active_queues and hctx_may_queue() lets them take all the\ntags. One NVMe namespace can starve the others after the first update.\n\nSet the flag on the new hctxs.",
   "datePublished": "Nov 30, 2026, 1:31:48 PM",
-  "dateUpdated": "Nov 30, 2026, 1:31:48 PM",
+  "dateUpdated": "Dec 21, 2026, 8:17:14 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/6dc3e947dae677696d23a25419461fee033dc439\nhttps://git.kernel.org/stable/c/2635fea90464169f9877fef23e6724fa6f8cf51e\nhttps://git.kernel.org/stable/c/43a4f0ea96fc892f7db0e617b763cac85addd620\nhttps://git.kernel.org/stable/c/07c0002942664e0b0989c70694f76e0e7ab9508c\nhttps://git.kernel.org/stable/c/0754b9cddc086d646e5d89de0392f5e972ae6da3\nhttps://git.kernel.org/stable/c/d9ddab0b8b7218a72c6985e07e0df823688b886e\nhttps://git.kernel.org/stable/c/e36706f3e33c516e599278e5572649097ffde50c\nhttps://git.kernel.org/stable/c/620cfc7a664278a55d068ed88fff1242fddc4ef2\n",
   "aliases": "CVE-2026-139125\nGHSA-f7jq-prrx-jgxp\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.38,
   "enisaIdProduct": [
     {
       "id": "0af33855-343b-3ad1-a96b-039a959e9d90",
@@ -69,16 +69,6 @@
         }
       },
       "product_version": "patch: 6.1.193"
-    },
-    {
-      "id": "7b77d074-d075-3961-8532-18283c7441db",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "7f3a0803-d9c9-3f6c-ae7b-800e137240a4",
@@ -189,6 +179,16 @@
         }
       },
       "product_version": "patch: 6.6.163"
+    },
+    {
+      "id": "e27316e3-31ed-33b9-89fc-fe5c244fec23",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

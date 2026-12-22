@@ -3,12 +3,12 @@
   "enisaUuid": "1e64841f-8d7f-330c-98a0-1fc1420a9005",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nksmbd: wait for negotiation before receiving another PDU\n\nThe receive thread queues a request and can read the next PDU before\nthe negotiation worker finishes. While need_neg is set, the next PDU\ncan cause ksmbd_init_smb_server() to replace conn->ops. A pipelined\nSMB2 request can therefore make the worker handle an earlier, shorter\nSMB1 request with SMB2 operations and read beyond its buffer.\n\nAn SMB1 multi-protocol negotiate may be followed by an SMB2 NEGOTIATE\nthat changes conn->ops again. Wait for work queued while the connection\nis new or needs negotiation to complete before reading another PDU.\nThis keeps the operations stable for both stages of negotiation without\nchanging when need_neg is cleared.",
   "datePublished": "Nov 19, 2026, 2:45:45 PM",
-  "dateUpdated": "Nov 23, 2026, 8:04:26 AM",
+  "dateUpdated": "Dec 21, 2026, 8:54:58 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/0152126adb40f1ca21caf1e4616f526f142caf7a\nhttps://git.kernel.org/stable/c/f60dc56df21d6edbca1df537f8a667439990ae50\nhttps://git.kernel.org/stable/c/99bddd24baaf4c92060beebbf7e7561ff9ff8bc4\nhttps://git.kernel.org/stable/c/a9039d6c9de5dfd91f360b085da75899055b15a5\nhttps://git.kernel.org/stable/c/49675f7bc0e1ae12a60f6af5cb2b800eb39fe055\nhttps://git.kernel.org/stable/c/aaf8a64a3fbf745eddea729fe27c6e22f4a009e2\nhttps://git.kernel.org/stable/c/d4a52e78378a501ae38f676e85a60a2a6c21af35\nhttps://git.kernel.org/stable/c/68f410faedaf6ee74d81e574733c50ebcc1bd8ed\n",
   "aliases": "CVE-2026-99565\nGHSA-2jm3-qhfp-56gp\n",
   "assigner": "Linux",
-  "epss": 0.16,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "1b0ddaf6-ff37-3fee-8a4b-b93c7b4162e5",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "6.1.24 <6.1.193"
-    },
-    {
-      "id": "28fcb900-2a32-3b8c-bb54-ba60a9352b02",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "2ac6e42e-b5ba-3d68-9334-4e98efd337bb",
@@ -99,6 +89,16 @@
         }
       },
       "product_version": "patch: 6.18.61"
+    },
+    {
+      "id": "8373a38d-e85b-3b7c-b93b-fcb7c41718dd",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "9edc42af-bc26-3cdb-9d4f-a2893e84a95a",

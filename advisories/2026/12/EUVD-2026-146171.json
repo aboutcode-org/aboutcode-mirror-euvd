@@ -3,13 +3,23 @@
   "enisaUuid": "e88590a2-d9d4-39a9-9eda-9ffaf72fca85",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Check that an extension fits the hook of its target\n\nAn extension runs in the hook of its target, and the checks for the hook\ndo not see it.\n\nTracing, LSM and struct_ops programs are checked against the BTF of\ntheir hook. An extension takes the type of its target, but it has no\nattach_btf and no st_ops, and attach_btf_id and the prototype are those\nof the function that it replaces:\n\n- tp_btf: it can read more arguments than the tracepoint has.\n- LSM: the range of bpf_get_retval() and bpf_set_retval(), and the\n  helpers that only some hooks have, are looked up by a wrong id.\n- tp_btf and struct_ops: the load can oops.\n\nfentry, fexit, fsession and iterators cannot be extended already. Refuse\nthe rest. freplace of global functions of tp_btf, fmod_ret and LSM\nprograms goes away. Targets of other types load with any\nexpected_attach_type. Do not take their extension for tp_btf or for an\niterator.\n\nSome properties of a program are looked at when it is attached or run.\nNobody looks at those of an extension:\n\n- bpf_get_local_storage() returns the storage of the attached program,\n  the extension is verified against its own map.\n- bpf_override_return() needs a function that allows error injection.\n- skb->cb is saved, cleared and restored only for programs that access\n  it.\n\nAsk for the storage map of the target, at load and at attach. Refuse the\nattach when the target does not call bpf_override_return() itself, or\ndoes not access skb->cb. A tail call counts as an access to skb->cb.",
   "datePublished": "Dec 7, 2026, 1:38:18 AM",
-  "dateUpdated": "Dec 14, 2026, 10:25:16 AM",
+  "dateUpdated": "Dec 21, 2026, 8:42:56 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/ac05c73c14274aa1f1b8ccfafe086659b9549d8d\nhttps://git.kernel.org/stable/c/ea5aa7e77ba7de3a7144f8ff48f6045029fd9d99\nhttps://git.kernel.org/stable/c/5d11a63d5ace318307788aee26086dac5062b0a1\nhttps://git.kernel.org/stable/c/03b47801d34084a88de29dbc17721aeedd956266\nhttps://git.kernel.org/stable/c/8b61c76664a0223a0e68d12585216dcbb419485b\nhttps://git.kernel.org/stable/c/f44d0e6a1d684167d4fc58d313077ba21ad6f301\n",
   "aliases": "CVE-2026-143703\nGHSA-vx24-7x7j-58c4\n",
   "assigner": "Linux",
-  "epss": 0.31,
+  "epss": 0.4,
   "enisaIdProduct": [
+    {
+      "id": "012a2bdf-5228-3aa6-99a0-06eb4f0b2f48",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "02e6b83c-e9ca-3767-b3e5-8c46b6ce9be1",
       "product": {
@@ -109,16 +119,6 @@
         }
       },
       "product_version": "be8704ff07d2374bcc5c675526f95e70c6459683 <f44d0e6a1d684167d4fc58d313077ba21ad6f301"
-    },
-    {
-      "id": "a5241d49-3f21-3d97-bdc3-d49642482447",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
     },
     {
       "id": "b76b2b22-5a24-3e89-8085-163dc479741f",

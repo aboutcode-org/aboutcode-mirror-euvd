@@ -3,12 +3,12 @@
   "enisaUuid": "3fd8f3a0-73c3-37c9-b9bb-35c917923900",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nblock: fix use-after-free of the disk in sync_bdevs()\n\nsync_bdevs() holds a reference to the bdev inode while it takes\nbd_disk->open_mutex. For a partition the inode doesn't keep the gendisk\nalive, the device reference does: part_release() drops the disk as soon\nas the last reference to the partition device is gone. A sync(2) racing\nwith the last close of a partition of an already deleted disk locks a\nfreed open_mutex.\n\nTake a device reference before touching the disk, like\nblkdev_get_no_open() does, and skip the bdev if it's on its way out.",
   "datePublished": "Nov 30, 2026, 1:31:50 PM",
-  "dateUpdated": "Nov 30, 2026, 1:31:50 PM",
+  "dateUpdated": "Dec 21, 2026, 8:17:17 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/179c1c3c2adccf55743e00dc5bb073f9ed260ec7\nhttps://git.kernel.org/stable/c/5c3dcf8103ed7c87c046e1be47892f7256238ca0\nhttps://git.kernel.org/stable/c/8f5c60c3a04e06c0512a4816d690c249f78237fe\nhttps://git.kernel.org/stable/c/c98a383aaa585e7535e4f2486474a907cf3958cd\nhttps://git.kernel.org/stable/c/28ec6d30c573893a478829e0e7c4222c3d0642cd\nhttps://git.kernel.org/stable/c/86a3554597ca63d77dd75713c409c815e2ef0eb2\nhttps://git.kernel.org/stable/c/cebb1c2331c2af1b7f1c822ac672a7f77b54bd90\n",
   "aliases": "GHSA-w8rm-5qfg-p467\nCVE-2026-139128\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.38,
   "enisaIdProduct": [
     {
       "id": "17370afe-2113-3cce-bd92-8591a90f0560",
@@ -51,6 +51,16 @@
       "product_version": "a8698707a1835be3abd12a3b28079a80999f8dee <86a3554597ca63d77dd75713c409c815e2ef0eb2"
     },
     {
+      "id": "352f8605-26f4-3f97-a35d-1ea103615301",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "4e5a3216-8cb0-3053-b9ae-68b6362b8331",
       "product": {
         "name": "Linux",
@@ -79,16 +89,6 @@
         }
       },
       "product_version": "a8698707a1835be3abd12a3b28079a80999f8dee <8f5c60c3a04e06c0512a4816d690c249f78237fe"
-    },
-    {
-      "id": "8ae6d35e-2dc4-3564-ae6d-23bd9b94e5eb",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "8f6293a1-7e50-3154-924c-4b40a03463b5",

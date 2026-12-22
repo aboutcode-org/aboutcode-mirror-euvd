@@ -3,12 +3,12 @@
   "enisaUuid": "6f11d66a-c5cf-380b-8d43-bebaa6c51582",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsplice: avoid stale f_pos writeback on error\n\ndo_splice() snapshots an implicit file position before calling the splice\nhelper. Since splice does not take f_pos_lock, another operation on the\nsame open file description can update f_pos while the helper is blocked.\nIf the helper then fails, the unconditional writeback restores the stale\nsnapshot.\n\nFor a directory without ->splice_read, a file-to-pipe splice fails with\n-EINVAL. A concurrent directory mutation and getdents() call can advance\nf_pos and refresh the filesystem's revalidation cookie before that failure\nrestores only the old position. The next ext2 readdir can then trust an\noffset inside a directory entry and copy data from the adjacent page to\nuserspace.\n\nOnly update an implicit file position when splice returns a non-negative\nresult, matching read and write. Keep explicit offset updates unchanged.",
   "datePublished": "Nov 30, 2026, 1:17:22 PM",
-  "dateUpdated": "Nov 30, 2026, 1:17:22 PM",
+  "dateUpdated": "Dec 21, 2026, 8:59:18 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/b4a95e689fd42a988a36f454dbe113db677e4374\nhttps://git.kernel.org/stable/c/3c90f154220720b409e243e2cc94534c42e912f2\nhttps://git.kernel.org/stable/c/ab0aa486a687e5467910f601a7afc6a4bd4a831d\nhttps://git.kernel.org/stable/c/bf8d84f78fb8ed4a00e259184bd73830108dd1d0\nhttps://git.kernel.org/stable/c/3a2d1aa0e395b5f190fc1a89bbe41f857b20ce60\nhttps://git.kernel.org/stable/c/8bceb60345446206ddaa648020e5bbff65409af8\nhttps://git.kernel.org/stable/c/9802608232a65e6054bad9def7d3df03c567bf58\nhttps://git.kernel.org/stable/c/79b496ebe382866e3a05090b7dc9ae95e85e65b2\n",
   "aliases": "GHSA-25p8-j6h5-xw6w\nCVE-2026-99825\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "01531f1d-65ad-3ea6-87d8-f47e66d9a7d8",
@@ -29,16 +29,6 @@
         }
       },
       "product_version": "7995bd287134f6c8f80d94bebe7396f05a9bc42b <ab0aa486a687e5467910f601a7afc6a4bd4a831d"
-    },
-    {
-      "id": "141117e9-ede2-3e12-a96f-5c27bdeae33a",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "19e5b2b6-2a7b-3b58-85da-719dd78cd950",
@@ -179,6 +169,16 @@
         }
       },
       "product_version": "patch: 5.10.275"
+    },
+    {
+      "id": "d2c9983b-927c-3a26-b84f-22edda2435c2",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "ea257c76-af27-3586-ae96-c0d20162581d",

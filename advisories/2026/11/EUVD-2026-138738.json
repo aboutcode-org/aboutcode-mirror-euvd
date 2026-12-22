@@ -3,12 +3,12 @@
   "enisaUuid": "8b3f92cd-4a2f-337e-b5d6-f6adda8e3444",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: atmel-isi: release unregistered video device on remove\n\natmel_isi_probe() allocates the video device before registering the\nV4L2 async notifier. The video device is registered later from the\nnotifier complete callback once the remote subdevice has been bound.\n\nThe remove path relies on the notifier unbind callback to unregister\nthe video device. However, if the remote subdevice is never bound, or\nthe complete callback fails before video_register_device() succeeds,\nthe video device remains unregistered. In that case the unbind path\ndoes not release the object allocated by video_device_alloc(), and the\nremove path leaks it.\n\nOnly unregister the video device from the unbind callback when it has\nactually been registered, and clear the driver pointer afterwards.\nAfter unregistering and cleaning up the notifier, release the video\ndevice directly if the pointer is still present. This covers devices\nthat were allocated but never registered while avoiding a second\nrelease of successfully registered devices.\n\nThis issue was found by manual code inspection.",
   "datePublished": "Nov 30, 2026, 1:26:49 PM",
-  "dateUpdated": "Nov 30, 2026, 1:26:49 PM",
+  "dateUpdated": "Dec 21, 2026, 8:14:58 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/f6a35240bbf18339287904b480610a5e4e401a9b\nhttps://git.kernel.org/stable/c/f09cd87c5b3ddc4fbfda40cfe2be2ffeeb9049fd\nhttps://git.kernel.org/stable/c/76b573fec0c06ce992f97d07a0dfc8ae50c831ca\nhttps://git.kernel.org/stable/c/6d7fbc975f636956bbdb0481ea800d8ad4d2d6ed\nhttps://git.kernel.org/stable/c/100efce4a6290b6515727c74cf76e6eda8187257\nhttps://git.kernel.org/stable/c/4f5219843098889ac4013e8a47873e98270b7041\nhttps://git.kernel.org/stable/c/fc317f0e7d6a148ed4ece0f24d64b0cb9cf2af48\nhttps://git.kernel.org/stable/c/c0a6d78dad3af1def80f04df82bfd70456ec406c\n",
   "aliases": "GHSA-ghmg-wvhj-vwrx\nCVE-2026-138986\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "0d6867b8-a93e-3fb1-8dd9-b7b493865bb3",
@@ -101,16 +101,6 @@
       "product_version": "patch: 7.3.4"
     },
     {
-      "id": "4c9fc3fc-a74a-37ea-8ec7-8806407b35e1",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "50d0211f-5736-31c4-b669-aa2b0be5a8dc",
       "product": {
         "name": "Linux",
@@ -149,6 +139,16 @@
         }
       },
       "product_version": "patch: 6.12.117"
+    },
+    {
+      "id": "aec5e3ac-17e6-359c-9eab-f5d4331ed4d7",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "aed456cc-c958-3e5d-9752-2cfc2850c8a2",

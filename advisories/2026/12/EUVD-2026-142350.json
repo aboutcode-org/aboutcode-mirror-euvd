@@ -3,12 +3,12 @@
   "enisaUuid": "7ffeb5fb-5891-3999-b1a2-0dcd89833036",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nocfs2: fix deadlock in inline-data truncate transactions\n\nUpdating an inode xattr can cause an ABBA deadlock with inline file\ntruncation:\n\n  ocfs2_truncate_file()\n    down_write(&oi->ip_alloc_sem)\n    ocfs2_truncate_inline()\n      ocfs2_start_trans()\n\n  ocfs2_xattr_set()\n    ocfs2_start_trans()\n    ocfs2_xattr_ibody_set()\n      down_write(&oi->ip_alloc_sem)\n\nThe xattr set path starts the merged transaction before the inode-body\nxattr helper acquires ip_alloc_sem, reversing the ip_alloc_sem ->\ntransaction order used by the allocation and truncate paths.  The\ntransaction merge in commit 85db90e77806 (\"ocfs2/xattr: Merge xattr set\ntransaction.\") introduced this ordering.\n\nFix it by acquiring ip_alloc_sem once in ocfs2_xattr_set(), before xattr\npreparation, allocation reservations and ocfs2_start_trans(), and removing\nthe per-helper acquisition from ocfs2_xattr_ibody_find(),\nocfs2_xattr_ibody_set() and ocfs2_xattr_create_index_block().  These\nhelpers now assert via lockdep that the caller holds ip_alloc_sem.\n\nocfs2_xattr_set_handle(), which only sets initial ACL or security xattrs\non unpublished inodes inside the create transaction, takes ip_alloc_sem\nunder a dedicated lockdep subclass so that the assertions hold without\ncreating a transaction -> ip_alloc_sem cycle against the ip_alloc_sem ->\ntransaction order.  The inode is unpublished, so the acquisition can never\ncontend.\n\nThis keeps the established ip_alloc_sem -> transaction order and makes the\nlocking unconditional, so lockdep can verify a single plain ordering\ninstead of conditional acquisitions.",
   "datePublished": "Dec 3, 2026, 3:26:10 AM",
-  "dateUpdated": "Dec 3, 2026, 3:26:10 AM",
+  "dateUpdated": "Dec 21, 2026, 8:30:42 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/589b8fba927628d2e6ade31f3a1d51f8aa5881dc\nhttps://git.kernel.org/stable/c/fac6efd385b6ef1837db55bb245a29aaa805e2be\nhttps://git.kernel.org/stable/c/4421c714ad802d8b899924968fd27e4e08af71a2\nhttps://git.kernel.org/stable/c/1ad15ef839a9a4f34cd7614944064729b24ccff6\nhttps://git.kernel.org/stable/c/1f6e76cd8ec05e45876da0851b5b8b4a01a33d49\nhttps://git.kernel.org/stable/c/1974916a5336c2ae0eca2be35272b5f2c7dc5369\nhttps://git.kernel.org/stable/c/7e76e1eae6d60c550f3b3bc949544ed7cc841e3d\nhttps://git.kernel.org/stable/c/c204bf5ac3eeb66648904d0374d6f7b84d843aac\n",
   "aliases": "CVE-2026-142941\nGHSA-vwh7-2784-qq85\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.29,
   "enisaIdProduct": [
     {
       "id": "16f9fab3-adf4-37c6-a9e9-6a998afcf20e",
@@ -59,16 +59,6 @@
         }
       },
       "product_version": "patch: 6.6.163"
-    },
-    {
-      "id": "846bfff1-f896-3bf5-b829-2e53d693650a",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "902cbd79-7fbd-3fc1-a264-b4e9f2f03934",
@@ -129,6 +119,16 @@
         }
       },
       "product_version": "85db90e77806d48a19fda77dabe8897d369a1710 <589b8fba927628d2e6ade31f3a1d51f8aa5881dc"
+    },
+    {
+      "id": "bb7248e5-2df3-331d-87e3-61de138f34f6",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "bbf6f565-5f88-37c8-8b12-b72d87cfdf3b",

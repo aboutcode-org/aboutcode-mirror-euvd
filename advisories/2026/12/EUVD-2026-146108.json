@@ -3,12 +3,12 @@
   "enisaUuid": "5056045d-373d-36eb-8f51-78b5920ea93e",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/vc4: Look up the async page flip fence before committing the flip\n\nvc4_async_page_flip_common() ignores dma_resv_get_singleton() failures.\nBy then the plane state already points at the new framebuffer, so the\nflip is never completed. So, its state leaks, the vblank reference is\nnever dropped and the event is never sent.\n\nLook up the fence before changing any state, so the error can be properly\nreturned to userspace.",
   "datePublished": "Dec 7, 2026, 1:37:06 AM",
-  "dateUpdated": "Dec 14, 2026, 10:24:46 AM",
+  "dateUpdated": "Dec 21, 2026, 8:41:54 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/c1470341c137fffb4490d7f820249bf76ef533bb\nhttps://git.kernel.org/stable/c/c7c5f9ff152bb19239884b7132c819c4f32fd8f7\nhttps://git.kernel.org/stable/c/b6f56b2e43ef266630a37e03508412b17485c9e7\nhttps://git.kernel.org/stable/c/293348e3554e08e5f023babf0a4a0d2a1a393741\nhttps://git.kernel.org/stable/c/955a2a1789aea24d0d987a71fb12aac10636d9f5\nhttps://git.kernel.org/stable/c/f9fc6da01a290609428d308033143f1d96ab658f\n",
   "aliases": "GHSA-xf6q-jw3m-j96j\nCVE-2026-143640\n",
   "assigner": "Linux",
-  "epss": 0.2,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "0f132445-98e8-3826-97b6-ccb8b477d430",
@@ -101,6 +101,16 @@
       "product_version": "patch: 7.3.8"
     },
     {
+      "id": "66defa0c-95c9-3e0d-b44a-acbedb775c7e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "6cc50768-7093-3d65-b7e1-ceb8c39bab41",
       "product": {
         "name": "Linux",
@@ -129,16 +139,6 @@
         }
       },
       "product_version": "d19e00ee06a9abf590b178c34cad637a516752f8 <293348e3554e08e5f023babf0a4a0d2a1a393741"
-    },
-    {
-      "id": "c4d4dfdb-aa79-300f-adb5-a8a496014031",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
     },
     {
       "id": "dffe5fbd-fb3d-3ced-a167-30be724becb2",

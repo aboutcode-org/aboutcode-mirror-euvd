@@ -3,25 +3,15 @@
   "enisaUuid": "cd017a2e-df91-37bd-a0c3-c58697c2fd3e",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nRDMA/srpt: widen the indirect RDMA context counters\n\nsrpt_send_ioctx::n_rdma and ::n_rw_ctx are u8, and neither of the values\nstored in them is bounded by 255.\n\nn_rw_ctx counts the INDIRECT descriptors a command carries, and the count\nguard in srpt_get_desc_tbl() admits data_out_desc_cnt plus\ndata_in_desc_cnt, so up to 510. At 256 descriptors n_rw_ctx wraps to\nzero, and srpt_release_cmd() frees the contexts only when it is non-zero,\nso every scatterlist and RDMA context the command allocated leaks.\n\nn_rdma is not a descriptor count at all. It is the sum of the\nrdma_rw_ctx_init() return values, which is the number of work requests\neach context needs, accumulated by ioctx->n_rdma += ret. A handful of\ndescriptors for large transfers can pass 255 on their own, with no\nunusual descriptor count involved. A wrapped n_rdma is then handed to\natomic_sub_return(ioctx->n_rdma, &ch->sq_wr_avail) and tested by\nWARN_ON(ioctx->n_rdma <= 0), so the send queue work request accounting\ndrifts too.\n\nMake both counters int, the type the values they accumulate already have.",
   "datePublished": "Dec 7, 2026, 1:28:05 AM",
-  "dateUpdated": "Dec 7, 2026, 12:30:26 PM",
+  "dateUpdated": "Dec 21, 2026, 8:40:28 AM",
   "baseScore": 9.4,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:H",
   "references": "https://git.kernel.org/stable/c/543dcbf914a681abd984f5bf8aea9f087f8bcc4e\nhttps://git.kernel.org/stable/c/61b96700ecbbcd44cd7036c759df7cd12e684d86\nhttps://git.kernel.org/stable/c/71dd4f0bc1732c9b58379b9b5827e10bc7c6859a\nhttps://git.kernel.org/stable/c/cec10eab37a9a76c125a18821f4deae0d12c22c5\nhttps://git.kernel.org/stable/c/eafafeb2f9cf99f044729ea5747771fd614a1ef8\nhttps://git.kernel.org/stable/c/013eb66a8ef25ef531bf41d79815948ab4938571\n",
   "aliases": "CVE-2026-143551\nGHSA-2gqp-5x3p-jvrp\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.89,
   "enisaIdProduct": [
-    {
-      "id": "028e2d00-db7c-3d14-9883-cde9d8a6b268",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
-    },
     {
       "id": "0e77ae74-3835-3b08-a107-39e818042086",
       "product": {
@@ -101,6 +91,16 @@
         }
       },
       "product_version": "4.7"
+    },
+    {
+      "id": "ab15e130-10be-3768-ba73-cfcb6bac69a1",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "c4a6603c-9d0d-33df-b1f3-4538995b9477",

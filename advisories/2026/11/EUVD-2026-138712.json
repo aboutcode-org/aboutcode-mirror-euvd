@@ -3,12 +3,12 @@
   "enisaUuid": "38a15623-ee25-3c0b-af7d-ab8c336aa346",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvmet: protect nvmet_ports_list with nvmet_config_sem\n\nReaders of nvmet_ports_list (e.g. nvmet_subsys_disc_changed()) hold\nnvmet_config_sem and assert it via lockdep.  The writers --\nnvmet_ports_make() and nvmet_port_release() -- do not take the lock;\nthey rely on the parent directory's VFS inode lock for serialization,\nwhich is an implementation detail of configfs and not a guaranteed\ncontract.  Align the writers with the lock the readers already require.\n\nAlso move list_add() in nvmet_ports_make() to after the port is fully\ninitialized: the old position published the port on the global list\nbefore INIT_LIST_HEAD(&port->subsystems), so a concurrent reader\ncould traverse uninitialized list heads.\n\nflush_workqueue() in nvmet_port_release() stays outside the semaphore\nto avoid a lock dependency on nvmet_wq.",
   "datePublished": "Nov 30, 2026, 1:32:07 PM",
-  "dateUpdated": "Nov 30, 2026, 1:32:07 PM",
+  "dateUpdated": "Dec 21, 2026, 8:17:46 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/912aced00520607b058451ad05d2b42cd4041f7f\nhttps://git.kernel.org/stable/c/51f1e80959f2764d667308a8a1e94279ec8de3d6\nhttps://git.kernel.org/stable/c/b0675c06088677af4e3205da52de562b15f39a1c\nhttps://git.kernel.org/stable/c/e7334e114cf24c29d6299ed2b85357c4c70a9116\nhttps://git.kernel.org/stable/c/520b63e700b75c9d0ed2e9569324128107c1bc03\nhttps://git.kernel.org/stable/c/50d500af2b01e23405e91d862ed667c373921b34\nhttps://git.kernel.org/stable/c/cead6beb89256ae7145b65fbe8e8a5fedba4a47c\n",
   "aliases": "CVE-2026-139158\nGHSA-xjmc-j6w8-jqx5\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "1441dc3a-684a-384d-8972-d4844b2147bd",
@@ -41,14 +41,14 @@
       "product_version": "5.0"
     },
     {
-      "id": "2bdd13f7-539e-3758-8643-ec7a76febac3",
+      "id": "2840af16-d9ef-3568-8951-698b4279d70c",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "2eb851ed-3077-3b9c-8e93-46521c6236bf",

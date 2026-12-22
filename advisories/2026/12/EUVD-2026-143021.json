@@ -3,12 +3,12 @@
   "enisaUuid": "5b781b27-6162-34b8-92bd-43fac7004efb",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: ipa: Fix double free of the interrupt structure on config error\n\nSince ipa_interrupt_init() allocates struct ipa_interrupt in ipa_probe(),\nthe structure is owned by ipa_probe() and released with\nipa_interrupt_exit() on its error paths and in ipa_remove().  The error\npath of ipa_interrupt_config() still frees it with kfree().  If\nipa_interrupt_config() fails (called from ipa_config() via ipa_setup()),\nipa_probe() unwinds through err_interrupt_exit, which frees the same\nstructure again.\n\nDrop the kfree() from ipa_interrupt_config(); it should only undo what it\nset up itself. Drop the leftover initialization and cleanup of\nipa->interrupt now managed in ipa_proble() and ipa_remove() of ipa_main.c.",
   "datePublished": "Dec 3, 2026, 9:22:21 AM",
-  "dateUpdated": "Dec 3, 2026, 9:22:21 AM",
+  "dateUpdated": "Dec 21, 2026, 8:37:36 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/d5ab0ec59d4bd9c1265d4977b332d40968aa4bf9\nhttps://git.kernel.org/stable/c/e756faaa266cb22cbe7cf8d9b42eb8c8a77e54be\nhttps://git.kernel.org/stable/c/3e8c7e6ac840c2e7fc7ae97f2492e0ea1ba8958e\nhttps://git.kernel.org/stable/c/cb284914e749388eef402938bdb3115fe1f6d337\n",
   "aliases": "GHSA-wfx2-w2jv-mjc6\nCVE-2026-143371\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
     {
       "id": "1e4de9ba-c611-358e-b264-c92d0260ddff",
@@ -21,14 +21,14 @@
       "product_version": "ad1be80d75827aad9582541ecc9d7953d354634f <d5ab0ec59d4bd9c1265d4977b332d40968aa4bf9"
     },
     {
-      "id": "28b6edc7-02c7-3c6e-b60b-8afd5a34bec4",
+      "id": "39b0445e-753b-3013-a7e9-8825defea0c5",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc2"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "566c06b2-b20c-3c2b-8b13-903e0fb42a60",

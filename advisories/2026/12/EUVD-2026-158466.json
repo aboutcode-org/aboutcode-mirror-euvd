@@ -3,15 +3,25 @@
   "enisaUuid": "5879b43b-511b-3c0c-916b-dcf4a4c3b500",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvmet-fc: put queue ref after FCP IOD cleanup\n\nIn nvmet_fc_free_fcp_iod(), the completing IO's queue lookup reference\nis dropped before locking queue->qlock, checking queue->pending_cmd_list,\nreturning or reusing the embedded fod, and queuing defer_work on\nqueue->work_q.\n\nBecause nvmet_req_complete() releases the nvme_sq percpu reference as\nsoon as queue_response() submits the asynchronous LLDD fcp_op() for\nREADDATA or RSP, association teardown in nvmet_fc_delete_target_queue()\ncan drop the queue owner reference before the LLDD completion reaches\nnvmet_fc_free_fcp_iod(). In that case, dropping the completing IO's\nreference early frees the queue (and its embedded fod array) before the\nsubsequent queue->qlock and list accesses, causing a use-after-free.\n\nMove nvmet_fc_tgt_q_put(queue) to the end of nvmet_fc_free_fcp_iod() so\nboth the fod-return and deferred-IO reuse paths finish all queue and fod\naccesses before dropping the completing IO's queue reference. On the\ndeferred-IO reuse path, the deferred request's own lookup reference\ntaken in nvmet_fc_rcv_fcp_req() remains with the recycled fod.",
   "datePublished": "Dec 16, 2026, 4:02:39 PM",
-  "dateUpdated": "Dec 17, 2026, 3:11:05 PM",
+  "dateUpdated": "Dec 21, 2026, 8:47:39 AM",
   "baseScore": 8.8,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
   "references": "https://git.kernel.org/stable/c/2a3a2bbaef03e368afebdaf3b673cdaf52168f75\nhttps://git.kernel.org/stable/c/c2c3c92a3ac3b3b08014ff4b440ff7da21489fee\nhttps://git.kernel.org/stable/c/6fed54a412189ac72621a7fe0296bbc21f9395d1\nhttps://git.kernel.org/stable/c/5dff7df74ecd8175123d3357b4a1da5055a6eadc\nhttps://git.kernel.org/stable/c/d395c4765bdc8c017bcdca16d8e04fa893ce2c67\nhttps://git.kernel.org/stable/c/6d92304f976ec23a7bfcefd505f0993ab5056ef8\n",
   "aliases": "CVE-2026-146107\nGHSA-c9xp-6h2x-w47f\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.3,
   "enisaIdProduct": [
+    {
+      "id": "0a28ea5a-b9ba-3a01-a5a0-fc9238104945",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "0b464c23-8a7c-3076-abad-7ddb85aa7c28",
       "product": {
@@ -91,16 +101,6 @@
         }
       },
       "product_version": "71686d2a17592a79c7174efad05ca79d3270b30d"
-    },
-    {
-      "id": "a926f386-0d6b-3565-8fae-2d887e2c948c",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
     },
     {
       "id": "bccae418-855d-391d-ba50-11348b61df7a",

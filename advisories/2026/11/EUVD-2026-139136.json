@@ -3,12 +3,12 @@
   "enisaUuid": "ebbcaa1c-a42f-3665-80f4-b5950b9d771e",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbtrfs: fix lost error return value in btrfs_alloc_logged_file_extent()\n\nIf we fail to allocate a reserved file extent we then call\nbtrfs_record_squota_delta() and assign its return value to 'ret',\ndiscarding the error from the failed allocation attempt and allowing\nlog replay to proceed as if no errors happened, resulting in some\nreplayed file extent item to point to an unallocated extent. At the\nmoment btrfs_record_squota_delta() always returns 0 (success).",
   "datePublished": "Nov 30, 2026, 1:34:40 PM",
-  "dateUpdated": "Nov 30, 2026, 1:34:40 PM",
+  "dateUpdated": "Dec 21, 2026, 8:22:08 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/07fdd2be199d565d9551b675f06849e3f063a900\nhttps://git.kernel.org/stable/c/8a38209f9ebe9ec229b25c5db58a89c188554426\nhttps://git.kernel.org/stable/c/2efc6bf370d9eea053528af1c51d898964d3bc84\nhttps://git.kernel.org/stable/c/784cd5a83476c6c720521f21350fb823928555ff\n",
   "aliases": "CVE-2026-139430\nGHSA-9635-29wh-73rr\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "30f04622-51c1-3a71-9206-00d8f984a82f",
@@ -51,16 +51,6 @@
       "product_version": "cecbb533b5fcec4ff77e786b7f94457f6cacd9e7 <8a38209f9ebe9ec229b25c5db58a89c188554426"
     },
     {
-      "id": "745c68fb-1ad0-3bbc-8ecd-ff66ca6dd10e",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "8d0680af-4d04-3934-a458-18150025d95e",
       "product": {
         "name": "Linux",
@@ -79,6 +69,16 @@
         }
       },
       "product_version": "patch: 6.18.65"
+    },
+    {
+      "id": "c353b552-2190-3956-b363-9d63db592bc1",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "cc5061e2-128c-330c-b40b-37fb2c93a51d",

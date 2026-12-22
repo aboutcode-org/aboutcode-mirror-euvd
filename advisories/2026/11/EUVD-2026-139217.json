@@ -3,12 +3,12 @@
   "enisaUuid": "a2097024-ca41-32c2-b116-ec8d1c3d2704",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nefi/libstub: Fix error unwind freeing fdt in allocate_new_fdt_and_exit_boot()\n\nSashiko says fdt_addr can point to either an allocated fdt or the fdt from\nget_fdt() which is memory owned by FW.\n\nOnly the allocated fdt should be freed on the error unwind path. Use a\ndedicated variable for the allocation's size so that the free does not get\nconfused.",
   "datePublished": "Nov 30, 2026, 1:35:25 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:25 PM",
+  "dateUpdated": "Dec 21, 2026, 8:23:25 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/3b908dc1b8e6070a43bb55b7c4529f0ed2b0ebb2\nhttps://git.kernel.org/stable/c/0bb9a789c1736586e156b4eeefa20c3564cf4fdd\nhttps://git.kernel.org/stable/c/3546c80c4b6fcd424044b2d61809dab300e10725\nhttps://git.kernel.org/stable/c/8abcdae30b22c961e8217b487fb32964b1a070be\nhttps://git.kernel.org/stable/c/d003acbf52efa21803321d65be9996877cac6d99\nhttps://git.kernel.org/stable/c/d83fe67339f2032d8facf0fe8a047a4c5d15394f\n",
   "aliases": "GHSA-g9x2-vr42-pc6j\nCVE-2026-139511\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "1a0244fc-80ba-360e-8b11-a6d0742cdf92",
@@ -51,16 +51,6 @@
       "product_version": "4fc8e738ff3e6a208855bb69783280870c7cf251 <3b908dc1b8e6070a43bb55b7c4529f0ed2b0ebb2"
     },
     {
-      "id": "6ca9048e-b73b-349d-b910-b443adcb8bfd",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "acf2ee29-2d02-304c-b08a-b78579e57660",
       "product": {
         "name": "Linux",
@@ -69,6 +59,16 @@
         }
       },
       "product_version": "4fc8e738ff3e6a208855bb69783280870c7cf251 <d003acbf52efa21803321d65be9996877cac6d99"
+    },
+    {
+      "id": "b60fb561-0810-3440-bbdb-7e740016eb5e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "b87c6f28-a7c3-3677-b561-aa13295560db",

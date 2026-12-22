@@ -3,12 +3,12 @@
   "enisaUuid": "c89b597d-422a-3e07-b73a-587e91d30de1",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: stmmac: fix TX coalesce race and div-by-zero in XDP/legacy path\n\ntx_coal_frames[] is written by ethtool (stmmac_set_coalesce) and read\nlocklessly from the TX fast path (stmmac_xmit, stmmac_tso_xmit,\nstmmac_xdp_xmit_zc and stmmac_xdp_xmit_xdpf), so pair every access\nwith READ_ONCE()/WRITE_ONCE() to mark the intentional data race and\nread a consistent value into a local variable.\n\nMoreover, ethtool allows disabling TX coalescing by setting\ntx_max_coalesced_frames to 0: guard the modulo operation in\nstmmac_xdp_xmit_xdpf() against a zero tx_coal_frames[queue] to avoid\na division by zero.\n\nBoth issues were found by code inspection while extending the XDP TX\npath with multi-buff support, and neither has ever been triggered, so\nthey are only theoretical. Tested on the Qualcomm RB3-gen2 board.",
   "datePublished": "Nov 30, 2026, 1:35:09 PM",
-  "dateUpdated": "Dec 6, 2026, 12:31:50 AM",
+  "dateUpdated": "Dec 21, 2026, 8:22:57 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/077ee58d951d3dc6ed4a7099db7d50de2d549c21\nhttps://git.kernel.org/stable/c/dfd8793f0ce24f78548313ca653b979865b6fab0\nhttps://git.kernel.org/stable/c/99ac3094408f0ce02b795b81d32ece443e204611\nhttps://git.kernel.org/stable/c/adb6aba011b9ae7eda1fb4da55a51e82f9116382\nhttps://git.kernel.org/stable/c/c41e18d2d7576294985f526b366fab6dad7f4660\nhttps://git.kernel.org/stable/c/237782c3d416b392a12642f32959e9d3c94e0c26\n",
   "aliases": "GHSA-f3ph-7f2w-5jvf\nCVE-2026-139481\n",
   "assigner": "Linux",
-  "epss": 0.2,
+  "epss": 0.24,
   "enisaIdProduct": [
     {
       "id": "1851518c-5b04-3a4b-ad39-09169de2f361",
@@ -39,16 +39,6 @@
         }
       },
       "product_version": "5.13"
-    },
-    {
-      "id": "43d00f2c-da66-3ca5-b480-fb21f48287a7",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "4a21d177-3561-3fef-9360-cac9289da081",
@@ -139,6 +129,16 @@
         }
       },
       "product_version": "db2f2842e6f56027b1a29c7b16dc40482f41563b <99ac3094408f0ce02b795b81d32ece443e204611"
+    },
+    {
+      "id": "d49dae73-5eb7-33a1-b968-b5bac050c812",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "e0b42a29-a9b4-30b8-b9b5-35d9f451c1b1",

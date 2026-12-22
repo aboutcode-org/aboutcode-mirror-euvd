@@ -3,12 +3,12 @@
   "enisaUuid": "0aa24550-270d-3b52-a057-1537059d916f",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nxfs: initialize error in xfs_getfsmap_rtdev_rtbitmap()\n\nWhen xfs_getfsmap_rtdev_rtbitmap() was converted to iterate over realtime\ngroups with xfs_rtgroup_next_range(), 'error' was left uninitialized. If a\ncontinuation or range-bounded FS_IOC_GETFSMAP query has start_rgno >\nend_rgno (for example when keys[0].fmr_physical + keys[0].fmr_length lies\nin a higher realtime group than keys[1].fmr_physical while both remain\nbelow eofs), the while loop executes zero iterations and returns the\nuninitialized stack variable 'error' directly to userspace as the ioctl()\nreturn value.\n\nInitialize 'error' to 0, matching xfs_getfsmap_rtdev_rmapbt().\n\nFound via an x86_64 LLVM=1 (Clang 21.1.8) allyesconfig audit with\n-Wconditional-uninitialized enabled; fix and changelog drafted with an AI\ncoding assistant. Build-tested with LLVM=1 W=1 and\n-Wconditional-uninitialized; not runtime-tested on a live XFS realtime\nfilesystem.",
   "datePublished": "Dec 16, 2026, 4:02:56 PM",
-  "dateUpdated": "Dec 16, 2026, 4:02:56 PM",
+  "dateUpdated": "Dec 21, 2026, 8:48:09 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/a83040da5712300f78d2cd01d35c8f4a1cf9d573\nhttps://git.kernel.org/stable/c/b1c789d54ee6dbc4705d226a47cb13d2501d51ec\nhttps://git.kernel.org/stable/c/c43e28d4f2d2000777478a5b87946bba65c3dfdd\n",
   "aliases": "CVE-2026-146138\nGHSA-967p-4rp7-mjxh\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "1959d449-1210-3452-9581-000b06c91b0b",
@@ -39,16 +39,6 @@
         }
       },
       "product_version": "6.13"
-    },
-    {
-      "id": "35efa30b-73d9-38aa-9c90-782d0a7dd1e2",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
     },
     {
       "id": "708ec626-1d12-333c-bfe4-73ba8e208b57",
@@ -89,6 +79,16 @@
         }
       },
       "product_version": "patch: 7.3.9"
+    },
+    {
+      "id": "feebdfa7-d26c-32ef-a16a-a12dadae8fa3",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

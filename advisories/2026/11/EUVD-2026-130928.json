@@ -3,12 +3,12 @@
   "enisaUuid": "30cbb698-8022-3917-a67f-b875fef37207",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nvhost/vsock: size receive SKBs from declared payload\n\nvhost_vsock_alloc_skb() sizes the skb from iov_length(), the total guest\ndescriptor length.  virtio_transport_inc_rx_pkt() instead adds hdr->len to\nrx_bytes and buf_used, and budgets each queued skb as SKB_TRUESIZE(0).  The\nguest controls the descriptor length and hdr->len independently.\n\nA guest can therefore provide a 64 KiB descriptor while declaring a zero\npayload.  The descriptor-sized skb remains queued, rx_bytes and buf_used\nremain unchanged, and only the fixed queue-entry budget limits retention.\nThis is not a lifetime leak: the skb is freed when dequeued or at socket\nteardown.  Repeating this across connections can nevertheless exhaust host\nmemory.  On Linux v7.2, 455 such descriptors retained 30,255,680 bytes for\na 262,144-byte receive buffer; a full-payload control retained 265,984\nbytes.\n\nVhost previously read hdr->len and allocated pkt->buf from that value.  The\nconversion from virtio_vsock_pkt to sk_buff instead allocated receive skbs\nfrom the descriptor length, introducing the allocation-accounting mismatch.\n\nCopy the header into a stack object and validate hdr->len before allocating\nthe skb.  Size the allocation as sizeof(hdr) + payload_len so descriptor\ncapacity no longer determines queued memory.  Check payload_len against\nlen - sizeof(hdr) to avoid addition overflow on 32-bit hosts.",
   "datePublished": "Nov 20, 2026, 5:49:52 AM",
-  "dateUpdated": "Nov 23, 2026, 8:05:23 AM",
+  "dateUpdated": "Dec 21, 2026, 8:56:05 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/e07161f8d1d73a2b66ec24b9ac623d500bb9f006\nhttps://git.kernel.org/stable/c/88910e2a8c690589e29a7b344554595d195ec9b5\nhttps://git.kernel.org/stable/c/92ac18f7de67c7cb35b71e9872b08fb9ba9a6bf8\nhttps://git.kernel.org/stable/c/89a2f2251a06751ddabbd6a39c207236b8bd42d5\nhttps://git.kernel.org/stable/c/9819add3aeb66dc823db0a82337f55481ad463be\nhttps://git.kernel.org/stable/c/d5e912448cd98b261eba8e35ab838f2dc69a79f5\n",
   "aliases": "GHSA-j4g4-66hm-533w\nCVE-2026-99635\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "0bca4efe-2d2e-3dac-8d5f-e5886cf99572",
@@ -59,16 +59,6 @@
         }
       },
       "product_version": "patch: 0"
-    },
-    {
-      "id": "3f022427-14f0-3c34-abd8-be69f682a12f",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
     },
     {
       "id": "4829c9d4-a277-305d-b0a1-a2be3ab4ef04",
@@ -129,6 +119,16 @@
         }
       },
       "product_version": "71dc9ec9ac7d3eee785cdc986c3daeb821381e20 <9819add3aeb66dc823db0a82337f55481ad463be"
+    },
+    {
+      "id": "beebea19-2438-35a6-8859-e8518a1769f3",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "c4a422e1-7a65-3019-9310-774d0853be22",

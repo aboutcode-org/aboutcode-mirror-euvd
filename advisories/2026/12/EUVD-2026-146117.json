@@ -3,12 +3,12 @@
   "enisaUuid": "1ed2c5e2-0c48-320c-865b-1a234cb4c2fe",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/amdkfd: Acquire cwsr buffer during CRIU resume\n\nIn normal kfd queue create, a reference to the cwsr svm range\nis acquired so that this buffer is not freed from underneath the\nqueue. We weren't doing that.\n\nAfter svm ranges are restored in RESUME phase of CRIU, go through\nall the queues and acquire a reference to the cwsr.\n\n(cherry picked from commit 5a00bdd267a5d87307f9aaddabf550f2410c9d40)",
   "datePublished": "Dec 7, 2026, 1:37:17 AM",
-  "dateUpdated": "Dec 8, 2026, 12:08:25 AM",
+  "dateUpdated": "Dec 21, 2026, 8:42:03 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/28567b6aade25ac6c89a794a816d966002085f22\nhttps://git.kernel.org/stable/c/52521f6e7592d207c9d9f483a0b5f2749ebd50ee\nhttps://git.kernel.org/stable/c/d50a10d1ec1d235e0965b0eeeca7fe4e5baf510a\nhttps://git.kernel.org/stable/c/86aa8332ab2b2296cda98cde189e2ec539c4e1b3\n",
   "aliases": "CVE-2026-143649\nGHSA-qf35-8f78-f9xv\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "0b408a6c-b33c-3f5d-8d3e-faf3302e7b65",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "b049504e211e8f4dbcd40434f2dcab2215ea1039 <86aa8332ab2b2296cda98cde189e2ec539c4e1b3"
-    },
-    {
-      "id": "162d6a85-8448-389b-b91b-8c9c85f5cb34",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
     },
     {
       "id": "2f283804-2ce2-3248-bd58-7cfeafc1f05c",
@@ -79,6 +69,16 @@
         }
       },
       "product_version": "patch: 6.12.121"
+    },
+    {
+      "id": "a80ebb39-d0dc-3e26-bddd-0706f764a43b",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "c345d9b8-bf6d-34ef-b7f2-1e2edf9ef546",

@@ -3,12 +3,12 @@
   "enisaUuid": "eeaee330-9dad-320c-8ed8-b718ac64905f",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nASoC: tlv320aic32x4: Prevent division by zero in divider callbacks\n\nA zero rate requested through clk_set_rate() or clk_round_rate() reaches\nclk_aic32x4_div_determine_rate() when the minimum rate is zero. Clamping\nthe requested rate to the allowed range leaves it unchanged, causing\ndivision by zero when calculating the divisor.\n\nA zero parent rate can also cause division by zero in determine_rate().\nFor example, if reading a parent divider's register fails,\nclk_aic32x4_div_recalc_rate() returns zero, which the clock framework\ncaches as the parent's rate. A subsequent rate request for a child\ndivider receives this value in best_parent_rate. With a nonzero requested\nrate, the calculated divisor is zero. It passes the existing upper-bound\ncheck and causes division by zero in the resulting rate calculation.\n\nThe set_rate callback can receive a zero rate when an ancestor's rate\nchanges. clk_calc_subtree() calculates descendant rates through\nrecalc_rate() without calling their determine_rate callbacks. If reading\na descendant divider's register fails, clk_aic32x4_div_recalc_rate()\nreturns zero. This becomes the descendant's new_rate, which\nclk_change_rate() passes to clk_aic32x4_div_set_rate(), causing division\nby zero.\n\nReject zero rates in both callbacks and reject a zero divisor in\nclk_aic32x4_div_determine_rate().\n\nFound by Linux Verification Center (linuxtesting.org) with SVACE.",
   "datePublished": "Nov 30, 2026, 1:18:30 PM",
-  "dateUpdated": "Nov 30, 2026, 1:18:30 PM",
+  "dateUpdated": "Dec 21, 2026, 9:01:25 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/03ad686ff8963bd3db9b66cd26909cc07e618d22\nhttps://git.kernel.org/stable/c/57ee418189f2ac4283e9f94c7d1c2f82d2e0cc1d\nhttps://git.kernel.org/stable/c/ab0ab09f18dbd3f4b62ae557bd6723ff936e71f1\nhttps://git.kernel.org/stable/c/ea0fbd5d0d0f532de2fad1bd342b02671bbdb580\nhttps://git.kernel.org/stable/c/eb2ce3e13f344b6916ab0e26100012453bc5f2d3\nhttps://git.kernel.org/stable/c/0a71f66c8f3ee1f1592268d75766489e96c37525\nhttps://git.kernel.org/stable/c/bef087dd545340aaa4e8db619b48573e268fee94\nhttps://git.kernel.org/stable/c/8cf9607d2d855629260fc78e6b54ea7a98525708\n",
   "aliases": "CVE-2026-99944\nGHSA-hq53-8v34-52f5\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.33,
   "enisaIdProduct": [
     {
       "id": "0781898c-28cf-3da1-87b8-ce43508f35d6",
@@ -31,6 +31,16 @@
       "product_version": "a51b50062091619915c5155085bbe13a7aca6903 <57ee418189f2ac4283e9f94c7d1c2f82d2e0cc1d"
     },
     {
+      "id": "400d28a9-3859-3d5a-8329-5638ce292022",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "55284e63-4b3f-3f43-9e19-777576570456",
       "product": {
         "name": "Linux",
@@ -39,16 +49,6 @@
         }
       },
       "product_version": "a51b50062091619915c5155085bbe13a7aca6903 <bef087dd545340aaa4e8db619b48573e268fee94"
-    },
-    {
-      "id": "6afe71ae-65d6-36a8-8b50-58a5c59495d1",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "7e8ed268-1533-3b2c-aab9-a3fd29a3194c",

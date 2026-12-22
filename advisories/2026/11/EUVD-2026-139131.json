@@ -3,12 +3,12 @@
   "enisaUuid": "33d44eac-8ac6-3539-9e9b-7b2b6203d11e",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: ath10k: avoid IDR mutation during TX cleanup\n\nath10k_htt_flush_tx_queue() walks pending_tx with idr_for_each().\nIts callback calls ath10k_txrx_tx_unref(), which removes the current\nentry from pending_tx through ath10k_htt_tx_free_msdu_id().\n\nidr_for_each() keeps radix-tree iterator state across the callback.\nRemoving the current entry can therefore invalidate that state and\nmake the remaining walk unsafe.\n\nUse idr_for_each_entry(), which starts a fresh lookup after each\ncallback.  The current entry can then be removed safely, while the\nfollowing idr_destroy() continues to release the IDR itself.\n\n[changed ath10k_htt_tx_clean_up_pending() signature]",
   "datePublished": "Nov 30, 2026, 1:34:38 PM",
-  "dateUpdated": "Nov 30, 2026, 1:34:38 PM",
+  "dateUpdated": "Dec 21, 2026, 8:22:04 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/ef579208786256eef1af756c1b3d932b562d60fe\nhttps://git.kernel.org/stable/c/6635364a57b71c505dc422619ab77cb0ab6bf3d0\nhttps://git.kernel.org/stable/c/ad519ebbff3f04e10ca22175f3679e198ab25533\nhttps://git.kernel.org/stable/c/463712c7a2ce5ecbe99846cfdb60da2beda3411f\nhttps://git.kernel.org/stable/c/33d479e4328721439fb5a27258cc7ea6d37ee77f\nhttps://git.kernel.org/stable/c/3cedb304ed2ed76c018e31b4f888e928e1d57ddf\nhttps://git.kernel.org/stable/c/782ca6965e8459bc6a00b11bc210df39231dfedf\nhttps://git.kernel.org/stable/c/1c1a208e65a08191901cfded3bbccc4a54e4a75c\n",
   "aliases": "CVE-2026-139426\nGHSA-g522-xprv-vvvv\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.18,
   "enisaIdProduct": [
     {
       "id": "187e88cf-3404-35a0-bb67-33c8df46fc35",
@@ -59,6 +59,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "94cbc87f-8982-3bb0-a701-ffcbd594c1ba",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "9b19ef9b-d860-3378-a882-3cd7d78b0489",
@@ -139,16 +149,6 @@
         }
       },
       "product_version": "89d6d83565e9a18ae77f4542348d8a34c264c9b1 <33d479e4328721439fb5a27258cc7ea6d37ee77f"
-    },
-    {
-      "id": "df1aeb8b-24d9-3e00-a40c-e60166e6d92e",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "f3d27a34-3edc-3391-9ebe-5d5418df175b",

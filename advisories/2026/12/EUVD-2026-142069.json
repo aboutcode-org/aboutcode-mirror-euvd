@@ -3,12 +3,12 @@
   "enisaUuid": "2c27230c-26a8-32af-9d8e-d61e44762ac3",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nkgdb: Fix buffer overflow in the qRcmd packet handler\n\ngdb_cmd_query() decodes the hex payload of a qRcmd packet (the GDB\n\"monitor\" command passthrough to kdb) into remcom_out_buffer and hands\nit to kdb_parse(). It sizes the decode with strlen() of the payload:\n\n\tint len = strlen(remcom_in_buffer + 6);\n\t...\n\tkgdb_hex2mem(remcom_in_buffer + 6,\n\t\t     remcom_out_buffer, len);\n\tlen = len / 2;\n\nkgdb_hex2mem() takes count as the number of bytes to produce and\ndecodes them in place at buf, reading and writing 2 * count bytes\nthere. len here is the hex character count, twice the decoded size,\nso the decode runs over 2 * len bytes at remcom_in_buffer + 6, off\nthe end of the buffer. On x86 BUFMAX is 1024, so a 256-byte monitor\ncommand (512 hex characters) overruns remcom_in_buffer during the\nin-place decode:\n\n  BUG: KASAN: global-out-of-bounds in kgdb_hex2mem+0x131/0x160\n  Read of size 1 at addr ffffffff8765ef05 by task sh/1\n  ...\n  kgdb_hex2mem+0x131/0x160\n  gdb_serial_stub+0x16d4/0x3170\n  kgdb_cpu_enter+0xb68/0x1520\n  ...\n  The buggy address belongs to the variable:\n   remcom_in_buffer+0x405/0x420\n\nHalve len before the call so kgdb_hex2mem() gets the decoded byte count.\nIt then reads the len hex characters already in remcom_in_buffer and\nwrites len / 2 bytes, all inside the buffer, and remcom_out_buffer holds\nthe same command as before.",
   "datePublished": "Dec 3, 2026, 3:20:38 AM",
-  "dateUpdated": "Dec 3, 2026, 3:20:38 AM",
+  "dateUpdated": "Dec 21, 2026, 8:28:46 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/45810081364b5fa468e6c8a33ecd9aa55a2ae90a\nhttps://git.kernel.org/stable/c/abbe947c900683a5adef2829413f5beb925fd8b9\nhttps://git.kernel.org/stable/c/9b11cd179e854833089bc42e7cf57c7ddd1cca2b\nhttps://git.kernel.org/stable/c/5073e10eb2bdcb3fe614abbfdefe2e41320222d6\nhttps://git.kernel.org/stable/c/77f35ee4cf4e5981c3bd0fe403cc2b1db332aa4b\nhttps://git.kernel.org/stable/c/61e7228c532950643d9ccaa2274d30c61a00d376\nhttps://git.kernel.org/stable/c/3da6acf8387e699f142d0bb723e921f2cca529da\nhttps://git.kernel.org/stable/c/9ca9e8c857b55a081d5a1f8039b27cbb4d646b49\n",
   "aliases": "CVE-2026-142819\nGHSA-4hhh-7xh3-27vr\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.34,
   "enisaIdProduct": [
     {
       "id": "08405b54-9507-377c-980e-2dc68b1663a5",
@@ -51,14 +51,14 @@
       "product_version": "patch: 7.3.4"
     },
     {
-      "id": "3b8355cc-4170-38a0-9e15-24ad2fe55c0a",
+      "id": "4780abe6-3ae7-3858-879d-d34cc3c5affb",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "589c18c3-10f7-3a39-a489-75d3ae6bed8f",

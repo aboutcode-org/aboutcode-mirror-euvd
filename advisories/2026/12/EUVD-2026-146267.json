@@ -3,12 +3,12 @@
   "enisaUuid": "d1b780a1-998c-3802-aae2-53fb931019e3",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nscsi: ufs-mediatek: Use devm_regulator_get() for the va09 regulator\n\nufs_mtk_init_va09_pwr_ctrl() obtains the va09 regulator with\nregulator_get() but the reference is never released with regulator_put(),\nneither on driver unbind nor on probe failure. The other regulators handled\nby this driver (dvfsrc-vcore) are already obtained with\ndevm_regulator_get_optional().\n\nUse devm_regulator_get() so that the reference is released automatically\nwhen the UFS device is detached.\n\nThis alone is not enough, though: ufs_mtk_init() powers the M-PHY on, which\nenables the va09 regulator, and nothing powers it off again on the way out.\nThe variant operations have no .exit callback and ufshcd_pltfrm_remove()\nonly resumes the device.  The devm release would then hit\nWARN_ON(regulator->enable_count) in _regulator_put() and leak the enable\nreference.\n\nBalance the use count by adding an .exit callback which powers the M-PHY\noff, in the same spirit as the .exit callbacks of ufs-exynos and ufs-qcom.\nufshcd_hba_exit() invokes it both on driver unbind and on ufshcd_init()\nfailure after the variant init, so the enable count is always balanced by\nthe time devm releases the regulator.  It relies on the state tracking in\nufs_mtk_mphy_power_on() and is a no-op if the M-PHY was never powered on.",
   "datePublished": "Dec 7, 2026, 1:38:56 AM",
-  "dateUpdated": "Dec 14, 2026, 10:25:28 AM",
+  "dateUpdated": "Dec 21, 2026, 8:43:30 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/18d78844bf63bff4c350ae828f5cf0472cdf8903\nhttps://git.kernel.org/stable/c/4b1e845d8554099821b8259f670f160764d36724\nhttps://git.kernel.org/stable/c/e3abccb1a11bb31b476c81bcf06502ab5624fa9c\nhttps://git.kernel.org/stable/c/12ff87d858f19d8f2cd3d72b6f4a0f7ac323fb6f\nhttps://git.kernel.org/stable/c/69127b93bbd5f835892c8709c6863a3f0af0d7d4\nhttps://git.kernel.org/stable/c/def1745a6a8bc44b39e8670c737c27fd38b3595c\n",
   "aliases": "GHSA-2ffr-v2m5-hhg5\nCVE-2026-143738\n",
   "assigner": "Linux",
-  "epss": 0.35,
+  "epss": 0.4,
   "enisaIdProduct": [
     {
       "id": "1217e167-7098-32f4-843c-bd55ede73737",
@@ -131,14 +131,14 @@
       "product_version": "patch: 6.6.165"
     },
     {
-      "id": "cf9850e1-2432-3b02-9af0-9ae1ec6a2719",
+      "id": "c5ec10cf-3879-3c29-a9c8-09afe2569eb9",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc5"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "d45b70e3-6173-342e-8607-97d82abd6210",

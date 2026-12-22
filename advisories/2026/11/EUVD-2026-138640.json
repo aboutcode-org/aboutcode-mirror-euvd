@@ -3,13 +3,23 @@
   "enisaUuid": "d73ec2fc-269f-3ea2-9768-c501e627fd42",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nminix: reject rmdir of a directory with a corrupted link count\n\nminix_rmdir() calls minix_unlink(), which drops the victim's link\ncount once, and then drops it a second time for the \".\" entry. An\nimage where an empty directory has i_nlink < 2 makes the second drop\nhit drop_nlink() with i_nlink == 0:\n\n  WARNING: fs/inode.c:408 at drop_nlink\n   minix_rmdir+0xe9/0x150\n   vfs_rmdir\n   filename_rmdir\n   __do_sys_unlinkat\n\nThe parent's link count is already validated; do the same for the\ndirectory being removed and fail with -EFSCORRUPTED.",
   "datePublished": "Nov 30, 2026, 1:31:27 PM",
-  "dateUpdated": "Nov 30, 2026, 1:31:27 PM",
+  "dateUpdated": "Dec 21, 2026, 8:16:37 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/711fd82a6b6427d62d6db7bdcafae8d544a44f0f\nhttps://git.kernel.org/stable/c/22bba6b4a5254179f6982c3d97e3a657a84bfc31\nhttps://git.kernel.org/stable/c/c5e739d8ace3e3b923041844e07b68bacfe9192d\nhttps://git.kernel.org/stable/c/fc9577079df8a44ccbf39d2f06634017d286e4f0\n",
   "aliases": "CVE-2026-139087\nGHSA-7hp3-cfv9-pr4x\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.36,
   "enisaIdProduct": [
+    {
+      "id": "2a5a9802-85d0-3c0d-ac21-e74c0f6d62ab",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "36f3b03b-b7c8-3459-bd56-b9d399f993d8",
       "product": {
@@ -99,16 +109,6 @@
         }
       },
       "product_version": "2.6.12"
-    },
-    {
-      "id": "f2af5036-e608-3517-b997-5133a5048474",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     }
   ],
   "enisaIdVendor": [

@@ -3,12 +3,12 @@
   "enisaUuid": "ba901225-5d97-3b72-beeb-8c11401df559",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nvlan: drop the promisc/allmulti references on the real device on delete\n\nSince commit 27b918007d96 (\"net: vlan: don't propagate flags on open\"),\nvlan_dev_change_rx_flags() passes IFF_PROMISC and IFF_ALLMULTI changes\non to the real device whether or not the VLAN device is up, and\nvlan_dev_open()/vlan_dev_stop() no longer take or drop those references.\nNothing drops them when the VLAN device is deleted, so the real device\nstays promiscuous or allmulti for good:\n\n  ip link add link veth0 name vlan10 type vlan id 10\n  ip link set vlan10 promisc on\n  ip link del vlan10\n  ip -d link show veth0    # promiscuity 1\n\nDrop them in vlan_dev_uninit(). The device flags are still set there,\nand no instance lock is held, so this does not bring back the recursive\nlocking that the commit above removed.\n\nAfter that, stop passing flag changes on to the real device. When a\nVLAN and a VLAN stacked on it are deleted in one batch\n(\"ip link del group N\"), the upper VLAN's vlan_dev_uninit() can run\nafter the lower one's and clear its IFF_PROMISC or IFF_ALLMULTI, which\nwould drop the real device's reference a second time.",
   "datePublished": "Dec 16, 2026, 4:02:30 PM",
-  "dateUpdated": "Dec 16, 2026, 4:02:30 PM",
+  "dateUpdated": "Dec 21, 2026, 8:47:24 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/07a80d34529b208e23bbb2ea609881b763f47362\nhttps://git.kernel.org/stable/c/c0958bd736789ae84ea6d3b93e4d5ac7790993a1\nhttps://git.kernel.org/stable/c/151d17f744dc91c05de476828ab9a4ccaa9d7df8\nhttps://git.kernel.org/stable/c/38a025514426fed46d8aa1531f0ca6ab2a3ce1dc\nhttps://git.kernel.org/stable/c/3bbc5bb98e27f8d7a892a29b020b2b35a1397b87\nhttps://git.kernel.org/stable/c/04ca6fe63d63bafec1e97c187c108f2ddf2328ce\n",
   "aliases": "GHSA-w84p-2c5j-whp4\nCVE-2026-146091\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "056091a3-6270-3e30-ba4f-b82c3c5681c2",
@@ -91,16 +91,6 @@
       "product_version": "d537859e56bcc3091805c524484a4c85386b3cc8 <c0958bd736789ae84ea6d3b93e4d5ac7790993a1"
     },
     {
-      "id": "54d5e8be-c282-3c5d-b7d4-03ee5c51b57c",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
-    },
-    {
       "id": "5c6136d5-41a7-38f5-9a25-2dc8acbf3d7c",
       "product": {
         "name": "Linux",
@@ -129,6 +119,16 @@
         }
       },
       "product_version": "patch: 6.12.122"
+    },
+    {
+      "id": "623c213d-0a07-337e-9643-48300eac11e4",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "702d654b-6311-38d0-9784-339750167ace",

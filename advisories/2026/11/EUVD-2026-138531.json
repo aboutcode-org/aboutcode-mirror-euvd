@@ -3,12 +3,12 @@
   "enisaUuid": "9a652610-c4c4-36d7-a48b-1a4c56321f67",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nplatform/x86: asus-wmi: Serialize WMI method evaluations with a mutex\n\nConcurrent evaluations of ASUS WMI management methods (from ACPI notify,\nHID, userspace daemons, and debugfs) enter the BIOS ACPI/SMM interface\nsimultaneously, triggering re-entrant SMIs or EC mailbox buffer corruption.\n\nFix this at the root by introducing a centralized evaluation helper\n(asus_wmi_evaluate_method_locked()) protected by a global mutex\n(asus_wmi_eval_lock) using guard(mutex). Route all evaluations of\nASUS_WMI_MGMT_GUID (method3, method5, method_buf, and show_call) through\nthis helper.\n\nA static mutex is required because asus_wmi_evaluate_method() is an\nexported symbol used by external modules (such as hid-asus and\nasus-armoury) that lack access to struct asus_wmi drvdata, and the\nunderlying ASUS ACPI/EC management method is a single physical platform\nresource.\n\nThe mutex is non-recursive: nested ACPI/WMI notify handlers must not call\nback into evaluate on the same task (defer via workqueue, as\nasus_rfkill_notify already does).\n\nThe sysfs-versus-notify race predates the later export of\nasus_wmi_evaluate_method(), so Fixes points at the original shared\nevaluate helper rather than that export.",
   "datePublished": "Nov 30, 2026, 1:25:21 PM",
-  "dateUpdated": "Nov 30, 2026, 1:25:21 PM",
+  "dateUpdated": "Dec 21, 2026, 8:12:25 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/a719e184cb4fc99d94319a3566ab10f98282de24\nhttps://git.kernel.org/stable/c/810c9803e1eb596ab4347c7d3cce622754899799\nhttps://git.kernel.org/stable/c/b93fc943a84596c2485a3baa13ee213e79918928\nhttps://git.kernel.org/stable/c/347fa14371468d3617facf9e5d10a6d80142067a\nhttps://git.kernel.org/stable/c/9a71513c06f7fc31deeb1b853d18ef3205af60c5\nhttps://git.kernel.org/stable/c/34bc757cf0252a41047fb3b8c6cf111c7cd16f5a\nhttps://git.kernel.org/stable/c/7fb5483040ab3fb4ceccc3f5542d5844981f5530\nhttps://git.kernel.org/stable/c/b9428edaf4109e86a97254228d831767d0acc1f8\n",
   "aliases": "CVE-2026-138828\nGHSA-wrgp-2mrr-r8f9\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
     {
       "id": "085f5f05-fbfe-3aaf-aa14-73c75da4dc54",
@@ -161,14 +161,14 @@
       "product_version": "d33da3b6866975b17fbec67540f6153f5dcdcec7 <347fa14371468d3617facf9e5d10a6d80142067a"
     },
     {
-      "id": "d72ff3fc-e282-3b60-98c0-849b5c644431",
+      "id": "e29f13ff-7573-3069-8187-79372ece16b5",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "e501e07d-601f-3089-a0b5-b323f82dfcd9",

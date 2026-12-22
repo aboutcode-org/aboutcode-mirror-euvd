@@ -3,12 +3,12 @@
   "enisaUuid": "63800547-d273-3f59-ba3d-ae539996f440",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\naccel/amdxdna: do not warn when a sync request is rejected\n\namdxdna_drm_sync_bo_ioctl() answers a failed amdxdna_flush_bo() with\ndrm_WARN(). Both of that function's error returns are decided by the\nioctl's arguments, so SYNC_BO with an offset past the end of the BO\nsplats and taints the kernel from an unprivileged caller.\n\nLog it at debug level, since the same caller can repeat it.",
   "datePublished": "Nov 30, 2026, 1:36:54 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:54 PM",
+  "dateUpdated": "Dec 21, 2026, 8:25:59 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/d20afbf0ca28fe92f7665857e10cf89ad36e5f5c\nhttps://git.kernel.org/stable/c/f2751f8754ae7ca0bba1a9536e153c8cc3aa4aae\n",
   "aliases": "GHSA-5vcw-4gw9-95xv\nCVE-2026-139671\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.16,
   "enisaIdProduct": [
     {
       "id": "3b6181a0-083a-3130-9b21-755cf046dc49",
@@ -71,16 +71,6 @@
       "product_version": "7.2"
     },
     {
-      "id": "a3294079-d53b-3afa-9cde-97728ae18f1d",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "edf55022-9c3c-3912-b0bf-ae45aacbea59",
       "product": {
         "name": "Linux",
@@ -89,6 +79,16 @@
         }
       },
       "product_version": "6.18.57 <6.19"
+    },
+    {
+      "id": "f3435218-de67-3e41-8d80-1aa47858963a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

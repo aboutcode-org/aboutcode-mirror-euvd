@@ -3,23 +3,13 @@
   "enisaUuid": "813ef695-754f-3dd0-951f-53c72603a201",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Refuse metadata maps of signed programs that can be mapped writable\n\nThe signature of a program covers the value of its metadata maps. It\nholds because they are frozen and exclusive. The freeze is not final for\nan array that user space was allowed to map for writing, which is why\nbpf_map_mmap() refuses that for read-only maps. A loader writes to its\nmap, so it's not one of those.\n\nRefuse a map that has BPF_F_MMAPABLE without BPF_F_RDONLY_PROG. Light\nskeletons do not set it.",
   "datePublished": "Dec 7, 2026, 1:38:11 AM",
-  "dateUpdated": "Dec 7, 2026, 1:38:11 AM",
+  "dateUpdated": "Dec 21, 2026, 8:42:49 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/295c04fb54d2dc63145e76eb3b9c0a7c7dc3c65e\nhttps://git.kernel.org/stable/c/c66c8adf3226e02b74a33728d1fa1e911c3f0d21\n",
   "aliases": "GHSA-42wq-5r24-mpxf\nCVE-2026-143696\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.27,
   "enisaIdProduct": [
-    {
-      "id": "1b7de7f4-d046-36dc-a48e-4e4876cfe19d",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
-    },
     {
       "id": "a661ec02-738f-3359-b7ab-e8d133a11c99",
       "product": {
@@ -39,6 +29,16 @@
         }
       },
       "product_version": "7.3"
+    },
+    {
+      "id": "c45edf9a-fe84-33e3-adb3-f968ea1ce9cb",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "dd836181-a7f7-3e22-9c8a-209b282d828d",

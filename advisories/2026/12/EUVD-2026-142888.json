@@ -3,7 +3,7 @@
   "enisaUuid": "f65fe28b-07b3-377b-a002-118a59e938df",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nNFS: Fix inverted cross-directory rename check\n\nnfs_rename_is_unsafe_cross_dir() returns false for cross-directory\nrenames, causing nfs_rename() to skip nfs_sync_inode() even when\nfilehandles may expire on rename. Same-directory renames may instead\ntrigger unnecessary synchronization.\n\nCurrent condition directly contradicts the function name/comments.\n\nReturn false for same-directory renames so cross-directory renames\nreach the existing filehandle-volatility check. Keep the conservative\nfallback unchanged..",
   "datePublished": "Dec 3, 2026, 9:20:51 AM",
-  "dateUpdated": "Dec 6, 2026, 12:39:37 AM",
+  "dateUpdated": "Dec 21, 2026, 8:35:29 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/348ad1fce1d017a31a462a6b3bd1660b162db02d\nhttps://git.kernel.org/stable/c/8b7a299ce1f49e9ba22bae0130cc3aa4cf00df02\nhttps://git.kernel.org/stable/c/5cd89cef54c0fc5d7e7b204dac77ea50df879b87\nhttps://git.kernel.org/stable/c/6ad1f6fb958f5e846c09347721ca7d1ca9e6385f\nhttps://git.kernel.org/stable/c/cc7329a3a542356c10e4fe28fbb68b4f4de1e792\nhttps://git.kernel.org/stable/c/b9d518902ff1969f93d2b4787951d98e50ab0181\n",
   "aliases": "CVE-2026-143238\nGHSA-j34q-h2qq-6hx2\n",
@@ -191,14 +191,14 @@
       "product_version": "6.15"
     },
     {
-      "id": "bf0e157f-5195-39a3-86c3-84fbbf22fefd",
+      "id": "e81e667e-6327-36cb-99f6-d434d643b2bd",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc3"
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

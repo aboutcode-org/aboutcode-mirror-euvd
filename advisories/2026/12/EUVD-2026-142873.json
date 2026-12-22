@@ -3,7 +3,7 @@
   "enisaUuid": "7476dbb8-f219-3334-921e-34395aabf274",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\naf_unix: Convert unsigned long to u64 for GC.\n\nLim Chanyoun reported that unix_vertex_max_scc_index could\nwrap around on 32-bit kernels, which confuses GC into purging\na live socket receive queue.\n\nI apparently designed GC with u64 in mind to avoid wraparound. [0]\n\nLet's make it true on 32-bit kernels.\n\nNote that unix_vertex.{out_degree,index} are converted for\nconsistency; they are bounded by the number of allocated\nobjects and do not exceed UINT_MAX on 32-bit kernels.",
   "datePublished": "Dec 3, 2026, 9:20:40 AM",
-  "dateUpdated": "Dec 14, 2026, 10:23:09 AM",
+  "dateUpdated": "Dec 21, 2026, 8:35:14 AM",
   "baseScore": 7.8,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
@@ -51,6 +51,16 @@
         }
       },
       "product_version": "6.10"
+    },
+    {
+      "id": "585d7cbe-de30-3b3d-8ca6-aab314bc4792",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "5fdb3efa-9e2c-31c9-af5d-0e465b59e46b",
@@ -131,16 +141,6 @@
         }
       },
       "product_version": "de7921631ff323369aa63a4324695ab54ea4047e <b8f19b29e5958c53ddb77e7387a60f8baae1e72b"
-    },
-    {
-      "id": "da7194c6-a369-3054-94d7-35577e2385aa",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
     },
     {
       "id": "e918002b-b940-3ad2-880e-0785b7ff9167",

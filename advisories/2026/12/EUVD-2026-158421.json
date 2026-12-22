@@ -3,12 +3,12 @@
   "enisaUuid": "20ed5551-da1f-3084-b634-c6a48b78d6a0",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Destroy inode storage after an RCU grace period\n\nBPF inode storage hits a use-after-free on the inode if an RCU path walk\ncreates an element after security_inode_free().\n\nbpf_local_storage_destroy() expects that BPF programs and syscalls can no\nlonger add or delete elements. But bpf_inode_storage_free() calls it from\nsecurity_inode_free(), and an RCU path walk can still run a BPF LSM\nprogram on that inode until a grace period has passed:\n\n    RCU path walk                       evict()\n    =============                       =======\n    security_inode_permission()\n                                        security_inode_free()\n                                          bpf_inode_storage_free()\n      bpf_inode_storage_get(F_CREATE)\n        storage->owner = inode\n                                        call_rcu(i_callback)\n\nbpf_local_storage_map_free() later dereferences the stale storage->owner.\n\nThe fix used here is to destroy the storage from the\ninode_free_security_rcu() hook, and to make the LSM blob its owner.",
   "datePublished": "Dec 16, 2026, 4:02:15 PM",
-  "dateUpdated": "Dec 19, 2026, 12:58:05 PM",
+  "dateUpdated": "Dec 21, 2026, 8:46:57 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/f5c0262e43191127e9dd64220f4e7d148a404c75\nhttps://git.kernel.org/stable/c/12c704c6a6d9b433a158321d9a9cc69d695f684a\nhttps://git.kernel.org/stable/c/9d96b91158cc3de2b693ded24681184a53f846c2\nhttps://git.kernel.org/stable/c/88f634f0e918244792dcf86e6f5ae7e112a96f92\nhttps://git.kernel.org/stable/c/93aa8823bb59a5ef40ca67f1eea408b4ef6973f0\nhttps://git.kernel.org/stable/c/f6f85b59efbda05fcc03472f57012759879f9875\n",
   "aliases": "GHSA-9gx8-v6vj-jf4g\nCVE-2026-146063\n",
   "assigner": "Linux",
-  "epss": 0.16,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "01c2ae94-6e7c-3e33-86ab-4e64af7dae16",
@@ -29,16 +29,6 @@
         }
       },
       "product_version": "patch: 6.18.69"
-    },
-    {
-      "id": "8fc7b64d-4d82-3e10-8887-82b48c80d86a",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
     },
     {
       "id": "a766a4fb-8821-358e-a95c-364a834df48b",
@@ -119,6 +109,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "da7dd3b4-85ce-3555-a7bf-a7684174c7e1",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "f959ac45-1b00-3292-9efd-b260cde731e5",

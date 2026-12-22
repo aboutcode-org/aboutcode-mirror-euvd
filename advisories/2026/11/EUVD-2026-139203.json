@@ -3,12 +3,12 @@
   "enisaUuid": "eebbf467-aa13-3eba-aef6-38f63b1c9d83",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: mt76: fix wcid teardown ordering in mt76_reset_device()\n\nmt76_reset_device() tears down each wcid's pktid idr before clearing\ndev->wcid[i], which is the reverse of the ordering used on the\nsta removal path. Until the pointer is cleared, a concurrent lookup\nunder status_lock can still find the wcid and access its\nalready destroyed idr.\n\nClear dev->wcid[i] before calling mt76_wcid_cleanup(), reproducing\nthe ordering mac80211 already enforces for normal sta removal (where\nmt76_sta_pre_rcu_remove() clears dev->wcid[idx] before\nmt76_wcid_cleanup() runs via the .sta_state callback).",
   "datePublished": "Nov 30, 2026, 1:35:17 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:17 PM",
+  "dateUpdated": "Dec 21, 2026, 8:23:12 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/caa6cabdc6058db7e0153b74bc9184f26797634a\nhttps://git.kernel.org/stable/c/ccc0d9b2594551c8b4db3c4a862820146327db0d\nhttps://git.kernel.org/stable/c/043b145a5a18d47080334d2ed7fca8a1da2535a8\nhttps://git.kernel.org/stable/c/31302510436cf903fe32e28bb833b3ce1774e4bd\nhttps://git.kernel.org/stable/c/5cebbd7a87df834efe002c8e54211e6adc99703a\n",
   "aliases": "CVE-2026-139497\nGHSA-fq63-cxj8-22g2\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "0168acdf-2a27-3b03-a297-6b62d9d5b5ee",
@@ -61,6 +61,16 @@
       "product_version": "6d40c15d70c2dba2f68dd50e452255bfa1b016f0 <caa6cabdc6058db7e0153b74bc9184f26797634a"
     },
     {
+      "id": "3b1fc591-2d69-3821-a59f-6892563c4048",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "41fa2729-4f0d-3572-996b-6d5275b3b396",
       "product": {
         "name": "Linux",
@@ -89,16 +99,6 @@
         }
       },
       "product_version": "065c79df595af21d6d1b27d642860faa1d938774 <5cebbd7a87df834efe002c8e54211e6adc99703a"
-    },
-    {
-      "id": "6fa0fd54-b410-312a-a1b8-cb97f4098a55",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "8a68b575-ef0e-3ec7-9569-16306f144422",

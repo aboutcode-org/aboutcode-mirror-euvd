@@ -3,12 +3,12 @@
   "enisaUuid": "ae5522e7-e699-3afc-bcb8-5a955df8e8b4",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\niommu/vt-d: Fix iopf refcount leak in nested attach\n\nintel_nested_attach_dev() takes an iopf reference for the new domain but\ndoes not drop the possible reference from the old domain. This leaks\ninfo->iopf_refcount, can keep the device permanently on the iopf queue,\nand later triggers WARN_ON(info->iopf_refcount) when PRI is disabled.\n\nFix this by dropping the possible reference from the old domain after\nthe nested translation setup completes.",
   "datePublished": "Nov 30, 2026, 1:36:15 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:15 PM",
+  "dateUpdated": "Dec 21, 2026, 8:24:52 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/c7acb5118876777641c49a6bace68a1d72d7562a\nhttps://git.kernel.org/stable/c/689d18e8e251007c16dfd7aec28167a4998d5edd\nhttps://git.kernel.org/stable/c/83871c3ae10e3dce95408175df94ecfa0280e15f\n",
   "aliases": "GHSA-qjj8-q797-cw6h\nCVE-2026-139601\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "24ca34a7-4dae-333e-8de3-9f46570044a5",
@@ -41,14 +41,14 @@
       "product_version": "17fce9d2336d952b95474248303e5e7d9777f2e0 <c7acb5118876777641c49a6bace68a1d72d7562a"
     },
     {
-      "id": "9a6765e7-fdb8-3a0c-aa7d-1ffd567ac9f3",
+      "id": "6c47821b-757c-38b9-a7b0-aaa89a35592f",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "ab2c5b7d-fa6a-38de-a266-6199a8aae08c",

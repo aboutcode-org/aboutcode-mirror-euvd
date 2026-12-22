@@ -3,12 +3,12 @@
   "enisaUuid": "f5016142-a647-30e4-bcee-1a67e8c8eead",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nscsi: mpi3mr: Validate reply frame size bounds\n\nFirmware provides reply_frame_size in dwords, which the driver multiplies\nby 4 to compute facts.reply_sz (u16). If the reported size exceeds U16_MAX\n/ 4, the multiplication overflows u16 before assignment, causing\nunder-allocated DMA reply buffers.\n\nFurthermore, several paths assume a minimal reply frame size:\n\n - logdata_entry_sz calculations underflow or hit zero when reply_sz <= 20\n   bytes, leading to zero-size allocations and divide-by-zero crashes.\n\n - Unsolicited status descriptors and fixed replies (such as struct\n   mpi3_iounit_control_reply, 64 bytes) require at least 16 dwords.\n\nValidate reply_frame_size in mpi3mr_issue_iocfacts() to ensure it is within\n[16, U16_MAX / 4] dwords before processing facts data.",
   "datePublished": "Dec 7, 2026, 1:27:56 AM",
-  "dateUpdated": "Dec 7, 2026, 1:34:09 AM",
+  "dateUpdated": "Dec 21, 2026, 8:40:20 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/a0f912ded83c1009e9eb917c9d5ee5e17bca1be0\nhttps://git.kernel.org/stable/c/21482ac7a787dafd20d49880e3ed5e93d1d4ebc1\nhttps://git.kernel.org/stable/c/32871279ba7daa3a448ef0a2903116d4b14b4a40\nhttps://git.kernel.org/stable/c/7767fa17d25523f95454674fec6265b243ef3ab8\nhttps://git.kernel.org/stable/c/045c3ec50e0e830b756c48f364b0387696284992\nhttps://git.kernel.org/stable/c/e550f2b2b4aab4c5f12db89d04d8978ce4ed7b4e\n",
   "aliases": "CVE-2026-143542\nGHSA-wcvp-3676-jfxx\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.39,
   "enisaIdProduct": [
     {
       "id": "0335a0ba-4e6c-3235-a97f-abcf2d04c443",
@@ -39,16 +39,6 @@
         }
       },
       "product_version": "824a156633dfdb0e17979a0d0bb2c757d1bb949c <a0f912ded83c1009e9eb917c9d5ee5e17bca1be0"
-    },
-    {
-      "id": "32ccfdf4-cb8a-3d58-a836-63f25994a475",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
     },
     {
       "id": "3bb222fa-883c-3f4c-8ae0-6a92f15f9813",
@@ -119,6 +109,16 @@
         }
       },
       "product_version": "5.14"
+    },
+    {
+      "id": "af16065f-94be-314e-bf8d-a325ad41710e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "c0005a4e-a683-355f-9248-0f7e4edd37de",

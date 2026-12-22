@@ -3,13 +3,23 @@
   "enisaUuid": "ebcfe292-87e0-384e-9b9d-a7dd30c9358c",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: cfg80211: reg: protect regdb pointer with RCU\n\nreg_query_regdb_wmm() is only used by iwlwifi, but even when\nit was introduced was already broken, as it reads the global\ndb without any locking (drivers can't really guarantee any).\nCertainly iwlwifi doesn't since it calls it for FW messages.\nTherefore, it can race against regdb updates. The function\nuses a local pointer, but doesn't help.\n\nUse RCU to protect the regdb pointer to fix that, and update\nthe documentation to mention this (and do some cleanups).",
   "datePublished": "Nov 30, 2026, 1:34:58 PM",
-  "dateUpdated": "Nov 30, 2026, 1:34:58 PM",
+  "dateUpdated": "Dec 21, 2026, 8:22:39 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/13fe8b1e3d91c446a23d14c3a04c293fc5f85ecc\nhttps://git.kernel.org/stable/c/49504114816f49c0592380deb2ba5d3dcc5de1e7\nhttps://git.kernel.org/stable/c/5812885153faab55aa30608c514c675aa2cf215e\nhttps://git.kernel.org/stable/c/de1d695975b03e5cfaa70c17fb9bb9df0a94b258\nhttps://git.kernel.org/stable/c/9863f60feffbcc450e6d239ce590deb7ef8c9c15\nhttps://git.kernel.org/stable/c/298618f28bd3d1da677828354b504c12e2f375e4\n",
   "aliases": "GHSA-vh9f-9gq3-g842\nCVE-2026-139462\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
+    {
+      "id": "148f6a33-ec41-396b-9855-fb12413ef4a1",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "42e9994c-80f4-3cb0-bb1b-a95444b5ef65",
       "product": {
@@ -99,16 +109,6 @@
         }
       },
       "product_version": "19d3577e35e0cbb42694811b096e749a0f89a824 <49504114816f49c0592380deb2ba5d3dcc5de1e7"
-    },
-    {
-      "id": "a6525456-854a-3c0c-97ef-b20abf78a9b5",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "ca123298-d33e-31dc-a49a-81e4ef943692",

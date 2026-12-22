@@ -3,12 +3,12 @@
   "enisaUuid": "219e07ef-e397-3694-a007-31e3d043ad6e",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Check the attach type when a cgroup link gets another program\n\nBPF_LINK_UPDATE compares only the type of the program. A program that is\nverified for one hook runs in another one. In setsockopt the result of\nbpf_get_retval() is an errno, in getsockopt it is any int.\n\nCheck expected_attach_type, as the attach does.",
   "datePublished": "Dec 7, 2026, 1:38:12 AM",
-  "dateUpdated": "Dec 14, 2026, 10:25:11 AM",
+  "dateUpdated": "Dec 21, 2026, 8:42:50 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/02381bd0e64c6f79b01e5ed4e49fa51008454730\nhttps://git.kernel.org/stable/c/b9d91f27dab579550f2fc6f2da6cdf81f169324d\nhttps://git.kernel.org/stable/c/080d7d79406b6183619b686d1dba28d223e787f2\nhttps://git.kernel.org/stable/c/e7b3527430ee60f13d2dfc8b8d055da68ab950db\nhttps://git.kernel.org/stable/c/85a497313badffbe306b0aa600e7b09b3aba46b3\nhttps://git.kernel.org/stable/c/a5e757f6cb34e1be0700359a02567722bcbbf6e3\n",
   "aliases": "CVE-2026-143697\nGHSA-g86p-p2qv-2hwq\n",
   "assigner": "Linux",
-  "epss": 0.29,
+  "epss": 0.36,
   "enisaIdProduct": [
     {
       "id": "195e683c-b4ac-38ed-a647-ac3de25a8405",
@@ -81,6 +81,16 @@
       "product_version": "5.7"
     },
     {
+      "id": "7475e86f-2789-3e4d-9ef1-eebc8f8467a0",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "7ed85308-d7ad-3374-a7c0-aedb98834ccc",
       "product": {
         "name": "Linux",
@@ -119,16 +129,6 @@
         }
       },
       "product_version": "patch: 6.1.195"
-    },
-    {
-      "id": "e49686f2-663a-3dc1-bb0a-294dff59f5e6",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
     },
     {
       "id": "f6aefb64-0f2f-3ac1-b688-56769d5280f7",

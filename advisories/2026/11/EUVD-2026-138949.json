@@ -3,12 +3,12 @@
   "enisaUuid": "3d609c22-ffe4-3918-9086-a607d6036e6e",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbridge: mcast: Delete empty MDB entry when port group creation fails\n\nWhen a port group cannot be created for a new group, the MDB entry that\nwas created for it is left with no ports and is not joined by the host.\nIts timer is never armed, so the entry is never deleted, but it is\ncounted towards mcast_hash_max. When this maximum is reached, the bridge\ndisables multicast snooping.\n\nSince commit b57e8d870d52 (\"net: bridge: Maintain number of MDB entries\nin net_bridge_mcast_port\"), port group creation also fails when the port\nreached its mcast_max_groups limit. A host behind such a port can\ntherefore disable snooping by sending reports for new groups, which is\nwhat the limit is meant to prevent. The RTM_NEWMDB path has the same\nproblem.\n\nFix by deleting the entry after a failure if it is unused. Delete it\nimmediately rather than arming its timer, so that it stops counting\ntowards the maximum right away.",
   "datePublished": "Nov 30, 2026, 1:32:57 PM",
-  "dateUpdated": "Nov 30, 2026, 1:32:57 PM",
+  "dateUpdated": "Dec 21, 2026, 8:19:08 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/ba98118f6d71c60f0cae6b3262f1fcbd229c5ded\nhttps://git.kernel.org/stable/c/0523403f29e5c012dc7e1cec73261e4249cce579\nhttps://git.kernel.org/stable/c/24d9d699edf2f64dba23bdf41105cdfbde142787\nhttps://git.kernel.org/stable/c/3842c22aaf34d66f272141d85a53ae50782d97ae\nhttps://git.kernel.org/stable/c/1d0590f96fa4133578b7370ea9ce1d871f6bfc21\n",
   "aliases": "CVE-2026-139244\nGHSA-fgpj-vjjv-v2q5\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "0c3c770b-542e-3909-9106-fb68d8f1ebee",
@@ -59,16 +59,6 @@
         }
       },
       "product_version": "b57e8d870d522d905720052e6fd9c3bc9bc5f6fb <0523403f29e5c012dc7e1cec73261e4249cce579"
-    },
-    {
-      "id": "48960f62-3fe2-3730-af2d-82c6d674f815",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "548cc711-f8c6-3f9d-abf3-3c4cf86161b6",
@@ -129,6 +119,16 @@
         }
       },
       "product_version": "patch: 7.3.6"
+    },
+    {
+      "id": "ea3688a7-a5bb-3d65-b88d-5b512f001855",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

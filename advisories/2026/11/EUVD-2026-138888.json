@@ -3,12 +3,12 @@
   "enisaUuid": "b3f41e0b-f657-3e52-9078-084e787553de",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: usb: cdc_mbim: don't enable BHs in tx_fixup under netpoll\n\ncdc_mbim_tx_fixup() has the same spin_unlock_bh() as cdc_ncm_tx_fixup().\nUnder netpoll it runs pending softirqs while the txq lock is held, and\na transmit from one of them spins on that lock.\n\nUse plain spin_lock() as in cdc_ncm.",
   "datePublished": "Nov 30, 2026, 1:32:20 PM",
-  "dateUpdated": "Nov 30, 2026, 1:32:20 PM",
+  "dateUpdated": "Dec 21, 2026, 8:18:10 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/017e7dca96207f525663fcf9fdb570ed47582ddc\nhttps://git.kernel.org/stable/c/9db57c22dc55609ffc0b663b864d3363c48fa231\nhttps://git.kernel.org/stable/c/6c1542ce330b082b5a91272bef18964d9fd7917e\nhttps://git.kernel.org/stable/c/03d1f23cf7b9de6af1b4dcf2e53cff76cc825acf\nhttps://git.kernel.org/stable/c/b6cce43b78f494fc2028e1e5a1e3fcb57cf57153\nhttps://git.kernel.org/stable/c/6f4920c6c21fc5e760e6374be9492b9dac1b4480\nhttps://git.kernel.org/stable/c/344166dd22d2232cff2dcf48b5a84d3728874a46\nhttps://git.kernel.org/stable/c/bfd7ced012c7857b5ab5edf7e416c2789b652702\n",
   "aliases": "CVE-2026-139183\nGHSA-66fr-m2p4-pg35\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "1ca3aab2-b4e7-32a4-9dcc-32375066c720",
@@ -71,6 +71,16 @@
       "product_version": "9bf211a30b3f158c39cf1c6adb3a9388d41740ce <bfd7ced012c7857b5ab5edf7e416c2789b652702"
     },
     {
+      "id": "6cfd8d41-d655-338e-b3b4-8d258109cdc8",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "7047b105-8392-323c-ab13-d1d46b448201",
       "product": {
         "name": "Linux",
@@ -109,16 +119,6 @@
         }
       },
       "product_version": "3.8"
-    },
-    {
-      "id": "c171db24-0fda-38f3-85c6-c6e1c2ac99c0",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "d1836007-e5e6-3e37-b7a2-780676e9c640",

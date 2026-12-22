@@ -3,12 +3,12 @@
   "enisaUuid": "add1bf1d-a10d-33ed-b6b9-2de65f476e9f",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: nxpwifi: guard the 11ax response handlers against a detached command buffer\n\nnxpwifi_wait_queue_complete() clears curr_cmd->data_buf when a\nsynchronous command is interrupted, but nxpwifi_process_cmdresp() still\nhands that field to the response handler. The three handlers in 11ax.c\nstore through it without checking, so a late response oopses.\n\nCheck the buffer first and return 0 when it is NULL, as the sta_cmd.c\nhandlers that commit 068986fd6f2a5 (\"wifi: nxpwifi: detach sync command\nbuffer on interrupted wait\") covers already do.\n\nThis is a local denial of service: it needs an interrupted synchronous\ncommand and a late response, both on the local host.",
   "datePublished": "Dec 16, 2026, 3:17:55 PM",
-  "dateUpdated": "Dec 16, 2026, 3:17:55 PM",
+  "dateUpdated": "Dec 21, 2026, 8:45:26 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/e848bb63d24d5ef03d90b1f1de07a91d1fd40cfb\nhttps://git.kernel.org/stable/c/6a5cf549f4dcbd502db8cd00c5f49d20a2b9648f\n",
   "aliases": "CVE-2026-145968\nGHSA-4p4c-2cj2-2xp3\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.26,
   "enisaIdProduct": [
     {
       "id": "0b864522-ff89-3964-b22f-c5d566aecbd2",
@@ -31,16 +31,6 @@
       "product_version": "7.3"
     },
     {
-      "id": "22065138-9e39-3fa4-a39a-cf59a0bb9e37",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
-    },
-    {
       "id": "3abca775-6e13-3b72-8e05-cb061abc73b5",
       "product": {
         "name": "Linux",
@@ -49,6 +39,16 @@
         }
       },
       "product_version": "73b01e57ed3e3d6102c0cbcb21f62086c5429437 <e848bb63d24d5ef03d90b1f1de07a91d1fd40cfb"
+    },
+    {
+      "id": "799b4072-4bb8-3ff5-b41f-eb031a57e652",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "ef2f4c81-b739-318f-95bf-6517de8b9b42",

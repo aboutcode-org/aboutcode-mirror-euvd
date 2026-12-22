@@ -3,12 +3,12 @@
   "enisaUuid": "72d94583-26d0-3c66-8bd0-4ea17ccd9727",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nhwmon: (gigabyte_waterforce) reject short input reports\n\nThe HID raw_event callback runs before HID core validates the received\nreport length. waterforce_raw_event() reads command bytes and then accesses\nfixed offsets for firmware or status data without any length checks. A\ntruncated report can therefore cause out-of-bounds reads and update hwmon\nstate with unrelated data.\n\nRequire every report to contain the firmware response fields, which also\ncovers both command bytes. After identifying a status response, require\nthe byte at the highest status offset before accessing its payload.",
   "datePublished": "Nov 30, 2026, 1:23:11 PM",
-  "dateUpdated": "Nov 30, 2026, 1:23:11 PM",
+  "dateUpdated": "Dec 21, 2026, 8:11:06 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/5d66830abd770fde5a5a7c2a75d1b1230c8d8793\nhttps://git.kernel.org/stable/c/e1db6d1f020ea94f16c3f6149a7c9d4ebcb9fb02\nhttps://git.kernel.org/stable/c/92cd44de2d261356dfcf5988a77fa8e766c7d777\nhttps://git.kernel.org/stable/c/400be69515c327ced60082b27ede902a8d93cbdb\n",
   "aliases": "GHSA-jhv6-cfw7-2x4p\nCVE-2026-100025\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "194b2435-0057-3f8d-b459-42fd91b1d2af",
@@ -91,6 +91,16 @@
       "product_version": "patch: 0"
     },
     {
+      "id": "a9377a24-1291-3c8c-b552-87f7a00b002d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "d209f581-bbb3-3112-a619-f41807cc8725",
       "product": {
         "name": "Linux",
@@ -99,16 +109,6 @@
         }
       },
       "product_version": "patch: 6.12.117"
-    },
-    {
-      "id": "d2902f93-09da-35ec-a989-e4ca19eb73d2",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     }
   ],
   "enisaIdVendor": [

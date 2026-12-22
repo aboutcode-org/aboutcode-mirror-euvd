@@ -3,12 +3,12 @@
   "enisaUuid": "c0e8b18c-3151-312c-8ab2-8d9dc7e2749d",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvme-fc: initialize result on transport failure\n\nnvme_fc_fcpio_done() declares result without an initializer. When a\ncommand is aborted, it jumps to done without setting result and passes\nit to nvme_try_complete_req(). For a passthrough command, the ioctl\nthen copies that uninitialized value to user space along with the host\naborted status.\n\nInitialize result to zero.\n\nFound with Quality Playbook\n(https://github.com/andrewstellman/quality-playbook).",
   "datePublished": "Dec 16, 2026, 4:02:37 PM",
-  "dateUpdated": "Dec 16, 2026, 4:02:37 PM",
+  "dateUpdated": "Dec 21, 2026, 8:47:36 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/37c9e6901b22232e563c26de15f6f912035e7cd3\nhttps://git.kernel.org/stable/c/d93380f45b7b250de347a6a3f87e17b61dac6cf8\nhttps://git.kernel.org/stable/c/44b45d8f65af796adeba7b236fd84a44b7614b25\nhttps://git.kernel.org/stable/c/5c1221559d6b34f193f5813c93a44c3999b3f9d4\nhttps://git.kernel.org/stable/c/52c8358b5724a75476a543be120747cfe4fe3858\nhttps://git.kernel.org/stable/c/d6beb0073327394bce5777bcb6c7583f9e91714c\n",
   "aliases": "GHSA-9884-vwg4-9wc3\nCVE-2026-146103\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "1aec94a2-3953-346e-a8d5-7fc1b6c7390c",
@@ -131,16 +131,6 @@
       "product_version": "27fa9bc54541dabc3fabe1c520d342f5add0379b <44b45d8f65af796adeba7b236fd84a44b7614b25"
     },
     {
-      "id": "df648899-4fdc-3bb5-b8cf-12158b302f6c",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
-    },
-    {
       "id": "e58cf0cf-2bcc-36fa-9f7c-6d852f93a85d",
       "product": {
         "name": "Linux",
@@ -149,6 +139,16 @@
         }
       },
       "product_version": "patch: 6.18.68"
+    },
+    {
+      "id": "eeef63ee-4ed6-336e-a911-617d5eefeb42",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

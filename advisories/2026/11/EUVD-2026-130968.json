@@ -3,12 +3,12 @@
   "enisaUuid": "c151557e-0a8f-32c4-b9cd-ec01901ef2ad",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvmet: reject keep-alive timeouts that would overflow\n\nnvmet_set_feat_kato() and nvmet_alloc_ctrl() convert the 32-bit\nmillisecond KATO from the host to seconds with DIV_ROUND_UP(kato, 1000).\nThe addition in DIV_ROUND_UP() is done in 32 bits, so any KATO above\n4294966296 ms wraps around and rounds to 0 seconds. A Set Features\ncommand with KATO 0xffffffff then succeeds but disables the keep-alive\ntimer: Get Features returns 0 and Keep Alive fails with Keep Alive\nTimeout Invalid. A Connect command with such a KATO creates a controller\nwithout a keep-alive timer.\n\nThe converted value has more consumers that can overflow. Get Features\nmultiplies it by 1000, and the timer paths multiply it by HZ in 32 bits\nand arm a delay that must not exceed MAX_JIFFY_OFFSET.\n\nReject a KATO whose rounded value does not fit all of these. Return Keep\nAlive Timeout Invalid from both Set Features and Connect. Validate Set\nFeatures before stopping the current timer so a failed update leaves its\ntimeout unchanged. Round in 64 bits. A KATO of 0 keeps its current\nmeaning.",
   "datePublished": "Nov 20, 2026, 5:50:23 AM",
-  "dateUpdated": "Nov 23, 2026, 8:05:51 AM",
+  "dateUpdated": "Dec 21, 2026, 8:56:44 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/a830d5d3df6045e8163b581f7240a6d55c07b9c5\nhttps://git.kernel.org/stable/c/5cd79a60cce6bd1f85da0046fb9b7b836a4acc3e\nhttps://git.kernel.org/stable/c/aad973085ada67e277be338f1f01955f7e4e2800\nhttps://git.kernel.org/stable/c/d33ba565748515e8358783e948fd2f7ec2f59a9a\nhttps://git.kernel.org/stable/c/67976264ee861b2010b2a7195380adf78d59b017\nhttps://git.kernel.org/stable/c/69d4f0ace16c7ff00ff525152aed1383f82b1192\nhttps://git.kernel.org/stable/c/884b47ced96c01e2689ee45dc42902d888c4b7f2\nhttps://git.kernel.org/stable/c/96ae13f40ce5930cd58c43128e385131476f2a66\n",
   "aliases": "CVE-2026-99675\nGHSA-f7c6-2gj4-cj4q\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "17f0eb6f-a86c-3f4d-af0c-b8ef901222c3",
@@ -131,16 +131,6 @@
       "product_version": "patch: 6.12.119"
     },
     {
-      "id": "b385661c-a174-3f66-bfb0-01e4039f34e7",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
-    },
-    {
       "id": "b3ddee48-f66e-313d-81da-b9a17a6565ff",
       "product": {
         "name": "Linux",
@@ -169,6 +159,16 @@
         }
       },
       "product_version": "patch: 5.15.226"
+    },
+    {
+      "id": "d7722217-9374-360e-b39c-3c1a29e4d82e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "de5025b8-bfc4-31a9-b363-89c43d14fd00",

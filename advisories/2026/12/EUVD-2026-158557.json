@@ -3,12 +3,12 @@
   "enisaUuid": "1c0e58e4-9ebb-3da3-a35d-c4a09aee19f8",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nhugetlbfs: fix integer overflow in fallocate()\n\nhugetlbfs_fallocate() rounds the range end up by adding hpage_size - 1\nto offset + len. vfs_fallocate()'s existing overflow check only makes\nsure that offset + len does not overflow.\n\nOnce we overflow for valid endpoints near LLONG_MAX, we can get a\nnegative temporary result that is then converted to a very large\nhuge page index.\n\nA one-byte allocation ending at LLONG_MAX can therefore consume all\navailable huge pages. Pages added beyond LLONG_MAX are skipped during\ninode eviction, leaking them and triggering the BUG_ON() in clear_inode().\n\nTo fix it, calculate the end index in a simpler way that cannot\noverflow. This also fixes the signed overflow reported by luojiajun in\n2019.\n\nBackporting notes: without commit a08c7193e4f18 (\"mm/filemap: remove\nhugetlb special casing in filemap.c\"), remove_inode_hugepages() must\ninclude the final huge page during truncate and eviction.\n\n\n fs/hugetlbfs/inode.c |    8 +++++---\n 1 file changed, 5 insertions(+), 3 deletions(-)",
   "datePublished": "Dec 16, 2026, 4:03:30 PM",
-  "dateUpdated": "Dec 16, 2026, 4:03:30 PM",
+  "dateUpdated": "Dec 21, 2026, 8:49:07 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/951e05f218fac3d758d8ef6b10bb78e92d0a3f37\nhttps://git.kernel.org/stable/c/5cdd89c90961b0c6f06edc83305aec93e2aba12b\nhttps://git.kernel.org/stable/c/ff0247545f2b64063f168414ddfe95ee726c1796\nhttps://git.kernel.org/stable/c/381d9e0f56772334c49623dc62eba10c59625dc7\nhttps://git.kernel.org/stable/c/89b78aaf88a539043326c28a06679294251c04e8\nhttps://git.kernel.org/stable/c/49b51228a108b243dbe2ac41ae583ad3c7c5b848\n",
   "aliases": "GHSA-j633-c2rr-rxf7\nCVE-2026-146198\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.37,
   "enisaIdProduct": [
     {
       "id": "10987b20-294e-35d2-8710-1c4c21efbd10",
@@ -61,6 +61,16 @@
       "product_version": "70c3547e36f5c9fbc4caecfeca98f0effa6932c5 <49b51228a108b243dbe2ac41ae583ad3c7c5b848"
     },
     {
+      "id": "67d1d36e-3666-34b3-8a93-de32959a4cb8",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "6a40c707-cd12-337e-b17a-487db5d62a81",
       "product": {
         "name": "Linux",
@@ -69,16 +79,6 @@
         }
       },
       "product_version": "patch: 6.12.122"
-    },
-    {
-      "id": "7e79070e-b993-39bc-9166-599a83d2cf69",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
     },
     {
       "id": "85e30f07-539d-3911-a170-0fb28c7559e2",

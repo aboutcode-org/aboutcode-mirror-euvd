@@ -3,12 +3,12 @@
   "enisaUuid": "46af9937-4b53-3774-a6f2-1579fe405a41",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Rebase the exception callback subprog when dead subprogs are removed\n\nadjust_subprog_starts_after_remove() compacts subprog_info[] and the\nfunc_info when whole subprograms are removed as dead code, but leaves\nenv->exception_callback_subprog alone, so an exception callback declared\nthrough the exception_callback decl tag which sits behind a removed\nsubprogram keeps its old index. jit_subprogs() then takes the exception\ncallback from func[] at that index, which is past the end when the\ncallback was the last subprogram, or another subprogram otherwise.\n\nRebase the index along with the entries it refers to.",
   "datePublished": "Nov 30, 2026, 1:36:18 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:18 PM",
+  "dateUpdated": "Dec 21, 2026, 8:24:58 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/2aea71e5eaafa8a07cd72458a5fe9d8b3d917484\nhttps://git.kernel.org/stable/c/8c22349f05366cd5ab04c16ed8132e570f0fe2e6\nhttps://git.kernel.org/stable/c/1969470a530e376e87e9497a00ff25e32da922e1\nhttps://git.kernel.org/stable/c/8608ec8e981974b18834e2d67ed39638a9ec2e63\n",
   "aliases": "CVE-2026-139607\nGHSA-64pq-4vxw-qc5f\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "2b1a0568-a18e-3387-88e8-e1dd1aa84b90",
@@ -61,6 +61,16 @@
       "product_version": "patch: 0"
     },
     {
+      "id": "76093900-2698-3e7c-a4f6-4b372525c206",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "7e745f5a-5d3c-31d2-bad6-585ccc942f66",
       "product": {
         "name": "Linux",
@@ -69,16 +79,6 @@
         }
       },
       "product_version": "patch: 6.18.66"
-    },
-    {
-      "id": "a0b8f356-dea9-322d-86d1-03edb171a142",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "c26d0b58-1f44-3081-9290-2d4a30a5f116",

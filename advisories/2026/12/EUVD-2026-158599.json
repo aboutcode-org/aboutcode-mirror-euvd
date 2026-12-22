@@ -3,12 +3,12 @@
   "enisaUuid": "24c261f1-35ac-3f3a-9337-5246ff88cb40",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvmet: synchronize DH-CHAP secret removal\n\nThe empty-secret path in nvmet_auth_set_key() modifies and frees\nhost authentication secrets without holding nvmet_config_sem.\n\nnvmet_setup_auth() accesses these fields under the read lock,\nallowing concurrent secret removal to cause a use-after-free.\n\nAcquire nvmet_config_sem for writing while clearing the secrets\nto synchronize with authentication setup.",
   "datePublished": "Dec 16, 2026, 4:03:54 PM",
-  "dateUpdated": "Dec 16, 2026, 4:03:54 PM",
+  "dateUpdated": "Dec 21, 2026, 8:49:47 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/b8c6d75d0c28886be96f6a34499f5f2fcccace07\nhttps://git.kernel.org/stable/c/f09e14c816d8b2d14256e0c12d01cd1726440544\nhttps://git.kernel.org/stable/c/eea41bc589a30d14fbe988920cfbbcfa782eb8e7\nhttps://git.kernel.org/stable/c/706076f51eb78ebb4cc7fb06751bf09042fb515c\n",
   "aliases": "CVE-2026-146239\nGHSA-r235-c8v3-q93r\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.41,
   "enisaIdProduct": [
     {
       "id": "0d0179bb-2690-3bf3-bf25-30e427af2570",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "patch: 7.3.9"
-    },
-    {
-      "id": "0f3da718-9340-313a-a651-ea2e91e3df9f",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
     },
     {
       "id": "4bdd3e64-9c66-33b3-ba0f-72ae0f2dbe63",
@@ -69,6 +59,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "84aaca4d-71f4-33f1-beea-81444cdc5fec",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "8aabca87-35ee-38d8-9f9d-0d5f5914ab85",

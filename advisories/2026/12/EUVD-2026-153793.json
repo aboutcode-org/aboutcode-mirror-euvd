@@ -3,14 +3,14 @@
   "enisaUuid": "25734cbf-4f9f-36dc-bfc9-971f29e289a1",
   "description": "An **out-of-bounds read** flaw has been found in the wb_getgrsid_got_alias_members_names() function in wb_getgrsid.c of the winbind group lookup in the **Samba** package. The function uses the domain index from a name lookup reply as an array index. The index 0xFFFFFFFF means the name has no domain, and this function does not check that value before using it. A high-privileged network attacker or user who controls a domain controller that winbindd queries can answer a lookup of a domain local group's members with a user or computer name that has no domain. winbindd then reads far past the list of domains, and the main winbindd process crashes. The crash takes down user and group lookups and authentication that depend on winbind until winbindd is started again. The read does not disclose process memory.",
   "datePublished": "Dec 11, 2026, 8:33:09 AM",
-  "dateUpdated": "Dec 11, 2026, 6:09:04 PM",
+  "dateUpdated": "Dec 21, 2026, 6:20:57 PM",
   "baseScore": 4.9,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:N/A:H",
-  "references": "https://access.redhat.com/security/cve/CVE-2026-120378\nhttps://bugzilla.redhat.com/show_bug.cgi?id=2595353\nhttps://bugzilla.samba.org/show_bug.cgi?id=16173\nhttps://www.samba.org/samba/security/CVE-2026-120378.html\n",
+  "references": "https://access.redhat.com/errata/RHSA-2026:119884\nhttps://access.redhat.com/errata/RHSA-2026:119885\nhttps://access.redhat.com/errata/RHSA-2026:119886\nhttps://access.redhat.com/security/cve/CVE-2026-120378\nhttps://bugzilla.redhat.com/show_bug.cgi?id=2595353\nhttps://bugzilla.samba.org/show_bug.cgi?id=16173\nhttps://www.samba.org/samba/security/CVE-2026-120378.html\n",
   "aliases": "CVE-2026-120378\nGHSA-fqq5-vrx5-xxm4\n",
   "assigner": "redhat",
-  "epss": 0.0,
+  "epss": 1.32,
   "enisaIdProduct": [
     {
       "id": "0ae6cece-31ce-34d2-a08b-3f827bf4b2c2",
@@ -21,6 +21,36 @@
         }
       },
       "product_version": "4.24.0 <4.24.10"
+    },
+    {
+      "id": "5225621e-7ddb-3a16-bc81-1c585d292a6f",
+      "product": {
+        "name": "Red Hat Enterprise Linux 10",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 0:4.24.5-102.el10_3"
+    },
+    {
+      "id": "52568525-9495-39c4-8d79-39c1bb452236",
+      "product": {
+        "name": "Red Hat Enterprise Linux 8",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 0:4.19.4-18.el8_10"
+    },
+    {
+      "id": "8bde871f-10b2-357b-9154-5663fb05e601",
+      "product": {
+        "name": "Red Hat Enterprise Linux 9",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 0:4.24.5-3.el9_9"
     },
     {
       "id": "9083dd9a-44f6-3ae9-9d29-cad1f3a92759",
@@ -48,6 +78,12 @@
       "id": "661cdf91-e379-3601-80b2-fb462485ff01",
       "vendor": {
         "name": "Samba"
+      }
+    },
+    {
+      "id": "8a318b27-ec4a-30ed-b951-8c1315ab216a",
+      "vendor": {
+        "name": "Red Hat"
       }
     }
   ]

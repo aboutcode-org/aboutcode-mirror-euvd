@@ -3,22 +3,22 @@
   "enisaUuid": "b5e5b40d-8e84-38f9-86dd-e87d7bcd72d5",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nfbdev: atmel_lcdfb: Prevent FIFO work after removal\n\nThe LCD controller IRQ schedules sinfo->task to recover from a FIFO\nunderflow.  Probe currently requests the IRQ before initializing the\nwork, so an early interrupt can schedule an uninitialized work item.\n\nThe probe error path and remove path cancel the work before freeing the\nIRQ.  A FIFO-underflow interrupt can schedule the work again after that\ncancellation.  framebuffer_release() may then free sinfo while the work\nis still pending.\n\nKASAN reported a use-after-free in atmel_lcdfb_task() when an underflow\ninterrupt occurred during removal.  With the IRQ freed before the work\nwas cancelled, the same test completed without a kernel diagnostic.\n\nInitialize the work before requesting the IRQ.  In both cleanup paths,\nfree the IRQ before cancelling the work so that it cannot be scheduled\nagain after cancellation.",
   "datePublished": "Nov 19, 2026, 2:43:14 PM",
-  "dateUpdated": "Nov 23, 2026, 8:03:19 AM",
+  "dateUpdated": "Dec 21, 2026, 8:53:35 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/403bc5965c002f3a7901d011db6750cfd83b9bf6\nhttps://git.kernel.org/stable/c/e3fa1607c3d98b93f56e4ce03a9df035f4bf90ef\nhttps://git.kernel.org/stable/c/b372a095e86cbd107151f18994ff7abd6193225f\nhttps://git.kernel.org/stable/c/ba161393a4e5f0f4487a1763e8d88da6d1c9cac6\nhttps://git.kernel.org/stable/c/0c782a29f66eab8f2f9ce2b4325cfb5b9f01f8ff\nhttps://git.kernel.org/stable/c/3b0be34d9d1e7add0c9b99b0b4b969ca56d81066\nhttps://git.kernel.org/stable/c/f099d5adad31609a6de64aea12a8609734570b00\nhttps://git.kernel.org/stable/c/20b3b97cf89cb381bf07516090d99399cc9b91fd\n",
   "aliases": "CVE-2026-99479\nGHSA-6x6p-qv36-48jr\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
-      "id": "19f2bb08-3fd2-3f50-92d9-25114c50e2b1",
+      "id": "360cb1e9-2407-38e2-bdb1-3c119700209a",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "372a001b-a2b2-3ee7-8f6b-f01e51d2ef57",

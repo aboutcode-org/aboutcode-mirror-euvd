@@ -3,12 +3,12 @@
   "enisaUuid": "ee9975df-41f2-31ae-bc09-48cad1bbab91",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nASoC: amd: ps: guard adata->sdw dereferences with NULL check in IRQ handler\n\nThe ACP external IRQ handler is registered before sdw_amd_probe() assigns\nadata->sdw, so a stray interrupt in the probe window could reach the\nadata->sdw->pdev[i] dereference with adata->sdw still NULL.\n\nThe same window exists on the teardown side: after sdw_amd_exit() frees\nthe context but before adata->sdw is cleared by the caller.\n\nAdd NULL checks for adata->sdw in acp63_irq_handler() before dereferencing\n->pdev[0] and ->pdev[1], and in handle_acp70_sdw_wake_event() for the same\nreason.  The interrupt-status register write that acknowledges the IRQ is\nkept outside the guard so the hardware bit is always cleared regardless of\nwhether the SoundWire context is live.",
   "datePublished": "Dec 16, 2026, 3:17:48 PM",
-  "dateUpdated": "Dec 16, 2026, 3:17:48 PM",
+  "dateUpdated": "Dec 21, 2026, 8:45:13 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/23e2faeb0a616b284ce3ae581cbe39213d402a29\nhttps://git.kernel.org/stable/c/5338a54b565060f3c450320ac11dadc7b8167bc3\nhttps://git.kernel.org/stable/c/793dbee1b36537a66f2a898b8afdb15129bfead0\nhttps://git.kernel.org/stable/c/41e06aaef9c000c1bb52d8a6f73ae66c9bd36d83\n",
   "aliases": "CVE-2026-145955\nGHSA-w4hp-rj4j-46mf\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.3,
   "enisaIdProduct": [
     {
       "id": "161c269d-880f-34b1-adcc-200a40b491f6",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "6.5"
-    },
-    {
-      "id": "3d3b463b-dfcc-3695-b911-7a0dd509be85",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
     },
     {
       "id": "547054d3-81d4-31c4-8324-848b7d4e5f04",
@@ -49,6 +39,16 @@
         }
       },
       "product_version": "patch: 6.18.66"
+    },
+    {
+      "id": "6996e9aa-1d27-3c60-b879-bd1fe5af32df",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "6e5da6dc-332d-3d03-a550-4076e8db4f79",

@@ -3,12 +3,12 @@
   "enisaUuid": "401aa3f8-80d8-35fc-ae72-55aa56fbc8be",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Propagate btf_add_type() errors in btf_check_all_metas()\n\nbtf_check_all_metas() ignores the return value of btf_add_type(), so a\ntype that could not be registered is silently dropped while the loop\nkeeps walking over the type section.\n\nBoth failure modes are reachable:\n\n  - -E2BIG.  Once the types array reaches its capacity (BTF_MAX_TYPE),\n    every following btf_add_type() fails the same way, so\n    btf_check_all_metas() still returns 0 and the BTF object is created\n    with btf->nr_types capped while hdr->type_len claims more records.\n\n  - -ENOMEM.  btf->nr_types is not incremented and the array is not\n    grown, so the next type is recorded at the slot of the dropped one\n    and btf->types[] stays off by one with respect to the type ids for\n    all remaining types.  btf_type_by_id() then returns the wrong type\n    for those ids for the whole lifetime of the object, and the last\n    type is silently left unresolved.\n\nPropagate the error so that the object is rejected instead.",
   "datePublished": "Nov 30, 2026, 1:32:33 PM",
-  "dateUpdated": "Nov 30, 2026, 1:32:33 PM",
+  "dateUpdated": "Dec 21, 2026, 8:18:31 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/aeeb7926e7ee1f1166dfcb2579273f7853e5c827\nhttps://git.kernel.org/stable/c/d2e15eaac0b5ca659d2b96b9c318280aa5687f4e\nhttps://git.kernel.org/stable/c/97de075a17067937958d2fe90b2ab0835d67065c\nhttps://git.kernel.org/stable/c/e54eece54464c30aef9fd13f7260cecee680888b\nhttps://git.kernel.org/stable/c/04665d07fa1bd6043a32388e0dc58ca0592647db\nhttps://git.kernel.org/stable/c/808354dd05f7f40d1d4ff1f070c8ce2e7acf9eb8\nhttps://git.kernel.org/stable/c/a704a0e7b2749f665b5bc16ef4e49e27f750adda\nhttps://git.kernel.org/stable/c/fb2b27d214c3b88d926a303267dd83cfdb428b13\n",
   "aliases": "GHSA-rx9c-98fv-f8wj\nCVE-2026-139205\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "35addc25-a74c-3261-8ace-cb29469f0558",
@@ -131,6 +131,16 @@
       "product_version": "patch: 5.10.275"
     },
     {
+      "id": "ac75b54a-fa02-3b0b-be0d-28c49551062a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "ae9e1597-b57b-3440-935e-f59d81d6d074",
       "product": {
         "name": "Linux",
@@ -169,16 +179,6 @@
         }
       },
       "product_version": "69b693f0aefa0ed521e8bd02260523b5ae446ad7 <fb2b27d214c3b88d926a303267dd83cfdb428b13"
-    },
-    {
-      "id": "f33b0f6e-f565-311a-9312-075a07416d31",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "fab8766c-4994-35eb-9a1d-afbf25b86fd1",

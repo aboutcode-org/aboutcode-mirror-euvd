@@ -3,12 +3,12 @@
   "enisaUuid": "05e65a4e-9789-3e82-89e1-86b9126e9042",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nxen/pcifront: check that an AER callback exists before calling it\n\npcifront_common_process() handles an AER request from the backend by\ndispatching on aer_op.cmd to the bound driver's PCI error handler.  It\nonly checks that err_handler and err_handler->error_detected are present,\nthen for the mmio_enabled, slot_reset and resume commands it calls the\ncorresponding callback unconditionally.  Those three callbacks are\noptional -- the PCI core NULL-checks each of them individually before\nuse -- and many drivers (for example igb, igc, ice and ixgbevf) install\nerror_detected without all of them.\n\naer_op.cmd comes from the shared ring, so a malicious or buggy backend\ncan send XEN_PCI_OP_aer_mmio (or _slotreset/_resume) for a device whose\ndriver leaves that callback NULL and make the frontend call through a\nNULL pointer, crashing the guest.\n\nCheck each callback before calling it.  When mmio_enabled or slot_reset is\nabsent, return PCI_ERS_RESULT_RECOVERED so recovery proceeds, as the PCI\ncore does for a missing callback; returning PCI_ERS_RESULT_NONE would\ninstead make xen-pciback tear the guest domain down.",
   "datePublished": "Nov 30, 2026, 1:25:36 PM",
-  "dateUpdated": "Nov 30, 2026, 1:25:36 PM",
+  "dateUpdated": "Dec 21, 2026, 8:12:51 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/5d4bc31697522641c67cdb36d8bcc894221c72bb\nhttps://git.kernel.org/stable/c/775ef9c6f0323f84de8c111e31cdb68e5fa2fd4f\nhttps://git.kernel.org/stable/c/c2acdd425096223983e588f55b7c23a26cee8246\nhttps://git.kernel.org/stable/c/d2910fe96d6c82f77b9138aa117bad132c614ee7\nhttps://git.kernel.org/stable/c/a2d3398e3a67d0bab64e16fc72b4ee460c275f92\nhttps://git.kernel.org/stable/c/01ed474a52876987c60689af1501a5824e87836d\nhttps://git.kernel.org/stable/c/5e3df51d4699300f8cf5f30c84ee5944a4b87e40\nhttps://git.kernel.org/stable/c/3b4854b69ee70fffb2fa7acac09e715a7efcbae1\n",
   "aliases": "GHSA-6ppc-rxwm-4vf3\nCVE-2026-138855\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "10f42609-45ac-3349-961b-8c149e03112c",
@@ -39,16 +39,6 @@
         }
       },
       "product_version": "956a9202cd1220397933a07beda9f96b3df1fa24 <5d4bc31697522641c67cdb36d8bcc894221c72bb"
-    },
-    {
-      "id": "2252de5b-b8d9-3ff2-a30a-4981aa582761",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "28e8519d-34ac-3388-a528-4ce8a3c985ca",
@@ -89,6 +79,16 @@
         }
       },
       "product_version": "956a9202cd1220397933a07beda9f96b3df1fa24 <d2910fe96d6c82f77b9138aa117bad132c614ee7"
+    },
+    {
+      "id": "4ef8e34b-2c28-3aef-a870-4fe017c46561",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "532a95ff-f1e5-3eb6-b12a-c70f5b5139d6",

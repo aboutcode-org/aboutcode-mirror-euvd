@@ -3,12 +3,12 @@
   "enisaUuid": "d3de87a8-b724-33c0-bfe6-fa6dbc4ba57b",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvmet-fc: reject duplicate queue IDs on Create Connection\n\nnvmet_fc_alloc_target_queue() stores the new queue with\n\n\tWARN_ON(assoc->queues[qid]);\n\tassoc->queues[qid] = queue;\n\nThe queue ID comes straight from the Create Connection LS and is only\nchecked against NVMET_NR_QUEUES.  A remote initiator can send a second\nCreate Connection for a queue ID that already exists, or send queue ID 0\nwhich was already created as the admin queue by Create Association.  The\nWARN fires and the old pointer is overwritten: the old queue's base\nreference is never put, so its workqueue, nvmet_sq and nvmet_cq are\nnever released.  For the admin queue this also leaves the controller\nreference unreachable from nvmet_fc_delete_target_assoc(), so the\ncontroller and its subsystem reference leak permanently.\n\nPublish the queue with cmpxchg() and destroy the newly created queue if\nthe slot is already taken, returning the normal queue allocation error\nto the initiator.  This keeps the existing error path and makes both\nduplicate and admin queue IDs fail cleanly.",
   "datePublished": "Dec 7, 2026, 1:27:28 AM",
-  "dateUpdated": "Dec 7, 2026, 1:32:17 AM",
+  "dateUpdated": "Dec 21, 2026, 8:39:55 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/1c823a719233bd742debf3ba64e1088a27c610b3\nhttps://git.kernel.org/stable/c/bf8973c51a0a91a25881ec000fc0cbea0bf7d0bf\nhttps://git.kernel.org/stable/c/5b673da4aca152e95a6c11d47de20f40496a6d46\nhttps://git.kernel.org/stable/c/9233dbf9e7d646f86a58cf9d4770f9436ab667cd\nhttps://git.kernel.org/stable/c/3235b1dcb7990aeb4494d4f19a9ca11939962b36\nhttps://git.kernel.org/stable/c/153eac284ebf68be74993643e9b2fe2f9b2b1d88\n",
   "aliases": "CVE-2026-143516\nGHSA-rw79-qh9q-w4pp\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.4,
   "enisaIdProduct": [
     {
       "id": "07c5a3aa-9c51-3c27-9b8a-88892ef7660a",
@@ -39,6 +39,16 @@
         }
       },
       "product_version": "c53432030d86429dc9fe5adc3d68cb9d1343b0b2 <1c823a719233bd742debf3ba64e1088a27c610b3"
+    },
+    {
+      "id": "29b5b95b-00cb-3ea3-b214-808a20636907",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "3063b8a9-87aa-34d6-ba85-c06d5b86762d",
@@ -109,16 +119,6 @@
         }
       },
       "product_version": "patch: 0"
-    },
-    {
-      "id": "b9ab99a1-cdd5-3b62-baf3-75e328186905",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
     },
     {
       "id": "bf409ff2-4f4b-3231-b235-216cfdc30351",

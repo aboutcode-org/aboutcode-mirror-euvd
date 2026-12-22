@@ -3,12 +3,12 @@
   "enisaUuid": "7c541312-357d-377a-a1d5-036f6811da23",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncrypto: inside-secure - Zeroize temporary arrays on stack with sensitive data\n\nkey_tmp[] in safexcel_xcbcmac_setkey() and consts[] / _const[] in\nsafexcel_cmac_setkey() contain crypto key material that should not\nget exposed to the outside once the function is done. Scrub the\narrays with memzero_explicit() to avoid that the data could leak\nvia the stack.",
   "datePublished": "Nov 30, 2026, 1:37:14 PM",
-  "dateUpdated": "Dec 6, 2026, 12:32:42 AM",
+  "dateUpdated": "Dec 21, 2026, 8:26:35 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/aae7aa9e9c3d8dd3304602746144e83713c7d42f\nhttps://git.kernel.org/stable/c/2521ec2e248d39d5c088ac195ba2ec98f94bcfdb\nhttps://git.kernel.org/stable/c/6c90de9f081770455715ad4db339f193e7bf6fe5\nhttps://git.kernel.org/stable/c/186eda2a5e7cef8980137bd8d01c4cf3afc095a4\nhttps://git.kernel.org/stable/c/542299e66294748425179ddf7338b6e01a8eac77\nhttps://git.kernel.org/stable/c/5c87bcb2f98dbfe08efa016af037b0f9701ba381\n",
   "aliases": "CVE-2026-139708\nGHSA-jv66-wc8m-jv3g\n",
   "assigner": "Linux",
-  "epss": 0.35,
+  "epss": 0.36,
   "enisaIdProduct": [
     {
       "id": "12fc74c8-24f0-3d38-a918-8e8d4e82b77e",
@@ -71,6 +71,16 @@
       "product_version": "38f21b4bab11fc877ff18dd02f77f2c34f1105b9 <6c90de9f081770455715ad4db339f193e7bf6fe5"
     },
     {
+      "id": "443b813b-c76c-3f76-9eed-5d80f013f4a6",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "4cf7e5e4-cb50-3f0c-9857-a6e5f2494a17",
       "product": {
         "name": "Linux",
@@ -79,16 +89,6 @@
         }
       },
       "product_version": "38f21b4bab11fc877ff18dd02f77f2c34f1105b9 <542299e66294748425179ddf7338b6e01a8eac77"
-    },
-    {
-      "id": "50bb598c-64de-363a-813d-efc4b406a8b1",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "8157a388-6f7c-3dd2-9ee7-302ec110a643",

@@ -3,13 +3,23 @@
   "enisaUuid": "17fe224a-1605-3b05-a24d-427905d9c684",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nblk-mq: don't forget a timer the driver has restarted\n\nIf ->timeout() returns BLK_EH_RESET_TIMER, blk_add_timer() gives the\nrequest a new deadline that blk_mq_timeout_work() doesn't know about\nwhen it picks the next expiry. A 2s nbd read next to a 60s one expires\nonce and then not again for a minute. Let the new deadline take part.",
   "datePublished": "Nov 30, 2026, 1:31:47 PM",
-  "dateUpdated": "Nov 30, 2026, 1:31:47 PM",
+  "dateUpdated": "Dec 21, 2026, 8:17:12 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/5c32acbaa71a87e7cfb610def7beae1ba4bf4816\nhttps://git.kernel.org/stable/c/05cef7a6e717067c01930fd065bf25d3c01a6d4d\nhttps://git.kernel.org/stable/c/f889ad0560d113b836eff80a4c7454c8afb35c89\nhttps://git.kernel.org/stable/c/4120a6490975ab830791ccac642f5651e8032d97\nhttps://git.kernel.org/stable/c/a69cc72c747a030516b44f2bdd0d4f3fa5706636\nhttps://git.kernel.org/stable/c/0db9f8968a8941d4fc9fddf220d4983d9b68deaf\n",
   "aliases": "GHSA-p2qj-898c-hx79\nCVE-2026-139123\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.38,
   "enisaIdProduct": [
+    {
+      "id": "04014785-1b19-368f-bb29-378b23932082",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "041b04f5-11f6-321e-9118-eb22dbd1caba",
       "product": {
@@ -69,16 +79,6 @@
         }
       },
       "product_version": "320ae51feed5c2f13664aa05a76bec198967e04d <05cef7a6e717067c01930fd065bf25d3c01a6d4d"
-    },
-    {
-      "id": "6656de51-1cce-31d7-89eb-e3387e6d2a0e",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "6a2bf14d-bb6c-3d13-afc8-678b3cccffe6",

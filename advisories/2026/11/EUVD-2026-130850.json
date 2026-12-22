@@ -3,12 +3,12 @@
   "enisaUuid": "c64a3a97-404e-3834-b2bb-4c5700bc50ef",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/shmem: make shmem_file() check the file's inode\n\nshmem_file() only checks if file->f_mapping is a shmem mapping. This\nmapping can belong to another file, however, as with a Coda file backed\nby a tmpfs container after mmap().\n\nSo it does not guarantee that the file inode is an actual shmem inode.\n\nSeal handling and memfd preservation use this check before accessing\nshmem inode state, so they can access an inode of the wrong type.\n\nLet's make shmem_file() check the inode's file operations instead, to\nidentify shmem inodes reliably. This will identify regular shmem inodes,\nincluding memfds and ordinary tmpfs files, independently of wrapper file\noperations.\n\nUse shmem_mapping() in collapse_file() instead to not change the behavior\nof collapse_file(): it operates on the page cache and uses mapping->host\nfor shmem inode operations. Focusing on the file does not seem relevant.",
   "datePublished": "Nov 20, 2026, 5:51:08 AM",
-  "dateUpdated": "Nov 23, 2026, 8:06:42 AM",
+  "dateUpdated": "Dec 21, 2026, 8:57:41 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/c640660546a0d6401df8a3bade44106e718acdb8\nhttps://git.kernel.org/stable/c/1b6acc6d060a52d610b95a15e3b10ef92fa94ec8\nhttps://git.kernel.org/stable/c/d59c534c9a89ca9b87a4d8e0012e8d9e9879fac5\nhttps://git.kernel.org/stable/c/ecc5ee1575c02a87f48867614328604400c65fc0\nhttps://git.kernel.org/stable/c/f9632dbb5d546d4bd30d922b6ed44735160a3664\nhttps://git.kernel.org/stable/c/8c4a93bb9736256a97660505f0e0d1c01ef60f20\nhttps://git.kernel.org/stable/c/ea5cc241113f7820ce037dbcf8b7eb959fbf1c0d\nhttps://git.kernel.org/stable/c/d3710111839d11339e414b1bb3fea3d05ab83f6e\n",
   "aliases": "CVE-2026-99734\nGHSA-m8wg-v6g2-5xf8\n",
   "assigner": "Linux",
-  "epss": 0.16,
+  "epss": 0.18,
   "enisaIdProduct": [
     {
       "id": "146f71f5-48f8-3889-82bd-0007948586d3",
@@ -29,6 +29,16 @@
         }
       },
       "product_version": "patch: 6.12.119"
+    },
+    {
+      "id": "4212ee98-53de-3db4-b0ce-8990935cc994",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "42315611-206f-36a5-a847-22c7f8ae1e7f",
@@ -149,16 +159,6 @@
         }
       },
       "product_version": "patch: 6.6.163"
-    },
-    {
-      "id": "c2dcb2a1-0949-377d-8c11-5ceac7f980d1",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
     },
     {
       "id": "db8aedd7-4bf0-3e42-92cf-ece7a2839630",

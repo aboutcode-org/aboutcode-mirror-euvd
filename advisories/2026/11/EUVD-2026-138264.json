@@ -3,12 +3,12 @@
   "enisaUuid": "ad0ed057-48e1-3695-bea6-7c19ca8d6686",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nipv6: do not restart DAD for a dead ifaddr\n\naddrconf_dad_failure() can create a stable-privacy replacement without\nRTNL. After ipv6_add_addr() publishes it, addrconf_ifdown() can mark the\nnew ifaddr DEAD, clear its route, and unlink it before the recovery path\ntakes ifp2->lock.\n\nThe recovery path then unconditionally changes the state back to PREDAD\nand queues delayed DAD work. The MTU teardown path can leave IF_READY\nset. For an optimistic address, addrconf_dad_begin() can consequently\npass the cleared NULL route to ip6_ins_rt().\n\nThis follow-on was found by source review and was not separately\ntriggered at runtime.\n\nThe new ifaddr is already initialized in PREDAD. Under ifp2->lock, record\nthe retry and queue DAD only if teardown has not changed the state to\nDEAD. If teardown wins after this check, the work observes DEAD and exits\nwithout reviving the address.\n\nThis complements the existing lock_errdad check that preserves the original\nifaddr's DEAD state after the same function reacquires its lock.",
   "datePublished": "Nov 30, 2026, 1:18:48 PM",
-  "dateUpdated": "Nov 30, 2026, 1:18:48 PM",
+  "dateUpdated": "Dec 21, 2026, 9:01:59 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/3303e67c292dc0696fb8c7625d98bbad5b50919d\nhttps://git.kernel.org/stable/c/ab2f283720a1d05cbb189c96997114aba055c525\nhttps://git.kernel.org/stable/c/7e7ed62eafd20b566779f23e239743193632ca6f\nhttps://git.kernel.org/stable/c/c73dfcd44b48bc9e6154e831f905ce833b6d3f8b\nhttps://git.kernel.org/stable/c/c53a94f7d103f996b7d8f25ed525cb19a9ec7d09\nhttps://git.kernel.org/stable/c/9e93f41a3483974fc7df24def7f7999909cfd5ec\nhttps://git.kernel.org/stable/c/6c90b7568b4178250ee3c4a853ffb4f0831ddc04\nhttps://git.kernel.org/stable/c/ffb668669ce4144347973d8b2fad449e9be0563d\n",
   "aliases": "GHSA-7q8q-x2vj-pqp3\nCVE-2026-99976\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.33,
   "enisaIdProduct": [
     {
       "id": "1c4b4243-8df5-38c0-810a-2a690e3f3a05",
@@ -111,6 +111,16 @@
       "product_version": "patch: 6.18.63"
     },
     {
+      "id": "b14f8047-f6de-3826-a36a-a4f1872351e7",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "b425a443-199c-33ab-b241-64027c9d27b7",
       "product": {
         "name": "Linux",
@@ -169,16 +179,6 @@
         }
       },
       "product_version": "patch: 5.10.275"
-    },
-    {
-      "id": "fc4452af-b350-3ce9-9a97-4e07bb2b1dc5",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "fd8a14f1-a0fc-336c-a7e7-b677ac361225",

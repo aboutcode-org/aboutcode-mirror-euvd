@@ -3,23 +3,13 @@
   "enisaUuid": "ad112914-76e3-3f8a-a97f-7d08db6ec9e0",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\niio: accel: adxl380: reject devices without match data\n\nSPI driver_override allows a device to bind to this driver without\nmatching either the OF or SPI device ID table. In that case,\nspi_get_device_match_data() returns NULL.\n\nadxl380_spi_probe() passes the result to adxl380_probe(), which\ndereferences chip_info to set the IIO device name and operations,\ncausing a NULL pointer dereference.\n\nCommit 572a00852635 (\"iio: dac: ad5686: missing NULL check on match\ndata\") fixed the same driver_override issue in another SPI driver.\nReject devices without match data in the SPI frontend.",
   "datePublished": "Nov 30, 2026, 1:26:28 PM",
-  "dateUpdated": "Nov 30, 2026, 1:26:28 PM",
+  "dateUpdated": "Dec 21, 2026, 8:14:22 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/de16c360141a8d2b7e1fd28e0902954ccfdb6d05\nhttps://git.kernel.org/stable/c/f5977b1359625cdc6dd9130243af2019ca630992\nhttps://git.kernel.org/stable/c/e5f828765e23541a120450ed7ac757292029f444\nhttps://git.kernel.org/stable/c/9f6d174e9fa5b265e7a0a6caa0c5b579bf899702\n",
   "aliases": "GHSA-3jw4-wvmm-fhw6\nCVE-2026-138949\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
-    {
-      "id": "53b2fe01-11c5-3d1f-8ec7-8e7dc7188be4",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
     {
       "id": "561be21f-aef8-35de-8333-85e5ae0819a5",
       "product": {
@@ -99,6 +89,16 @@
         }
       },
       "product_version": "df36de13677a0ebd3ab31dd2c603f9eafdf8de7d <de16c360141a8d2b7e1fd28e0902954ccfdb6d05"
+    },
+    {
+      "id": "fddea2ec-df3c-3b7d-a4c9-53d6236976b0",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "fde89c44-c640-3154-ba89-fb5753146a28",

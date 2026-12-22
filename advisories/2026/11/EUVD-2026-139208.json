@@ -3,12 +3,12 @@
   "enisaUuid": "253293f7-2f40-3736-8280-f0d9be09fdd4",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: mt76: check the owner of a remain-on-channel request\n\nmvif->roc_phy points to the phy of the request that started last for the\ninterface. That request can end, and the phy can start a request for a\ndifferent interface. The driver does not always clear the pointer.\n\nTwo callers trust the pointer:\n\n- mt76_vif_cleanup() aborts the request on that phy when the driver removes\n  the interface.\n- mt76_cancel_remain_on_channel() aborts the request on that phy for the\n  interface.\n\nIf the phy holds a request for a different interface, both callers abort the\nwrong request. The request of the interface stays active. Its work then runs\nafter the driver removes the interface. The work tears the link down through\nthe freed bss_conf.\n\nCompare phy->roc_vif with the interface in both callers before the abort.",
   "datePublished": "Nov 30, 2026, 1:35:20 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:20 PM",
+  "dateUpdated": "Dec 21, 2026, 8:23:17 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/991a458d9848d33f814abbe0f6e85ac925c4c895\nhttps://git.kernel.org/stable/c/29035e4450d7d2f6bfec428d0e548baaef40b6a5\nhttps://git.kernel.org/stable/c/d6173b8b36e5cefc7cce34c31a0cc63fb3bd77f4\n",
   "aliases": "CVE-2026-139502\nGHSA-wf6h-4c36-53ch\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "1638e9e5-5bc0-3daf-bf0a-282ed96e3261",
@@ -21,14 +21,14 @@
       "product_version": "a8f424c1287cc79a06c21816658feea87dfcb83f <29035e4450d7d2f6bfec428d0e548baaef40b6a5"
     },
     {
-      "id": "318ccff6-1fdc-383a-9531-a482f0c8b391",
+      "id": "2eb5e51e-4333-35ca-8d92-1b7523f798b7",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "6f44fb90-2b4b-31a4-a476-3b01348901df",

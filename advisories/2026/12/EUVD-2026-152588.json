@@ -3,14 +3,14 @@
   "enisaUuid": "b2d83fe3-2c89-34a6-803e-7b7ddf872239",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nxen/events: take xenbus device reference for events\n\nA concurrent spurious event for a device which is just being torn down\nmight access the already freed per-device data when incrementing the\nspurious event counter.\n\nIn order to avoid UAF, take a device reference when allocating a xenbus\nevent and put the reference only when freeing the event.\n\nThis is part of XSA-544.",
   "datePublished": "Dec 10, 2026, 8:51:13 AM",
-  "dateUpdated": "Dec 17, 2026, 3:10:38 PM",
+  "dateUpdated": "Dec 21, 2026, 8:44:44 AM",
   "baseScore": 9.3,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
   "references": "https://git.kernel.org/stable/c/32677c4e49528dd6bd6e91378f46fdc7a2bdc120\nhttps://git.kernel.org/stable/c/83dcfae13217ab4f97e14aa996f5973391dde9c8\nhttps://git.kernel.org/stable/c/16c47eb5adcad9aee26f3df8a60d9281f06d083e\nhttps://git.kernel.org/stable/c/32f2d674c0b1f5f0a803f6327bf29357eb2a4bca\nhttps://git.kernel.org/stable/c/5c1bc78775bfa6cfe47278d0a52947a6d4e020ff\nhttps://git.kernel.org/stable/c/d03e35d8317a1bf2d8c0878472c37fb0aa181307\n",
   "aliases": "GHSA-w867-jhmm-v8m9\nCVE-2026-145923\n",
   "assigner": "Linux",
-  "epss": 0.37,
+  "epss": 0.36,
   "enisaIdProduct": [
     {
       "id": "18664817-d8c0-337e-83d5-04c177a14cdc",
@@ -21,6 +21,16 @@
         }
       },
       "product_version": "patch: 6.18.68"
+    },
+    {
+      "id": "1b0d32f9-89a7-34b3-994b-16708d00b9c4",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "2349641e-7bfc-3855-828d-a603a0ebf0bc",
@@ -81,16 +91,6 @@
         }
       },
       "product_version": "patch: 7.3.9"
-    },
-    {
-      "id": "99fd335b-04b4-3574-bd22-39c8419f4155",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc7"
     },
     {
       "id": "9bbf3d39-ed85-3992-8f0e-2d27da0e2057",

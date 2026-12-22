@@ -3,12 +3,12 @@
   "enisaUuid": "9a5fc39b-b8cb-34af-98eb-14acc2eb2f57",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: mac80211_hwsim: ignore non-generic netlink releases\n\nClosing an unrelated netlink socket can remove mac80211_hwsim radios or\nclear the active wmediumd registration when its port ID matches a generic\nnetlink socket.\n\nmac80211_hwsim_netlink_notify() handles every NETLINK_URELEASE event,\nbut netlink port IDs are scoped by protocol. The notifier therefore treats\na release from another protocol as a MAC80211_HWSIM socket release.\n\nIgnore release notifications unless they come from NETLINK_GENERIC.\n\nLLM assistance was used to find the bug and review.",
   "datePublished": "Dec 3, 2026, 9:18:53 AM",
-  "dateUpdated": "Dec 6, 2026, 12:36:15 AM",
+  "dateUpdated": "Dec 21, 2026, 8:32:50 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/0a88dffb1772a26ad9afb3f3f0b6a6944917454e\nhttps://git.kernel.org/stable/c/666a3c9e71105b763329b408f68f897dcca29c41\nhttps://git.kernel.org/stable/c/7f7f3513421070cf474a15b2716bc814f0267324\nhttps://git.kernel.org/stable/c/30be25303ded0c165e8cfcc8c9b97e93fc694d25\nhttps://git.kernel.org/stable/c/cbe0b78863a4b5ddff9aeb441798ca24e0dfe693\nhttps://git.kernel.org/stable/c/989f47c56e48d442d79497a25ed946d029c4dc53\n",
   "aliases": "GHSA-m84x-7jp3-vxhm\nCVE-2026-143073\n",
   "assigner": "Linux",
-  "epss": 0.33,
+  "epss": 0.39,
   "enisaIdProduct": [
     {
       "id": "06bd1819-3031-3946-9f82-c44168bf2c1f",
@@ -71,6 +71,16 @@
       "product_version": "3.1"
     },
     {
+      "id": "4235831f-15fa-3060-aa4b-a7a0dd3fa4f0",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "4349bf37-6da2-37cf-b57f-9d5afdb55153",
       "product": {
         "name": "Linux",
@@ -119,16 +129,6 @@
         }
       },
       "product_version": "patch: 6.12.121"
-    },
-    {
-      "id": "9aebdd0f-ae48-32f5-b1e6-5d918d4e89b5",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
     },
     {
       "id": "b798918d-e90f-3893-8e3d-4e64832a3572",

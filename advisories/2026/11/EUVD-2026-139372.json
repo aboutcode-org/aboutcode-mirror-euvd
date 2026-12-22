@@ -3,12 +3,12 @@
   "enisaUuid": "189f9784-77f2-3216-a6b1-358b3857e1e8",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ninterconnect: exynos: Remove the PM QoS request on unbind\n\nThe Exynos interconnect provider adds a minimum-frequency PM QoS request\nto its parent devfreq device. The request is embedded in the provider's\ndevice-managed private data.\n\nThe probe error path removes the request, but the remove callback does\nnot. Unbinding the provider while the parent device remains registered\ntherefore frees the private data with the request still on the parent's\nQoS list. The child's device cleanup does not remove requests registered\nagainst its parent.\n\nRemove the request after deregistering the provider, before the private\ndata is released.\n\nThis issue was identified during our ongoing static-analysis research while\nreviewing kernel code.",
   "datePublished": "Nov 30, 2026, 1:36:51 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:51 PM",
+  "dateUpdated": "Dec 21, 2026, 8:25:54 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/cf9a39f9fbaba8d6c81c5c8ecf40c7c72942bfb1\nhttps://git.kernel.org/stable/c/cdbdd1a56892aa2a786157c9475e1794160c0df1\nhttps://git.kernel.org/stable/c/e60fe0774515dc0e84f63c2f929927621ad2d251\nhttps://git.kernel.org/stable/c/29380340e9428ee109290364bb4329030b7cbdc6\nhttps://git.kernel.org/stable/c/59f3e115de01c561e926125dc14fde3d0ab4eba0\nhttps://git.kernel.org/stable/c/601a54f00723b0b653d76caf26a2a78482d95f00\n",
   "aliases": "CVE-2026-139666\nGHSA-cmcr-cm25-r5w8\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "037d9b51-c6e8-3617-93bf-4d726917b9de",
@@ -39,6 +39,16 @@
         }
       },
       "product_version": "patch: 7.3.6"
+    },
+    {
+      "id": "233e333d-af8a-3365-b7e2-8846af0fbe74",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "2ede060d-3789-3427-8971-93180714a726",
@@ -119,16 +129,6 @@
         }
       },
       "product_version": "patch: 0"
-    },
-    {
-      "id": "dd91622d-ed35-33c2-a65e-9fed7b96687a",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "e128abf6-2d47-3f04-935a-0aa27b42a702",

@@ -3,12 +3,12 @@
   "enisaUuid": "b9f9bc49-a4c2-3bbd-af7a-b428dea2e244",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbtrfs: zoned: don't release active zone reservations for conventional zones\n\nOn mount, btrfs_check_active_zone_reservation() releases a reserved\nactive zone for each stripe of an active metadata or system block-group.\nStripes on conventional zones usually hold no active zone on the device,\nso they use up the reservation. Once metadata moves to a sequential\nblock-group, its activation fails and the transaction commit aborts\nwith -EAGAIN.\n\nOnly release reservations for stripes holding an active zone, matching\nwhat finishing the zone gives back.",
   "datePublished": "Dec 16, 2026, 4:02:49 PM",
-  "dateUpdated": "Dec 16, 2026, 4:02:49 PM",
+  "dateUpdated": "Dec 21, 2026, 8:47:58 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/be4e22642be746af289d07554c2440e9ee0f841f\nhttps://git.kernel.org/stable/c/0716a41118b51351c37a31cc4fb280e3ebb6e706\nhttps://git.kernel.org/stable/c/a9ad3297535964a567f8faec437dcdc4b6f3ef9d\nhttps://git.kernel.org/stable/c/67b51be075a3333edd8063b119a79709b4a29ac9\nhttps://git.kernel.org/stable/c/2620bd97e03446f9497afc98297608242abd3e01\n",
   "aliases": "GHSA-48xf-x563-j483\nCVE-2026-146126\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "0a325a54-81b7-3710-b36a-52c5efc8c13e",
@@ -61,6 +61,16 @@
       "product_version": "patch: 6.12.122"
     },
     {
+      "id": "638c79ac-a7f0-3924-bddb-807cbd6b4d31",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "8e8fb058-54fe-3a8b-aa33-6bd776124ef0",
       "product": {
         "name": "Linux",
@@ -99,16 +109,6 @@
         }
       },
       "product_version": "a7e1ac7bdc5af91af2d52e6269fdbd92fe9ee353 <be4e22642be746af289d07554c2440e9ee0f841f"
-    },
-    {
-      "id": "bb85a405-1c10-336c-a6bf-d29e78052329",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
     },
     {
       "id": "f02e0a9a-f72a-32ca-a7e5-9ebbbcb28e67",

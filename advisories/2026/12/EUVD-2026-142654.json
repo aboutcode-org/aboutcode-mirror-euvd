@@ -3,12 +3,12 @@
   "enisaUuid": "9dbaea59-f3bd-3433-88f5-f1e91c483a36",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsmb: client: retry writes that couldn't be issued due to a reconnect\n\n__cifs_issue_write() fails a subrequest with -EAGAIN when its handle got\ninvalidated or its credits belong to a session from before a reconnect,\nboth before sending anything.  netfs used to retry any -EAGAIN by itself,\nbut now only retries subrequests marked for it, so these writes fail and\ntheir folios end writeback clean, losing the data.\n\nMark them for retry instead.  The retry gets the handle reopened and\nfresh credits in cifs_prepare_write().",
   "datePublished": "Dec 3, 2026, 9:18:12 AM",
-  "dateUpdated": "Dec 3, 2026, 9:18:12 AM",
+  "dateUpdated": "Dec 21, 2026, 8:32:15 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/1337852095b6e7bc6fcb8c7122c30aed4440e358\nhttps://git.kernel.org/stable/c/96cccc086e5874742fdbb37150507415944f1440\nhttps://git.kernel.org/stable/c/64db0dc1f3e689145e698bc1b20ee70b1724b945\n",
   "aliases": "GHSA-fq3j-84m6-fqr7\nCVE-2026-143037\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.35,
   "enisaIdProduct": [
     {
       "id": "0fcca7d8-73b5-326e-9ebb-7ca353088f9c",
@@ -39,16 +39,6 @@
         }
       },
       "product_version": "6.19.6 <6.20"
-    },
-    {
-      "id": "2a16c98f-f4ef-3c86-8296-9452b893a675",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
     },
     {
       "id": "59dfd5cd-3510-38c4-962b-beb3710c5e08",
@@ -109,6 +99,16 @@
         }
       },
       "product_version": "82e8885bd7633a36ee9050e6d7f348a4155eed5f <96cccc086e5874742fdbb37150507415944f1440"
+    },
+    {
+      "id": "7d9a728e-cb0a-3607-af7a-e9ff27800cf1",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "ec93cd05-1b6d-30de-b1e1-f16024484771",

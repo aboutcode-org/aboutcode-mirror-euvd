@@ -3,12 +3,12 @@
   "enisaUuid": "5feed3c0-a150-3edd-b2d7-aedeb4e6e308",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Free what map_free() unlinks for sleepable readers\n\nbpf_local_storage_map_free() takes the elements of the map off the lists\nof their owners, which are alive, and frees them, and the storage of an\nowner with its last element, behind a plain RCU grace period.  Nobody uses\nthe map any more, but the other maps of these owners are in use.  A\nsleepable program calls the get and delete helpers under\nrcu_read_lock_trace() only.  While it walks the list of an owner for its\nown map, or is about to lock the storage, the element it stands on, or the\nstorage, can be freed under it.\n\nWhatever else takes an element off the list of a live owner frees it\nbehind an RCU Tasks Trace grace period, which implies a plain one.  Do so\nin bpf_local_storage_map_free() as well.  It waits for these callbacks\nbefore it frees the map.\n\nThis does not help a sleepable program that hands an owner to the helpers\nwhich nobody holds, and which may be gone by then.",
   "datePublished": "Nov 30, 2026, 1:33:28 PM",
-  "dateUpdated": "Nov 30, 2026, 1:33:28 PM",
+  "dateUpdated": "Dec 21, 2026, 8:20:01 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/e4bee26f640d6d150f2f9dc2da6f952b897e57de\nhttps://git.kernel.org/stable/c/9cf351ee561e63f1e5181a724dfd696c522d900e\nhttps://git.kernel.org/stable/c/5bdd61e98da5468140aff5b5abc0e8544deaf2ee\n",
   "aliases": "GHSA-qmcv-r3q5-jhrv\nCVE-2026-139299\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "28675a66-eee4-3e6d-8845-09c9448142c0",
@@ -101,16 +101,6 @@
       "product_version": "5.19"
     },
     {
-      "id": "b031c3d6-658c-301c-9ad1-b2f2e366cc4d",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "bdddafc9-c25a-30eb-8b3c-9657adb60ce2",
       "product": {
         "name": "Linux",
@@ -119,6 +109,16 @@
         }
       },
       "product_version": "patch: 7.3.6"
+    },
+    {
+      "id": "c75650c7-0f20-37a4-9ccc-5d75b2891758",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "cf17e13f-564a-3f44-b399-3ee6f90c0c06",

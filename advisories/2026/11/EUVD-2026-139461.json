@@ -3,12 +3,12 @@
   "enisaUuid": "80c84616-aad6-384e-9443-ecfcf6f83110",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nefi/cper: Reject CPER records with an out-of-range error_data_length\n\ncper_estatus_check() sizes each section with acpi_hest_get_record_size(),\nwhich adds the firmware-controlled u32 error_data_length to the header size\nas a signed int (see <acpi/ghes.h>). A value in the top sizeof(*gdata)\nbytes of the u32 range wraps the sum small rather than large, so it slips\npast the \"record_size > data_len\" check: against the 72-byte v300 header,\n0xffffffb9 sizes the record at 1 and acpi_hest_get_next() walks it a byte\nat a time, off the end. 0xffffffb8 sizes it at 0 and loops forever.\n\nUse check_add_overflow() to reject a sum that will not fit the int those\nhelpers return, since the walk advances by that value. That subsumes the\n\"acpi_hest_get_size(gdata) > data_len\" test above it, because record_size\nis never smaller than the header.\n\nThe later \"len < sizeof(*foo)\" guards rely on this per-section upper bound;\nthey are lower bounds only.",
   "datePublished": "Nov 30, 2026, 1:37:40 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:40 PM",
+  "dateUpdated": "Dec 21, 2026, 8:27:20 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/a91a6ae45386e56624d933ac69ce036a767bbe94\nhttps://git.kernel.org/stable/c/1d62d7c5e38602ceda4c0830d1e4931b0544a1a0\nhttps://git.kernel.org/stable/c/09dd5f66a5783f6e4d0e9fa1d44320fd240b1e66\nhttps://git.kernel.org/stable/c/2962cc94d4465705561e86ba284b387c08022d98\nhttps://git.kernel.org/stable/c/8b5b2978b16cc8346da68393bbf9a6a60e616da2\nhttps://git.kernel.org/stable/c/a013702fc1d40f98f606bca1f6f81ec8c9f4b124\nhttps://git.kernel.org/stable/c/92ce77092a2c310295be90a8e53cc654d73ad872\nhttps://git.kernel.org/stable/c/a5a612cd3eecbadf135df1e9b2b40bc9f4c28f1c\n",
   "aliases": "GHSA-47xx-jg36-64f9\nCVE-2026-139755\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.37,
   "enisaIdProduct": [
     {
       "id": "012d34c4-5ea3-3949-b27d-0bfecc3b257f",
@@ -81,6 +81,16 @@
       "product_version": "patch: 5.10.275"
     },
     {
+      "id": "5af5610d-d48b-303f-989e-9aa2280f269b",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "5ba885b4-0492-3222-91e8-86a8d09b2432",
       "product": {
         "name": "Linux",
@@ -109,16 +119,6 @@
         }
       },
       "product_version": "patch: 6.18.65"
-    },
-    {
-      "id": "823a61f1-01f1-3e2d-a593-e3682a13fd2e",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "92cdff21-420b-3ff6-8588-682018aa06bc",

@@ -3,12 +3,12 @@
   "enisaUuid": "a07cfe63-2a49-3265-a490-33558fc2fa0c",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncomedi: dmm32at: validate the IRQ supplied by userspace\n\ncomedi boards are configured through the COMEDI_DEVCONFIG ioctl, so\nit->options[1] is a number chosen by userspace. dmm32at passes it to\nrequest_irq() without checking it first, which lets an interrupt owned by\nanother irqdomain -- a PCI device's IO-APIC GSI, for instance -- be\nclaimed for this board. When the owner of that interrupt is later\nreleased the descriptor is freed while this driver's handler is still\ninstalled on it.\n\nEvery interrupt this board can assert is a legacy ISA one, so the ISA\nrange is the right bound; it is also sufficient, because\nmp_chip_data->isa_irq is set only by alloc_isa_irq_from_domain() and\nmp_unmap_irq() returns early when it is set.\n\nBound the value before requesting it, as das16m1.c already does. An\nout-of-range value is ignored rather than rejected, so the board still\nattaches without interrupt support, exactly as it does today when\nrequest_irq() fails.",
   "datePublished": "Nov 30, 2026, 1:34:28 PM",
-  "dateUpdated": "Nov 30, 2026, 1:34:28 PM",
+  "dateUpdated": "Dec 21, 2026, 8:21:47 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/ab98aa0e4bee85d9edfe3c2260f585aa3fea3f6b\nhttps://git.kernel.org/stable/c/450591540e1172fdbe6c22e5ee531c378864e8a1\nhttps://git.kernel.org/stable/c/153e17b0a74e1a25320f98075616003be4e2c83f\nhttps://git.kernel.org/stable/c/a8a44344cd7c0ddd64c91c810a89e94a2cd73b3d\nhttps://git.kernel.org/stable/c/2723a32d0c31f3f06b05cc6de902a63edd2b88c1\nhttps://git.kernel.org/stable/c/42a5d34f9c99b5727e3406d43c7eb3cef9b8f920\nhttps://git.kernel.org/stable/c/4a2f698fdc630fabb9ba970804b1c0353d1bb8d3\nhttps://git.kernel.org/stable/c/797d56d7f90864e67424f8e82639a9b3aedf37e0\n",
   "aliases": "CVE-2026-139408\nGHSA-g9p8-3547-q99h\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "017f8bb6-4233-36fa-b0f8-b7d919675ecb",
@@ -19,6 +19,16 @@
         }
       },
       "product_version": "2.6.30"
+    },
+    {
+      "id": "0643adcc-e18e-3ec1-b503-8eead9dc76f0",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "0ad5e48b-9c86-3405-965a-0b6e6721bd1a",
@@ -79,16 +89,6 @@
         }
       },
       "product_version": "patch: 5.15.226"
-    },
-    {
-      "id": "8ce42ee3-adf2-3d77-9ba2-dba47ad95568",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "9a8c571f-d812-3319-a42e-3c7a63fbf378",

@@ -3,12 +3,12 @@
   "enisaUuid": "97eeb8f9-ce1b-3668-9cff-9fc530b7d5de",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ngpiolib: Free chip resources when allocating the label fails\n\nIf desc_set_label() fails after the chip's request callback succeeds,\ngpiod_request_commit() clears GPIOD_FLAG_REQUESTED without calling the\nfree callback. The caller receives an error and has no GPIO to release,\nleaving resources acquired by the request callback held.\n\nCall the chip's free callback, if present, before clearing the requested\nbit on label allocation failure. Leave request callback errors on the\nexisting path to avoid freeing a failed request.",
   "datePublished": "Nov 30, 2026, 1:18:55 PM",
-  "dateUpdated": "Nov 30, 2026, 1:18:55 PM",
+  "dateUpdated": "Dec 21, 2026, 9:02:11 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/3f81b2472c606695780b47b04525fecdd9ebe50a\nhttps://git.kernel.org/stable/c/0fad7fba30c8ba80968a9867a765987b3ffa6cb2\nhttps://git.kernel.org/stable/c/63f3307bc2901fc5a149027de718c0a78a92554f\nhttps://git.kernel.org/stable/c/8381e1f15e27087fcb6f07046a526ac8b9b9b2b9\n",
   "aliases": "CVE-2026-99989\nGHSA-35wq-43pc-v6v9\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.29,
   "enisaIdProduct": [
     {
       "id": "424adaa7-b7e4-3639-97a9-138927ac9e60",
@@ -29,16 +29,6 @@
         }
       },
       "product_version": "1f2bcb8c8ccdf9dc2e46f7986e1e22408506a6d6 <0fad7fba30c8ba80968a9867a765987b3ffa6cb2"
-    },
-    {
-      "id": "4aa7fdd6-ba96-33a8-ad48-e3127911be55",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "7d5118d7-04d1-3f6d-9cff-4c7d0c1478ca",
@@ -79,6 +69,16 @@
         }
       },
       "product_version": "1f2bcb8c8ccdf9dc2e46f7986e1e22408506a6d6 <3f81b2472c606695780b47b04525fecdd9ebe50a"
+    },
+    {
+      "id": "c5361702-f7e9-3e43-bc91-079720f167bb",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "de98273a-0b4b-3fa1-8ec6-c7801a69d87b",

@@ -3,12 +3,12 @@
   "enisaUuid": "73045447-2b80-3063-80e8-7f66e0931b0d",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ntcp: fix reordering addition overflow in MTU probing\n\nCommit efb8763d7bbb (\"net: ipv4: bound TCP reordering sysctl writes and\nMTU probe sizes\") widened size_needed and the MSS multiplication, but\ntp->reordering + 1 is still evaluated as u32. RTAX_REORDERING accepts\nan unrestricted u32, and tcp_init_metrics() can install U32_MAX.\n\nIn that case the extra-data requirement becomes zero. A write queue\nwith probe_size - 1 data bytes and a FIN satisfies the sequence-space\ncheck. The coalescing walk can pass the queue head to\ntcp_skb_can_collapse(), and tcp_clone_payload() can produce an skb\nwhose advertised payload exceeds the data in its fragments. Local\ndelivery followed by TCP_ZEROCOPY_RECEIVE can then walk beyond the\nfragment array. KASAN reports a slab-out-of-bounds read in\ncan_map_frag().\n\nCast reordering before incrementing it so the arithmetic handles the\nentire u32 metric range. For U32_MAX, the required size exceeds the\n32-bit queue and window limits, so the existing checks skip the probe.\nThe calculation is unchanged for all other reordering values.",
   "datePublished": "Nov 30, 2026, 1:17:29 PM",
-  "dateUpdated": "Nov 30, 2026, 1:17:29 PM",
+  "dateUpdated": "Dec 21, 2026, 8:59:29 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/07ab5f9fed289aa46419fe00831f14b96114dcf7\nhttps://git.kernel.org/stable/c/d4fb5dd7fd9d6ed8e78892ae75dc5a6689ff8dd4\nhttps://git.kernel.org/stable/c/3dbd562d2821eb38c98c097e1f728b39a5e81291\nhttps://git.kernel.org/stable/c/a5613e956e032f8babfecd736740c8ad38ba1c06\nhttps://git.kernel.org/stable/c/064d2878185f9f4e86c59baa98f14281a78ea1fd\nhttps://git.kernel.org/stable/c/464df36ba29d68bfab38d19c18127fdcebeb5a3f\nhttps://git.kernel.org/stable/c/7653d28a1b7d93d886906c6c088de5d77a788031\nhttps://git.kernel.org/stable/c/c1df9c0c0536393de43310f84ca4f8b217271a00\n",
   "aliases": "CVE-2026-99834\nGHSA-63cp-5q86-w8qp\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "0163321a-ed38-39fe-9776-7307cfad5063",
@@ -49,16 +49,6 @@
         }
       },
       "product_version": "patch: 6.12.117"
-    },
-    {
-      "id": "219e9ef8-3560-3089-beea-cb715deef0d6",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "3103f88b-3ff6-3392-9839-d9278384ed89",
@@ -159,6 +149,16 @@
         }
       },
       "product_version": "a094ac95d3b69adfa1676eb9c8eae6835d4f1671"
+    },
+    {
+      "id": "9b49937c-339b-324f-b8f2-0104a9473604",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "b9b4930a-768e-3a32-a5d6-c0683bcbffe6",

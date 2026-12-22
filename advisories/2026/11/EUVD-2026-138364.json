@@ -3,12 +3,12 @@
   "enisaUuid": "33ec7e9c-2a46-32ed-97de-23fe918e84c4",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncpufreq: stats: Fix potential out-of-bounds access in deferred reset\n\ncpufreq_stats_create_table() sets stats->last_index to -1 if policy->cur\nis not in the frequency table. It then stays at -1, because\ncpufreq_stats_record_transition() returns early on old_index == -1 before\nit gets to update last_index.\n\nCommit 46a310b80bc2 (\"[CPUFREQ] Don't set stat->last_index to -1 if\nthe pol->cur has incorrect value.\") added that check. However, since\ncommit 40c3bd4cfa6f (\"cpufreq: stats: Defer stats update to\ncpufreq_stats_record_transition()\"), the stats reset is deferred to the\nbeginning of cpufreq_stats_record_transition(), before that check, and\ncpufreq_stats_reset_table() ends with an unconditional\ncpufreq_stats_update(). So if the \"reset\" attribute is written while\nlast_index is -1, the next frequency transition accesses\ntime_in_state[-1].\n\nFix it by also returning early on last_index == -1 in\ncpufreq_stats_reset_table().",
   "datePublished": "Nov 30, 2026, 1:17:53 PM",
-  "dateUpdated": "Nov 30, 2026, 1:17:53 PM",
+  "dateUpdated": "Dec 21, 2026, 9:00:14 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/d1c6da8a2206e8939d27ba0946569389308e7808\nhttps://git.kernel.org/stable/c/d991a62546bb98e9e87fb97ea5d62d4cb00433e1\nhttps://git.kernel.org/stable/c/fa2e26c8531a11071bec15bbded56e759a8025e4\nhttps://git.kernel.org/stable/c/5d4b0896f954d348cda6c1ba766332ecad3898a5\nhttps://git.kernel.org/stable/c/778a4553b1c6ef05dd356503a2a227c4fb449072\nhttps://git.kernel.org/stable/c/f5841241474fa4465d24f88860ace7683fdc6fc7\nhttps://git.kernel.org/stable/c/c93782c737864bcc89b98a4ba778689b62fbbcb2\nhttps://git.kernel.org/stable/c/8a702989677216489e471a6f27599da53f753567\n",
   "aliases": "CVE-2026-99876\nGHSA-p742-ww3w-g369\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "0922a104-2808-3b0f-8ba7-297abebc98d9",
@@ -31,16 +31,6 @@
       "product_version": "40c3bd4cfa6fe5756344709b98611a1ddd15bf9d <d991a62546bb98e9e87fb97ea5d62d4cb00433e1"
     },
     {
-      "id": "1e6a9fb8-aa5c-3344-aa54-9806ae257895",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "2712eebc-9543-33c6-be62-1f41121a96c4",
       "product": {
         "name": "Linux",
@@ -59,6 +49,16 @@
         }
       },
       "product_version": "5.10"
+    },
+    {
+      "id": "45595a08-3469-35cb-acce-de16be0e8d3d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "511267e7-3140-377f-a32b-9a7a3c3039b0",

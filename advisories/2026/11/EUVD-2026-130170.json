@@ -3,7 +3,7 @@
   "enisaUuid": "dab3f240-f253-3114-b679-46477a0981fc",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ns390/zcrypt: Fix and improve zcrypt reply message verification checks\n\nAdd or improve checks related to buffer sizes and reply sizes to the\nhandling of replies from the crypto cards for CCA, EP11 (AP message\ntype 6) and ICA (AP type 50) messages. The verification code related\nto reply field length was not designed well and thus firmware\ndeficiencies could lead to unexpected behavior in the zcrypt device\ndriver. Thus improve the code to more closely inspect especially\nlength fields at message replies.\n\nAdd length validation before accessing reply message structures in\nzcrypt_msgtype6_receive(), zcrypt_msgtype6_receive_ep11(), and\nzcrypt_msgtype50_receive() to prevent out-of-bounds reads and\npotential kernel memory disclosure.\n\nAlso rework these three functions to validate reply lengths more\ncarefully before copying data back into the request buffer. Use size_t\nfor length calculations, reject inconsistent reply sizes, and add\ndefensive handling for short invalid replies. For XCRB replies,\nvalidate both reply segments and derive the effective message length\nfrom the covered range instead of trusting only the second segment.\n\nAdditionally improve some of the later invoked evaluation functions\nwhich further check the payload. Add comments about length assumptions\nand for the type50 processing rework the payload processing completely\nwith removing a misplaced BUG_ON().",
   "datePublished": "Nov 19, 2026, 2:43:40 PM",
-  "dateUpdated": "Nov 30, 2026, 12:08:49 PM",
+  "dateUpdated": "Dec 21, 2026, 8:53:50 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/12b6c930173d42994cb1b35003f2b9222ea8c196\nhttps://git.kernel.org/stable/c/74ba8a8a61f5f800cba6997b0eaa5c923ba242ac\nhttps://git.kernel.org/stable/c/0f0aa2b560a6eca76778083b0c6f155bb458b56f\nhttps://git.kernel.org/stable/c/5e9b339f323216d71f3ede8a0a427abf7859c486\n",
   "aliases": "CVE-2026-99495\nGHSA-2mm4-p629-fj4h\n",
@@ -41,16 +41,6 @@
       "product_version": "5e55a488c87aa6cc269b04bfec99e835f03b2c2d <5e9b339f323216d71f3ede8a0a427abf7859c486"
     },
     {
-      "id": "7f6f1619-c6f9-3d6b-a199-1541fa5de05e",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "873c15b2-641a-3687-a955-c5b635b74345",
       "product": {
         "name": "Linux",
@@ -79,6 +69,16 @@
         }
       },
       "product_version": "5e55a488c87aa6cc269b04bfec99e835f03b2c2d <0f0aa2b560a6eca76778083b0c6f155bb458b56f"
+    },
+    {
+      "id": "c746b4d6-1e21-3ee4-b7a7-9438b6bd2fbc",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "decf3095-b7ea-3afa-967a-65f2f6e8c1bb",

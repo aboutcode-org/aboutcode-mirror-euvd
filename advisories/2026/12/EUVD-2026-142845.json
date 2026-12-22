@@ -3,12 +3,12 @@
   "enisaUuid": "daaa6ea2-5bc1-3cf3-be96-5882043e6d43",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nigmp: use the joined device when leaving a multicast group\n\nWhen a socket joins a multicast group, the ifindex of the device is\nstored in the socket's membership entry. When leaving,\nip_mc_leave_group() resolves the device again from the request. If the\nrequest only specifies an interface address and that address is not\nassigned to any device, no device is found. The membership is still\nmatched by address and removed from the socket, but the group is not\nreleased on the device it was joined on.\n\nThe group is then leaked on the device until the device is unregistered.\nAn unprivileged user can trigger this by joining with an ifindex and a\nnon-local address and leaving with the address only. It can also happen\nwhen a socket joins and leaves with the address only and the address is\nremoved in between.\n\nFix by resolving the device from the ifindex stored in the membership,\nlike ip_mc_drop_socket() does.",
   "datePublished": "Dec 3, 2026, 9:20:22 AM",
-  "dateUpdated": "Dec 6, 2026, 12:39:06 AM",
+  "dateUpdated": "Dec 21, 2026, 8:34:47 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/30bf9b05b315e1e2acae8278ae319c31f3c54c6d\nhttps://git.kernel.org/stable/c/88021ff73305c6ec0523ebc3e245ee3837f74549\nhttps://git.kernel.org/stable/c/5c2b89ae0871581f74273399ea0f828fe3f6baeb\nhttps://git.kernel.org/stable/c/7cca0ca57f0fd1046435dda566508366cc3d69de\nhttps://git.kernel.org/stable/c/d0fbeb0e5582642f81ef832852845201464d7c83\nhttps://git.kernel.org/stable/c/08279f193686cf50c0060e318a5f54e1b752e98e\nhttps://git.kernel.org/stable/c/da4a7cdfdcc9aae0ace97178a8a7993bdac99ee5\nhttps://git.kernel.org/stable/c/19ec8416a76c08326fe5f814410a1b43046e63be\n",
   "aliases": "GHSA-p7c6-jfhv-gmgj\nCVE-2026-143195\n",
   "assigner": "Linux",
-  "epss": 0.21,
+  "epss": 0.23,
   "enisaIdProduct": [
     {
       "id": "0edce6e7-a6b5-3e15-8a23-0222f724170c",
@@ -141,6 +141,16 @@
       "product_version": "4eba7bb1d72d9bde67d810d09bf62dc207b63c5c <19ec8416a76c08326fe5f814410a1b43046e63be"
     },
     {
+      "id": "ab64e0b2-fb4b-34cf-9b7a-17a5ca2914af",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "b1aa0340-5470-387c-94c8-b3189ba68a4c",
       "product": {
         "name": "Linux",
@@ -149,16 +159,6 @@
         }
       },
       "product_version": "3.2.75 <3.3"
-    },
-    {
-      "id": "ba301672-1fbc-3685-87b1-4d5625aa30f9",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
     },
     {
       "id": "c09b21e4-d283-339e-835f-f591edcefbc5",

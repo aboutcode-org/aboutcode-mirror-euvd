@@ -3,7 +3,7 @@
   "enisaUuid": "34898b85-e728-3aa1-9503-bdb26cee71f0",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nASoC: qcom: x1e80100: recreate the headset jack on card rebind\n\nThe headset jack is only created while jack_setup is false and nothing\nclears it, so after a card rebind it is not created again and the\ncodecs keep a pointer to the freed jack.\n\nClear it on link exit, as sc8280xp does.",
   "datePublished": "Dec 3, 2026, 9:20:56 AM",
-  "dateUpdated": "Dec 14, 2026, 10:23:20 AM",
+  "dateUpdated": "Dec 21, 2026, 8:35:36 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/f3c02955b7437c7deb12e3b90d4607d9acd3415c\nhttps://git.kernel.org/stable/c/93e891850ce9ee92e788106341c18fc26591043e\nhttps://git.kernel.org/stable/c/288b16c18650b715a48a5c7f2fbea8cbc9669887\nhttps://git.kernel.org/stable/c/704251f9dad3cb5f93ef64ff2d547868d42de319\n",
   "aliases": "CVE-2026-143245\nGHSA-4ppp-fvrq-wgx8\n",
@@ -81,16 +81,6 @@
       "product_version": "6b9dc2da66578acff36401ba87fee93c2abf2a6e <f3c02955b7437c7deb12e3b90d4607d9acd3415c"
     },
     {
-      "id": "9e150c7f-eea1-35e3-a830-e8bbc42836cc",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
-    },
-    {
       "id": "a8ca8c00-086e-3478-910c-c32e47a4efee",
       "product": {
         "name": "Linux",
@@ -109,6 +99,16 @@
         }
       },
       "product_version": "6.8"
+    },
+    {
+      "id": "c80f87d8-a325-34bb-9a32-8d0480837ccf",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

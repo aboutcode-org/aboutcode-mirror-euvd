@@ -3,7 +3,7 @@
   "enisaUuid": "d97d8f8b-4f40-3420-b74d-eb2b6f530a0c",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nhwmon: (aquacomputer_d5next) reject short status reports\n\nThe HID raw_event callback runs before HID core validates the received\nreport length. aqc_raw_event() reads device-specific status fields at fixed\noffsets, including multi-byte values, without first ensuring that the\nreceived buffer contains every field. A truncated report can therefore\ncause out-of-bounds reads and update hwmon state with unrelated data.\n\nThe required length differs between supported devices and cannot be\nderived from the HID report descriptor. Define the minimum length needed\nby each asynchronous status format, select it while configuring the\ndevice, and reject reports that do not contain the last field accessed by\nthat format. Keep the published length zero until probe configuration is\ncomplete, which also excludes legacy devices whose status is retrieved\nthrough feature reports.",
   "datePublished": "Nov 20, 2026, 5:50:58 AM",
-  "dateUpdated": "Nov 23, 2026, 8:06:32 AM",
+  "dateUpdated": "Dec 21, 2026, 8:57:28 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/e85e97a806b41006b303f86d41a54c88460fb72b\nhttps://git.kernel.org/stable/c/25854b0d17b1cf5fc9453447f1e6d4b33c78debd\nhttps://git.kernel.org/stable/c/470e6bfb505eb2fa9a25066d64fdffd90c21ad54\nhttps://git.kernel.org/stable/c/73a77cc33fd5ea7068eb8bade71f7ab5d3e54d96\nhttps://git.kernel.org/stable/c/33024a7ee9bf6865cc2501b705fab68884067071\nhttps://git.kernel.org/stable/c/25dcc6ab1c4c2b55625334b95fecc1acc8203c47\nhttps://git.kernel.org/stable/c/cf8f81babd2e96087dedbb74985bc1781c98f73d\n",
   "aliases": "CVE-2026-99721\nGHSA-ffwh-48h2-696w\n",
@@ -19,6 +19,16 @@
         }
       },
       "product_version": "0e35f63f7f4eebd268ec236fd1bbf4e561ce8de5 <e85e97a806b41006b303f86d41a54c88460fb72b"
+    },
+    {
+      "id": "0f8d55a3-ae94-31c0-9448-82ee1614d665",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "15719ff4-9314-347a-b5fd-98f7f0682d34",
@@ -119,16 +129,6 @@
         }
       },
       "product_version": "0e35f63f7f4eebd268ec236fd1bbf4e561ce8de5 <25dcc6ab1c4c2b55625334b95fecc1acc8203c47"
-    },
-    {
-      "id": "dab2d577-31bf-3ec8-9e29-0ce249ba1e32",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
     },
     {
       "id": "dab542db-ddd0-3824-af5a-8c2f8eed98b2",

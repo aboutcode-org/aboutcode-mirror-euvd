@@ -3,12 +3,12 @@
   "enisaUuid": "ff286e80-b2ed-3ede-83af-55e326a40932",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvmet: use overflow-safe range checks in the file backend\n\nThe file backend shifts a host-supplied SLBA to form a byte offset\nbefore checking it against the namespace size. The shift can discard\nhigh bits: with a 4 KiB block size, SLBA 2^52 + 1 becomes offset 4096.\nThe range check then accepts a command aimed outside the namespace and\nthe backend accesses data at the wrapped offset.\n\nReject overflowing LBA-to-byte conversions and check the transfer\nlength against the remaining namespace size without adding it to the\noffset. Apply the checks to reads, writes, discard and write zeroes.",
   "datePublished": "Dec 7, 2026, 1:27:24 AM",
-  "dateUpdated": "Dec 7, 2026, 1:32:08 AM",
+  "dateUpdated": "Dec 21, 2026, 8:39:50 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/fa0d45bcce5126932e75100d616c14cbfc4ada23\nhttps://git.kernel.org/stable/c/1d52322340c5defa53353b0d2c22709c61e0996b\nhttps://git.kernel.org/stable/c/c4de4a3e2c4c609f8edb937862964f69603ed5ae\nhttps://git.kernel.org/stable/c/5f25062741d231370ea9ad7dfb88a529f8751046\nhttps://git.kernel.org/stable/c/e170b3bc2a0517a1ba42405d32cb37a234e39ebd\nhttps://git.kernel.org/stable/c/bcd5316e708d418f03707c183571549ad878cfff\n",
   "aliases": "CVE-2026-143511\nGHSA-pm6p-gwm8-pp42\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.4,
   "enisaIdProduct": [
     {
       "id": "0fcb3a19-1da2-348e-879e-237fb66c79f4",
@@ -59,6 +59,16 @@
         }
       },
       "product_version": "9c891c139894ce2ec0ca585a00e0bec5e6b4ccab <e170b3bc2a0517a1ba42405d32cb37a234e39ebd"
+    },
+    {
+      "id": "3bf15c3f-8918-332b-a8d5-57626b79860b",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "3fcb4513-a216-3a6f-98cb-83899b4ecb00",
@@ -139,16 +149,6 @@
         }
       },
       "product_version": "9c891c139894ce2ec0ca585a00e0bec5e6b4ccab <bcd5316e708d418f03707c183571549ad878cfff"
-    },
-    {
-      "id": "dfd6e8a9-907f-3513-b1ce-d97dd42cdd1a",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
     }
   ],
   "enisaIdVendor": [

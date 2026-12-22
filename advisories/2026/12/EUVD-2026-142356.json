@@ -3,12 +3,12 @@
   "enisaUuid": "dd891a17-c7cc-3f8c-a68c-b988979f2ec4",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncxl/core: Skip einj_inject creation when devm_add_action_or_reset() fails\n\ncxl_debugfs_create_dport_dir() ignores the devm_add_action_or_reset()\nresult and creates the einj_inject file below @dir unconditionally.\n\nWhen the devres allocation fails, remove_debugfs() has already run\nbefore devm_add_action_or_reset() returns, i.e. debugfs_remove() has\nreleased @dir. The subsequent debugfs_create_file() would then use\nthat dentry as its parent although its final reference was dropped in\nthe removal and its memory is subject to call_rcu() delayed freeing.\n\nSkip the file creation in that case, consistent with how the rest of\nthe helper tolerates debugfs failures.",
   "datePublished": "Dec 3, 2026, 3:26:14 AM",
-  "dateUpdated": "Dec 3, 2026, 3:26:14 AM",
+  "dateUpdated": "Dec 21, 2026, 8:30:48 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/024bb06e2575088d58b782bd7892e13612c15d7b\nhttps://git.kernel.org/stable/c/7259fcafd28c2c4b38978cda23241d4180ca20ad\nhttps://git.kernel.org/stable/c/b25af6afd2f26b455108bab03dfeba52378e8dd2\n",
   "aliases": "CVE-2026-142947\nGHSA-v5pr-pq9v-742f\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.27,
   "enisaIdProduct": [
     {
       "id": "030a9307-c77e-3f52-a36c-e74d7c6b125e",
@@ -81,14 +81,14 @@
       "product_version": "0 <7.3.6"
     },
     {
-      "id": "db3d9e73-d81f-31ef-ba7c-aed3eea7860c",
+      "id": "a29f26bc-260a-3206-9da8-2638a6b71cda",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

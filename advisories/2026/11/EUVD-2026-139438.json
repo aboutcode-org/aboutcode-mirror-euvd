@@ -3,12 +3,12 @@
   "enisaUuid": "27115578-effc-39ff-a0db-d7817527ce73",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nscsi: mpi3mr: Fix target device reference leak in BSG task management\n\nThe target device lookup takes a reference, but it is only dropped inside a\nbranch that also requires the SCSI target data to be set up.  When it is\nnot, the reference is leaked.\n\nDrop the reference whenever the lookup succeeded.",
   "datePublished": "Nov 30, 2026, 1:37:27 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:27 PM",
+  "dateUpdated": "Dec 21, 2026, 8:26:58 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/47877abe0be96d32df1c6f70adeffa839c61c0bf\nhttps://git.kernel.org/stable/c/2148e6f9336d068d695672b16345ed06c4ff0ea0\nhttps://git.kernel.org/stable/c/f6003211dcc5a0a8f71b553fffc1dfd8fe9916be\nhttps://git.kernel.org/stable/c/de4e575e7e5863b38519214f3c1af4445068b483\nhttps://git.kernel.org/stable/c/a4ec0cf39f966ba650f4fead24600bdfb01eeda4\nhttps://git.kernel.org/stable/c/f0ec04bdf6156ed2ae7d86a8819dafdd9383b705\n",
   "aliases": "GHSA-g3qv-j7xc-gh5x\nCVE-2026-139732\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.3,
   "enisaIdProduct": [
     {
       "id": "20d5d1ee-7324-37ee-8671-5652792a1766",
@@ -101,6 +101,16 @@
       "product_version": "patch: 6.6.163"
     },
     {
+      "id": "a73dbe44-e566-3b2c-9f70-6ee2d79cd2e7",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "c3fc4bdc-714f-32c6-81d8-5d2516b7880a",
       "product": {
         "name": "Linux",
@@ -129,16 +139,6 @@
         }
       },
       "product_version": "506bc1a0d6ba626492c06e5632a3fbe202770fd2 <a4ec0cf39f966ba650f4fead24600bdfb01eeda4"
-    },
-    {
-      "id": "e8941fea-c70d-3ed4-96ef-c690a561bca0",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "fafcd3f5-9d7e-3e92-9f0a-71fbf5faf178",

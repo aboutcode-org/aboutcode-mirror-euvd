@@ -3,12 +3,12 @@
   "enisaUuid": "4717ac3a-4fdb-3e8b-baeb-c321b7fa5d4c",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: e1000: fix warning in iounmap on probe failure\n\nIn e1000_probe(), the error unwinding path at err_sw_init unconditionally\ncalls iounmap(hw->ce4100_gbe_mdio_base_virt). On non-CE4100 hardware,\nhw->ce4100_gbe_mdio_base_virt remains NULL.\nPassing NULL to iounmap() triggers a WARN_ON_ONCE on x86 architectures.\nFurthermore, on CE4100 hardware, if probe fails before or during\nMDIO mapping, ce4100_gbe_mdio_base_virt is also NULL.\n\nFix this by adding a NULL pointer check before calling iounmap() on\nhw->ce4100_gbe_mdio_base_virt. iounmap(hw->hw_addr) remains unconditional\nbecause every code path reaching err_sw_init occurs after hw->hw_addr has\nbeen successfully mapped.",
   "datePublished": "Dec 16, 2026, 3:19:18 PM",
-  "dateUpdated": "Dec 16, 2026, 3:19:18 PM",
+  "dateUpdated": "Dec 21, 2026, 8:45:31 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/e06abb1bc0a382123858a39a85c5b77a7c217139\nhttps://git.kernel.org/stable/c/61d906b69737a163d89a49fdf0b7b6b61ec3d2e5\nhttps://git.kernel.org/stable/c/8bf3f2becb8e7f13b54c8168d034775f5e760938\nhttps://git.kernel.org/stable/c/62ce827e7b5c046f40b28a2869223f82f4e3c7ed\nhttps://git.kernel.org/stable/c/2abf939263a0bc3a659e5a6b7a3fe15ffdc1dda3\nhttps://git.kernel.org/stable/c/cf704cc62ffaf9206f1cbc12c2a3baec316b0ac1\n",
   "aliases": "GHSA-ppjj-h5wr-rwwm\nCVE-2026-145974\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
     {
       "id": "02fd85ce-6963-32f4-beb6-0fa4d4af2b11",
@@ -29,16 +29,6 @@
         }
       },
       "product_version": "13acde8fffc0afbe8341fe08d2c594243f905c1f <61d906b69737a163d89a49fdf0b7b6b61ec3d2e5"
-    },
-    {
-      "id": "1fdd190b-d3e1-355a-9387-f48a22705840",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
     },
     {
       "id": "2f2c273b-62f4-3aaf-82fd-c3228db8d2b9",
@@ -99,6 +89,16 @@
         }
       },
       "product_version": "13acde8fffc0afbe8341fe08d2c594243f905c1f <cf704cc62ffaf9206f1cbc12c2a3baec316b0ac1"
+    },
+    {
+      "id": "94e34c83-2801-3a49-befc-2b8ee20d5bf1",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "9b4d2342-4aa6-3eb3-ad90-c56cf5f52c7c",

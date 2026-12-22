@@ -3,12 +3,12 @@
   "enisaUuid": "9a22bebe-164b-3179-aa8a-4a80397eac7e",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\npower: supply: ab8500_fg: Finalize current measurements\n\nab8500_fg_inst_curr_start() returns with cc_lock held and the CCEOC\nIRQ enabled. The bounded sampling loop in the load-compensated voltage\npath returns without calling ab8500_fg_inst_curr_finalize() when it\nexpires, leaving both resources active. The next fuel-gauge work item\nthen blocks on cc_lock and all cached power-supply values stop updating.\n\nThe Samsung-GT-I8530-Gavini, Samsung-GT-S7710-Skomer,\nSamsung-SGH-I407-Kyle and Samsung-SGH-T599-Codina-TMO product trees use\na bounded sampling loop in drivers/battery/abb_fuelgauge.c but still\ncall the finalizer. Follow that pattern so the normal completion timeout\nalso performs the required cleanup.\n\nCheck the start result as well and return an uncompensated voltage if\nthe instantaneous current transaction cannot be started or completed.",
   "datePublished": "Nov 30, 2026, 1:35:40 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:40 PM",
+  "dateUpdated": "Dec 21, 2026, 8:23:50 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/d733a53d8beab2e021ceb82861d49911ea5190df\nhttps://git.kernel.org/stable/c/ec134549d4bd55cdaaa4748b25b34c074abc68bb\nhttps://git.kernel.org/stable/c/fba18fc2d47f45f7029223aa25bbbbf0b0d04c6c\nhttps://git.kernel.org/stable/c/276d67fdd749d2ce51f292e39efa467e77d79f91\nhttps://git.kernel.org/stable/c/ec6db97e0ad95d2805b1761f75fb7fd91cc52450\nhttps://git.kernel.org/stable/c/9a0461fb5e7cc64ed303bee3661452879ee139a1\n",
   "aliases": "GHSA-qf5g-g854-95r7\nCVE-2026-139537\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "03548c3a-95cd-3b4e-a8a5-8aa457002914",
@@ -91,6 +91,16 @@
       "product_version": "patch: 6.1.193"
     },
     {
+      "id": "8327f77e-f231-33f4-bce9-37393cbd792d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "d3fd54e0-99a9-3e80-90a4-295d74e9c3c0",
       "product": {
         "name": "Linux",
@@ -109,16 +119,6 @@
         }
       },
       "product_version": "edc400e1632fc65dd4dc92075db12b6986ebe5fd <ec6db97e0ad95d2805b1761f75fb7fd91cc52450"
-    },
-    {
-      "id": "d7a44331-015c-3d15-a20b-5e74a8680f53",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "dc1d20e4-a062-3580-86ed-7aa6a615b4c2",

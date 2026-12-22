@@ -3,12 +3,12 @@
   "enisaUuid": "474d59ad-e427-31d8-bdfe-a9ff974f6712",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nfuse: fix NULL pointer dereference in fuse_request_find\n\nfuse_dev_install_with_pq() publishes fud->chan before it stores\nfud->pq.processing. The write/splice_write and read paths treat a non-NULL\nfud->chan as \"installed\" and then walk fpq->processing[] without taking\nfch->lock, so they can see the new chan while processing is still NULL and\noops in fuse_request_find().\n\nFix by taking fpq->lock around the cmpxchg + fud->pq.processing assignment.\nThis protects all call sites that dereference fpq->processing, since these\nhave fpq->lock held.",
   "datePublished": "Nov 30, 2026, 1:33:51 PM",
-  "dateUpdated": "Nov 30, 2026, 1:33:51 PM",
+  "dateUpdated": "Dec 21, 2026, 8:20:41 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/2b46c7eb15c5e8e8627e449bb88158f808ec37f4\nhttps://git.kernel.org/stable/c/f8cef5c74d8b5a982f49cc40d13cd5c3ea2eacf6\n",
   "aliases": "CVE-2026-139340\nGHSA-x473-cvmh-r8j4\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
     {
       "id": "07bbf6ce-6174-378a-84dd-ebceb250f1e9",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "patch: 0"
-    },
-    {
-      "id": "2aa54712-048c-3f98-af2c-261d2bd61f40",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "349759d3-3539-3919-b4be-16a687f40076",
@@ -59,6 +49,16 @@
         }
       },
       "product_version": "48649c0603bd355fb1d2c26ed4b6f635146278ea <2b46c7eb15c5e8e8627e449bb88158f808ec37f4"
+    },
+    {
+      "id": "76a5d4aa-a036-3a40-95ab-76477c7f5543",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "f901fa7d-6ed1-3705-8237-2600823b7fd2",

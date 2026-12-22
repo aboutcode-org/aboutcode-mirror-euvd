@@ -3,12 +3,12 @@
   "enisaUuid": "ee984481-e0a8-30e4-a342-9e3218c088a9",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ns390/pci: Fix MSI directed-mode teardown IRQ bit count\n\nOn s390 with directed interrupts enabled, zpci_msi_teardown_directed()\nfrees the platform's maximum number of MSI bits (zdev->max_msi) instead\nof the actual allocated count (zdev->msi_nr_irqs). This corrupts the\nshared IRQ bitmap used by all PCI functions, causing lost interrupts and\nheap corruption. Fix zpci_msi_teardown_directed() to only free the\nactual allocated IRQ bit count.",
   "datePublished": "Nov 19, 2026, 2:43:49 PM",
-  "dateUpdated": "Dec 19, 2026, 1:01:33 PM",
+  "dateUpdated": "Dec 21, 2026, 8:53:56 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/f6c50d7672b91d3a76250b1eea8f5dbf56ff4bf6\nhttps://git.kernel.org/stable/c/b4d2ce74ee1270abd89c39bdf26116902549b46c\nhttps://git.kernel.org/stable/c/1844913582fec337c54b54fdd3c92ce225930515\n",
   "aliases": "GHSA-hp7m-hpp7-qmc6\nCVE-2026-99501\n",
   "assigner": "Linux",
-  "epss": 0.16,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "0dcebfe8-563d-3616-8062-affbc9961ced",
@@ -41,14 +41,14 @@
       "product_version": "6.19"
     },
     {
-      "id": "83fbaaa3-281f-3d78-8eec-85969bbdf6ec",
+      "id": "ad3280d0-ee12-3514-8e6f-49c489ef0fde",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "ada01830-4532-31b4-ba8b-163602466739",

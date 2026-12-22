@@ -3,12 +3,12 @@
   "enisaUuid": "20001236-1342-366f-925e-d77ece6c5074",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nHID: wacom: Fix Use-After-Free in wacom_intuos_pad\n\nwacom_intuos_pad() accesses wacom->shared->touch_input locklessly\ninside the interrupt handler context.  If the Touch sibling device\nis disconnected, wacom_remove_shared_data() clears 'touch_input'\noutside any lock, creating a Time-of-Check to Time-of-Use (TOCTOU)\nrace condition where a preempted reader in interrupt context\ndereferences the freed pointer, leading to a Use-After-Free.\n\nResolve this by introducing RCU protection for the touch_input\npointer:\n\n - Annotate 'touch_input' in wacom_shared struct with __rcu\n - Wrap all lockless readers in wacom_wac.c with guard(rcu)() and\n   rcu_dereference() using a unified wacom_report_touch_mute()\n   helper\n - Update writers in wacom_sys.c using rcu_assign_pointer()\n - Call synchronize_rcu() in wacom_remove_shared_data() to ensure\n   all active RCU readers have finished before the input device is\n   freed\n\nAlso wrap wacom_set_shared_values() and touch/pen assignments in\nwacom_add_shared_data() inside the wacom_udev_list_lock to serialize\nconcurrent probe assignments, and verify that 'shared->touch == hdev'\nbefore setting touch_input to prevent concurrent sibling probe state\ndesynchronization.",
   "datePublished": "Nov 19, 2026, 2:43:32 PM",
-  "dateUpdated": "Nov 23, 2026, 8:03:28 AM",
+  "dateUpdated": "Dec 21, 2026, 8:53:46 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/ddf09302779e6add98c1f2fb4b01ae8e75964cda\nhttps://git.kernel.org/stable/c/d1dabfbcbc6993baec60925bf4d02d0cd597e479\nhttps://git.kernel.org/stable/c/e106375d2e34c338a05e1b0a99c281b038fea996\nhttps://git.kernel.org/stable/c/d7fba097f368001ea094ce8f3470708a901f31e0\nhttps://git.kernel.org/stable/c/1178927ffa54a1f9e52fa4e5974862023237fce6\nhttps://git.kernel.org/stable/c/ef74a8a685e272dbe0d21844c6e70841ccc9b1bc\nhttps://git.kernel.org/stable/c/4e1bf2f5fe28cb8719aee7ca9d99ea529224ed1f\nhttps://git.kernel.org/stable/c/ef32877368a7013c060ef6bd03a30b6da2fe0c41\n",
   "aliases": "GHSA-2mq8-33hp-8j6v\nCVE-2026-99491\n",
   "assigner": "Linux",
-  "epss": 0.27,
+  "epss": 0.32,
   "enisaIdProduct": [
     {
       "id": "0056b7ab-a6ae-32e1-b974-36cdf56b6e42",
@@ -101,16 +101,6 @@
       "product_version": "961794a00eab03f4344b7d5e825e8e789e55da87 <d7fba097f368001ea094ce8f3470708a901f31e0"
     },
     {
-      "id": "7abfd812-3666-3a50-b2fa-ae4346e31393",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "902bcc29-2476-3ed6-b59d-9ba55d2d5638",
       "product": {
         "name": "Linux",
@@ -169,6 +159,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "e5c757c9-f22a-34d7-b5bc-2742dc18ae00",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "ead8b9d5-1ce3-3f08-91fc-8abf18589448",

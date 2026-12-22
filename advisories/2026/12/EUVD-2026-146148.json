@@ -3,12 +3,12 @@
   "enisaUuid": "4af84b80-47a3-3b7c-9456-6e656d41ae1d",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Keep the MAC header in bpf_skb_change_tail()\n\nThe least length of the skb is the offset of the transport header when\nit's set, also when that is below the offset of the network header.\nCallers of tc programs count on a skb that is not shorter than mac_len.\n\nTake the bigger one of the two offsets.",
   "datePublished": "Dec 7, 2026, 1:37:49 AM",
-  "dateUpdated": "Dec 7, 2026, 1:37:49 AM",
+  "dateUpdated": "Dec 21, 2026, 8:42:33 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/41d90fbc9b4e925714f45d5ec8b6c361af361903\nhttps://git.kernel.org/stable/c/ba5cffbc2b1172b222c9d4795719ca055bff144a\nhttps://git.kernel.org/stable/c/6db8a0017b5d33f2d40369028ede12a13973d7f9\nhttps://git.kernel.org/stable/c/609ca37717f4e58633aaa3833c459c43fd353f1d\nhttps://git.kernel.org/stable/c/5a7d628db1b1a51b89a4198d54eade6de082cb47\nhttps://git.kernel.org/stable/c/28ffeb9cb9722f39854f11e5f0511a4a8c12d9fb\n",
   "aliases": "GHSA-9h8c-fjqm-xx37\nCVE-2026-143680\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "05151152-e09f-3453-91cb-0517ae730624",
@@ -41,16 +41,6 @@
       "product_version": "5293efe62df81908f2e90c9820c7edcc8e61f5e9 <5a7d628db1b1a51b89a4198d54eade6de082cb47"
     },
     {
-      "id": "232a2618-4c66-3945-9863-3a300fc49e72",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
-    },
-    {
       "id": "41467bcf-0f16-3fdb-aaae-a36a154d59bc",
       "product": {
         "name": "Linux",
@@ -69,6 +59,16 @@
         }
       },
       "product_version": "patch: 6.1.194"
+    },
+    {
+      "id": "4de9109e-261d-31c8-ae43-eb55fc3fe249",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "6d5e590e-0a3b-3702-9209-a8c7c6428796",

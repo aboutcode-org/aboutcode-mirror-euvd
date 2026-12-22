@@ -3,12 +3,12 @@
   "enisaUuid": "71b4f499-13a6-3ac9-b9be-6366d43d67b1",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndmaengine: at_hdmac: Fix use-after-free by proper tasklet cleanup\n\nCurrent cleanup paths have a use-after-free vulnerability:\n- vchan_init() creates tasklets that access at_dma_chan memory\n- free_irq() only waits for IRQ handler, NOT tasklets\n- atdma is devm-managed and freed after probe/remove\n- Running tasklets accessing freed memory \u2192 Use-After-Free!\n\nThe fix requires careful ordering:\n- free_irq() FIRST to synchronize with running IRQ handlers and prevent\n  them from scheduling new tasklets\n- Then kill tasklets to wait for already-scheduled ones to complete\n- Only then free other resources",
   "datePublished": "Nov 30, 2026, 1:37:32 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:32 PM",
+  "dateUpdated": "Dec 21, 2026, 8:27:07 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/388543f737b64a44fdc72678308df56dbcc094d4\nhttps://git.kernel.org/stable/c/284e48d2166d78442b75884bed9ee6aac2ec90a2\nhttps://git.kernel.org/stable/c/f0908a5cb329cd43ece59b4ad9a32259701d52d7\nhttps://git.kernel.org/stable/c/48156abf1f13519242ab96e89d6871cff6fbeedb\nhttps://git.kernel.org/stable/c/13f2d32a09609d083ace2d589fbdc68e970ae34c\n",
   "aliases": "GHSA-v9jh-qmpw-jr58\nCVE-2026-139741\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.35,
   "enisaIdProduct": [
     {
       "id": "65ac969b-a4ed-3bf6-966b-12bd499b84ff",
@@ -71,16 +71,6 @@
       "product_version": "ac803b56860f6506c55a3c9330007837e3f4edda <48156abf1f13519242ab96e89d6871cff6fbeedb"
     },
     {
-      "id": "9020d0f1-5cbd-3b91-91bb-e4222035dc2c",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "97701b0c-c221-39c6-a0c7-450c5e1dd1f6",
       "product": {
         "name": "Linux",
@@ -89,6 +79,16 @@
         }
       },
       "product_version": "6.2"
+    },
+    {
+      "id": "a3f312bc-f931-3370-afb5-cf415b5c6014",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "b8ff706c-e34d-39ab-80ac-fc691241aa92",

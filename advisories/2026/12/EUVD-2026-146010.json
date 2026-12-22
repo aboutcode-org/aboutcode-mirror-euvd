@@ -3,7 +3,7 @@
   "enisaUuid": "db36de6d-6822-34d8-8bd7-9ffbb856ebd5",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ns390/dcssblk: Initialize device semaphore before sysfs registration\n\ndevice_create_file() makes the add and remove attributes writable before\nthe device list semaphore is initialized. A sysfs write racing module\ninitialization can therefore acquire an uninitialized rwsem.\n\nInitialize the semaphore before registering the root device and its\nattributes.\n\n[hca@linux.ibm.com: Use DECLARE_RWSEM() instead of moving init_rwsem()]",
   "datePublished": "Dec 7, 2026, 1:27:57 AM",
-  "dateUpdated": "Dec 8, 2026, 12:08:16 AM",
+  "dateUpdated": "Dec 21, 2026, 8:40:21 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/18f8d3f2745bf1cf6260eaebf5662485879efa19\nhttps://git.kernel.org/stable/c/60ec88dca07e9ea21d74c66190a89fe344651aaa\nhttps://git.kernel.org/stable/c/40c3fff049d835f4f25c368b467031aed0ffe525\nhttps://git.kernel.org/stable/c/b45cf0b40ebebcf635c1f0313d2bf3e62b0aa7c3\nhttps://git.kernel.org/stable/c/73df3b6c11815b196c091a3abc4c4cedfb4963d2\nhttps://git.kernel.org/stable/c/64ee7f863655e67f26947420516daba4e232675d\n",
   "aliases": "GHSA-f5cr-gcqw-89fv\nCVE-2026-143543\n",
@@ -71,6 +71,16 @@
       "product_version": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 <18f8d3f2745bf1cf6260eaebf5662485879efa19"
     },
     {
+      "id": "9da651c3-07d1-3f49-ae4c-47b8dde38410",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "b613b4a6-389b-32ed-a1ad-bba2c07084bd",
       "product": {
         "name": "Linux",
@@ -99,16 +109,6 @@
         }
       },
       "product_version": "patch: 6.1.194"
-    },
-    {
-      "id": "c023710b-db16-3483-b289-8557b0c95eac",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
     },
     {
       "id": "c08fa1ce-1064-3f83-b796-b7bf4ad788ee",

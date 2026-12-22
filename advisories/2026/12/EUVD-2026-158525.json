@@ -3,14 +3,14 @@
   "enisaUuid": "38e3e798-796d-33d7-834b-231117107e9f",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ninet: release newly acquired port on inet_csk_listen_start() hash error\n\nWhen inet_csk_listen_start() is called on a socket that has not been\nexplicitly bound, sk->sk_prot->get_port() allocates an ephemeral port\nand links the socket into bhash and bhash2 without setting\nSOCK_BINDPORT_LOCK. If sk->sk_prot->hash() then fails (for example, when\na prior failed connect() left icsk->unhashed_state set to TCP_SYN_SENT\nso inet_hash() returns -EINVAL), inet_csk_listen_start() resets sk_state\nto TCP_CLOSE and returns the error without releasing the newly acquired\nport.\n\nBecause inet->inet_num remains non-zero while SOCK_BINDPORT_LOCK is\nunset, a subsequent Fast Open connect on a dual-stack AF_INET6 socket\ncan update sk_v6_rcv_saddr via tcp_v4_connect() without rehashing the\nbhash2 entry. Disconnecting with AF_UNSPEC then invokes\n__inet_put_port(), which locks the new address's bhash2 bucket while\nunlinking and freeing tb2 from the original bhash2 bucket without\nholding its spinlock.\n\nRecord whether icsk->icsk_bind_hash was already populated before\nget_port(). If sk->sk_prot->hash() fails on a newly bound socket, call\ninet_put_port(sk) and clear inet->inet_sport before transitioning back\nto TCP_CLOSE. Explicitly bound sockets retain their port.",
   "datePublished": "Dec 16, 2026, 4:03:12 PM",
-  "dateUpdated": "Dec 17, 2026, 3:11:18 PM",
+  "dateUpdated": "Dec 21, 2026, 8:48:37 AM",
   "baseScore": 7.8,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
   "references": "https://git.kernel.org/stable/c/7c5040f9fcbbf4f9d0251916c4ab1e1df39118ff\nhttps://git.kernel.org/stable/c/65ed81e898d76927df59a0bde95fcab97c4a9a7a\nhttps://git.kernel.org/stable/c/96f11c12b56b265b7970a6ae587664fd05f09d6b\nhttps://git.kernel.org/stable/c/bd275297924759b0fd7c8fd35556bd9cc17590bc\nhttps://git.kernel.org/stable/c/30469acf914364e1a0feb479ea7dd65c343fa325\nhttps://git.kernel.org/stable/c/7c13d5d5afb4ba2e8634fe5aa0a9f2bca235cb4b\n",
   "aliases": "CVE-2026-146166\nGHSA-qxf4-pcvw-w3ff\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.3,
   "enisaIdProduct": [
     {
       "id": "0ba29ee1-82b2-3cb7-8628-d3c18b737016",
@@ -21,6 +21,16 @@
         }
       },
       "product_version": "28044fc1d4953b07acec0da4d2fc4784c57ea6fb <bd275297924759b0fd7c8fd35556bd9cc17590bc"
+    },
+    {
+      "id": "11cde2c0-a24e-3207-9ea1-740e5fe4c1f6",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "1d92a820-42e7-3557-b2d1-14742e026da7",
@@ -51,16 +61,6 @@
         }
       },
       "product_version": "28044fc1d4953b07acec0da4d2fc4784c57ea6fb <7c13d5d5afb4ba2e8634fe5aa0a9f2bca235cb4b"
-    },
-    {
-      "id": "5d1c1a9e-4c0b-3a7a-906e-0423e7b8da5c",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
     },
     {
       "id": "7c4ae3a0-4fbe-3a88-baeb-607fe617c056",

@@ -3,13 +3,23 @@
   "enisaUuid": "016ed07f-54ec-39a7-9c90-f4b6c58bdef4",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\npwm: lp3943: fix NULL pointer dereference for an unconfigured channel\n\nlp3943_pwm_probe() unconditionally registers a pwmchip with\nLP3943_NUM_PWMS(2) hwpwm channels, but lp3943_pwm_parse_dt() only\npopulates pdata->pwms[i] for the channels whose ti,pwm0/ti,pwm1\nproperty is actually present in the devicetree (the binding\nexplicitly allows each PWM generator to drive zero or more outputs,\nand lp3943_pwm_parse_dt() only fails outright with -ENODATA if\n*neither* property is present). A devicetree that configures only one\nof the two channels leaves pdata->pwms[] NULL for the other.\n\nlp3943_pwm_request_map() dereferences pdata->pwms[hwpwm] with no NULL\ncheck:\n\n\tpwm_map->output = pdata->pwms[hwpwm]->output;\n\tpwm_map->num_outputs = pdata->pwms[hwpwm]->num_outputs;\n\nso requesting the unconfigured channel (e.g. exporting it from\nsysfs) crashes with a NULL pointer dereference instead of failing\ncleanly.\n\nReturn -ENODEV from lp3943_pwm_request_map() when the channel was\nnever configured, before the pointer is dereferenced. The caller,\nlp3943_pwm_request(), already propagates an ERR_PTR return correctly\n(it does so today for the existing -EBUSY case).",
   "datePublished": "Dec 5, 2026, 1:41:36 AM",
-  "dateUpdated": "Dec 5, 2026, 1:41:36 AM",
+  "dateUpdated": "Dec 21, 2026, 8:39:00 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/67f4eac92948d9f49c641f46ded45c50b809d038\nhttps://git.kernel.org/stable/c/712a7db67b89079296d33170863aec5e63f9a898\nhttps://git.kernel.org/stable/c/df4397c973a347a5e956bc8687d0995330455a4d\nhttps://git.kernel.org/stable/c/a84360e2866e629955e5d7871a3daf6866c89686\nhttps://git.kernel.org/stable/c/a586dc64158bffc879656f1da4f679185e961c48\nhttps://git.kernel.org/stable/c/bd766beb93b552fb365f9e3961ce8a63f867d0a5\nhttps://git.kernel.org/stable/c/3c5cc1ac12dc62fc3007b04aaec4ea9c0fffeda3\nhttps://git.kernel.org/stable/c/17dbb6938d3ab444cd6be1c95506450595a8800d\n",
   "aliases": "GHSA-wwcf-58m5-rwvw\nCVE-2026-143457\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.29,
   "enisaIdProduct": [
+    {
+      "id": "2158fee6-0187-3512-8235-f2495f94b663",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "47529ca4-7253-3c4b-8869-9506f25af8ba",
       "product": {
@@ -89,16 +99,6 @@
         }
       },
       "product_version": "patch: 6.18.65"
-    },
-    {
-      "id": "9afe1928-de29-3f95-a00f-3afd5f68ff9d",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "a06af283-ffa3-315d-bf5a-ee8ddeaba0e2",

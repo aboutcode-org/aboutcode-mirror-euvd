@@ -3,12 +3,12 @@
   "enisaUuid": "1d8867f7-c816-33eb-bea3-cb6282d3fde3",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbtrfs: fix double release of space when cloning compressed inline extent\n\nIn copy_inline_to_page(), if we fail to decompress the inline extent, we\njump to the out_unlock label and release the reserved data and metadata\nspace with a call to btrfs_delalloc_release_space(). However we leave the\nrange in the inode's io_tree marked as delalloc, which was set by\nbtrfs_reset_extent_delalloc(), and that means when someone later clears\nthe delalloc range, using EXTENT_DO_ACCOUNTING (like\nbtrfs_reset_extent_delalloc() does), it will release again the space.\n\nThis does not happen for uncompressed inline extents, because after the\ncall to btrfs_reset_extent_delalloc() we can't get any other errors.",
   "datePublished": "Dec 7, 2026, 1:38:36 AM",
-  "dateUpdated": "Dec 14, 2026, 10:25:23 AM",
+  "dateUpdated": "Dec 21, 2026, 8:43:12 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/7a3b2919a15f4bb6291a9c10bfdba64b3114456b\nhttps://git.kernel.org/stable/c/bfb6719e23182b036df417ae68dfb783878d00c3\nhttps://git.kernel.org/stable/c/80392b1daa134ee695b53883309856785d4cd0ad\nhttps://git.kernel.org/stable/c/ecfc41bdf0df835dfbfd7bdcfe57df659bf5a046\nhttps://git.kernel.org/stable/c/305c3152318658294447802cab5589a676c9ada1\nhttps://git.kernel.org/stable/c/ee020b5f0eb81a86533a16dcaafcee2b97a0f74d\n",
   "aliases": "GHSA-4w47-gwf3-xjwh\nCVE-2026-143720\n",
   "assigner": "Linux",
-  "epss": 0.3,
+  "epss": 0.38,
   "enisaIdProduct": [
     {
       "id": "1b831855-0e56-3f00-83ae-c86c2d8124c0",
@@ -49,16 +49,6 @@
         }
       },
       "product_version": "05a5a7621ce66c142e081ffc24dd6ade6e912061 <80392b1daa134ee695b53883309856785d4cd0ad"
-    },
-    {
-      "id": "7e462346-bb70-31e0-9187-ae0f7a568703",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
     },
     {
       "id": "8c3c998e-2bf4-30bf-a54a-3defe8fb0226",
@@ -129,6 +119,16 @@
         }
       },
       "product_version": "05a5a7621ce66c142e081ffc24dd6ade6e912061 <ee020b5f0eb81a86533a16dcaafcee2b97a0f74d"
+    },
+    {
+      "id": "e1b7533c-700d-318d-8efd-dd699594751e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "ef50d5bd-9dc4-3f5e-8cf1-7594a9b55d9e",

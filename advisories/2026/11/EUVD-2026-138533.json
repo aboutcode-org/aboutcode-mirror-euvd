@@ -3,12 +3,12 @@
   "enisaUuid": "f1f55784-bcba-3ffb-8931-11472823b769",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmm/shmem: don't release a swapin-error marker as a swap entry\n\nA failed shmem swapin (eg, EIO) frees the swap slot and leaves a\nPTE_MARKER_POISONED entry in the page cache.  On truncate or eviction\nshmem_free_swap() passes that marker to swap_put_entries_direct(), which\nwarns because it is not a swap entry.  There is nothing left to release\neither way.\n\nSkip the release for non-swap entries, as every other caller already does.",
   "datePublished": "Nov 30, 2026, 1:25:22 PM",
-  "dateUpdated": "Nov 30, 2026, 1:25:22 PM",
+  "dateUpdated": "Dec 21, 2026, 8:12:27 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/b08ff965d67a083e23262a87738bab222150085f\nhttps://git.kernel.org/stable/c/477c6e65a18a13b38b3036f65465bbcc9264b38f\nhttps://git.kernel.org/stable/c/e4b92891aaca0d37b5973362dd14747a65406650\n",
   "aliases": "GHSA-wqrg-929j-rrwr\nCVE-2026-138830\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "231d1145-4317-3a58-84e3-ba0fc9f13809",
@@ -31,16 +31,6 @@
       "product_version": "patch: 6.18.64"
     },
     {
-      "id": "543acd1a-1b33-3149-9c90-39271c8db62c",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "5f466dfa-b44e-3bae-b83a-4b147544770e",
       "product": {
         "name": "Linux",
@@ -49,6 +39,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "a5439a42-bda8-3b4c-b82c-14c1517e4e11",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "b0964341-8787-3b65-86c3-09ea56675f67",

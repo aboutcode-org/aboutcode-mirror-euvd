@@ -3,12 +3,12 @@
   "enisaUuid": "fa1d4ee4-7494-345e-92c3-9d7dfa3ae912",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbtrfs: prevent deleting the wrong subvolume by ID\n\nWhen deleting a subvolume by ID, btrfs_ioctl_snap_destroy() first\nresolves the requested ID to a name, then looks up that name again\nunder the parent directory lock.\n\nA concurrent rename can change which subvolume is associated with\nthe name between these operations. Since the deletion path does not\nverify the ID of the resolved subvolume, it can delete a different\nsubvolume while leaving the requested one intact.\n\nThis was reproduced by repeatedly exchanging the names of two\nsubvolumes using renameat2(RENAME_EXCHANGE) while deleting one of\nthem by ID. The wrong subvolume was deleted in 9 out of 14 independent\ntests.\n\nFix this by checking that the resolved subvolume ID matches the\nrequested ID while holding the parent directory lock. Return -EAGAIN\non a mismatch so that userspace can retry the operation instead of\nbeing told that the requested subvolume does not exist.",
   "datePublished": "Nov 20, 2026, 5:51:25 AM",
-  "dateUpdated": "Nov 23, 2026, 8:07:03 AM",
+  "dateUpdated": "Dec 21, 2026, 8:58:08 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/d75be841c195dd64bab6a8a28cde944ba1670ae0\nhttps://git.kernel.org/stable/c/d70a57571d9b248c36830329c36a17a87e130485\nhttps://git.kernel.org/stable/c/bd5fe32d98fd2a09753034c867a138bd0699d57d\nhttps://git.kernel.org/stable/c/4bdb2a0ccd2aa93e81fcf13c43f2265f60cfe9a4\nhttps://git.kernel.org/stable/c/9e7dda14b480bf4c515a6eecc516277f290ff2ee\nhttps://git.kernel.org/stable/c/8e64f41414a2e0ec767dfb317103b931b4be0d64\nhttps://git.kernel.org/stable/c/db399899dbac590d7d124b6896bd113916e7ab09\nhttps://git.kernel.org/stable/c/1960146913b31b288ed2cd607d103ee3b41681d4\n",
   "aliases": "CVE-2026-99756\nGHSA-4j22-gc74-hm6q\n",
   "assigner": "Linux",
-  "epss": 0.16,
+  "epss": 0.18,
   "enisaIdProduct": [
     {
       "id": "04fc1664-a18e-3bd9-b760-d6a0b93d7ef9",
@@ -69,16 +69,6 @@
         }
       },
       "product_version": "patch: 5.15.226"
-    },
-    {
-      "id": "50a65be2-8625-312e-8409-2d3458c6581d",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
     },
     {
       "id": "54f343b0-641e-356d-9949-9cd5b0f3703e",
@@ -169,6 +159,16 @@
         }
       },
       "product_version": "patch: 7.3.5"
+    },
+    {
+      "id": "dbf62dbf-5ebc-3bb8-87fe-7d02f484a61e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "e558d82d-3d41-3a45-b333-183fd8732390",

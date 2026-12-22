@@ -3,12 +3,12 @@
   "enisaUuid": "0f4fcea9-1b57-36fd-b16d-cc7fb9c4d45e",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nEDAC/i5000: Fix slot number passed to determine_mtr()\n\nWhen the logic mapping branch/slot/channel was reworked back in\n\n  64e1fdaf55d6 (\"i5000_edac: Fix the logic that retrieves memory information\")\n\ni5000_init_csrows() was not updated and kept passing twice the number\nof slots to determine_mtr(), which leads to accessing past the end of\ni5000_pvt.b1_mtr[]. This was found by KASAN.",
   "datePublished": "Dec 16, 2026, 3:19:21 PM",
-  "dateUpdated": "Dec 16, 2026, 3:19:21 PM",
+  "dateUpdated": "Dec 21, 2026, 8:45:36 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/773e422f6316579140b9adb0eab53cdbed508f6c\nhttps://git.kernel.org/stable/c/9fdfbe9359ae2212b5d794ed0ea52243ceedbbea\nhttps://git.kernel.org/stable/c/a53a2092ca08be445b5b376737c14702e94e7e8a\nhttps://git.kernel.org/stable/c/d0fe2eb2a85fdd9d051d1e0d2b870c501b487de5\nhttps://git.kernel.org/stable/c/7f6b618132c045a90b6f4e4787aef880ed5041d4\nhttps://git.kernel.org/stable/c/a088b092a8962db62327690ae2d0d68827e81229\n",
   "aliases": "GHSA-rw29-c4h6-chxx\nCVE-2026-145979\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
     {
       "id": "0b66827d-2e3d-3beb-9947-caef34dae093",
@@ -91,6 +91,16 @@
       "product_version": "64e1fdaf55d61eb79ae970f78bb00edf6aa696fb <9fdfbe9359ae2212b5d794ed0ea52243ceedbbea"
     },
     {
+      "id": "62ae32c3-f49b-3d5d-a2ed-385802d69343",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "8868e178-bbd3-3e57-9fbb-516bdba91cf4",
       "product": {
         "name": "Linux",
@@ -139,16 +149,6 @@
         }
       },
       "product_version": "64e1fdaf55d61eb79ae970f78bb00edf6aa696fb <773e422f6316579140b9adb0eab53cdbed508f6c"
-    },
-    {
-      "id": "e4110e05-b460-342a-8355-8453590ca340",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
     }
   ],
   "enisaIdVendor": [

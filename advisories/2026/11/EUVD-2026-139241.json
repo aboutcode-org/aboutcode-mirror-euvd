@@ -3,7 +3,7 @@
   "enisaUuid": "e8a83cf1-eed5-31ca-b57c-405203da506a",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nASoC: rt711-sdw: always cancel jack work on remove\n\nrt711_sdw_remove() cancels the jack and calibration work only when\nhw_init is true. rt711_update_status() clears hw_init when the SoundWire\nslave becomes unattached, but work may already have been queued by\nrt711_interrupt_callback() or the jack initialization path.\n\nA remove after that status update can therefore skip the cancellation and\nleave work pending after the codec private data has been freed.\n\nThe work objects are initialized during probe, so cancel them\nunconditionally instead of relying on the mutable hw_init state.",
   "datePublished": "Nov 30, 2026, 1:35:39 PM",
-  "dateUpdated": "Dec 3, 2026, 3:33:08 AM",
+  "dateUpdated": "Dec 21, 2026, 8:23:48 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/01cf2c92569a5e6a93feccb4baff779312e1185b\nhttps://git.kernel.org/stable/c/a947604aa5156cc8fe18b2993b22eaf7540570b3\nhttps://git.kernel.org/stable/c/fa28e29f2f28741718130343a122b16864e67e14\nhttps://git.kernel.org/stable/c/09c78671347bd6e1b84fca622baec7bad9cfa04d\nhttps://git.kernel.org/stable/c/3df83e48591318c238b502006829d6ca29b880f7\nhttps://git.kernel.org/stable/c/3bdcb3d2ea58679e1ea75d05dee6620fe7406f6c\nhttps://git.kernel.org/stable/c/4bf78e3d9e324f9f2e39feecedd4f70b05baeb16\n",
   "aliases": "GHSA-r8wg-frg6-p4w5\nCVE-2026-139535\n",
@@ -19,6 +19,16 @@
         }
       },
       "product_version": "patch: 6.18.65"
+    },
+    {
+      "id": "19277ec2-fa82-3852-8e67-f6fbb817b2fa",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "2af5f541-1b49-3461-b9a7-5e5e1a18d0f5",
@@ -119,16 +129,6 @@
         }
       },
       "product_version": "320b8b0d13b81f3697acff5b6ddb47f88a09c118 <09c78671347bd6e1b84fca622baec7bad9cfa04d"
-    },
-    {
-      "id": "ce3ddbe6-4180-3509-8394-c8e4694d3efb",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "d40d5add-6336-3e45-acf4-cc609cea1d80",

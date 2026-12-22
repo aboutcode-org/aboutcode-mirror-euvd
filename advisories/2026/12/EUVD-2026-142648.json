@@ -3,12 +3,12 @@
   "enisaUuid": "74ebafcd-29f7-3e3b-89d7-f80e7650d597",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndm log userspace: drop the device reference on error\n\nuserspace_ctr() takes a reference on the log device with\ndm_get_device().  When the integrated-flush workqueue allocation fails it\njumps to the shared error path, which frees the log context without\ndropping that reference, so the device stays busy and cannot be removed.\n\nuserspace_dtr() drops the reference correctly; do the same here.",
   "datePublished": "Dec 3, 2026, 9:18:06 AM",
-  "dateUpdated": "Dec 6, 2026, 12:35:22 AM",
+  "dateUpdated": "Dec 21, 2026, 8:32:09 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/3508e293ffcb4ba8b9ce1f7a1fba0875affcf21b\nhttps://git.kernel.org/stable/c/3725f3f0e2d2b54732df83fc7e8a285193d8cc1a\nhttps://git.kernel.org/stable/c/177421d51f494f0d4b148af44614fee00575d6ac\nhttps://git.kernel.org/stable/c/9373f7ab39b4f42a668a0c1298d36dde9354e391\nhttps://git.kernel.org/stable/c/00954aa66791f1e40f3f877ef2b570df0c0fd988\nhttps://git.kernel.org/stable/c/d8054c8c828d5a2e5731c7a5bd73b682c68b7fcc\nhttps://git.kernel.org/stable/c/c4fb45611877818aab889006d88e9f87db7cac02\nhttps://git.kernel.org/stable/c/0550d3b14e008b033b02cfce668008ec6addffe4\n",
   "aliases": "GHSA-65x9-3qvp-g47h\nCVE-2026-143031\n",
   "assigner": "Linux",
-  "epss": 0.36,
+  "epss": 0.41,
   "enisaIdProduct": [
     {
       "id": "02d00845-d497-39b5-9350-f4fbdd020488",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "patch: 6.18.66"
-    },
-    {
-      "id": "15fd901f-e39b-329f-8a6b-cba23b017ba3",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
     },
     {
       "id": "21a76972-572d-3b3c-92fd-f64ba3832fb9",
@@ -169,6 +159,16 @@
         }
       },
       "product_version": "patch: 7.3.7"
+    },
+    {
+      "id": "d3487c3f-4415-325c-91ef-c97ccba1eae5",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "e035cf25-49e2-319a-9714-8ca6b066c0ee",

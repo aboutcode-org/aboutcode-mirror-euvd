@@ -3,12 +3,12 @@
   "enisaUuid": "21cc3a9b-269c-3f9b-93f9-be416bf41ee4",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nntfs: include the final partial cluster in sync writes\n\nntfs_attrlist_repack() synchronously writes the replacement attribute\nlist before updating its mapping pairs and freeing the old run. With\n512-byte clusters, a 544-byte list submits a 512-byte bio, but the\nwrite returns 544 and repack accepts it as complete. If the later\nbuffered update does not reach disk, the replacement list lacks its\nfinal 32 bytes.\n\n__ntfs_inode_non_resident_attr_pwrite() converts attr_len to clusters\nwith ntfs_bytes_to_cluster(), which rounds down. Before repack, its\nsynchronous callers used either cluster-aligned lengths or lengths\nsmaller than one cluster, where max_t() selects one.\n\nRound attr_len up so repack writes the final partial cluster before\npublishing the new mapping pairs.",
   "datePublished": "Nov 30, 2026, 1:23:00 PM",
-  "dateUpdated": "Nov 30, 2026, 1:23:00 PM",
+  "dateUpdated": "Dec 21, 2026, 8:10:47 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/bc3c7da859f215868a42def63bfc605a982a3076\nhttps://git.kernel.org/stable/c/fa5489ebc8bc7c663311b0f35943fe7edd0dfe56\n",
   "aliases": "CVE-2026-100005\nGHSA-r52h-j5vg-g4c6\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.16,
   "enisaIdProduct": [
     {
       "id": "061d7e31-3f3d-3958-859e-3d1310b0f0c1",
@@ -39,6 +39,16 @@
         }
       },
       "product_version": "7.3"
+    },
+    {
+      "id": "59ce2fdf-34d4-327f-be93-259585946708",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "8722dae5-ea7c-3478-84bb-96831965f240",
@@ -79,16 +89,6 @@
         }
       },
       "product_version": "patch: 0"
-    },
-    {
-      "id": "a348403f-4a06-3f7c-ada0-558e78ed381f",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     }
   ],
   "enisaIdVendor": [

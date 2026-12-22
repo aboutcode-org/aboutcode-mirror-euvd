@@ -3,12 +3,12 @@
   "enisaUuid": "1cc1903f-8b4d-38fd-ae7a-c925f0868322",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nriscv: Fix SR_SUM leakage across context switches\n\n__switch_to() saves the sstatus value of prev and restores the SR_SUM bit\nof next with csrs. However, csrs only sets bits. If prev has SR_SUM set\nand next has SR_SUM clear in its saved state, the old SR_SUM bit remains\nset in sstatus.\n\nThis lets next run with user memory access enabled even though its saved\nSR_SUM state is clear.\n\nUse csrrc to save the sstatus value of prev and clear SR_SUM from the\nlive CSR before restoring the saved SR_SUM state of next. This keeps\nprev's SR_SUM state intact, while preventing it from leaking to next.",
   "datePublished": "Dec 7, 2026, 1:28:01 AM",
-  "dateUpdated": "Dec 14, 2026, 10:24:27 AM",
+  "dateUpdated": "Dec 21, 2026, 8:40:24 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/5860251e1710bab0fff3d2e7a3d7a96c47f1ab7d\nhttps://git.kernel.org/stable/c/c8d24aec0a841670a3afe1151240ef6d3b144981\nhttps://git.kernel.org/stable/c/cdd84de374d5c0221ab69a2b62a98aab0d5b9d90\nhttps://git.kernel.org/stable/c/430e38219f07d10039fcc0c6bdeae1c67120a32f\nhttps://git.kernel.org/stable/c/0eb9192a7e6a139702bac35d6857ccf1f626629c\nhttps://git.kernel.org/stable/c/807b09be9c8f234ce758bcf43101f34e0a036b83\n",
   "aliases": "GHSA-jhjv-pfxc-cvrm\nCVE-2026-143547\n",
   "assigner": "Linux",
-  "epss": 0.38,
+  "epss": 0.4,
   "enisaIdProduct": [
     {
       "id": "000cf76b-1e89-3d67-91e0-941ddfd70877",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "patch: 0"
-    },
-    {
-      "id": "14562c8c-723a-3166-809e-030a460559a5",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
     },
     {
       "id": "1e493377-d878-3b26-bb77-57ca970a4977",
@@ -69,6 +59,16 @@
         }
       },
       "product_version": "patch: 6.12.121"
+    },
+    {
+      "id": "3f704bd3-1af9-366d-9322-44a75acbf318",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "46dc330d-1c5a-3734-9a6a-610b4902c9ad",

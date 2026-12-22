@@ -3,12 +3,12 @@
   "enisaUuid": "b896ca5b-e4b0-331a-8120-7fcdb1e96e28",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nscsi: mpi3mr: Fix I/O block counter leak on admin request post failure\n\nThe per device I/O block counter is raised before a task management request\nis posted and only lowered once the request completes. If the post itself\nfails the counter stays raised and I/O to that device remains blocked.\n\nLower it on the failure path as well.",
   "datePublished": "Nov 30, 2026, 1:37:28 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:28 PM",
+  "dateUpdated": "Dec 21, 2026, 8:26:59 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/cfd88914bf4568002b1534afa2060d5dcc3a9263\nhttps://git.kernel.org/stable/c/63d89da5c06164bdd93e27a3abb6b12238bdd811\nhttps://git.kernel.org/stable/c/35e9b4d0a4716ceafdfeeb8abfe14f9957ec701f\nhttps://git.kernel.org/stable/c/e762e345b17052d0924d4fb2fca7450e93f0928e\nhttps://git.kernel.org/stable/c/dd725cdf11653eae2908cc00c1336fddf75191e5\nhttps://git.kernel.org/stable/c/37e7d274272bc5e545e2d5f9261afa7f33f1cf49\n",
   "aliases": "CVE-2026-139733\nGHSA-wjcf-qjx3-grqx\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.3,
   "enisaIdProduct": [
     {
       "id": "22ece990-a73e-3bda-b09f-b6854bdedd91",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "506bc1a0d6ba626492c06e5632a3fbe202770fd2 <35e9b4d0a4716ceafdfeeb8abfe14f9957ec701f"
-    },
-    {
-      "id": "2d027da2-7d36-3bff-9b57-47e4b3a2bfdb",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "48303024-337d-3131-89c1-28f081d530d1",
@@ -109,6 +99,16 @@
         }
       },
       "product_version": "506bc1a0d6ba626492c06e5632a3fbe202770fd2 <cfd88914bf4568002b1534afa2060d5dcc3a9263"
+    },
+    {
+      "id": "b039d56b-5f82-3c34-afe7-27c13314deab",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "ba3cd100-4ac2-3531-b474-9ccfeae5b0c4",

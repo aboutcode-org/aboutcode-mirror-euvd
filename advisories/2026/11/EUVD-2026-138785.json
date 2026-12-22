@@ -3,12 +3,12 @@
   "enisaUuid": "4f387f66-5e49-3982-b68a-0ed03fa1a3a6",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: stv090x: bound DiSEqC reply length to msg[] size\n\nThe FIFO_BYTENBR_FIELD register field is 4 bits wide, giving a length\nof 0..15, but reply->msg is __u8[4] in struct dvb_diseqc_slave_reply.\nA faulty or malicious DiSEqC slave (or i2c bus glitch) reporting more\nthan 4 bytes will the array and clobber the stack.\n\nThe stb0899, tda10071, and s5h1420 drivers all properly bound the FIFO\ncount against sizeof(reply->msg) before the read loop, so do the same\nthing in this driver.",
   "datePublished": "Nov 30, 2026, 1:27:14 PM",
-  "dateUpdated": "Nov 30, 2026, 1:27:14 PM",
+  "dateUpdated": "Dec 21, 2026, 8:15:46 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/ffd09e150a9e91f4069fb91a533c9bdc856d47c5\nhttps://git.kernel.org/stable/c/47aa11de159f63d4a3bb171555e2e8bcdd7685fb\nhttps://git.kernel.org/stable/c/d9d4748a53894e6bebc33c682b01ad8d4ae3378a\nhttps://git.kernel.org/stable/c/df3e35afb28b3b04dd8c2bfdf1dc0b8119ff6b87\nhttps://git.kernel.org/stable/c/96154ed498d5ca7a883c61ca5904d4243106f737\nhttps://git.kernel.org/stable/c/de92aa70a36a4f01b6007f8792ca89c6d6993185\nhttps://git.kernel.org/stable/c/02d9c31a3f6476333b590c4e30407e75309020f7\nhttps://git.kernel.org/stable/c/bad6ce6e0856f344910ba95b006e6c0ebee2d9c8\n",
   "aliases": "GHSA-5c7f-635w-cg33\nCVE-2026-139033\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.39,
   "enisaIdProduct": [
     {
       "id": "067bc904-1c54-3567-8b45-7931af7760f7",
@@ -69,6 +69,16 @@
         }
       },
       "product_version": "e415c689a8842670e161581f060575c14957f073 <96154ed498d5ca7a883c61ca5904d4243106f737"
+    },
+    {
+      "id": "5ad4cff1-8f41-3351-a0a7-e867fa2b54ba",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "670cee73-28d5-316a-b428-5de323e4f715",
@@ -159,16 +169,6 @@
         }
       },
       "product_version": "e415c689a8842670e161581f060575c14957f073 <47aa11de159f63d4a3bb171555e2e8bcdd7685fb"
-    },
-    {
-      "id": "dde7c223-626e-3003-8638-eaa013db22cf",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "eb229761-2332-33ac-95c7-bb56148bddaf",

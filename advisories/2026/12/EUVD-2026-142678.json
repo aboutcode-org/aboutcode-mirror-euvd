@@ -3,12 +3,12 @@
   "enisaUuid": "855970ce-8f52-3269-b641-ef24a4935c80",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: mac80211: bound pending OCB station allocations\n\nDelaying the OCB station worker while frames arrive from new peers can\nretain an unbounded number of station allocations.\n\nThe receive-side limit counts installed stations, while new allocations\nwait on incomplete_stations until process context inserts them. The list\nlock does not cover the interval between allocation and list insertion.\n\nReserve one of 128 pending slots per interface before allocation. Release\nthe reservation on allocation failure, after the worker inserts or frees\nthe station, and when leave frees the pending list.\n\nLLM assistance was used to find the bug and review.",
   "datePublished": "Dec 3, 2026, 9:18:39 AM",
-  "dateUpdated": "Dec 6, 2026, 12:35:58 AM",
+  "dateUpdated": "Dec 21, 2026, 8:32:38 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/4a5df49b2f82d40afe997925267da208776a809a\nhttps://git.kernel.org/stable/c/d564176858a7d2103450a5a48e88f43e1d3e42ff\nhttps://git.kernel.org/stable/c/96244716f8ea42de51068abb99123fd25b6ea018\nhttps://git.kernel.org/stable/c/ae17f2f38166321b67d9c7a9515a3d3d0211cc63\nhttps://git.kernel.org/stable/c/1d5375761797194867b60d065a9a1220d8ffb7de\nhttps://git.kernel.org/stable/c/94a21d4811f8a4b0f8f3eb8db22c2d9ef54db9a5\nhttps://git.kernel.org/stable/c/ad32dc49cc9676b654d3bb31b9002c3914f3cc6e\nhttps://git.kernel.org/stable/c/ee1a5e92dba0a98cabe476c780e3af4f0ab88b27\n",
   "aliases": "GHSA-pw84-m656-q6gc\nCVE-2026-143061\n",
   "assigner": "Linux",
-  "epss": 0.36,
+  "epss": 0.4,
   "enisaIdProduct": [
     {
       "id": "02087a12-2ffa-34b9-949e-f56e76b0b105",
@@ -51,14 +51,14 @@
       "product_version": "239281f803e2efdb77d906ef296086b6917e5d71 <4a5df49b2f82d40afe997925267da208776a809a"
     },
     {
-      "id": "2b922ad4-f9f1-332d-9c78-fb7d99c039c4",
+      "id": "3aeb5420-d527-3d61-8672-91f46f50ee0f",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc3"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "780780c1-05fd-380c-bfd2-fe37887adb53",

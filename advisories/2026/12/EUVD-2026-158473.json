@@ -3,12 +3,12 @@
   "enisaUuid": "3c5f5c39-4ea3-3d07-9668-34ef263fe416",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet/mlx5: fix a stack over-read in the QP debugfs\n\ndbg_read() formats the field into char tbuf[18] and passes the return\nvalue of snprintf() to simple_read_from_buffer() as the number of\navailable bytes.  snprintf() returns the length the output would have\nhad, not the number of bytes written, so when the string does not fit\nthat value is larger than the buffer: the longest QP transport string is\n\"Invalid transport type\" (22 characters), so with the trailing newline\nthe function returns 23 while only 18 bytes were written.\n\nsimple_read_from_buffer() uses that length to bound the copy to\nuserspace, so reading .../qp/<qpn>/transport copies up to 23 bytes out of\nthe 18 byte stack array, leaking 5 bytes of stack.\n\nEnlarge the buffer so the longest string fits and use scnprintf(), which\nreturns the number of bytes actually written.",
   "datePublished": "Dec 16, 2026, 4:02:43 PM",
-  "dateUpdated": "Dec 16, 2026, 4:02:43 PM",
+  "dateUpdated": "Dec 21, 2026, 8:47:46 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/f894964d1fcb7b87db079df1550eafc5873e6a2d\nhttps://git.kernel.org/stable/c/b85ce8acfa315876e22000855437c647eaa50b19\nhttps://git.kernel.org/stable/c/86dbad417fa710f87cf13fc4219d03eb8b22e321\nhttps://git.kernel.org/stable/c/1b0b844e787e83f4a49f6b08a5ad61afa36336da\nhttps://git.kernel.org/stable/c/e2aedc5ee28290e57ed39b3e1bdd5b71a5f35613\nhttps://git.kernel.org/stable/c/622f31147e578d19a509fd55fbbc68119c0f0c77\n",
   "aliases": "CVE-2026-146114\nGHSA-cpgg-g5q5-4whq\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "0f6b68c7-0421-3052-a093-894a01c9a75d",
@@ -81,16 +81,6 @@
       "product_version": "3.14"
     },
     {
-      "id": "5d8601ee-1aa5-35ea-802c-aba2412f58de",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
-    },
-    {
       "id": "6c8ebe9d-b766-31f5-acd7-f8ee94b7a7c8",
       "product": {
         "name": "Linux",
@@ -139,6 +129,16 @@
         }
       },
       "product_version": "patch: 6.12.122"
+    },
+    {
+      "id": "f462c607-444b-3bc4-9ae5-ac526cd40040",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "fa210062-bb9d-385e-9ad6-817a67282081",

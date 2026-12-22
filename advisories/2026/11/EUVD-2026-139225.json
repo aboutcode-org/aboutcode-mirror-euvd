@@ -3,13 +3,23 @@
   "enisaUuid": "c30496e9-1402-3161-898f-5b14739e0f83",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndlm: validate node weights before building member array\n\nDLM node weights are parsed as signed integers and copied into the member\nlist. make_member_array() uses their sum as the allocation count, but only\npositive weights contribute entries to the array. A negative weight can\ntherefore reduce the allocation without reducing the number of writes.\n\nThe issue was found through static analysis of the configfs input and\nmember array construction. With two recovery members weighted -31 and 32,\nthe sum is 1, so recovery allocates one int and then writes the positive\nmember's node ID 32 times. A reproducer using dlm_controld and dlm_tool\ntriggered the same report on a KASAN kernel:\n\n  BUG: KASAN: slab-out-of-bounds in dlm_recover_members [dlm]\n  Write of size 4 by task dlm_recoverd\n\n  Call Trace:\n   dlm_recover_members\n   dlm_recoverd\n   kthread\n   ret_from_fork\n\nReject negative weights at the configfs input boundary. Also detect\noverflow when adding non-negative weights to the signed allocation count,\nand propagate array construction errors to the recovery path.",
   "datePublished": "Nov 30, 2026, 1:35:30 PM",
-  "dateUpdated": "Dec 6, 2026, 12:32:00 AM",
+  "dateUpdated": "Dec 21, 2026, 8:23:33 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/c49a348d94cf52d2ac566902d2f134e0d4220c14\nhttps://git.kernel.org/stable/c/844becb6f7713ca3c6a3ce31ec2d76b4e97cdec4\nhttps://git.kernel.org/stable/c/073b3af9b8f5a98054d1607d25fcb5a29bbe61c1\nhttps://git.kernel.org/stable/c/fa7894deb868a21530f19094b31cfb45d684b49f\nhttps://git.kernel.org/stable/c/cd601163736041f8aa5160463796ace841509c3e\nhttps://git.kernel.org/stable/c/7f662eb1807ed732ac7d5e119753c8185f241bb8\n",
   "aliases": "GHSA-r8qr-6c35-jmrf\nCVE-2026-139519\n",
   "assigner": "Linux",
-  "epss": 0.21,
+  "epss": 0.24,
   "enisaIdProduct": [
+    {
+      "id": "142fd2bb-857f-3d70-8cfe-d639ecdd56f7",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "15595da9-31e8-3041-aefc-d920f4d7481b",
       "product": {
@@ -79,16 +89,6 @@
         }
       },
       "product_version": "e7fd41792fc0ee52a05fcaac87511f118328d147 <844becb6f7713ca3c6a3ce31ec2d76b4e97cdec4"
-    },
-    {
-      "id": "9794a0e0-713a-3bb4-8d2b-7c93a6cd97a6",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "b00532ee-71e4-35f3-ae6a-7bde29a07082",

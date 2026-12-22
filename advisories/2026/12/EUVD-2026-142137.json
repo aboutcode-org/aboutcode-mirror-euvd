@@ -3,12 +3,12 @@
   "enisaUuid": "f47b5875-27f0-3f1c-80f7-2e562a1d98ff",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\n9p: fix caches_show() out-of-bounds write\n\nThe sysfs show handler for /sys/fs/9p/caches appends cache tags with\nsnprintf(buf + count, limit, ...) and then advances count and limit by\nthe return value. This is incorrect for truncation because snprintf()\nreturns the full would-have-been length, not the number of bytes stored.\n\nOnce the accumulated output exceeds PAGE_SIZE, count can advance past\nthe sysfs buffer and limit can become negative. A later iteration then\npasses an out-of-bounds destination pointer and an oversized size_t\ninto snprintf(), leading to an out-of-bounds write.\n\nUse sysfs_emit_at() for the append instead. It follows the sysfs buffer\ncontract and returns the number of bytes actually stored, so the offset\nremains bounded even when the output is truncated.",
   "datePublished": "Dec 3, 2026, 3:23:37 AM",
-  "dateUpdated": "Dec 3, 2026, 3:23:37 AM",
+  "dateUpdated": "Dec 21, 2026, 8:29:45 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/b19ab2ad8fdd72bc10da6f624f2f0533f8cf95ed\nhttps://git.kernel.org/stable/c/13fd735c0e2e849f3d2c18b7cde817367bba8870\nhttps://git.kernel.org/stable/c/142f0f3fd42d526a623a94e69c99c4bc0a9f1c6e\nhttps://git.kernel.org/stable/c/20257ac733d8607c58358b0849c3c6a2928c4179\nhttps://git.kernel.org/stable/c/ca1f5490b88cbc5a8f8c5ca9468a139b172b0ca8\nhttps://git.kernel.org/stable/c/daafe568c006de0364d317ada53fdd490305ea10\nhttps://git.kernel.org/stable/c/7c93625e382b1198dcda6777ba95d70480fff848\nhttps://git.kernel.org/stable/c/2acd800de8827b7cdce8cb5c2c63b8e8608ec8e3\n",
   "aliases": "GHSA-p9xv-24v5-75c2\nCVE-2026-142881\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.35,
   "enisaIdProduct": [
     {
       "id": "017e1667-70f7-3587-b4f2-6501171c3514",
@@ -81,16 +81,6 @@
       "product_version": "6.1.159 <6.1.193"
     },
     {
-      "id": "4a77b802-6362-3814-a5ac-563b14f656c4",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
-    },
-    {
       "id": "4c9f407e-beed-31bf-908b-d25ea37bc5e6",
       "product": {
         "name": "Linux",
@@ -159,6 +149,16 @@
         }
       },
       "product_version": "5.15.197 <5.15.226"
+    },
+    {
+      "id": "6a22fd29-00d6-3ccc-a6c8-9dd98ad4bf55",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "8458c8d9-de2f-3da3-a5e5-1adcab0bc542",

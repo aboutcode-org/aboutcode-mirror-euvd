@@ -3,12 +3,12 @@
   "enisaUuid": "13a6cdeb-5d97-3e24-b86d-a98f866038de",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: mt76: mt7996: upload only the keys of the link being set up\n\nmt7996_vif_link_add() and mt7996_vif_link_destroy() walk the vif keys\nthrough mt7996_key_iter(), which passes every group key to\nmt7996_set_hw_key() for the link being set up. On an MLD interface each\ngroup key belongs to one link, as key->link_id says, so a new link gets\nthe GTK and BIGTK of the other links written to its group WTBL entry,\nand its hw_key_idx set to their key index.\n\nSkip keys that belong to a different link, as mt7996_set_key() already\ndoes for keys that mac80211 installs.",
   "datePublished": "Nov 30, 2026, 1:35:14 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:14 PM",
+  "dateUpdated": "Dec 21, 2026, 8:23:06 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/2c92a8598c76afaec4aeb50de7144e28b714b431\nhttps://git.kernel.org/stable/c/a27f261f035480f99b9dc39659b8892498d07a21\nhttps://git.kernel.org/stable/c/2ec14ab42dfd195976bd834fecbcea00ae7da600\n",
   "aliases": "GHSA-8xhx-64f9-wmj7\nCVE-2026-139490\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "5eaee6b9-1bea-3e1f-bd4a-fc5cfc25eac7",
@@ -51,14 +51,14 @@
       "product_version": "eddc7286f6bbf574f8ab22cdf2afd349a893b447 <2c92a8598c76afaec4aeb50de7144e28b714b431"
     },
     {
-      "id": "b4b584e5-1180-38c0-9a05-30c0cd4ac45e",
+      "id": "9ae309a9-1df8-36c8-914b-d858be720dea",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "b8283b42-9c7a-394d-a027-7684186dbea3",

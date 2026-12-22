@@ -3,7 +3,7 @@
   "enisaUuid": "cdf278b4-e07b-36f1-be0d-0ac975716eec",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nBluetooth: MGMT: Fix use-after-free in mgmt_powering_down()\n\nmgmt_powering_down() looked up the Set Powered command and read its\nparameters after mgmt_pending_find() dropped mgmt_pending_lock, so the\ncommand could be unlinked and freed in between. Do the lookup and read the\nparameters while holding the lock.",
   "datePublished": "Dec 7, 2026, 1:39:32 AM",
-  "dateUpdated": "Dec 14, 2026, 10:25:36 AM",
+  "dateUpdated": "Dec 21, 2026, 8:43:59 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/9c3a879617ce795067f25b964d3e5adede853e7e\nhttps://git.kernel.org/stable/c/1c3edca0f860b00c22cc030fee6a88926f76fbb8\nhttps://git.kernel.org/stable/c/7d86b2955334051af06761c7bf00675016b639b9\nhttps://git.kernel.org/stable/c/845ab50b2197c37b7a21c1190eb00a6f5c16e2f1\nhttps://git.kernel.org/stable/c/7c8dcf322b0d978c80001632c1206d5fe1ee9ba7\n",
   "aliases": "GHSA-297j-2fr4-rc54\nCVE-2026-143768\n",
@@ -49,6 +49,16 @@
         }
       },
       "product_version": "patch: 7.3.8"
+    },
+    {
+      "id": "4592fca8-023f-383f-9d4c-cb2ed3e52ad3",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "5116ad2f-a53d-349a-8a98-c1f863df1268",
@@ -99,16 +109,6 @@
         }
       },
       "product_version": "patch: 6.6.165"
-    },
-    {
-      "id": "a2ccd13a-7c6d-3558-9b90-ee114b3dd06f",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
     },
     {
       "id": "a7d02065-5153-311d-8cce-b65fe82da606",

@@ -3,12 +3,12 @@
   "enisaUuid": "b9431642-875c-31e8-b8f7-97768d356a24",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nALSA: oss: Fix deadlock at unregistering (again)\n\nThe recent code refactoring using guard() re-introduced a potential\ndeadlock at unregistering OSS device that had been fixed onceby the\ncommit 97d917879d7f (\"ALSA: oss: Fix potential deadlock at\nunregistration\").  The unregister_sound_special() call must be done\noutside the sound_oss_mutex.\n\nFix the regression by changing guard() with scoped_guard() to limit\nthe range.",
   "datePublished": "Dec 7, 2026, 1:26:57 AM",
-  "dateUpdated": "Dec 7, 2026, 1:30:15 AM",
+  "dateUpdated": "Dec 21, 2026, 8:39:25 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/79c289ebca9abdc2f8e1c46b452f6b971f4e18d5\nhttps://git.kernel.org/stable/c/b542951f567d5271564f2c55958421bfdc4c78e0\nhttps://git.kernel.org/stable/c/fecfa33d539e4efdb6eeb8aafc4260d10727dffa\nhttps://git.kernel.org/stable/c/c2893268c48ac3a8a5ee7d3d5654b95677275b5c\nhttps://git.kernel.org/stable/c/9565121f334838a6dd25dbec5b09afd3a46acf95\nhttps://git.kernel.org/stable/c/dda2d9cd1fcd9ea1e4a93657e7386fde37d7e2ba\n",
   "aliases": "CVE-2026-143485\nGHSA-6xj2-7gm6-h5hj\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "02f7a861-dd9e-363f-a39a-52e792017025",
@@ -81,16 +81,6 @@
       "product_version": "82b73b3f9592a5adc38a07f9d81cd0f3a0f41048 <79c289ebca9abdc2f8e1c46b452f6b971f4e18d5"
     },
     {
-      "id": "a2b7bc29-fb30-373c-8ed8-15a36a90001d",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
-    },
-    {
       "id": "c01c82d0-ee12-3de8-b93d-37c017ae547e",
       "product": {
         "name": "Linux",
@@ -119,6 +109,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "d2113625-381c-3d84-b010-c18ee7855c41",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "e1ab7769-f24f-3f9a-b1ce-dfb3960aabbd",

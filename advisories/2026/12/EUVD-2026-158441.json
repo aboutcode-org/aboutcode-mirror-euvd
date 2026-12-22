@@ -3,14 +3,14 @@
   "enisaUuid": "938a2baf-0351-3c24-a4af-7d555ec7ee73",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/xe: Hold a fence reference while waiting for migration\n\nxe_migrate_wait() reads m->fence without job_mutex, while migration\nsubmissions replace the pointer and drop the previous reference under\nthat mutex. A concurrent replacement could leave the waiter accessing\na fence whose reference has been released.\n\nTake a fence reference under job_mutex, then wait and release\nthe reference outside the lock. This protects the snapshot without holding\nthe submission mutex throughout the wait. Callers must still quiesce\nsubmissions when they require the migration context to be idle.\n\n\n(cherry picked from commit bf8dbfda7968df072e703d8742d6f53d733af71e)",
   "datePublished": "Dec 16, 2026, 4:02:26 PM",
-  "dateUpdated": "Dec 17, 2026, 3:11:02 PM",
+  "dateUpdated": "Dec 21, 2026, 8:47:15 AM",
   "baseScore": 7.8,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
   "references": "https://git.kernel.org/stable/c/70c2410625297c38415818e8d6c0bbd911ac330c\nhttps://git.kernel.org/stable/c/07e7791c0ae0fd0fd1b9faba87064f6aefa51519\nhttps://git.kernel.org/stable/c/5f5aaabebc9c94e870ee18a811bf06c80d7ff52f\nhttps://git.kernel.org/stable/c/9380796af998e82fc9165ccd98c6876a1afddac3\n",
   "aliases": "CVE-2026-146082\nGHSA-mvqw-phr4-vrmq\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
     {
       "id": "3f8c2ae3-56c2-317b-ab96-cb4ce0d53d40",
@@ -63,16 +63,6 @@
       "product_version": "patch: 6.18.68"
     },
     {
-      "id": "7086db26-a75a-3f77-a3c0-e20b84db71ce",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
-    },
-    {
       "id": "962b3c96-26f6-3bf9-acd8-2dae12d79b7e",
       "product": {
         "name": "Linux",
@@ -81,6 +71,16 @@
         }
       },
       "product_version": "dd08ebf6c3525a7ea2186e636df064ea47281987 <70c2410625297c38415818e8d6c0bbd911ac330c"
+    },
+    {
+      "id": "9dd5497b-a1b9-38bc-a881-938d5259d5be",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "b41d6e5d-8a3a-3c8f-a1a5-dfca2b985cb0",

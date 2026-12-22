@@ -3,23 +3,13 @@
   "enisaUuid": "1e0386db-7e15-3981-b5ee-5263614f7c65",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndmaengine: ste_dma40: Init hardware before registration\n\nd40_probe() enables the interrupt handler and registers DMAengine devices\nbefore calling d40_hw_init(). An interrupt pending from the bootloader can\ntherefore reach the handler while the hardware interrupt state is not\ninitialized and channel lookup entries are empty. The handler deliberately\ndoes not acknowledge an interrupt for an unknown channel, so a level IRQ\ncan retrigger continuously.\n\nInitialize the hardware and set the DMA segment limit before requesting\nthe IRQ or registering DMAengine devices. d40_hw_init() clears pending\nlogical and physical interrupt status, so request_irq() can enable the\nline normally after the hardware state is initialized.\n\nThis ensures that the handler and clients only observe initialized\nhardware.",
   "datePublished": "Nov 30, 2026, 1:35:27 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:27 PM",
+  "dateUpdated": "Dec 21, 2026, 8:23:29 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/014d760d97b783fef611687967d426aed1195181\nhttps://git.kernel.org/stable/c/cfb611e6689216cbb2f0bc0eb3574d043936dd81\nhttps://git.kernel.org/stable/c/1d740ca0378406ded93898b39138f36d51647d3c\nhttps://git.kernel.org/stable/c/ffd583a734dc4bdafb9e18d9aa48b6efafd1a628\n",
   "aliases": "GHSA-327g-fq88-qjcq\nCVE-2026-139515\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
-    {
-      "id": "01bd9e45-334c-3a53-8d75-58409dd12ba6",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
     {
       "id": "0bac737a-5b77-358e-93f5-8184d8207160",
       "product": {
@@ -109,6 +99,16 @@
         }
       },
       "product_version": "patch: 6.18.65"
+    },
+    {
+      "id": "e81bfecb-4e5c-307e-a5ed-7cf5b080fd4c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

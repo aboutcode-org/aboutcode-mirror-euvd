@@ -3,12 +3,12 @@
   "enisaUuid": "3d16cd0c-bd2a-3b31-96f1-1ebac1945152",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: rtl28xxu: fix SDR platform device leak\n\nrtl2832u_tuner_attach() registers an rtl2832_sdr platform device, but\ndoes not unregister it if no driver is bound. It also does not take a\nreference on the bound driver module.\n\nUnregister the platform device when no driver is bound or the module\nreference cannot be acquired. Drop the module reference in\nrtl28xxu_tuner_detach() before unregistering the device.\n\nThe issue was identified by a static analysis tool I developed and\nconfirmed by manual review.",
   "datePublished": "Nov 30, 2026, 1:26:16 PM",
-  "dateUpdated": "Nov 30, 2026, 1:26:16 PM",
+  "dateUpdated": "Dec 21, 2026, 8:14:01 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/81796d0b0649aa91d25673e7fafdfbf024dc5959\nhttps://git.kernel.org/stable/c/0996f38a828777b8b855c68933340b206d09ec41\nhttps://git.kernel.org/stable/c/e0c57a937c4cf57ee241d744cb787b113889bd8f\nhttps://git.kernel.org/stable/c/ab2772b2d5771d45c6b84d4e3ef0c754dc57cca7\nhttps://git.kernel.org/stable/c/65939ff0f95451078879bfafaff83266ed4c5095\nhttps://git.kernel.org/stable/c/e4686b15bb97fe56231b12dcc309b68d1e586775\nhttps://git.kernel.org/stable/c/dd3af412de04c5253ff863c295ff53cd7628d4dd\nhttps://git.kernel.org/stable/c/083a92996598a5080965f1baa84175082e14a45b\n",
   "aliases": "GHSA-rc44-7h7j-h59p\nCVE-2026-138927\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.23,
   "enisaIdProduct": [
     {
       "id": "09f43d43-e08c-38be-ab19-0d4beb08e09e",
@@ -81,16 +81,6 @@
       "product_version": "patch: 6.12.117"
     },
     {
-      "id": "6b0b2822-cf74-31a0-95a9-3035b533cba9",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "7079d5d6-6ebf-34ed-8832-bbaeaf7a744a",
       "product": {
         "name": "Linux",
@@ -129,6 +119,16 @@
         }
       },
       "product_version": "patch: 6.6.163"
+    },
+    {
+      "id": "b81b63fd-16d4-3db3-9bfc-948fe5645e2a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "bcb3076e-f09b-35bf-8a32-52dfac021d47",

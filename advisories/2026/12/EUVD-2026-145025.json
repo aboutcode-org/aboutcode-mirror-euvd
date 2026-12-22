@@ -3,12 +3,12 @@
   "enisaUuid": "b760f63b-7355-3b72-96e6-1011a5ac1c53",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: rsi: Skip TX aggregation setup for non-QoS frames\n\nWhen transmitting a non-QoS unicast frame to a station in AP mode,\nrsi_core_xmit() assigns IEEE80211_NONQOS_TID (16) to tid. The station\nlookup succeeds, allowing tid to index start_tx_aggr[], which has only\nIEEE80211_NUM_TIDS (16) elements. This causes an out-of-bounds read and,\nif the value read is zero, an out-of-bounds write.\n\nOnly access the aggregation state for tids below IEEE80211_NUM_TIDS,\nexcluding the non-QoS sentinel from TX aggregation setup.\n\nFound by Linux Verification Center (linuxtesting.org) with SVACE.",
   "datePublished": "Dec 5, 2026, 1:25:14 AM",
-  "dateUpdated": "Dec 5, 2026, 1:25:14 AM",
+  "dateUpdated": "Dec 21, 2026, 8:38:32 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/ea70ee0d4d5626703569f6daf47231c39aa8e674\nhttps://git.kernel.org/stable/c/5b11d0b1a04e09e74b9a7a2d61e438fee079ac10\nhttps://git.kernel.org/stable/c/3ae8aa12e8648a9a8dc8c44a0b8384c201800c79\nhttps://git.kernel.org/stable/c/e4deeded5cd41bc16ac258ebf4c626953bc893a8\nhttps://git.kernel.org/stable/c/f5c3c96c2d736299383c3d162f4e5f71f5acb31b\nhttps://git.kernel.org/stable/c/fe21e3acd4ba27e33d0d14eab902d5aca0867484\nhttps://git.kernel.org/stable/c/a2afdca7efb24989122771f94cccf2312d0f2720\nhttps://git.kernel.org/stable/c/71f756a4c064b0312f46617c20893ecc17c332e4\n",
   "aliases": "GHSA-hxxc-qqhq-3jh3\nCVE-2026-143428\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
     {
       "id": "0f4ee2bc-33af-3a11-963b-a1d32687eee0",
@@ -39,6 +39,16 @@
         }
       },
       "product_version": "patch: 5.15.226"
+    },
+    {
+      "id": "2a82362f-c167-3250-8e1d-6367d523a6ba",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "3692213f-55a6-3ff1-bdf3-ede7c253bca7",
@@ -139,16 +149,6 @@
         }
       },
       "product_version": "patch: 6.12.118"
-    },
-    {
-      "id": "c7ec6731-db81-3bb4-a02c-2b71b9a96d4d",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
     },
     {
       "id": "d81ad7c6-7d87-3fbb-941e-704c33213ce3",

@@ -3,12 +3,12 @@
   "enisaUuid": "dd855963-623f-3b04-b618-dcfd21184b47",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nirqchip/gic-v3-its: Don't WARN on LPI free allocation failure\n\nfree_lpi_range() cannot give LPIs back to the allocator without\nallocating a struct lpi_range to describe the freed range, so it\nreturns -ENOMEM (its only failure mode) when that allocation fails,\nand its_lpi_free() turns this into a WARN_ON().\n\nsyzbot triggers the WARN_ON() by injecting a slab allocation failure\non device teardown, which with panic_on_warn becomes a panic:\n\n  WARNING: drivers/irqchip/irq-gic-v3-its.c:2251 at its_msi_teardown+0x3a4/0x424\n   its_msi_teardown+0x3a4/0x424\n   msi_remove_device_irq_domain+0x16c/0x27c\n   msi_device_data_release+0x38/0x9c\n\nThe failure is transient and the consequence benign: the freed range\nis simply never returned to the allocator. This does not warrant a\nWARN_ON() backtrace, so log a rate-limited error instead.",
   "datePublished": "Dec 3, 2026, 3:26:05 AM",
-  "dateUpdated": "Dec 3, 2026, 3:26:05 AM",
+  "dateUpdated": "Dec 21, 2026, 8:30:32 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/be3d38a4c66222147b5277206722da1566664924\nhttps://git.kernel.org/stable/c/124e3b5b888921347d6469e348b7d8e8d62cbdf5\nhttps://git.kernel.org/stable/c/5b216a3a529b2c941d6ee63f4448ae6b3cdd7675\nhttps://git.kernel.org/stable/c/6c6985a97775849a1d0caf960e9c4b768822ade4\nhttps://git.kernel.org/stable/c/91e432404401cbbb64277856325c7acd9ab37dc9\nhttps://git.kernel.org/stable/c/03df2e1a5f9355dd8b49e9e01dbb173e4dfb30e8\nhttps://git.kernel.org/stable/c/aba40e988b10a0dc847894e62d6b9ab6929bdff3\nhttps://git.kernel.org/stable/c/135d9e67f7ab4f261c2157ee2de1f93a4de39a41\n",
   "aliases": "GHSA-xpf8-mqr3-68fx\nCVE-2026-142931\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
     {
       "id": "03c9f939-e485-3d58-a3e8-2d9a84c2e758",
@@ -71,6 +71,16 @@
       "product_version": "patch: 6.6.163"
     },
     {
+      "id": "54a58545-477e-3d18-b902-7f6be51e327a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "59b03203-b991-3f9e-9cfd-8a3b0d7d58e9",
       "product": {
         "name": "Linux",
@@ -109,16 +119,6 @@
         }
       },
       "product_version": "880cb3cddd164128522146d1c087fbd1811ed0cc <03df2e1a5f9355dd8b49e9e01dbb173e4dfb30e8"
-    },
-    {
-      "id": "8928e93f-39c4-3ca8-a4d7-a4b9a4d68523",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "997affa1-752b-3c3d-8f8b-bcaf07ee21ae",

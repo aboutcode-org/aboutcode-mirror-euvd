@@ -3,12 +3,12 @@
   "enisaUuid": "dc9a8fe6-8a2f-358e-bae0-04893473645d",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: chips-media: wave5: Handle polling IRQ thread failure\n\nWhen falling back to polling mode, wave5_vpu_probe() does not check the\nreturn value of kthread_run().  On failure, dev->irq_thread holds an\nerror pointer instead of a valid task pointer.\n\nBoth the probe error path and the remove path only check\ndev->irq_thread against NULL before calling kthread_stop() on it, so an\nerror pointer passes the check and kthread_stop() crashes on it.\n\nCheck the kthread_run() result, clear dev->irq_thread and unwind the\nprobe on failure.",
   "datePublished": "Nov 30, 2026, 1:26:10 PM",
-  "dateUpdated": "Nov 30, 2026, 1:26:10 PM",
+  "dateUpdated": "Dec 21, 2026, 8:13:50 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/5c3762f905d1d3488cbf856ec786680dc851b16e\nhttps://git.kernel.org/stable/c/b683d0501f8b74f705d776c0b6551a7d8f24f381\nhttps://git.kernel.org/stable/c/b981241852228f15e6f5c598ffa32074a7af1d21\nhttps://git.kernel.org/stable/c/1d563e3d718a1c7c16355843374fbdd4c798ac66\n",
   "aliases": "GHSA-mjv9-294h-ccrh\nCVE-2026-138916\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "063a513e-d514-327d-b84a-283a445de3de",
@@ -59,6 +59,16 @@
         }
       },
       "product_version": "7.0"
+    },
+    {
+      "id": "6dc1a950-7c1e-3207-9f98-ce3a9451fd63",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "ab79c12a-1684-3ac7-a5cc-ad6a7e552f2a",
@@ -139,16 +149,6 @@
         }
       },
       "product_version": "6.19.6 <6.20"
-    },
-    {
-      "id": "fdcbc1c8-3c46-3d3f-9dcf-3cbb92a643d3",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     }
   ],
   "enisaIdVendor": [

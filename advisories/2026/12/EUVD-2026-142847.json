@@ -3,12 +3,12 @@
   "enisaUuid": "e6f88193-1c3a-30ed-b543-2e091c0d605b",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ntun: disallow setting IEEE 802.15.4 and 6LoWPAN link types via TUNSETLINK\n\nA userspace application can set the link type of a TUN/TAP interface\nto ARPHRD_IEEE802154, ARPHRD_IEEE802154_MONITOR, or ARPHRD_6LOWPAN\nvia ioctl(fd, TUNSETLINK, arg) because tun_get_addr_len() explicitly\nrecognized these types.\n\nHowever, TUN devices cannot function as genuine IEEE 802.15.4 or 6LoWPAN\ninterfaces:\n\n1. They lack wpan_phy, channels, PAN IDs, and MLME operations, and tun\n   never initializes dev->ieee802154_ptr or dev->ml_priv. When an\n   unprivileged user creates a TUN interface in a user+net namespace,\n   changes its link type to ARPHRD_IEEE802154, and issues a netlink dump\n   request (such as IEEE802154_LLSEC_LIST_KEY),\n   ieee802154_llsec_dump_table() unconditionally dereferences\n   dev->ieee802154_ptr / ieee802154_mlme_ops(dev), triggering a supervisor\n   null-pointer dereference / general protection fault. Similar\n   dereferences occur across net/ieee802154/nl-phy.c (ieee802154_del_iface)\n   and net/ieee802154/socket.c.\n\n2. Similarly, the 6LoWPAN subsystem assumes via lowpan_dev(dev) that\n   netdev_priv(dev) is struct lowpan_dev. On a TUN device, netdev_priv(dev)\n   is struct tun_struct. On netdev events (such as NETDEV_DOWN in\n   net/6lowpan/core.c:lowpan_device_event), it clears bits in\n   lowpan_dev(dev)->ctx.table flags, which corrupts private memory inside\n   tun_struct.\n\nRather than scattering checks across subsystems, fix the issue at the\nsource: disallow setting ARPHRD_IEEE802154, ARPHRD_IEEE802154_MONITOR, and\nARPHRD_6LOWPAN via TUNSETLINK by returning -EINVAL. Cast arg to unsigned\nshort in the comparison to prevent upper-bit truncation bypasses (e.g.\narg = ARPHRD_IEEE802154 | 0x10000).",
   "datePublished": "Dec 3, 2026, 9:20:23 AM",
-  "dateUpdated": "Dec 6, 2026, 12:39:08 AM",
+  "dateUpdated": "Dec 21, 2026, 8:34:49 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/a14e17f92708a235eaef8b1a124c5aa2009f8402\nhttps://git.kernel.org/stable/c/e02b546a2b73f29a95cbf9ad940cb132153cb1a6\nhttps://git.kernel.org/stable/c/b8745d8bc728b3cf8392cabbd084fca3f275670d\nhttps://git.kernel.org/stable/c/b164fc265b98a3c4e3d18f48cd51cba610732e18\nhttps://git.kernel.org/stable/c/f85bd794ec1216f949e69d94e81ff6badb8458a7\nhttps://git.kernel.org/stable/c/39b3b79e44b7c6b46afc396d1dd369795ce14f13\nhttps://git.kernel.org/stable/c/ff1b1793e879b5f91ffceb575346f5a4bac88118\nhttps://git.kernel.org/stable/c/968f2b94a5964b75d9c0da84523e42530c1891f0\n",
   "aliases": "CVE-2026-143197\nGHSA-2wjr-9h9p-5hvj\n",
   "assigner": "Linux",
-  "epss": 0.18,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "0529975e-2e45-36fb-882d-8087ec7abef3",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "patch: 7.3.7"
-    },
-    {
-      "id": "05d905bb-36f9-35ea-9865-57940e39b815",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
     },
     {
       "id": "080de0f0-bad5-3410-98cf-de4b55d2342e",
@@ -69,6 +59,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "42deee80-f3f9-38e6-a8b0-b8ee80b3e62f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "4e1ac841-2053-386e-9ca6-b1ee26b1e555",

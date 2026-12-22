@@ -3,12 +3,12 @@
   "enisaUuid": "6a36c2c9-334d-37c7-92d8-815e7eb3445b",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: wwan: iosm: validate msg_head before indexing msg_ring\n\nipc_protocol_free_msg_get() reads msg_head from shared memory and\nuses it directly as an index into msg_ring[]. If the head is out\nof range, the subsequent memset() writes beyond the message ring.\n\nValidate head against IPC_MEM_MSG_ENTRIES before using it as an\nindex. The ring is a circular buffer, so a value outside the valid\nrange indicates a corrupted head pointer; report the error and fail\nthe allocation instead of writing out of bounds.",
   "datePublished": "Nov 30, 2026, 1:18:38 PM",
-  "dateUpdated": "Nov 30, 2026, 1:18:38 PM",
+  "dateUpdated": "Dec 21, 2026, 9:01:38 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/849c7dd9265b4b9c368e55b22a914a5d9d1dd9ee\nhttps://git.kernel.org/stable/c/6375485ab416c504bc4ed0c29ec09a2427bebe39\nhttps://git.kernel.org/stable/c/c8391d2e89b809d07c980680a385efed54d90f9a\nhttps://git.kernel.org/stable/c/e2730951db372af27810e7506121b3715459910f\nhttps://git.kernel.org/stable/c/7511c1c4baa944dd73f724566bf78abf15944502\nhttps://git.kernel.org/stable/c/3f57fc88f13d89e1e7a24af5a46c0e6ab680ce56\nhttps://git.kernel.org/stable/c/46cbf85155e5451b6682ea0c17bc62ec564aec36\n",
   "aliases": "CVE-2026-99957\nGHSA-56w7-xjww-x7h8\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.32,
   "enisaIdProduct": [
     {
       "id": "11767210-4d94-3703-8d7d-d7e6fdfcbace",
@@ -131,16 +131,6 @@
       "product_version": "patch: 6.1.193"
     },
     {
-      "id": "c8cec76b-5241-35b7-9a18-a75ac1811b02",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "dd8a7122-ae39-32f6-9843-3046d277b6ae",
       "product": {
         "name": "Linux",
@@ -169,6 +159,16 @@
         }
       },
       "product_version": "64516f633bfd2f576f3a18fe72184595367d11bf <c8391d2e89b809d07c980680a385efed54d90f9a"
+    },
+    {
+      "id": "f6ce5262-1e27-31a4-af1c-4ee5fc577986",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

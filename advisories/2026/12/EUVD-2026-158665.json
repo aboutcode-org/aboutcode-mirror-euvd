@@ -3,23 +3,13 @@
   "enisaUuid": "477bf65d-559b-34ed-83fd-c7fbc20b4077",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnetfilter: xt_IDLETIMER: restrict to init_net\n\nIDLETIMER keeps its timer registry, reference counts, and sysfs files in\nmodule-global state, while Xtables invokes checkentry and destroy for\nrules in individual network namespaces. A matching label from another\nnamespace can therefore reuse and control an existing timer.\n\nThe sysfs interface is global and cannot represent per-namespace labels\nwith the current target design. Reject IDLETIMER rules outside init_net\nso that global state stays in the namespace it was built for.",
   "datePublished": "Dec 16, 2026, 4:02:00 PM",
-  "dateUpdated": "Dec 16, 2026, 4:02:00 PM",
+  "dateUpdated": "Dec 21, 2026, 8:46:30 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/a1e390eef59a7b4064d04b8956c62d5f53e83e7e\nhttps://git.kernel.org/stable/c/a5b75c1254be9ff5929e0b49c96c22445b238cee\nhttps://git.kernel.org/stable/c/0b8514dc089e1807c5258da4b48bcf06c409823d\nhttps://git.kernel.org/stable/c/f69d230be264e528d1ef9adaa7e62d7b4eb4deef\nhttps://git.kernel.org/stable/c/cf9f95d0e6464c12556f65b5d5f06fdb02a951b2\nhttps://git.kernel.org/stable/c/9f841ee30156dbfa9c3f4430be49c0ec4a5da6b0\n",
   "aliases": "CVE-2026-146035\nGHSA-2ff7-rhxc-qf8w\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
-    {
-      "id": "03baa9e5-14d8-35c7-80ba-492736f0dcb0",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
-    },
     {
       "id": "180fc191-f4c5-3215-9019-1e651c7b19c3",
       "product": {
@@ -149,6 +139,16 @@
         }
       },
       "product_version": "2.6.36"
+    },
+    {
+      "id": "fc7ce367-7e7f-325b-aa46-ee3bc6fae059",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

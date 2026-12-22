@@ -3,13 +3,23 @@
   "enisaUuid": "60fb44bc-3d9c-3e0f-b561-b970072b11bb",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndm-raid: fix use-after-free in raid_dtr()\n\nraid_dtr() currently flushes event_work only if work_pending() is true.\nThis is insufficient because once a worker has dequeued the work, the\nPENDING bit is cleared while do_table_event() is still running. In that\nwindow raid_set_free() can free the raid_set, leading to a\nuse-after-free when do_table_event() accesses rs->ti->table.\n\nFlush event_work whenever it has been initialized, so raid_set is not\nfreed while the event handler is still running. The .func guard skips the\nflush for mddev instances where INIT_WORK has not run yet.",
   "datePublished": "Dec 3, 2026, 9:17:45 AM",
-  "dateUpdated": "Dec 3, 2026, 9:17:45 AM",
+  "dateUpdated": "Dec 21, 2026, 8:31:49 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/abcf294055516f8e494c04b8731e569ee623be38\nhttps://git.kernel.org/stable/c/178d1d3260c97ab6eabc9b9c0e07ebec2c5c9936\nhttps://git.kernel.org/stable/c/e8860e5773569fa297e1906747e770b7afe8bea4\nhttps://git.kernel.org/stable/c/46af2c975958119290ddcd984a98491966123a7b\n",
   "aliases": "CVE-2026-143011\nGHSA-vv57-gmwq-g7qw\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.35,
   "enisaIdProduct": [
+    {
+      "id": "220ed45d-c755-3caf-8919-23e14d255201",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "5e281fef-f400-3074-ba06-627a2cf7cb69",
       "product": {
@@ -19,16 +29,6 @@
         }
       },
       "product_version": "patch: 6.18.66"
-    },
-    {
-      "id": "713667b8-72da-381c-ab2a-4a8cffbd65b2",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
     },
     {
       "id": "7839a160-aad0-35e6-aea9-f15ec0d432d0",

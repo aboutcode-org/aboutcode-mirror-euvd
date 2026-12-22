@@ -3,12 +3,12 @@
   "enisaUuid": "6c39479d-ef49-3f07-86d9-d5b4b1e445fe",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nALSA: core: Add missing barriers for power_ref vs card->shutdown\n\nsnd_power_ref_and_wait() increments card->power_ref and then reads\ncard->shutdown (and the power state) locklessly, while\nsnd_card_disconnect() sets card->shutdown and then waits for\npower_ref to drop to zero via snd_power_sync_ref().  Due to the\nmissing barrier on both sides, the caller proceeds with shutdown still\nseen as false, while the disconnect side sees a zero refcount and\ncontinues tearing down incorrectly.\n\nFor addressing the potential race, add smp_mb__after_atomic() after\nthe refcount increment and smp_mb() before snd_power_sync_ref() in\nsnd_card_disconnect().",
   "datePublished": "Nov 30, 2026, 1:35:07 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:07 PM",
+  "dateUpdated": "Dec 21, 2026, 8:22:54 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/e5e75bdff6b152b5c9c5f749ab0c9d54d1c2eb53\nhttps://git.kernel.org/stable/c/cc27f8fcf2189471008f427df50a2023e874326f\nhttps://git.kernel.org/stable/c/4d94838df883a4719b977ad77ff975b1279ebb91\nhttps://git.kernel.org/stable/c/01e055fb891fc8520763fa87d8d07e04efedabb8\nhttps://git.kernel.org/stable/c/08f87d507bbc59e099ac3620c4c73109b9e2b0dc\nhttps://git.kernel.org/stable/c/a6913835735469751f56473f5212eb291a4805e7\n",
   "aliases": "CVE-2026-139478\nGHSA-r9hc-gwvc-fh7x\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "010cb8e3-3eef-3458-9bf5-05a9e81dc09f",
@@ -41,6 +41,16 @@
       "product_version": "patch: 6.1.193"
     },
     {
+      "id": "38bef0ae-9bc7-3ef7-a3c0-28abfa33a7bf",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "53475dae-cc70-3d71-89ed-dfd87a69efec",
       "product": {
         "name": "Linux",
@@ -59,16 +69,6 @@
         }
       },
       "product_version": "e94fdbd7b25d87e64688bb109e2c550217a4c879 <a6913835735469751f56473f5212eb291a4805e7"
-    },
-    {
-      "id": "80f5c18d-0600-3176-98d4-d2f355ac2fc7",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "81f4fc3d-16b0-32c0-823d-383dd037a1f2",

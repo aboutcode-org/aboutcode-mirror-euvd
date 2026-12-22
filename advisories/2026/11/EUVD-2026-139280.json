@@ -3,12 +3,12 @@
   "enisaUuid": "862f93fc-f871-306f-96e8-36422d19b14f",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nRDMA/rtrs-clt: Don't WARN on unexpected info-response opcode\n\nThe info-response receive is posted for a SEND.  The completion\nopcode comes from the peer, so RDMA WRITE with Immediate is a\nlegal WC on that WQE even though it violates the RTRS handshake.\n\nWARN_ON(wc->opcode != IB_WC_RECV) treats that peer-controlled\nfield as an internal invariant and panics with panic_on_warn.\nTreat a non-SEND completion as a handshake failure: log it and\nkeep the existing CONNECTING_ERR cleanup.",
   "datePublished": "Nov 30, 2026, 1:36:00 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:00 PM",
+  "dateUpdated": "Dec 21, 2026, 8:24:26 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/ccf7067072e77da46f0761da170a3f14e16e70b2\nhttps://git.kernel.org/stable/c/eadeba756b4c7596939e389e93be828733b5d5b8\nhttps://git.kernel.org/stable/c/52f8a6c787c64584c75f6d7e292afe831887bfb8\nhttps://git.kernel.org/stable/c/f42a2ca5d8ff881f28ac868c5d78d625e1e0fdec\nhttps://git.kernel.org/stable/c/35544a0a53d69d95611e8d0a6bf4aade8c498503\nhttps://git.kernel.org/stable/c/59af3e37eda7a1ac6491039a82b056f906a2cf78\nhttps://git.kernel.org/stable/c/49c5691ad76f000e66c4f2635d5f196db5d038f9\n",
   "aliases": "CVE-2026-139574\nGHSA-8m6f-3xqg-fgvq\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "0ada1969-0b9a-36b3-b41e-9b1f20199c2a",
@@ -161,14 +161,14 @@
       "product_version": "5.8"
     },
     {
-      "id": "fc9bcd10-4362-3a28-a982-dc3b729ad083",
+      "id": "eee08082-98d8-373b-a466-e5e08b0489e4",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

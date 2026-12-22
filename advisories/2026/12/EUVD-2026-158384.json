@@ -3,12 +3,12 @@
   "enisaUuid": "478f669a-6e32-34dd-87e5-c3cc86b69d10",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nntfs: avoid overflow when limiting attribute read length\n\nntfs_inode_attr_pread() limits a read to the attribute size using\npos + count. A large count can overflow the signed sum and bypass\nthe attribute EOF boundary check. Compare count with isize - pos\ninstead, after validating pos, so the read length limit cannot wrap.",
   "datePublished": "Dec 16, 2026, 3:17:52 PM",
-  "dateUpdated": "Dec 16, 2026, 3:17:52 PM",
+  "dateUpdated": "Dec 21, 2026, 8:45:21 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/e7ed79cf55cdb9cf2e9e917bec9dfe3898c435c0\nhttps://git.kernel.org/stable/c/4b927614d92d7326f265d22b50ba7b4a33966e48\n",
   "aliases": "CVE-2026-145963\nGHSA-5gg4-6p63-f3h2\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.36,
   "enisaIdProduct": [
     {
       "id": "14a1b903-af12-31bd-b6a9-691069fc7b04",
@@ -41,14 +41,14 @@
       "product_version": "patch: 7.3.7"
     },
     {
-      "id": "7e7ac2a1-347f-32de-8c52-b441835cf8bb",
+      "id": "c570f603-0ee0-3cb6-998e-f8b6f203d7a0",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc2"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "d21ca8b3-b81d-39fa-8cf3-e91356f45b87",

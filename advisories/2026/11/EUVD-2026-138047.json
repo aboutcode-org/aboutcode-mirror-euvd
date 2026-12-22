@@ -3,12 +3,12 @@
   "enisaUuid": "cb714e93-2a41-376e-94b2-133ca3d9ada2",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nfs/ntfs3: validate $SDH entry size in ntfs_insert_security\n\nntfs_insert_security() walks the $Secure::$SDH index and reads\ne->sec_hdr.size for every entry returned by indx_find()/indx_find_sort().\nThose only guarantee the NTFS_DE envelope (e->size), so a crafted $SDH\nentry shorter than a full NTFS_DE_SDH at the tail of an index buffer makes\nthe read of e->sec_hdr.size run past the allocation. Triggerable by an\nunprivileged setxattr(2) on a crafted NTFS image.\n\n  BUG: KASAN: slab-out-of-bounds in ntfs_insert_security (fs/ntfs3/fsntfs.c:2148)\n  Read of size 4 at addr ffff88800fa1de00 by task exploit/142\n   ntfs_insert_security (fs/ntfs3/fsntfs.c:2148)\n   ntfs_setxattr (fs/ntfs3/xattr.c:947)\n   __vfs_setxattr (fs/xattr.c:223)\n   __vfs_setxattr_noperm (fs/xattr.c:257)\n   vfs_setxattr (fs/xattr.c:344)\n   filename_setxattr (fs/xattr.c:690)\n   path_setxattrat (fs/xattr.c:734)\n   __x64_sys_setxattr (fs/xattr.c:764)\n   [...]\n  The buggy address is located 0 bytes to the right of\n   allocated 512-byte region [ffff88800fa1dc00, ffff88800fa1de00)\n\nStop the scan when an entry is too small to hold a SECURITY_HDR.",
   "datePublished": "Nov 30, 2026, 7:52:17 AM",
-  "dateUpdated": "Nov 30, 2026, 7:52:17 AM",
+  "dateUpdated": "Dec 21, 2026, 8:59:08 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/490a45af61b15d7332a65da8ba9f083be8e9a026\nhttps://git.kernel.org/stable/c/b2e32ac588a0b8a4587220272ef23fcb02525d70\nhttps://git.kernel.org/stable/c/f737853873c851ad05b872aa5fb72073bb13abba\nhttps://git.kernel.org/stable/c/6ae7bbe6fa26979ebb9cdfe0045aa386ed0c7c9c\nhttps://git.kernel.org/stable/c/f846664707c9e9d6845a2c3b0d106e6b4808cd2e\nhttps://git.kernel.org/stable/c/4dcebebc651bb2e6af064d464e0b357c77a8800f\nhttps://git.kernel.org/stable/c/5b76487f94dacc2884135ce9a7bda61ce7ffa209\n",
   "aliases": "CVE-2026-99814\nGHSA-f994-2p5g-9wjv\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.28,
   "enisaIdProduct": [
     {
       "id": "06b6ce02-c659-3203-a2e6-d7803a817bf4",
@@ -69,6 +69,16 @@
         }
       },
       "product_version": "82cae269cfa953032fbb8980a7d554d60fb00b17 <490a45af61b15d7332a65da8ba9f083be8e9a026"
+    },
+    {
+      "id": "8ccec739-9164-3d2f-a776-c8ba147643fc",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "9a258f56-ddbb-39a3-9792-a0cb827f5b53",
@@ -149,16 +159,6 @@
         }
       },
       "product_version": "patch: 6.6.163"
-    },
-    {
-      "id": "f33bde22-0921-36e7-bce1-4d0c3df1bb2a",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "f62747ff-07a3-362c-9fa8-8e9149100e2b",

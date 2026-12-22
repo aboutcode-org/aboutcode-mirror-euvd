@@ -3,12 +3,12 @@
   "enisaUuid": "16cc330e-a4b6-3502-af6e-67f1b9442607",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ninet: reject unhashed sockets during timewait purge\n\nA shared ehash can retain a stale pointer that is recycled as an\nunhashed SYN-cookie request from another dead namespace. The namespace\nrecheck alone accepts that request, and\ninet_csk_reqsk_queue_drop_and_put() can then operate on an uninitialized\ntimer.\n\nThis is the inet_twsk_purge() counterpart of the validation added for\nestablished lookups. Recheck the nulls node after taking the reference.\nIf it is unhashed, drop the reference and restart the purge instead of\noperating on the recycled request.\n\nThis was found by review\ncommit 4e2b3ef19e0e (\"inet: reject unhashed sockets during established lookups\")",
   "datePublished": "Dec 16, 2026, 4:03:12 PM",
-  "dateUpdated": "Dec 19, 2026, 12:59:10 PM",
+  "dateUpdated": "Dec 21, 2026, 8:48:38 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/b2ad6f8e9823b5ddc3ad0a6ebc9e61a909f98b0f\nhttps://git.kernel.org/stable/c/f5396dc42c399b0546e6a986ef9a5a04afe0b5dd\nhttps://git.kernel.org/stable/c/6f5e37d1175355ce535c88207c8ccf4724595c56\nhttps://git.kernel.org/stable/c/e8f0ff0032ee14adef7e6dcd675886c813847585\nhttps://git.kernel.org/stable/c/e78a9ef5f6ede2445696cbc91ac97f0b21ec4741\nhttps://git.kernel.org/stable/c/780a1d2de86a923b0dd6fb8e1fdf4ab3fcf7b0ea\n",
   "aliases": "CVE-2026-146167\nGHSA-ph24-276x-qr59\n",
   "assigner": "Linux",
-  "epss": 0.29,
+  "epss": 0.38,
   "enisaIdProduct": [
     {
       "id": "1198daf5-ae33-3ef2-95a8-e435431e2b70",
@@ -79,6 +79,16 @@
         }
       },
       "product_version": "5.10.216 <5.11"
+    },
+    {
+      "id": "667c6d07-38b7-394e-b804-71d8ac440298",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "794561c9-9ee7-3c3f-8175-da2338bf86f8",
@@ -199,16 +209,6 @@
         }
       },
       "product_version": "patch: 6.18.68"
-    },
-    {
-      "id": "f30bfba3-6594-3a98-8e6f-4dabaa7991da",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
     },
     {
       "id": "f349e802-1e78-3ec8-b99b-acc80589ce78",

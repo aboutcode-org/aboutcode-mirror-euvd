@@ -3,12 +3,12 @@
   "enisaUuid": "38e7315b-ec7e-3a48-9934-027cba009759",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ni3c: master: Fix out-of-bounds read in DMA bounce buffer setup\n\nWhen a bounce buffer is required for DMA_TO_DEVICE transfers,\ni3c_master_dma_map_single() rounds the DMA mapping length up to a\ncache-line boundary:\n\n\tmap_len = ALIGN(len, cache_line_size());\n\nIt then allocates the bounce buffer with:\n\n\tkmemdup(buf, map_len, GFP_KERNEL);\n\nkmemdup() copies the full allocation size, causing it to read map_len\nbytes from buf even though only len bytes are valid.  This results in an\nout-of-bounds read of up to cache_line_size() - 1 bytes past the end of\nthe caller's buffer.\n\nFix the issue by allocating the bounce buffer with kzalloc() and copying\nonly len bytes from the original buffer.  The remaining bytes up to\nmap_len stay zero-filled, avoiding both the out-of-bounds read and\nexposure of unrelated memory contents to the DMA engine.",
   "datePublished": "Nov 30, 2026, 1:26:56 PM",
-  "dateUpdated": "Nov 30, 2026, 1:26:56 PM",
+  "dateUpdated": "Dec 21, 2026, 8:15:11 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/2f6a32c7a313e7d826642a57343cbba0ab202494\nhttps://git.kernel.org/stable/c/3ce1ae37eeb6a2f9206d2a0d1b6c29cdfd8a4e14\nhttps://git.kernel.org/stable/c/35b028b25451e17d63b2cd36a11a86c5e18df1b9\n",
   "aliases": "GHSA-fmxv-mxh9-hjq6\nCVE-2026-139000\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "18e7eed1-2a3f-3a84-9e41-5e367287237f",
@@ -61,16 +61,6 @@
       "product_version": "f8d9e56aeb87ce82ce8636cd176cc59b69aa0e41 <2f6a32c7a313e7d826642a57343cbba0ab202494"
     },
     {
-      "id": "e3ccf25c-7e76-35c0-8473-e03bc2660bd4",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "f199345a-26b8-30d9-b285-24a01c0adc8c",
       "product": {
         "name": "Linux",
@@ -79,6 +69,16 @@
         }
       },
       "product_version": "f8d9e56aeb87ce82ce8636cd176cc59b69aa0e41 <35b028b25451e17d63b2cd36a11a86c5e18df1b9"
+    },
+    {
+      "id": "fd854429-a7a7-34aa-933f-1e8e252cfca4",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "fe4335b9-9281-3fce-9eeb-9f9e7ff265c6",

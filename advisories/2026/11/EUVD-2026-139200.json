@@ -3,12 +3,12 @@
   "enisaUuid": "42290404-cca7-384e-bf92-694b67e612de",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: mt76: mt7915: fix thermal zone use-after-free\n\nThe thermal zone registered via devm_thermal_of_zone_register() on the\nparent device is never torn down when the phy is unregistered, so the\nthermal core can still dereference it after the phy is freed.\n\nUnregister the thermal zone alongside the cooling device in\nmt7915_unregister_thermal(). Also clear phy->tzone and phy->cdev after\nunregistering so the function is safe to call when only a subset of\nthe objects were registered, e.g. after a partially failed\nmt7915_thermal_init().\n\nWhile at it, include the band index in the thermal zone registration\nwarning to help identify which band failed on multi-band chips.",
   "datePublished": "Nov 30, 2026, 1:35:16 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:16 PM",
+  "dateUpdated": "Dec 21, 2026, 8:23:09 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/7166085c464022720d04bb4bd769de5fdb2faa44\nhttps://git.kernel.org/stable/c/9be6ee96184c3f1219f2ab023345d22268e06833\n",
   "aliases": "GHSA-8pjv-rm65-c2cq\nCVE-2026-139494\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
     {
       "id": "16ba9bac-1854-3ba2-9ae2-1c3737cd1a9a",
@@ -31,14 +31,14 @@
       "product_version": "patch: 7.3.6"
     },
     {
-      "id": "9cf0715f-1aa5-3a46-afd4-5dd3a28254dc",
+      "id": "9a682e58-5763-3c8d-8859-f4b763d6ac7f",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "d5e087e1-dc4c-3830-850d-9fa8764dc0fc",

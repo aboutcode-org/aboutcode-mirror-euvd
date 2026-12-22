@@ -3,12 +3,12 @@
   "enisaUuid": "3e8aa98c-61a8-3fd5-abad-e4f9a2b9627d",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndax: Return errors from dax_core_init()\n\ndax_core_init() returns success when either the character device\nnumber allocation or DAX bus registration fails, even though the\nerror paths have already released the initialized resources.\n\nFor modular DAX, this allows the module to remain loaded despite\nfailed initialization, leaving subsequent users and module removal\nto access resources that have already been released.\n\nReturn the error code from the failed operation so that module\nloading fails rather than reporting successful initialization\nafter the resources have been released.",
   "datePublished": "Nov 30, 2026, 1:23:29 PM",
-  "dateUpdated": "Nov 30, 2026, 1:23:29 PM",
+  "dateUpdated": "Dec 21, 2026, 8:11:38 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/66baca1a7a7b6538d8ebc9deaf43b5fe23ff2bce\nhttps://git.kernel.org/stable/c/e61f7b0641c6fbd92ae2f4654ad98e301d1fbfcd\nhttps://git.kernel.org/stable/c/ff3cfcbf8e336af110b91e6a1dd421fc21ce65b2\nhttps://git.kernel.org/stable/c/b17bfa02e55dd584f23467d89d346fd93d3f334e\nhttps://git.kernel.org/stable/c/d11e3dc0ea241ad2564444b76c585885fa5636e1\nhttps://git.kernel.org/stable/c/faef48ba428669db18c400e816f66f3446187175\nhttps://git.kernel.org/stable/c/5f5800d075bf4a8fbc0eca136b47373b5bb1b7a9\nhttps://git.kernel.org/stable/c/4da700e2cadf84a6e858391d5be51d64dcba080f\n",
   "aliases": "CVE-2026-100058\nGHSA-5wgx-fj79-rg5r\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.18,
   "enisaIdProduct": [
     {
       "id": "0d8c0f21-0cc5-3ba3-b494-6d007f343c3c",
@@ -91,16 +91,6 @@
       "product_version": "9567da0b408a2553d32ca83cba4f1fc5a8aad459 <faef48ba428669db18c400e816f66f3446187175"
     },
     {
-      "id": "5f31962c-927e-30e6-b085-10be78c58ee7",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "633a1f7c-283b-30b7-9bf3-232b72123c49",
       "product": {
         "name": "Linux",
@@ -119,6 +109,16 @@
         }
       },
       "product_version": "patch: 6.1.193"
+    },
+    {
+      "id": "90c8ca2c-c0db-30bc-ba74-ac64728eb083",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "a5571475-8dc7-3bc6-88e7-819073d168eb",

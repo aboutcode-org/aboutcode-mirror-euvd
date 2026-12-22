@@ -3,12 +3,12 @@
   "enisaUuid": "ba5e3109-cc4d-308a-a7da-1a30069263f9",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: ath12k: Free allocated CE IRQs on request_irq() failure\n\nWhen CE IRQ configuration fails, the driver does not release all IRQs\nthat were successfully requested before the failure. This can leak IRQ\nresources during probe failure.\n\nFree the previously requested CE IRQs before returning from the error\npath to ensure that partially initialized IRQ resources are properly\ncleaned up during probe failure.\n\nFactor out the CE IRQ cleanup into a helper to reuse the cleanup logic\nduring both error handling and driver teardown.\n\nAlso free CE IRQs when external IRQ configuration fails, before\nreturning from the error path.\n\nTested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1",
   "datePublished": "Nov 30, 2026, 1:37:30 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:30 PM",
+  "dateUpdated": "Dec 21, 2026, 8:27:03 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/5a29db004bc2874506f160d67fdffeff31e59ef1\nhttps://git.kernel.org/stable/c/bf9d367898c18ca14450507e6a612aaffdf83e56\nhttps://git.kernel.org/stable/c/b135c6a865df2ba72744ddc4d58370df35cb45e5\nhttps://git.kernel.org/stable/c/26d07f536fd8620cddf3e2b12acac99d31afdc29\nhttps://git.kernel.org/stable/c/12ca935af2e68447e9218a615ebbb5ff7faf1554\n",
   "aliases": "GHSA-mvj8-6fjp-r4rp\nCVE-2026-139737\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.35,
   "enisaIdProduct": [
     {
       "id": "0ffea33e-28f0-34f1-a7ca-7e72ff0efbfa",
@@ -39,6 +39,16 @@
         }
       },
       "product_version": "patch: 6.18.65"
+    },
+    {
+      "id": "70b99181-d981-3b13-87a5-1836866b9aa4",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "93ac7fbd-bf9a-32f4-9198-06d148d924c5",
@@ -79,16 +89,6 @@
         }
       },
       "product_version": "patch: 6.6.163"
-    },
-    {
-      "id": "bf665dd4-6d23-3300-90f0-cfc58b106523",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "c0be62a5-f131-306b-8b1d-7db748c82f8c",

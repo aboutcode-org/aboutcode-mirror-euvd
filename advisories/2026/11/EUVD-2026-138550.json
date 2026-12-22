@@ -3,7 +3,7 @@
   "enisaUuid": "9583764c-dcf9-3610-a1ac-d3dc0b69112a",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nxen-blkfront: Fix IO race during unplug\n\nDuring unplug, blkfront stops the hw queues and marks the disk as dead,\nthen later during removal calls del_gendisk(). However, IO issued after\nthe hw queues are stopped but before the call to del_gendisk() will be\nqueued but never handled. This causes del_gendisk() to hang forever\nwaiting for the queue refcount to drop to zero.\n\nThis can be reproduced by issuing IO during an artificial delay after\nstopping the hw queues.\n\nFix this by simply not stopping the hw queues directly. Marking the disk\nas dead already freezes the queue which prevents new requests being\nadded and it synchronously runs the hw queues to clear anything pending.\nIf the hw queues are stopped when calling blk_mark_disk_dead(), running\nthe hw queues is a no-op and can leave queued requests unprocessed.",
   "datePublished": "Nov 30, 2026, 1:25:32 PM",
-  "dateUpdated": "Dec 2, 2026, 9:21:27 AM",
+  "dateUpdated": "Dec 21, 2026, 8:12:43 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/8815f5221e993d16674bae18e4d7363f0c036adf\nhttps://git.kernel.org/stable/c/499be56511b46ad154051e202a5e9731a35a0ac0\nhttps://git.kernel.org/stable/c/b83510f2053446bc291ded824b8042e42c1febf8\nhttps://git.kernel.org/stable/c/07fc8d43742a0e5a6f114c39999112ea165bfa51\nhttps://git.kernel.org/stable/c/24f7f97d3051299bc58f5366182662a7e31a5a24\nhttps://git.kernel.org/stable/c/5522da98153e39a9ddd0a59a41604a14114b63b4\nhttps://git.kernel.org/stable/c/61b6d1df1d6234c38a6ea7e4f58e7da035ef6ab4\n",
   "aliases": "CVE-2026-138847\nGHSA-q3c8-98hc-rqr2\n",
@@ -41,6 +41,16 @@
       "product_version": "patch: 0"
     },
     {
+      "id": "5fbed356-3cfa-3389-9a80-3b8a8976d846",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "6785fd38-56dd-3564-aebc-f4ca00e61996",
       "product": {
         "name": "Linux",
@@ -69,16 +79,6 @@
         }
       },
       "product_version": "05d69d950d9d84218fc9beafd02dea1f6a70e09e <8815f5221e993d16674bae18e4d7363f0c036adf"
-    },
-    {
-      "id": "75470054-3a33-379d-9d76-0ad09fa84b22",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "75f066ec-0b76-33eb-83b7-c43b94c6c886",

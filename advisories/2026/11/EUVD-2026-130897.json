@@ -3,12 +3,12 @@
   "enisaUuid": "aa319ed6-b606-31a7-8c23-4526d66cf350",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet/9p/usbg: always reset completion when disconnecting\n\nWhen some tx or rx transfers were pending while closing the connection,\nthe completion handler could catch one pending completion call. To\nensure a normal start when mounting again, we have to reset the\ncompletion and flush any pending completions.",
   "datePublished": "Nov 20, 2026, 5:51:43 AM",
-  "dateUpdated": "Nov 20, 2026, 5:51:43 AM",
+  "dateUpdated": "Dec 21, 2026, 8:58:32 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/ec4fbfe4f33318f3d081c879e50fb66b9b1304e3\nhttps://git.kernel.org/stable/c/a3a82145d7b382badc16eea965d129a3e9e68e3d\nhttps://git.kernel.org/stable/c/56a679b49c0598ec0d051b0f592c978fdc77f5a6\nhttps://git.kernel.org/stable/c/08c6b9f484a406d9d87c5b2580725d2e0597f3b9\n",
   "aliases": "GHSA-j3f3-cm3g-x84q\nCVE-2026-99780\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.16,
   "enisaIdProduct": [
     {
       "id": "405584a5-0912-3127-aac5-4bdff414ecfe",
@@ -29,6 +29,16 @@
         }
       },
       "product_version": "patch: 6.18.64"
+    },
+    {
+      "id": "7d3afbe6-a46b-3e08-83c7-38417e20b870",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "85b10ba2-397a-3d15-896d-6efac9cb049e",
@@ -99,16 +109,6 @@
         }
       },
       "product_version": "patch: 7.3.5"
-    },
-    {
-      "id": "f1a40198-e415-35b2-9a97-7300f27ed191",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
     }
   ],
   "enisaIdVendor": [

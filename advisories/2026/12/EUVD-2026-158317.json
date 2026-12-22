@@ -3,12 +3,12 @@
   "enisaUuid": "b7500f4c-ed18-3a35-baaa-4ebfeee0190b",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ni40e: fix freeing of TX rings on RX allocation failure\n\nWhen ethtool -G is used to change ring buffer sizes while the interface is\nup, i40e_set_ringparam() allocates temporary TX and RX rings. If the RX\nring allocation fails, the error path at the free_tx label incorrectly\ncalls i40e_free_tx_resources(vsi->tx_rings[i]), freeing the live TX rings\ninstead of the temporary tx_rings[i].\n\nSince the interface is still up, the next TX completion interrupt causes\ni40e_clean_tx_irq() to dereference the freed ring descriptors, resulting in\na NULL pointer dereference in IRQ context and a kernel panic.\n\nThis can be reproduced on systems with Intel X710 NICs under memory\npressure, where the second port's DMA allocation fails after the first port\nsucceeds.\n\nFix by freeing the temporary tx_rings[i] in the error path instead of\nthe live vsi->tx_rings[i].",
   "datePublished": "Dec 16, 2026, 3:19:25 PM",
-  "dateUpdated": "Dec 16, 2026, 3:19:25 PM",
+  "dateUpdated": "Dec 21, 2026, 8:45:45 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/bea82da613c570a4cda2caeffdfdd9ee6b41963f\nhttps://git.kernel.org/stable/c/d7feef7104e6ea8d940dd6b962a4b7b83b731685\nhttps://git.kernel.org/stable/c/9d0354fd7aa39f917c7fa14b70ee4b93af71603c\nhttps://git.kernel.org/stable/c/5098dedeb80b49e79ec302c7c0d8838770f10377\nhttps://git.kernel.org/stable/c/7b9a7bad39837f7f46e1f6b6c2b974ed4e2dc682\nhttps://git.kernel.org/stable/c/4957f668681a2e1e2dab4731d75a2c53c6017319\n",
   "aliases": "CVE-2026-145988\nGHSA-9c2j-3wgx-2rmp\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
     {
       "id": "100bc73d-6222-3472-9a6e-b3c57e084160",
@@ -29,16 +29,6 @@
         }
       },
       "product_version": "74608d17fe29b2cddceea609033019b32e8a0650 <4957f668681a2e1e2dab4731d75a2c53c6017319"
-    },
-    {
-      "id": "34f61181-17b1-3240-ad8b-13ee0bf123ae",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
     },
     {
       "id": "35bf59b9-1bad-3974-9e18-52c9002844c8",
@@ -69,6 +59,16 @@
         }
       },
       "product_version": "74608d17fe29b2cddceea609033019b32e8a0650 <7b9a7bad39837f7f46e1f6b6c2b974ed4e2dc682"
+    },
+    {
+      "id": "4b8760aa-2708-3436-bcbe-f1414f0f372b",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "4fd1882c-4f64-3877-991a-4344ed193879",

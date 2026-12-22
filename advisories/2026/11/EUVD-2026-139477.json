@@ -3,12 +3,12 @@
   "enisaUuid": "343edddd-605d-37e6-858b-212b53384183",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: mm81x: free the firmware scratch buffer on parse failures\n\nmm81x_fw_load_fw() allocates fw_buf before it inspects the image, but\nreleases it only on the success path.  The two early returns taken for a\nmalformed image leave one firmware-sized allocation attached to the\ndevice, and mm81x_fw_flash() retries the load three times.\n\nRelease it on those paths too, the way mm81x_fw_load_bcf() already does.",
   "datePublished": "Nov 30, 2026, 1:37:50 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:50 PM",
+  "dateUpdated": "Dec 21, 2026, 8:27:36 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/3d80571f71eb996677d179e1347e973725cd97ad\nhttps://git.kernel.org/stable/c/87230a514d2ca128c3fcd96126bb18162459640f\n",
   "aliases": "CVE-2026-139771\nGHSA-9g6h-cxmh-9x8r\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.33,
   "enisaIdProduct": [
     {
       "id": "08108eb9-7ab1-3b74-9952-bbd723ed6c1f",
@@ -51,16 +51,6 @@
       "product_version": "patch: 0"
     },
     {
-      "id": "9b0065f0-3ceb-387d-b993-6da3e5e848ac",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "b3a36d52-39c6-3a16-b976-22a9d805be50",
       "product": {
         "name": "Linux",
@@ -69,6 +59,16 @@
         }
       },
       "product_version": "b1906cea00b021acea22460225401d5b27bc7c36 <87230a514d2ca128c3fcd96126bb18162459640f"
+    },
+    {
+      "id": "d2de88c4-1eed-39fb-a225-0da7fd7eb0ce",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

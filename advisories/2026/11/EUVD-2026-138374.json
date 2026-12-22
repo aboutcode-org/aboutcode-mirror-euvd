@@ -3,13 +3,23 @@
   "enisaUuid": "7118895e-6259-3da8-b259-11d113adc3df",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: usb: pegasus: check rx pkt_len against the received length\n\nread_bulk_callback() takes the frame length from the device, from the\nreceive header on the 0x8513 and from the trailing status bytes on the\nother chips, and only checks it against PEGASUS_MTU before passing that\nmany bytes up the stack. In two cases the stack then uses bytes that the\ndevice did not send:\n\n- A device that sends a short transfer but claims a long frame gets the\n  stale or uninitialized remainder of the receive skb delivered as\n  packet data.\n\n- A device that claims a frame shorter than an Ethernet header gets\n  past the check as well. eth_type_trans() takes pkt_type from h_dest\n  and the protocol from h_proto without checking skb->len. If the\n  transfer is also short, those come from bytes left in the skb by an\n  earlier transfer, or from uninitialized memory.\n\nDrop frames shorter than ETH_HLEN, and frames whose claimed length, plus\nthe 0x8513 header, does not fit in the bytes actually received, and\ncount them as length errors. urb->actual_length never exceeds the\nPEGASUS_MTU sized transfer buffer, so this also covers the existing\nPEGASUS_MTU check. Valid Ethernet frames are at least 60 bytes long\nwithout the FCS, so they are not affected.\n\nFound by code review with LLM assistance. With an emulated USB device,\na 101-byte transfer claiming a 1500-byte frame was passed up as a\n1500-byte packet before this change and is dropped after it, and\nframes claiming 0, 4 and 13 bytes were passed up and are now dropped\nand counted in rx_length_errors. The extra bytes happened to be zero\nin the first test, so disclosure of actual kernel data was not\ndemonstrated.",
   "datePublished": "Nov 30, 2026, 1:17:58 PM",
-  "dateUpdated": "Nov 30, 2026, 1:17:58 PM",
+  "dateUpdated": "Dec 21, 2026, 9:00:23 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/76ff3ffdc8d3a83e0d12143e17053747200cf9f8\nhttps://git.kernel.org/stable/c/735008c0ed2d1e85900ef7473d50eda63ee47598\nhttps://git.kernel.org/stable/c/da9b52e9b2fe357adf94440c11278f2b40344a30\nhttps://git.kernel.org/stable/c/eb13f958159f481ea45640a3c9d2fc2cbc0cf1a1\nhttps://git.kernel.org/stable/c/8c0f5e2babfa63b13c2bf0b9624ce519fd1d2207\nhttps://git.kernel.org/stable/c/1179a864db9dff2258d72deee2348d967cfd6f29\nhttps://git.kernel.org/stable/c/c160b4490d5ed9e4d8fa3c602583858f89cfc80a\nhttps://git.kernel.org/stable/c/efee699f6de06611234ef9b0abd52db1340e5452\n",
   "aliases": "CVE-2026-99886\nGHSA-h8q4-v34m-phjv\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
+    {
+      "id": "21526367-5908-323a-bacd-12dcf37495ce",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "340e7673-79b3-301e-811a-54a36707b15d",
       "product": {
@@ -139,16 +149,6 @@
         }
       },
       "product_version": "patch: 6.6.163"
-    },
-    {
-      "id": "dc8b0cab-388b-3a1d-9603-018bcb07cd5e",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "f1c6a831-337b-39a0-b7b7-af10c9107857",

@@ -3,12 +3,12 @@
   "enisaUuid": "3648155a-7337-3942-83ea-8afd3599ced8",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nieee802154: require CAP_NET_ADMIN for SIOCSIFADDR\n\nPF_IEEE802154 DGRAM sockets are available to ordinary init-net processes.\nTheir family-specific SIOCSIFADDR path calls the netdev ioctl directly and\ndoes not pass through the generic network-device setter capability check.\nAn unprivileged process can therefore change the PAN ID and short address\nof a separately administrator-owned down WPAN interface.\n\nIn a local fakelb fixture, uid 1000 changed both identifiers and the values\nremained active through a later administrator interface open in three of\nthree fresh KASAN boots.\n\nRequire CAP_NET_ADMIN in the socket network namespace before processing\nSIOCSIFADDR. Keep SIOCGIFADDR and all existing state and value checks\nunchanged.\n\nThe fixed kernel rejected the same unprivileged request with -EPERM and\npreserved the administrator identity in three of three matched boots.\nAdministrator SET, running-device, invalid-value, wrong-device, cleanup,\nlater-open and recovery controls passed in all baseline and fixed runs.\n\nThe demonstrated impact is local cross-principal WPAN identity and policy\nmodification after privileged device setup. Memory corruption, disclosure,\nRCE and LPE were not demonstrated.",
   "datePublished": "Dec 7, 2026, 1:28:51 AM",
-  "dateUpdated": "Dec 7, 2026, 1:35:57 AM",
+  "dateUpdated": "Dec 21, 2026, 8:41:08 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/26b6c2f9253ca09a9de2d4f095d8d4eefed8b8c0\nhttps://git.kernel.org/stable/c/30fbec9f417536fa3b8bb92e92664353aa8d54c0\nhttps://git.kernel.org/stable/c/81daab8bfebdb372190416a2d679dc2a943b1364\nhttps://git.kernel.org/stable/c/933ba737cbf8660b8bc403a6aec65ac0f0e98759\nhttps://git.kernel.org/stable/c/9d9949b5fce77ef428f6507627ce953839b2a31e\nhttps://git.kernel.org/stable/c/a0abc1e4c9d5b8b846abe4293b7bca578736da8a\n",
   "aliases": "GHSA-x3ph-xqvx-wq49\nCVE-2026-143592\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.37,
   "enisaIdProduct": [
     {
       "id": "081fe5aa-abc5-353e-9dfb-00b9d1716379",
@@ -91,14 +91,14 @@
       "product_version": "9ec7671603573ede31207eb5b0b3e1aa211b2854 <81daab8bfebdb372190416a2d679dc2a943b1364"
     },
     {
-      "id": "91c99f58-c539-3e32-aa50-bcf83c5a1cfa",
+      "id": "8381ed52-1a10-3e1c-bd5d-9dca61885d61",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc4"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "96233693-bfce-3560-bab5-6db1f5d30c3f",

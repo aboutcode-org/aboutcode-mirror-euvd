@@ -3,12 +3,12 @@
   "enisaUuid": "0a0fd55d-09d6-372c-b467-dd7a81fc8ee0",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nALSA: pcm: Protect channel-map reads against runtime detach\n\nChannel-map controls remain accessible between PCM opens. In-tree HDA\ncode publishes the generic controls through add_std_chmaps(), so a\nSNDRV_CTL_IOCTL_ELEM_READ can overlap the final close of the same PCM\nsubstream.\n\npcm_chmap_ctl_get() checks substream->runtime and later reads its channel\ncount. Final close clears and frees that runtime under pcm->open_mutex,\nwhile the control callback holds only controls_rwsem:\n\n  Control GET                         Final PCM close\n  -----------                         ---------------\n  snd_ctl_elem_read()\n    down_read(controls_rwsem)\n    pcm_chmap_ctl_get()\n      check substream->runtime\n                                      lock(pcm->open_mutex)\n                                      snd_pcm_release_substream()\n                                        snd_pcm_detach_substream()\n                                          substream->runtime = NULL\n                                          kfree(runtime)\n                                      unlock(pcm->open_mutex)\n      substream->runtime->channels\n        NULL or freed-pointer access\n    up_read(controls_rwsem)\n\nReloading the cleared field can fault through NULL, while retaining the\nold pointer can access freed storage. controls_rwsem keeps the control\nalive, but does not serialize the matching PCM close.\n\nCopy the channel count under open_mutex and use that scalar for the map\nlookup. Use trylock with -EBUSY because snd_pcm_dev_disconnect() takes\nopen_mutex before removing controls under controls_rwsem; blocking in\nthe reverse order from GET could deadlock.",
   "datePublished": "Dec 5, 2026, 1:41:15 AM",
-  "dateUpdated": "Dec 5, 2026, 1:41:15 AM",
+  "dateUpdated": "Dec 21, 2026, 8:38:38 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/f65e2c6c159b8d8a3235b7573d4bc176e5ee0d18\nhttps://git.kernel.org/stable/c/69518e80c154952ce30b19c57c9a89754c4eee6a\nhttps://git.kernel.org/stable/c/9b06541e4c36ee67cf909965e40ed654fd8d7ddf\nhttps://git.kernel.org/stable/c/639fa18439ad62566c5f34230a91c4802b1fa26f\nhttps://git.kernel.org/stable/c/2762cb36378cf162521cb6fcd073d1c39b3ffecd\nhttps://git.kernel.org/stable/c/bb4834d5242c4829c0d8467ee68eb25a9bafc38d\n",
   "aliases": "CVE-2026-143435\nGHSA-j6cj-q279-x63w\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
     {
       "id": "143c8765-0556-325a-a1e3-41686c1d3fb2",
@@ -61,6 +61,16 @@
       "product_version": "2d3391ec0ecca37efb6bc995906292f47522b471 <2762cb36378cf162521cb6fcd073d1c39b3ffecd"
     },
     {
+      "id": "887b2c07-6a34-3acc-86d6-01f96977a83b",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "993da8c0-dea1-3075-ae45-7497cf352ac0",
       "product": {
         "name": "Linux",
@@ -109,16 +119,6 @@
         }
       },
       "product_version": "patch: 6.12.119"
-    },
-    {
-      "id": "cd66685a-e314-30df-8541-ff748e4db5a0",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "cddfe88c-14a0-3cc8-89ca-cec839d23b81",

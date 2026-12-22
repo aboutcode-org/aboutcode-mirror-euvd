@@ -3,12 +3,12 @@
   "enisaUuid": "e7c3c5cf-87d3-3cb9-8967-93ec949e75e7",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncgroup/cpuset: Fix incorrect effective_cpus bug in update_cpumasks_hier()\n\nWith the introduction of cpuset.cpus.exclusive, the computation of\neffective_cpus differs depending on if a cpuset is a valid partition\nroot or not.\n\nIn update_cpumasks_hier(), effective_cpus is computed early\nto check if the current subtree can be skipped. Later on\nupdate_parent_effective_cpumask() may be called which can change the\npartition state from valid to invalid or vice versa. If the partition\nstate changes, the previously computed effective_cpus may no longer be\nvalid. Fix that by recomputing effective_cpus again when that happens.\n\nAlso add a new test case into test_cpuset_prs.sh to verify this change.",
   "datePublished": "Nov 30, 2026, 1:32:25 PM",
-  "dateUpdated": "Dec 19, 2026, 12:57:13 PM",
+  "dateUpdated": "Dec 21, 2026, 8:18:18 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/720950519a7075563ba3169c3f68e548cf6e4952\nhttps://git.kernel.org/stable/c/641635cbb850efb69e7b22f77efbc28adc317bfd\nhttps://git.kernel.org/stable/c/d3873b45bea4cc99d135922cdc89841164f33855\n",
   "aliases": "GHSA-7hx8-5h4x-f43x\nCVE-2026-139192\n",
   "assigner": "Linux",
-  "epss": 0.19,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "3acbbf69-c77a-31c0-98b9-4e99345af1b3",
@@ -21,14 +21,14 @@
       "product_version": "patch: 6.18.69"
     },
     {
-      "id": "4275a7aa-a6f8-353c-af0d-066744f92868",
+      "id": "3c029199-9729-30a0-8a13-d9099aacda1d",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "5e6f1a4b-14f4-3635-b571-ca718037e41f",

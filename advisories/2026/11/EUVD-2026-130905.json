@@ -3,12 +3,12 @@
   "enisaUuid": "dc798ccb-9f7f-3c79-8715-af7db12fbf11",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nACPI: CPPC: Validate FFH register fields before hardware access\n\nThe x86 CPPC FFH accessors construct masks and shift values using the\nfirmware's Bit Width and Bit Offset without checking that the field fits\nin an MSR. A zero-width field or a field extending beyond bit 63 can\ntherefore cause an invalid shift. The safe MSR accessors only handle an\naccess fault, not invalid field arithmetic after a successful read.\n\nAlso, the 64-bit GAS address is implicitly narrowed to the 32-bit MSR\nnumber. A descriptor with nonzero upper address bits can access a different\nMSR from the one described by firmware.\n\nThe arm64 AMU counter readers have the same unchecked field arithmetic.\nValidate the field bounds before reading a counter, including both\ndescriptors in the paired counter path.\n\nDispatch FFH accesses before decoding the GAS Access Size in the common\nread and write paths. Otherwise, a large access_width can trigger an\ninvalid shift in GET_BIT_WIDTH() before the architecture validates its\nregister. That field has architecture-specific FFH semantics and is not\nneeded by the generic memory/port accessor on this path.\n\nValidate x86 MSR addresses and share the field-bounds checks between\nrelated accessors within each architecture.",
   "datePublished": "Nov 20, 2026, 5:51:49 AM",
-  "dateUpdated": "Nov 23, 2026, 8:07:24 AM",
+  "dateUpdated": "Dec 21, 2026, 8:58:40 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/d729f3a14de6aad1d0f73c78e8581f24c6bc5ebf\nhttps://git.kernel.org/stable/c/e482141cb6519d49c2a2644c87df9e5f96414060\nhttps://git.kernel.org/stable/c/91eb1633ca0151b701e75e3ea9df6c8a781e7ff6\nhttps://git.kernel.org/stable/c/de2295ca3bd51030b395bd0f66fcc6e84571aa2d\nhttps://git.kernel.org/stable/c/dd2322d548cc1b424da6d07e69eeab7543020106\nhttps://git.kernel.org/stable/c/353c0cb4375c57d282449cf87e8e405c2e8bc8ed\nhttps://git.kernel.org/stable/c/4f6a4864308b57cf7aa38ddd07cf4ddcecfbcc41\nhttps://git.kernel.org/stable/c/6b016c5c96448c0a5f09328d37f66562d154a5e5\n",
   "aliases": "CVE-2026-99788\nGHSA-vcgg-qc3w-q8rp\n",
   "assigner": "Linux",
-  "epss": 0.16,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "001954db-5063-3a94-b154-8d5c4bdf086c",
@@ -101,16 +101,6 @@
       "product_version": "4.9"
     },
     {
-      "id": "47c31808-1af9-3928-94fb-f11b55d6d962",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "5566638a-fea8-380d-b9d5-9ba440f4388b",
       "product": {
         "name": "Linux",
@@ -169,6 +159,16 @@
         }
       },
       "product_version": "a6cbcdd5ab5f242d49f511127f0a601b71be2cc4 <353c0cb4375c57d282449cf87e8e405c2e8bc8ed"
+    },
+    {
+      "id": "d6de21d4-bc1e-37a4-8cbd-8070071deb0e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "e8080822-8e16-3001-9815-39f561acecc2",

@@ -3,12 +3,12 @@
   "enisaUuid": "05136c89-0e50-3589-95de-010dd732beac",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nPM: EM: Fix use-after-free of perf domain in netlink doit handlers\n\nThe doit handlers dropped em_pd_list_mutex before dereferencing the\nperf domain, so a concurrent device unregister could free it while the\nreply was being built.\n\nEncode the reply from em_perf_domain_for_id() callbacks, which run\nunder the mutex, and allocate the skb outside of it, like the dumpit\npath already does.\n\nThis issue was found by an in-house static analysis tool.",
   "datePublished": "Nov 19, 2026, 2:44:24 PM",
-  "dateUpdated": "Nov 19, 2026, 2:44:24 PM",
+  "dateUpdated": "Dec 21, 2026, 8:54:14 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/a3b57ce3e95d338a9a24eb760171aa16f742f008\nhttps://git.kernel.org/stable/c/f58dacfbadb7be7c7dbb2b95e9341ad56710849e\n",
   "aliases": "GHSA-m5xh-qmjv-3xwv\nCVE-2026-99519\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.16,
   "enisaIdProduct": [
     {
       "id": "0345eb33-00c5-3803-a965-5dbc8a468dda",
@@ -31,16 +31,6 @@
       "product_version": "patch: 0"
     },
     {
-      "id": "3d5c3fe0-2401-3043-bf42-c002a28c9b7b",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "7f9caa95-c3d0-34b9-9bd0-b83c33a05e57",
       "product": {
         "name": "Linux",
@@ -49,6 +39,16 @@
         }
       },
       "product_version": "6.19"
+    },
+    {
+      "id": "96644409-fab5-3402-bf4d-d5cf4acd67a7",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "b62d1491-833c-3c83-b62a-667586930191",

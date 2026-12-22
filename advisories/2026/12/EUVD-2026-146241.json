@@ -3,12 +3,12 @@
   "enisaUuid": "cbee27fa-74d7-38eb-95b8-856b095c649b",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvmet: handle short reads and writes in the file backend\n\nWhen the file backend falls back to its bvec mempool, large requests\nare submitted in synchronous chunks.  A short completion advances the\nfile position by the full chunk length and is eventually overwritten\nwith the total request length.  The target reports success for an\nincomplete write or returns unread buffer contents as valid data.\n\nThe common completion path has another short-I/O case: a zero-byte\nreturn, such as a read at EOF after the backing file is truncated, is\npassed to errno_to_nvme_status() and becomes success.\n\nStop at any incomplete chunk and convert nonnegative short completions\nto -EIO in both paths.  Preserve negative errors and full completions.",
   "datePublished": "Dec 7, 2026, 1:27:26 AM",
-  "dateUpdated": "Dec 7, 2026, 1:32:12 AM",
+  "dateUpdated": "Dec 21, 2026, 8:39:52 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/648baf721d55c91726f66c9012ca2ae701a3ecd8\nhttps://git.kernel.org/stable/c/16fcd0acb393a8ef6fff2f995d5f4a3eba0ef759\nhttps://git.kernel.org/stable/c/8c2a58146c5d039444de79f9d31b511537a4213d\nhttps://git.kernel.org/stable/c/fc0ed3dd66df8b152b12f097fd812e396626dafd\nhttps://git.kernel.org/stable/c/b033f8e91355c6dd5e0d25c4b52f813868b09766\nhttps://git.kernel.org/stable/c/1738de07a79b9abdcffe03571c442033b80e7fed\n",
   "aliases": "GHSA-fqwj-2gh6-5c4q\nCVE-2026-143513\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.4,
   "enisaIdProduct": [
     {
       "id": "13efd46c-f9ae-374e-af38-f250532971e6",
@@ -39,6 +39,16 @@
         }
       },
       "product_version": "d5eff33ee6f80864d889d64fd3f6ea7b78dd1b24 <b033f8e91355c6dd5e0d25c4b52f813868b09766"
+    },
+    {
+      "id": "257e59ab-a0fd-3654-bc5a-a890f9e4c6e4",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "4275fce2-3227-3489-96b0-c9a1d15c7ab7",
@@ -129,16 +139,6 @@
         }
       },
       "product_version": "patch: 6.12.121"
-    },
-    {
-      "id": "b81f1ff0-5dcc-3317-961d-717b8a044483",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
     },
     {
       "id": "f0a19695-bd29-37a3-b332-cd3061ddd9e1",

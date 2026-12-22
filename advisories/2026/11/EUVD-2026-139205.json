@@ -3,12 +3,12 @@
   "enisaUuid": "e9852297-6fca-3b21-939a-e8302515da7e",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: mt76: mt7996: bound RRO session id before indexing addr_elem[]\n\nseq_id from the WED RRO indication is a 12-bit field (0-4095), but only\nvalues up to MT7996_RRO_MAX_SESSION map into wed_rro.addr_elem[], which\nhas MT7996_RRO_ADDR_ELEM_LEN (128) entries. A larger session id computes\nan out-of-bounds element index that is then read and, on a signature\nmismatch, written. Reject an out-of-range session id.",
   "datePublished": "Nov 30, 2026, 1:35:19 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:19 PM",
+  "dateUpdated": "Dec 21, 2026, 8:23:14 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/9e26849be10561666e5756b30adadd44d03c8a8f\nhttps://git.kernel.org/stable/c/65373f0c62d4e7442f0e9177c5347653edf0db40\nhttps://git.kernel.org/stable/c/ec0889c74734131c6526493bd3134eea7de25bf8\n",
   "aliases": "CVE-2026-139499\nGHSA-7vhw-9pqg-r7fq\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "0679bbb8-60b9-3be7-ab10-99494e9ddb41",
@@ -31,6 +31,16 @@
       "product_version": "a09d2f9d69afba4365ff507d18aeeb4ff1aa0e61 <65373f0c62d4e7442f0e9177c5347653edf0db40"
     },
     {
+      "id": "3663492a-5aea-3ebb-9832-fe07a39b9905",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "5b808536-0e63-3375-ace3-e5304f071115",
       "product": {
         "name": "Linux",
@@ -39,16 +49,6 @@
         }
       },
       "product_version": "a09d2f9d69afba4365ff507d18aeeb4ff1aa0e61 <9e26849be10561666e5756b30adadd44d03c8a8f"
-    },
-    {
-      "id": "5c11b674-1ebd-3081-8e62-ee21c82c88fe",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "abfc1865-3be9-3c14-9c0d-db7ea00d8163",

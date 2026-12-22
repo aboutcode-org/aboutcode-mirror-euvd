@@ -3,12 +3,12 @@
   "enisaUuid": "483b64da-a19f-3a4e-8da4-8a07def6cfc5",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nACPI: extlog: Validate elog record length before walking sections\n\nextlog_print() copies a fixed ELOG_ENTRY_LEN (4096) bytes from the elog\nrecord into elog_buf, then walks the sections using the firmware-controlled\ndata_length. Nothing keeps data_length inside the buffer, so a malformed\nrecord walks the section pointer past elog_buf and reads adjacent memory.\nUnlike the GHES paths, extlog never calls cper_estatus_check().\n\nReject a record longer than ELOG_ENTRY_LEN and run cper_estatus_check()\nbefore walking the sections. The length test alone is not enough: a wrapped\nlength reads back short and passes it, which cper_estatus_check() catches\nvia the header check added earlier. Drop a malformed record with\nNOTIFY_DONE and without MCE_HANDLED_EXTLOG, since extlog did not consume\nit.",
   "datePublished": "Nov 30, 2026, 1:37:39 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:39 PM",
+  "dateUpdated": "Dec 21, 2026, 8:27:19 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/9bb7b972a0c277ababeee129524114f84fa2f5ed\nhttps://git.kernel.org/stable/c/d127f3f82b64b5140697044790e887dd2e98b5ec\nhttps://git.kernel.org/stable/c/cae80757dd7b2de42f053481b5236ca194113dd0\nhttps://git.kernel.org/stable/c/248e7b033f5374cecddc78c74c5163ed7b6121d7\nhttps://git.kernel.org/stable/c/30e92480482004d40235bd6a89ee9469e3f6dbae\nhttps://git.kernel.org/stable/c/32be865907449b1acdeb5c680d6cff9e9d8889b9\nhttps://git.kernel.org/stable/c/1dc57e62aeb8e770810fd00f3a29a6a9791c3fa5\nhttps://git.kernel.org/stable/c/e1fd582a8134150aa10c1f0286dbce00cf63b086\n",
   "aliases": "GHSA-vwq7-r5gr-5jwq\nCVE-2026-139753\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.37,
   "enisaIdProduct": [
     {
       "id": "37201807-91e4-32d9-bd25-d2e4445391c9",
@@ -261,14 +261,14 @@
       "product_version": "patch: 6.6.163"
     },
     {
-      "id": "ef9ea593-2b78-341c-9534-f6aade31cca5",
+      "id": "ed9e6775-38d3-3e50-ab26-e55b215bfb9d",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "f7393ba8-92a9-3cbb-8a13-09edaaedc662",

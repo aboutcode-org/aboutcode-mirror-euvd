@@ -3,23 +3,13 @@
   "enisaUuid": "bb58f151-207e-3355-9bc6-fdf3c5a798f4",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nrxrpc: Fix lack of short-send handling in rxrpc_kernel_send_data()\n\nFix rxrpc_kernel_send_data() to loop around if it detects a short send.\nDavid Laight suggested doing it here rather than wrapping all the calls in\nloops.  Further, remove the len argument and use the iterator count instead\nand return 0 on success, not the amount copied.\n\nNote this is also a prerequisite for changing the way rxrpc_send_data()\nworks to return a short send rather than an error if some data was\nbuffered.",
   "datePublished": "Nov 19, 2026, 2:22:09 PM",
-  "dateUpdated": "Dec 6, 2026, 12:43:43 AM",
+  "dateUpdated": "Dec 21, 2026, 8:51:27 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/e3b121e4ac88fae44ec6efe87ad8244dd11e97d1\nhttps://git.kernel.org/stable/c/97a8b396ad6a10f7c7bd985d5374b2c1246228a5\nhttps://git.kernel.org/stable/c/a43466fdc314c4b2973369770cb6936899aee046\nhttps://git.kernel.org/stable/c/8b9efc7b27bf7d3f12f5ba3d5d9ab39a76883637\nhttps://git.kernel.org/stable/c/3f37c5ff0b93b6dcced633eb62a7091281527830\nhttps://git.kernel.org/stable/c/af208f36ae22440cf6011a43cb3064fd525d85b4\n",
   "aliases": "CVE-2026-99349\nGHSA-vfq6-7h54-4j73\n",
   "assigner": "Linux",
-  "epss": 0.2,
+  "epss": 0.21,
   "enisaIdProduct": [
-    {
-      "id": "078ee928-b129-33f2-bd71-0b4c87a3f715",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
     {
       "id": "13af7abb-2e3b-3a62-a94a-40ef53763c65",
       "product": {
@@ -39,6 +29,16 @@
         }
       },
       "product_version": "651350d10f93bed7003c9a66e24cf25e0f8eed3d <a43466fdc314c4b2973369770cb6936899aee046"
+    },
+    {
+      "id": "730e4408-98cc-3cdd-8e09-be78f1a9f05e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "7dd0902e-6316-3044-85d2-45f6da573f7f",

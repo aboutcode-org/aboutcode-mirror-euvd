@@ -3,12 +3,12 @@
   "enisaUuid": "d4f05f53-0b8e-3b5a-babf-4b2010dc924a",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: mtk-jpeg: Fix runtime PM leak in mtk_jpegdec_worker()\n\npm_runtime_get_sync() leaves the device's runtime PM usage count\nincremented even when it fails.  mtk_jpegdec_worker() jumps to\ndec_end on that failure, which does not call pm_runtime_put(), so\nthe reference taken by the failed resume is leaked.\n\nUse pm_runtime_resume_and_get() instead, which drops the reference\nagain when resuming the device fails.",
   "datePublished": "Nov 30, 2026, 1:26:07 PM",
-  "dateUpdated": "Nov 30, 2026, 1:26:07 PM",
+  "dateUpdated": "Dec 21, 2026, 8:13:44 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/09ad627493769b80d5adbf0e8d6fcbb01f03f227\nhttps://git.kernel.org/stable/c/82d35074100024399798c4d47d8cd78b6a92af37\nhttps://git.kernel.org/stable/c/a210840ed70921f04e7c74074950a3da1bbc5e2f\nhttps://git.kernel.org/stable/c/be02c5649ce74d701cf8dacfe850700c0ee3b5b3\nhttps://git.kernel.org/stable/c/befd4506174addc5e85641b4ef304c9247b48c55\n",
   "aliases": "CVE-2026-138910\nGHSA-rj6q-wfv5-374v\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "0ef115ed-3f70-3578-b575-b376bb261542",
@@ -29,16 +29,6 @@
         }
       },
       "product_version": "dedc21500334b97b80d4ca37ab683cde214fcb03 <be02c5649ce74d701cf8dacfe850700c0ee3b5b3"
-    },
-    {
-      "id": "20b4d358-a4bd-330d-8680-b97624f53456",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "2d4efd25-55af-3083-b2c4-3e93ed46182a",
@@ -89,6 +79,16 @@
         }
       },
       "product_version": "patch: 6.6.163"
+    },
+    {
+      "id": "8057d3af-9934-3fbd-b23b-556dadc4a3e4",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "b8724c90-249f-39b5-b2f5-5d113074e177",

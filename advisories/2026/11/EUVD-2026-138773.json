@@ -3,12 +3,12 @@
   "enisaUuid": "38f51a30-d475-3c13-976b-08628d05d71f",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nlib/842: require a complete history block for repeat templates\n\nAn 842 repeat template copies the preceding eight-byte output block. The\ndecoder rejects a repeat only when no output has been produced. A\nshort-data operation can produce between one and seven bytes before a\nrepeat.\n\nSuch a stream makes the repeat copy read before the start of the output\nbuffer. Depending on the surrounding mapping, this can fault or bring\npreceding memory into the decompressed data.\n\nThis is also reachable through zram's compressed writeback path. With 842\nselected, targeted corruption of the compressed data on its backing device\nto a short-data-then-repeat stream made a KASAN kernel report a\nvmalloc-out-of-bounds read when zram read the page back.\n\nRequire at least one complete output block before accepting a repeat.",
   "datePublished": "Nov 30, 2026, 1:27:08 PM",
-  "dateUpdated": "Nov 30, 2026, 1:27:08 PM",
+  "dateUpdated": "Dec 21, 2026, 8:15:33 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/c22e423581941ceadfde933a6bbc1db378ede4a6\nhttps://git.kernel.org/stable/c/a890f7a4db9047ae1c04d52c18593300fbca8359\nhttps://git.kernel.org/stable/c/76975566f468e7dcc99227fedace0e9f8fb3821b\nhttps://git.kernel.org/stable/c/d4a70bf64c097be00bd296b24f556d176ebb5abf\nhttps://git.kernel.org/stable/c/80e4e0d7b3905e0d71dfdfbe0eb6a7a3ef475492\nhttps://git.kernel.org/stable/c/ec3bb0b9bb79787d47292544bec1b9f0ab814942\nhttps://git.kernel.org/stable/c/4919ab024e02133b12c2d3a35d31cbd9ff4dc5ea\nhttps://git.kernel.org/stable/c/deb631649882bbf43f7c2fc79b5990139fd744ba\n",
   "aliases": "GHSA-g83p-3pfw-fgcv\nCVE-2026-139021\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "0d720c0e-177e-3137-a01b-b7196e49b5bf",
@@ -141,16 +141,6 @@
       "product_version": "2da572c959dd5815aef153cf62010b16a498a0d3 <deb631649882bbf43f7c2fc79b5990139fd744ba"
     },
     {
-      "id": "c17cc731-cd9f-36ae-8202-993a487910f6",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "c6733ca2-01ab-3ef6-9dfb-e87f3da60db9",
       "product": {
         "name": "Linux",
@@ -189,6 +179,16 @@
         }
       },
       "product_version": "patch: 7.3.4"
+    },
+    {
+      "id": "f89dd45f-3712-3223-9f81-716bae12ad84",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

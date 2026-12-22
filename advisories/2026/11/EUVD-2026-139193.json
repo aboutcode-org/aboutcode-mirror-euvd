@@ -3,13 +3,23 @@
   "enisaUuid": "88967929-5fbf-3918-83d2-e76df6b14452",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: mt76: mt7996: keep a returning link when adding station links fails\n\nmt7996_mac_sta_add_links() removes all links that it was asked to add,\nwith flush set, when one of them fails. A link that comes back after\na removal kept its msta_link and may still have a firmware entry. The\nflush frees its msta_link and returns its WTBL index to wcid_mask, so a\nlater station can be given an index whose entry still belongs to this\nstation.\n\nFlush only the links that this call created, and remove a returning\nlink again without flush.",
   "datePublished": "Nov 30, 2026, 1:35:12 PM",
-  "dateUpdated": "Nov 30, 2026, 1:35:12 PM",
+  "dateUpdated": "Dec 21, 2026, 8:23:03 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/1001d260e2773ce7ce4d148d8aac34070fe4ef7c\nhttps://git.kernel.org/stable/c/6541956cadc484eeed719e7a8e9e7d27e5900289\n",
   "aliases": "CVE-2026-139487\nGHSA-f28c-g7rf-3j3x\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
+    {
+      "id": "2962f955-b650-393f-b2e0-3fa86f3e6b0d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "67306b95-5f20-32db-9d00-ac33d65d08a1",
       "product": {
@@ -19,16 +29,6 @@
         }
       },
       "product_version": "e8c819df02436f2c2379766946735e1f06a7c923 <1001d260e2773ce7ce4d148d8aac34070fe4ef7c"
-    },
-    {
-      "id": "8124094f-2a2e-3231-8156-f656ef0a5827",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "b9fe60ec-dbb0-378e-9fcc-00919b1685df",

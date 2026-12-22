@@ -3,12 +3,12 @@
   "enisaUuid": "76c20294-88ac-39ec-88d1-2d5228429af0",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nACPI: CPPC: Propagate errors from cross-CPU FFH calls\n\nThe arm64 and RISC-V CPPC FFH accessors ignore the return value of\nsmp_call_function_single(). If the target CPU is offline, the call can\nreturn -ENXIO without running the callback. The accessors then consume\ncallback output which was never initialized and may report success.\n\nCPU offlining leaves the CPU's CPPC sysfs attributes present. On arm64,\nthe AMU feature mask does not exclude an offline CPU, so a paired counter\nread can expose uninitialized stack values through feedback_ctrs. RISC-V\nhas the same problem in both SBI and CSR reads, and its write paths also\ninspect an uninitialized callback status after a failed cross-CPU call.\n\nReturn the SMP call error before using callback output. The arm64 single\nand paired counter readers already check the helper's return value. For\nRISC-V, also check the callback status before copying a read value: an\nunsupported CSR sets the error but does not initialize the value.",
   "datePublished": "Nov 30, 2026, 1:26:57 PM",
-  "dateUpdated": "Nov 30, 2026, 1:26:57 PM",
+  "dateUpdated": "Dec 21, 2026, 8:15:13 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/a47b936dc17f1e6ac709a86594ad000757e45728\nhttps://git.kernel.org/stable/c/ceaeb62c7cfe3e21d863b9f2c9108716256d5369\nhttps://git.kernel.org/stable/c/2a3cc60b2967feb8fda625fc1d0843324a81653c\nhttps://git.kernel.org/stable/c/77935425eeeff15bf9a85fe40e82f5255d9d1cf9\nhttps://git.kernel.org/stable/c/a4e4d7aaa482c633dd18169e134b63e0ce65f579\nhttps://git.kernel.org/stable/c/011569ece30d46ab0715c0ae41b93eb224e141fe\nhttps://git.kernel.org/stable/c/36e96b469da24868f727b4cd168d7cf01cbd163d\n",
   "aliases": "CVE-2026-139002\nGHSA-4mjq-cx2j-j7cq\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "0865cfc4-b896-3e63-af92-7a066f0bf76e",
@@ -49,6 +49,16 @@
         }
       },
       "product_version": "68c5debcc06d6d24f15dbf978780fc5efc147d5e <011569ece30d46ab0715c0ae41b93eb224e141fe"
+    },
+    {
+      "id": "5a62ca5c-b82d-3068-b3c1-bac3f858bbdf",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "72a2e93a-c875-3cbd-aad1-8769862c6fe5",
@@ -139,16 +149,6 @@
         }
       },
       "product_version": "patch: 0"
-    },
-    {
-      "id": "d5c8c70b-c38f-3ca8-9209-d7b3d843e24a",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "e3d68a4f-eb3d-3861-a0aa-589db970b3c6",

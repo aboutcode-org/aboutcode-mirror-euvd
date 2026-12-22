@@ -3,12 +3,12 @@
   "enisaUuid": "91f54b89-c7eb-3af5-9313-4380d6ef0f84",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\niomap: don't lose a fiemap iteration error when emitting the last extent\n\niomap_fiemap() emits extents one behind: iomap_fiemap_iter() flushes the\nprevious extent and remembers the current one, and the remembered extent\nis written with FIEMAP_EXTENT_LAST after the iteration loop.\n\nThat final flush overwrites ret, so when ->iomap_begin() fails partway\nthrough the iteration the error is replaced by the result of\niomap_to_fiemap() (zero on success) and iomap_fiemap() returns success\nwith a truncated extent list whose last entry is wrongly marked as the\nlast extent in the file.  The pre-iomap_iter code returned the error\nfrom inside the loop, before flushing the pending extent.\n\nCheck for the iteration error before flushing the pending extent, so\nthat real errors are propagated and only a successful iteration emits\nthe final FIEMAP_EXTENT_LAST extent.  -ENOENT (no mapping) is still not\nan error, and the pending extent is still emitted in that case.",
   "datePublished": "Nov 30, 2026, 1:25:15 PM",
-  "dateUpdated": "Nov 30, 2026, 1:25:15 PM",
+  "dateUpdated": "Dec 21, 2026, 8:12:14 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/904e6876bb9924c8ce8eb83786c68e6404bdb042\nhttps://git.kernel.org/stable/c/635bacc0c05d369a0bea6855b354aa08cc0ab690\nhttps://git.kernel.org/stable/c/29d93cc25328ec27d34098c722ef837778612dd7\nhttps://git.kernel.org/stable/c/512d832beec8d2487e058befb90258e2bce89319\nhttps://git.kernel.org/stable/c/d6c4a5d2cc6ad695bdc89ce6ac028eac17484b9a\nhttps://git.kernel.org/stable/c/5d6f21538389fa2b9fa143afdebb4cbe170ec900\nhttps://git.kernel.org/stable/c/0d0104adc2c8316433b660cdf6d182a09881864f\n",
   "aliases": "CVE-2026-138817\nGHSA-gw94-pwmv-c7g7\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "029e3370-5db0-39da-adfa-a82fafcf8b4b",
@@ -51,16 +51,6 @@
       "product_version": "7892386d35715d14c469ec98b6deab037e2e2232 <5d6f21538389fa2b9fa143afdebb4cbe170ec900"
     },
     {
-      "id": "3a316168-624f-3dee-ace6-b88007aad9cf",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "705406b5-ffa9-3352-a7e5-98c0c02176cf",
       "product": {
         "name": "Linux",
@@ -79,6 +69,16 @@
         }
       },
       "product_version": "7892386d35715d14c469ec98b6deab037e2e2232 <d6c4a5d2cc6ad695bdc89ce6ac028eac17484b9a"
+    },
+    {
+      "id": "8752b0fe-50a0-37b0-8452-7d8d44b23823",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "a076a925-41e9-3c00-affa-7f44e9fcddff",

@@ -3,12 +3,12 @@
   "enisaUuid": "ec48d29d-c83e-3d18-a424-c982350753f6",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: adv7604: avoid negative array index in log_status when cp_read fails\n\ncp_read() returns the negative errno from regmap_read() on I2C failure.\nadv76xx_log_status() shifts the result right by 4 and uses it directly\nto index csc_coeff_sel_rb[16] causing the right shift of a negative\nnumber to result in -1, reading a negative place in the array.\n\nCommit 8163419e3e05 (\"media: adv7842: Avoid possible out-of-bounds\narray accesses in adv7842_cp_log_status()\") fixed the identical pattern\nin the adv7842, so do the same thing here.",
   "datePublished": "Nov 30, 2026, 1:27:15 PM",
-  "dateUpdated": "Nov 30, 2026, 1:27:15 PM",
+  "dateUpdated": "Dec 21, 2026, 8:15:47 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/4be68feef5ef0ae804ed2af371d1b6524a38fd00\nhttps://git.kernel.org/stable/c/0fc425faff9b263e2b19bfd86d5ba1622e830a7d\nhttps://git.kernel.org/stable/c/43e6fb49b52c705bbad191a58b4384c4fc31cff0\nhttps://git.kernel.org/stable/c/67f579503f559542ed373c12b94020b4b2c1997f\nhttps://git.kernel.org/stable/c/6c131308cadc0dded0b7fca90482edef4fb66802\nhttps://git.kernel.org/stable/c/486eccf2f4bed764904353ae30403619a7ac1c1c\nhttps://git.kernel.org/stable/c/8e8b1298193e7af06a8743e07068f466e627500f\nhttps://git.kernel.org/stable/c/10d8dfda1c08f6788049aa100685e223d857f901\n",
   "aliases": "GHSA-qvpp-3r7v-gh3v\nCVE-2026-139034\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.37,
   "enisaIdProduct": [
     {
       "id": "0ff4ea54-4adb-307b-94c5-6b23e009314f",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "54450f591c9927496b3d41c041fa802d0ef96885 <8e8b1298193e7af06a8743e07068f466e627500f"
-    },
-    {
-      "id": "1733b438-d13c-3b41-bf09-3add5c7c8caf",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "18677240-2895-31c7-be8f-cd5b270520ec",
@@ -69,6 +59,16 @@
         }
       },
       "product_version": "patch: 6.1.193"
+    },
+    {
+      "id": "3a3aa9e2-3faf-3caf-9b6d-6cbb452e2031",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "479fb93b-eb55-38d8-b48a-b6d222c142bf",

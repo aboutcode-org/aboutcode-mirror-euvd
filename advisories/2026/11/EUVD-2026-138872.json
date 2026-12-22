@@ -3,22 +3,22 @@
   "enisaUuid": "2bf39ccb-b614-3ea1-b5cc-4eddf45b292e",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nMIPS: mm: do not write a huge TLB entry when the probe misses\n\n__update_tlb() probes for the 8K pair at the address it is given and,\nfor a huge pmd, writes the huge entry with tlbwi at the probed index or\nwith tlbwr when the probe misses. That works only if the caller passes\nthe faulting address, so that the probe finds the 4K entry the refill\nhandler loaded for the faulting page and the huge entry replaces it.\n\nupdate_mmu_cache_pmd() is not called that way. do_set_pmd() has always\npassed the huge-aligned address, and since commit ebcfc63d6bca (\"mm:\nabstract THP allocation\") the anonymous THP fault path does too\n(map_anon_folio_pmd()). The probe then misses the stale 4K entry, which\nsits at the faulting page somewhere else in the 2 MB range, tlbwr adds\na huge entry next to it, and the TLB holds two entries matching the\nfaulting address. Octeon raises \"Machine Check exception - caused by\nmultiple matching entries in the TLB\" on the next refill of that page;\na process on a CN63XX board died this way within a second of start, on\nthe first anonymous THP of its bss.\n\nSkip the write when the probe misses. The refill and TLBL/TLBS handlers\nprobe the faulting address themselves and rewrite the stale entry with\nthe huge one (they also set the software young bit), so the entry is\ninstalled on the next access at the cost of one exception.",
   "datePublished": "Nov 30, 2026, 1:26:39 PM",
-  "dateUpdated": "Nov 30, 2026, 1:26:39 PM",
+  "dateUpdated": "Dec 21, 2026, 8:14:41 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/2783340d1f2403fe970eafee590b8ce13a36b8cb\nhttps://git.kernel.org/stable/c/41e3406fb6bdacb76fe3de8e71c1ea0e56c76e8e\nhttps://git.kernel.org/stable/c/926d99c2299b655f452b07ca946255ce6d5abaad\nhttps://git.kernel.org/stable/c/dd799bae4c1898dd3ee810ade13c6ba4b0974aaa\nhttps://git.kernel.org/stable/c/bc977f434e9e7d0ce7f065ff18eba71e73e5f854\nhttps://git.kernel.org/stable/c/6407390b5aa1303536508c37a054696bdd30598f\nhttps://git.kernel.org/stable/c/0a75547e19098e276f9fec563ceaee694b9610fe\nhttps://git.kernel.org/stable/c/0cb17268887e1df5c425ea052f5146b42d126323\n",
   "aliases": "GHSA-88gj-wf96-pg88\nCVE-2026-138969\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
-      "id": "027f2021-205e-39c5-a13c-6af7f5e131e9",
+      "id": "14de2cc7-865a-3655-961f-8e3327d493bb",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "258a5b24-009f-3bff-a77e-3176079bb11a",

@@ -3,23 +3,13 @@
   "enisaUuid": "7a9138fc-9167-306e-b152-1f848c1f04a2",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: rc: mce_kbd: Fix inconsistent locking of keylock\n\ndata->keylock is taken with spin_lock() in ir_mce_kbd_decode(), which\nruns in the raw IR decode kthread with local interrupts enabled, but\nwith spin_lock_irqsave() in mce_kbd_rx_timeout(), the rx_timeout timer\ncallback, which runs in softirq context.\n\nIf the decode kthread is holding keylock via spin_lock() when a timer\ninterrupt fires on the same CPU and the softirq runs\nmce_kbd_rx_timeout(), the softirq spins forever waiting for a lock\nthat only the now-preempted kthread can release, while the kthread\ncannot run again until the softirq gives up the CPU. This deadlocks\nthe CPU.",
   "datePublished": "Nov 19, 2026, 2:41:18 PM",
-  "dateUpdated": "Nov 23, 2026, 8:02:51 AM",
+  "dateUpdated": "Dec 21, 2026, 8:52:55 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/d6b886251b3a39c6197807752b69b68e7b8bd928\nhttps://git.kernel.org/stable/c/c3d1e4f22e0343527405d8bb42589a13aac2dc7d\nhttps://git.kernel.org/stable/c/f4f048f1afae2fac132f87b2ba438dfa49f89d97\nhttps://git.kernel.org/stable/c/944ae6245f5aed07e0aac871a24a5ae6bf3daa66\nhttps://git.kernel.org/stable/c/15c53a8b50a9595fbd14befe8eb0455616e648a5\nhttps://git.kernel.org/stable/c/0e18282783cc426207127c1214b40967a18ef939\nhttps://git.kernel.org/stable/c/7df669eab2abcb141f43cab1e558c401a1093b37\nhttps://git.kernel.org/stable/c/29ee25fa9beb3232808e6d0b3e8ebfb0427cb820\n",
   "aliases": "CVE-2026-99438\nGHSA-h83w-9v86-9p47\n",
   "assigner": "Linux",
-  "epss": 0.18,
+  "epss": 0.22,
   "enisaIdProduct": [
-    {
-      "id": "05c382c8-0959-3732-8949-259fb73ba5fc",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
     {
       "id": "19999212-e679-316e-9bdc-715df06df9cd",
       "product": {
@@ -109,6 +99,16 @@
         }
       },
       "product_version": "patch: 6.18.61"
+    },
+    {
+      "id": "5f54f328-5510-3cc6-ae01-3eeb0c602408",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "686410f1-4296-3c37-a9d0-1b81a96ec6b5",

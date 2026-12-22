@@ -3,12 +3,12 @@
   "enisaUuid": "02aa352b-a382-33bd-a9e8-98bb5fcc14ab",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncxl/port: Attach endpoints to a dport under the lock that pins it\n\ndevm_cxl_enumerate_ports() and add_port_attach_ep() look up or create a\ndport under its port's device lock, drop the lock, then pass the dport\nto cxl_add_ep(). add_ep() reads dport->port before taking the lock, and\ncxl_gpf_port_setup() reads and writes the dport with no lock held.\n\nA concurrent cxl_detach_ep() for another memdev below the same port can\nfree the dport in that window: it calls del_dports() under the port lock\nwhen the last endpoint leaves. The enumerating memdev then dereferences\nfreed memory.\n\nAttach the endpoint and set up GPF while the port lock from the lookup\nis still held. Make add_ep() assert that lock instead of taking it.\nUnder the lock, a dport found in port->dports is still live, since\nremoval erases it from the xarray before freeing it.\n\n[ dj: Added kdoc update from Alison. ]",
   "datePublished": "Nov 30, 2026, 1:34:54 PM",
-  "dateUpdated": "Nov 30, 2026, 1:34:54 PM",
+  "dateUpdated": "Dec 21, 2026, 8:22:31 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/35939aa04c41e2674ce1728c26390a48cc80eb4e\nhttps://git.kernel.org/stable/c/75a9f9da262c73a2d22bccbe13671aa6d2affa0c\nhttps://git.kernel.org/stable/c/bcda00c78d075340fe30cb6c980507fac711e7d1\n",
   "aliases": "CVE-2026-139454\nGHSA-9f64-5qjg-gpw9\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "068aa28e-67a7-3f96-9521-b53fcc74115e",
@@ -41,6 +41,16 @@
       "product_version": "de516b40116e98c60ee475e92108453686098c85 <35939aa04c41e2674ce1728c26390a48cc80eb4e"
     },
     {
+      "id": "56eff25c-1198-32ac-9273-e649fc73f5d3",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "5b7a718a-e5b8-3bb8-93fa-08d631d0ce86",
       "product": {
         "name": "Linux",
@@ -49,16 +59,6 @@
         }
       },
       "product_version": "patch: 6.18.66"
-    },
-    {
-      "id": "777b1b9e-e43d-3f36-83bf-2d978a76d6ea",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "93f2aefa-bb4b-3261-8650-96e97d87361e",

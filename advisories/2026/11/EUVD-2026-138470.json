@@ -3,12 +3,12 @@
   "enisaUuid": "bdb405d6-ef2a-3bda-9e7a-29e483cf8f6e",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\napparmor: fix refcount leak in aa_get_newest_profile()\n\nThe labels_profile() macro is evaluating its argument twice\n\n  #define labels_profile(X) ((X)->vec[(X)->size - 1])\n\nunfortunately aa_get_newest_profile() passes\n   aa_get_newest_label(&p->label)\nso every call to aa_get_newest_profile results in 2 refcounts\nbeing taken with one being leaked.\n\nThere is no need for labels_profile() to be a macro. Convert it to\nan inline fn, which ensures all uses are passing the correct struct\nand removes the double evaluation.",
   "datePublished": "Nov 30, 2026, 1:17:31 PM",
-  "dateUpdated": "Nov 30, 2026, 1:17:31 PM",
+  "dateUpdated": "Dec 21, 2026, 8:59:33 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/d8a4aac994f8497b20ace6c3ca33425c80ab7492\nhttps://git.kernel.org/stable/c/c70aba4b08a081cae49aaa7f94e76758b221b01b\nhttps://git.kernel.org/stable/c/52e2c4b19e5a097e7c3fa99a39ad66b9d307c33a\nhttps://git.kernel.org/stable/c/d8bc7adff286996fd3e5e984e25eb2359eb5cd94\nhttps://git.kernel.org/stable/c/e89a7966686b80e9a0e4b49c6040b6a18c6c98aa\nhttps://git.kernel.org/stable/c/8c054c71d47d19472d2aa2efbae89d2c85e0b7cf\nhttps://git.kernel.org/stable/c/dabd6ac70acaa838e011df72286734faa318f99b\nhttps://git.kernel.org/stable/c/33ed50716251d5b2875706c40d0c8082d46be0b1\n",
   "aliases": "CVE-2026-99838\nGHSA-vxx9-v4cc-2fwp\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "013a101a-3a76-3568-994d-9c158ae93b3e",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "patch: 0"
-    },
-    {
-      "id": "0d8341ad-16d6-3441-809c-f448f7b2e8aa",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "14413ace-7f9c-3490-ae50-fc39abb524a6",
@@ -99,6 +89,16 @@
         }
       },
       "product_version": "637f688dc3dc304a89f441d76f49a0e35bc49c08 <8c054c71d47d19472d2aa2efbae89d2c85e0b7cf"
+    },
+    {
+      "id": "942e7b2d-01af-3703-b5fa-f0ae92b265c1",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "abd52101-c890-3f51-a5a7-3f530b901dc3",

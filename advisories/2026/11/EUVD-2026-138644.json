@@ -3,13 +3,23 @@
   "enisaUuid": "36e1ff8d-0598-359a-ad28-f08aeb294933",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ntun: drop batched packets while the device is down\n\ntun_sendmsg() handles TUN_MSG_PTR batches from vhost-net by calling\ntun_xdp_one() instead of tun_get_user(). But this path does not check\nIFF_UP, allowing packets from a guest to be injected into the host\nreceive path while the device is administratively down.\n\nCheck IFF_UP in tun_xdp_one() before running XDP or building an skb.\nDrop the packet when the device is down, matching tun_get_user().",
   "datePublished": "Nov 30, 2026, 1:31:29 PM",
-  "dateUpdated": "Nov 30, 2026, 1:31:29 PM",
+  "dateUpdated": "Dec 21, 2026, 8:16:41 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/36d2c9209421609becf9a6fcf785ed16a577c990\nhttps://git.kernel.org/stable/c/6e1cc21faa81afd0deefb6a7fd9a8b22d9e49c5f\nhttps://git.kernel.org/stable/c/ca83186c778765e2a9b1677009329fe3dde4b18e\nhttps://git.kernel.org/stable/c/32f53cb8042632c6324a96bc65bf1c14f8800e9b\nhttps://git.kernel.org/stable/c/2b1979b2a864e7bc634e7706484f88a09a788f5f\nhttps://git.kernel.org/stable/c/8f44631ba02afe9fff2f0a0fb66560ab19df87fd\n",
   "aliases": "GHSA-544r-mxfr-vmrx\nCVE-2026-139091\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.37,
   "enisaIdProduct": [
+    {
+      "id": "031b5906-5422-389f-956f-4c7ad81c3b10",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "3db5960b-e550-33ad-aa6c-1fb89f03e62b",
       "product": {
@@ -59,16 +69,6 @@
         }
       },
       "product_version": "patch: 6.18.65"
-    },
-    {
-      "id": "964b9d00-8a82-3973-a293-9f72de39c6ed",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "b6e9bad1-590e-3ae3-ade6-ac7f0621edaa",

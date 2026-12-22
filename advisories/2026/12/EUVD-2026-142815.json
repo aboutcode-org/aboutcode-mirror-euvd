@@ -3,12 +3,12 @@
   "enisaUuid": "c6b5110a-a00b-3254-80f6-038bff8a88ad",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nUSB: serial: io_edgeport: fix potential NULL-deref at open\n\nDo not mark the port as open until after the write FIFO has been\nallocated and initialised to prevent a racing interrupt completion from\nattempting to send stale data and dereference the FIFO buffer pointer.\n\nNote that the open flag defaults to false and is cleared on close() so\nthere is no need to reinitialise it on every open().",
   "datePublished": "Dec 3, 2026, 9:16:55 AM",
-  "dateUpdated": "Dec 6, 2026, 12:33:51 AM",
+  "dateUpdated": "Dec 21, 2026, 8:31:06 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/4d2d04227197d07e8a272daeee05137a28e00e13\nhttps://git.kernel.org/stable/c/66d5430c708628dd7f81b4bd5915bc7714ca80e6\nhttps://git.kernel.org/stable/c/9c40acfd849965d3242cda2a610e9b72f923c1d3\nhttps://git.kernel.org/stable/c/91e13c2ba8c3219efb18808be313ca456c1e30a5\nhttps://git.kernel.org/stable/c/de1f07a808e3718b7bc9a95b374c3705ab8601dd\nhttps://git.kernel.org/stable/c/2086dab5e1bc0cbd969b4cfb9dbf282bd9df3899\nhttps://git.kernel.org/stable/c/a2a29e3f9bf91198d89e9705ef3c008635b1d729\nhttps://git.kernel.org/stable/c/a0403880a0a638f189e5187068244d9fd5bc8d4d\n",
   "aliases": "CVE-2026-142966\nGHSA-p94v-p79m-mrxv\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.18,
   "enisaIdProduct": [
     {
       "id": "0889a6dd-5b32-36ce-b489-8247c0f85979",
@@ -49,16 +49,6 @@
         }
       },
       "product_version": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 <a2a29e3f9bf91198d89e9705ef3c008635b1d729"
-    },
-    {
-      "id": "57967981-e1b9-349d-ac9b-ff826acb5d89",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
     },
     {
       "id": "753a097a-5479-3fc4-9217-88e6b2cc4680",
@@ -169,6 +159,16 @@
         }
       },
       "product_version": "1da177e4c3f41524e886b7f1b8a0c1fc7321cac2 <de1f07a808e3718b7bc9a95b374c3705ab8601dd"
+    },
+    {
+      "id": "c3cd3e97-cef2-3895-b40c-a08048b2cbe0",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "cc967d67-7096-353e-ae5a-8f1d7cd9e6d3",

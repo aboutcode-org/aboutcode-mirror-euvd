@@ -3,12 +3,12 @@
   "enisaUuid": "7886a87c-189e-30ff-984e-6c4106a85857",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nusb: gadget: f_mass_storage: ignore class requests while inactive\n\nSET_CONFIGURATION is handled asynchronously by the mass-storage thread.\nA class request can arrive after the composite core selects the function\nbut before the thread installs common->fsg, or while the function is being\ndisabled.\n\nfsg_setup() already rejects this state with -EOPNOTSUPP, but checking it\nthrough fsg_is_set() also emits a warning. Check the active function\ndirectly so normal requests during a configuration transition are rejected\nwithout hiding fsg_is_set() warnings from other internal paths.",
   "datePublished": "Nov 30, 2026, 1:37:17 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:17 PM",
+  "dateUpdated": "Dec 21, 2026, 8:26:40 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/b329c38b42433ee0b3558523ab50fcd3c990dd2d\nhttps://git.kernel.org/stable/c/4fc2a00fea6fec51c8a0e330d5b5f75d7a29705f\nhttps://git.kernel.org/stable/c/98ec0ab400cf1db34cf0a9084e24874288765b82\nhttps://git.kernel.org/stable/c/1433ba7e8873e03354458c9635c5e7b79b67e7cd\nhttps://git.kernel.org/stable/c/fe38ceb4b581549068db488f1c99fd13022ff15d\nhttps://git.kernel.org/stable/c/59093ab344fd3e52d579c44c0c12a3708fd80793\nhttps://git.kernel.org/stable/c/80f82ad5c4d12fda0570b9e5e791df15269ee74b\nhttps://git.kernel.org/stable/c/e84caed6e7f58d96ea2e4aaa0b947ab05faa451b\n",
   "aliases": "CVE-2026-139713\nGHSA-q437-j7mq-6whv\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
     {
       "id": "0616eca6-f176-34b3-bb1c-bbbd84a41c79",
@@ -181,14 +181,14 @@
       "product_version": "patch: 6.18.65"
     },
     {
-      "id": "ff818798-6a57-397e-8067-0e54737329b1",
+      "id": "f195b9db-30dd-373a-b6f2-54ef6c65dece",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     }
   ],
   "enisaIdVendor": [

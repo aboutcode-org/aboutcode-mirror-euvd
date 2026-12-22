@@ -3,12 +3,12 @@
   "enisaUuid": "ab048b85-13eb-3d76-98bf-c347ff7ecaf9",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: mac80211: fix unauthorised port check for encap offload\n\nThe check in ieee80211_tx_dequeue() reads frame_control, addr1 and\naddr2 out of the skb, but for encapsulation offload that's just a\nrandom part of the ethernet addresses, so dropping depends on bits\nin the destination address. This is obviously wrong.\n\nRefactor the check and short-circuit for ethernet format frames,\nit only needs the port-control flag check since those are locally\ngenerated and not forwarded frames.",
   "datePublished": "Nov 30, 2026, 1:37:43 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:43 PM",
+  "dateUpdated": "Dec 21, 2026, 8:27:25 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/0a9967bcf36b152326cfe1689508052f62a893ef\nhttps://git.kernel.org/stable/c/2bcf9b1a107ff03566b74178cd5bf93311c66a6f\nhttps://git.kernel.org/stable/c/84f14832c6c640d7e76029b09a10ef38912af656\nhttps://git.kernel.org/stable/c/9bbf1f30feaee7690e073bbe1d4c946bc30846e7\nhttps://git.kernel.org/stable/c/481e7aefc2eb7c79c0732c74f4b814eb186d4ab9\nhttps://git.kernel.org/stable/c/d59b9bf7df49367e01b06e82dd0f6e7ad3be493c\n",
   "aliases": "CVE-2026-139760\nGHSA-gm4v-gm3x-3gp5\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.38,
   "enisaIdProduct": [
     {
       "id": "1e4effae-5a7d-3d43-95dd-03da78320bfd",
@@ -131,14 +131,14 @@
       "product_version": "patch: 6.1.193"
     },
     {
-      "id": "fd59a741-a2c1-3212-a721-f5e7c5a7490d",
+      "id": "f2af61a7-fe06-30bd-800f-cda5ff34e7ad",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "ff4c0fcf-20b2-3694-9ea0-a2ac78dedb85",

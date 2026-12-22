@@ -3,12 +3,12 @@
   "enisaUuid": "48f7add6-df31-3c39-b5a5-2bb796c07d75",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nusb: gadget: bdc: the resume callback is optional\n\nhandle_link_state_change() tests gadget_driver->suspend before it calls\nit and sets DEVICE_SUSPENDED, but calls gadget_driver->resume untested\nwhen the link comes back. gadgetfs has a suspend callback and no resume\ncallback: with it the first bus resume ends in a call of NULL.",
   "datePublished": "Dec 16, 2026, 4:01:39 PM",
-  "dateUpdated": "Dec 16, 2026, 4:01:39 PM",
+  "dateUpdated": "Dec 21, 2026, 8:45:53 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/909091da76c5ccee745a2b4f87d57499107dbf1a\nhttps://git.kernel.org/stable/c/1ba8995f7ecc4897d722ce158e25a5bce3b34e76\nhttps://git.kernel.org/stable/c/1bb3c5d72ac57a6c42a4412a97d12e2a01f5d325\nhttps://git.kernel.org/stable/c/cf5566f9bf678026278f20f2b40ec00e13494d7a\nhttps://git.kernel.org/stable/c/2186bed0a9815c76726658605b6773b3060ad62e\nhttps://git.kernel.org/stable/c/f859addb3f88d69e2a27c7361a3178e33951a99a\n",
   "aliases": "CVE-2026-145996\nGHSA-vgp7-h44c-3v54\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "379e8b89-678f-315e-8e75-bdc839c9a8e8",
@@ -101,16 +101,6 @@
       "product_version": "patch: 6.12.122"
     },
     {
-      "id": "7010db82-86d0-3639-b6d6-88ab83eaae02",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
-    },
-    {
       "id": "7de634f7-771d-3618-998e-2863187f730f",
       "product": {
         "name": "Linux",
@@ -129,6 +119,16 @@
         }
       },
       "product_version": "efed421a94e62a7ddbc76acba4312b70e4be958f <2186bed0a9815c76726658605b6773b3060ad62e"
+    },
+    {
+      "id": "9c6c3562-3f9f-3cf9-9f96-4a8266f0153a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "9ccab178-ed13-3561-b207-b0f4b268bb19",

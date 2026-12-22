@@ -3,12 +3,12 @@
   "enisaUuid": "bc6f8e35-fd98-3d01-bf49-4ee0335e9f25",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nvirtio_blk: use synchronous quiesce in virtblk_freeze_priv()\n\nblk_mq_run_work_fn() can call blk_mq_sched_dispatch_requests() through\nblk_mq_run_dispatch_ops(). The dispatcher checks QUEUE_FLAG_QUIESCED\nwhile the flag is clear. It can then be preempted before it gets a\nrequest. At that time, it has no queue usage reference, so\nblk_mq_freeze_queue() does not wait for it.\n\nvirtblk_freeze_priv() then calls blk_mq_quiesce_queue_nowait() and\nblk_mq_unfreeze_queue(). A new request can enter the queue. The old\ndispatcher can run again, use its old flag check, get the new request,\nand call virtio_queue_rq(). At the same time, virtblk_freeze_priv() can\nreset the device, delete the virtqueues, and free vblk->vqs. The old\ndispatcher can then use a deleted virtqueue or a NULL vblk->vqs, and the\nkernel can crash.\n\nFix this by using blk_mq_quiesce_queue(), which waits for dispatch code\nthat was already running. Keep the existing freeze and unfreeze order.\nThe queue remains quiesced until virtblk_restore_priv() calls\nblk_mq_unquiesce_queue().",
   "datePublished": "Nov 20, 2026, 5:50:28 AM",
-  "dateUpdated": "Nov 23, 2026, 8:05:57 AM",
+  "dateUpdated": "Dec 21, 2026, 8:56:50 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/9971bc421b3942c2d63f8867fac2780d04610f62\nhttps://git.kernel.org/stable/c/18a5462ff15b344e55bf724589b4de55e4ce91cb\nhttps://git.kernel.org/stable/c/36da437dbc2ea1ae9cbe7cb2441fd8ffb4524504\nhttps://git.kernel.org/stable/c/6f15e64dcecbd386badc05189116c18cadd69b74\nhttps://git.kernel.org/stable/c/4ad659b3a1f5716cc270bf62f4e79f4f95ca5443\nhttps://git.kernel.org/stable/c/55cc03a17478e7da75df133a4d94ffa47856fee6\nhttps://git.kernel.org/stable/c/76f6e24c08a613361fb636d492934cda705d8890\nhttps://git.kernel.org/stable/c/6c6dec7883f8eb10b326bc9d109a4990c885d949\n",
   "aliases": "GHSA-hfm4-qm47-v276\nCVE-2026-99682\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.18,
   "enisaIdProduct": [
     {
       "id": "0236c783-9c37-33eb-b1d6-ad362309d56e",
@@ -89,6 +89,16 @@
         }
       },
       "product_version": "6.6.69 <6.6.163"
+    },
+    {
+      "id": "5f0f058f-ae77-3933-8587-43e46a7f5548",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "624ebce5-b0d5-39cf-a8ed-8ce54e1789ba",
@@ -219,16 +229,6 @@
         }
       },
       "product_version": "patch: 6.1.193"
-    },
-    {
-      "id": "cae8aecc-6129-3d22-b6ec-f76bc0cd0b2d",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
     },
     {
       "id": "dc018097-67b5-3dc9-a9f3-b5524cea2e6c",

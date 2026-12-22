@@ -3,12 +3,12 @@
   "enisaUuid": "30b59182-0fa4-3769-919d-a2f738fdb384",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nKEYS: Fix key_reject_and_link() race with keyring restriction\n\nThe restrict_link check in key_reject_and_link() is done before taking\nthe keyring semaphore, racing with a concurrent keyring_restrict()\nthat installs the restriction while holding the semaphore in write\nmode.\n\nMove the check to after __key_link_lock(), so it is done under the\nsemaphore, matching the pattern used in __key_create_or_update().",
   "datePublished": "Nov 3, 2026, 11:15:15 AM",
-  "dateUpdated": "Nov 3, 2026, 7:13:10 PM",
+  "dateUpdated": "Dec 21, 2026, 8:50:12 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/c7956ec99ad0e173720d95de9fa788bb077809f2\nhttps://git.kernel.org/stable/c/2c3d907dd15f4e30d4c35b9f7a7a5078de6a1b1f\nhttps://git.kernel.org/stable/c/72f367417a6aee56821d0b0114cfd2b080008b63\nhttps://git.kernel.org/stable/c/19dfc37c9deefa69dc805d01d35d1f2fd7902e33\nhttps://git.kernel.org/stable/c/5787887eba0f0979a8c86d03a8e891395d5c24ad\nhttps://git.kernel.org/stable/c/01835d3a3709be508ae5209f806640336c48e395\nhttps://git.kernel.org/stable/c/6fc0c818b1cac66003e937c8a0d3bfb23fd3f130\nhttps://git.kernel.org/stable/c/23a9163cc40b4996ba1e20533b1210a1a0bee416\nhttps://git.kernel.org/stable/c/0b157166e612b70f98a332b6c7be7eac6f8e9593\n",
   "aliases": "CVE-2026-99245\nGHSA-g5g7-wfj6-x845\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "27468127-d89b-3084-85cd-100e0e60debf",
@@ -59,16 +59,6 @@
         }
       },
       "product_version": "5ac7eace2d00eab5ae0e9fdee63e38aee6001f7c <19dfc37c9deefa69dc805d01d35d1f2fd7902e33"
-    },
-    {
-      "id": "66cfc46c-cfe1-3a0f-97c0-a567d22470e4",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "681efdeb-ba53-398f-ab7f-af1be4d85fe2",
@@ -179,6 +169,16 @@
         }
       },
       "product_version": "patch: 6.12.115"
+    },
+    {
+      "id": "cbe0430d-2a30-3358-ada9-3aa9a093af61",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "d3167ad0-3fb2-3c32-be1f-16e324b6b618",

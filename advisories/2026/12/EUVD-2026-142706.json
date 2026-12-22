@@ -3,7 +3,7 @@
   "enisaUuid": "ca2c3316-d8b0-3507-8bcb-472d1eb30e46",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nxen/pvcalls: destroy the per-socket workqueue on release\n\npvcalls_new_active_socket() gives every active socket its own ordered\nworkqueue:\n\n\tmap->ioworker.wq = alloc_ordered_workqueue(\"pvcalls_io\", 0);\n\nand nothing ever destroys it.  pvcalls_back_release_active() flushes\nmap->ioworker.register_work and frees map, but the workqueue and its\npool_workqueues stay allocated, so a frontend leaks a workqueue per socket\nit connects and releases - a loop a guest can run as long as it likes.\n\nDestroy it right after flush_work(): the IRQ is disabled and sk_data_ready\nrestored by then, so nothing can queue new work, and the rings are still\nmapped while it drains - pvcalls_conn_back_read() reads map->ring and\nmap->data, which xenbus_unmap_ring_vfree() takes away a few lines later.\npvcalls_back_ioworker() does not take fedata->socket_lock, which the\nbackend_disconnect() caller holds here - only the socket's own\nsk_receive_queue lock - so draining it from this point is safe; the\nflush_work() just above already has the same requirement.",
   "datePublished": "Dec 3, 2026, 9:19:11 AM",
-  "dateUpdated": "Dec 6, 2026, 12:36:35 AM",
+  "dateUpdated": "Dec 21, 2026, 8:33:05 AM",
   "baseScore": 7.1,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:C/C:N/I:N/A:H",
@@ -63,16 +63,6 @@
       "product_version": "patch: 5.10.276"
     },
     {
-      "id": "30c8a821-f4e1-37ad-844a-4d9a77cf3051",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
-    },
-    {
       "id": "3f3b657e-3fba-3532-95e8-d543ee816bf9",
       "product": {
         "name": "Linux",
@@ -91,6 +81,16 @@
         }
       },
       "product_version": "5db4d286a8ef88a04247a005df9cdd4bce3c7673 <33603538ab706bb4a2ce25072a3d00b1fb0749fd"
+    },
+    {
+      "id": "86f262aa-7e75-3250-8ecc-a8b79c2bc1bd",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "89d40635-373a-3db8-b6e4-75d94d1400a6",

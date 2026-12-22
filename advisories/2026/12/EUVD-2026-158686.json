@@ -3,23 +3,13 @@
   "enisaUuid": "75a6254b-4b8e-3f96-a952-2d5f4e43ed88",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ntracing: Free all event filters after RCU synchronization\n\nThe global functions free_event_filter() and ftrace_profile_free_filter()\ndo not wait the full tracepoint synchronization needed before freeing a\nfilter. That is, if a tracepoint was activated and disabled, there could\nstill be an in-flight reading of the tracepoint that accesses the filter.\nIf the filter is freed before that RCU synchronization, it could cause a\nuse-after-free bug.\n\nMost of the filter freeing code uses a delay_free_filter() call or uses a\ntry_delay_free_filter() to wait for the synchronization period to finish\nbefore freeing the filters.\n\nThe try_delay_free_filter() allocates a temporary list object to use to\nhold the filters to attach to the RCU and work queue callbacks. If the\nallocation fails, it simply calls the trace RCU synchronization needed in\nthe function (causing the caller to wait).\n\nSince filters are only created when used there's no reason to create a\nseparate descriptor to hold the RCU and work queue fields. Just add them\nto the struct event_filter structure and then use the filter itself to\nadd it to the RCU lists for freeing. This means that the\ntry_delay_free_filter() call will always succeed.\n\nInstead of having a separate item and list head descriptor for the freeing\nof the filters, the event_filter itself is used. For freeing a list of\nfilters, use the first one as the list_head and attach the rest to that\nfilter and send that first one to the RCU function callbacks.\n\nThe try_delay_free_filter() is replaced with a free_filter_init() that\nwill initialize the filter->list to be an empty list and send it through\nthe delay logic.\n\nNow update the free_event_filter() and the ftrace_profile_free_filter()\nfunctions to use the new free_filter_init() so that their filters wait the\nnecessary duration before being freed. This also removes a lot of code and\nmakes it simpler.",
   "datePublished": "Dec 16, 2026, 4:02:11 PM",
-  "dateUpdated": "Dec 19, 2026, 12:58:00 PM",
+  "dateUpdated": "Dec 21, 2026, 8:46:49 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/e420f1341cee0d44759697519684475bc3239bde\nhttps://git.kernel.org/stable/c/113b38aa989c04ab06c4b74522312fc5f4c12316\nhttps://git.kernel.org/stable/c/83df541b1f18c8cfde571fe1a9e23ecb61c93613\n",
   "aliases": "CVE-2026-146055\nGHSA-h292-wjjx-4cv4\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.21,
   "enisaIdProduct": [
-    {
-      "id": "07dc65b0-a6ac-3477-a8f7-c0c916f01d70",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
-    },
     {
       "id": "0d720eca-807b-30a8-8877-efe41c45e0e7",
       "product": {
@@ -89,6 +79,16 @@
         }
       },
       "product_version": "a9d0aab5eb33a44792a66b7af13ff50d7b3e7022 <83df541b1f18c8cfde571fe1a9e23ecb61c93613"
+    },
+    {
+      "id": "b9169560-495b-3296-b87e-0ee544b39fc3",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "c5e5e11d-ae19-3a04-8c93-c0bde0acc7bb",

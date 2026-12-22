@@ -3,12 +3,12 @@
   "enisaUuid": "85a2e2ea-621d-37ee-a527-ddc58f901ee5",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: rtw88: fix out-of-bounds CAM write when key table is full\n\nIn rtw_ops_set_key(), when the CAM table is full,\nrtw_sec_get_free_cam() returns RTW_MAX_SEC_CAM_NUM (32) because\nfind_next_zero_bit()/find_first_zero_bit() return the bitmap size\nwhen no free slot exists. The bounds check compares the returned\nindex with \">\" against total_cam_num (32), so the invalid index 32\npasses the check.\n\nrtw_sec_write_cam() then indexes cam_table[32], an array declared\nwith RTW_MAX_SEC_CAM_NUM (32) entries, causing an out-of-bounds\nwrite that corrupts the cam_map allocation bitmap. The write also\nsets bit 32 of cam_map, which overruns the bitmap as well.\n\nFix the off-by-one by rejecting indices >= total_cam_num.\n\nTested on: RTL8821CE (PCIe) on kernel\n7.2.0-rc6-rtw88test-00059-g0d8395707651. The patched module loaded\nand associated to a WPA2 network; ping traffic passed with 0% packet\nloss. Reassociation and disconnect/reconnect cycles completed\nwithout errors, and the CAM table (debugfs dump_cam) showed valid\nkey entries. The CAM-full boundary (28+ pairwise keys) requires an\naccess point with 28+ clients and is not reachable in a\nsingle-client setup, so that path was verified by code inspection.",
   "datePublished": "Nov 30, 2026, 1:27:28 PM",
-  "dateUpdated": "Nov 30, 2026, 1:27:28 PM",
+  "dateUpdated": "Dec 21, 2026, 8:16:09 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/6f03581ef59d18f022186fabd9ffc3fb2aeced81\nhttps://git.kernel.org/stable/c/16862a9bcd8d9f883b6fd801173eb86a8f4a7b12\nhttps://git.kernel.org/stable/c/10030d93efee3ec9088523285109c6549010bbf5\nhttps://git.kernel.org/stable/c/7aed0f9c91bcfb449216404a5df44dce825a76e2\nhttps://git.kernel.org/stable/c/46ff3bfce058bc0d0ac54b1338582ea7985fdd4f\nhttps://git.kernel.org/stable/c/aa26d4a75f2c85e062270bc5e68ce9d495fa12f9\nhttps://git.kernel.org/stable/c/aa33d8dae0b47d87dc886642a709e1fd41266463\nhttps://git.kernel.org/stable/c/10d58823cb44681466c022054030b8e68d94ce2f\n",
   "aliases": "GHSA-xgfx-xh75-qq9r\nCVE-2026-139057\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.37,
   "enisaIdProduct": [
     {
       "id": "10d598c9-271d-3af3-8605-bbaf27339b79",
@@ -111,6 +111,16 @@
       "product_version": "e3037485c68ec1a299ff41160d8fedbd4abc29b9 <16862a9bcd8d9f883b6fd801173eb86a8f4a7b12"
     },
     {
+      "id": "7dc2748a-67c0-3ec5-ae8f-7342f7c28fcd",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "8cbdb563-c1d0-3544-9151-1ded98131f2d",
       "product": {
         "name": "Linux",
@@ -159,16 +169,6 @@
         }
       },
       "product_version": "e3037485c68ec1a299ff41160d8fedbd4abc29b9 <aa26d4a75f2c85e062270bc5e68ce9d495fa12f9"
-    },
-    {
-      "id": "a923a32f-d204-3a80-8b69-8a119aac1018",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "d4f33231-771c-3944-8476-56bd447f8c96",

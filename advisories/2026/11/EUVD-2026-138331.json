@@ -3,12 +3,12 @@
   "enisaUuid": "7727c0ad-aea9-34b0-8c76-8c9d4b0e887e",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nfuse: don't launder folios of a bad inode\n\nfuse_flush() and fuse_writepages() reject writing back dirty data for\nany inode that has been marked bad, but fuse_launder_folio() doesn't.\n\nThis can cause the following warning in fuse_write_file_get() to\ntrigger, as reported by syzbot:\n\nWARNING: fs/fuse/file.c:2043 at fuse_write_file_get fs/fuse/file.c:2043 [inline]\nWARNING: fs/fuse/file.c:2043 at fuse_iomap_writeback_range+0x7c8/0x18f0 fs/fuse/file.c:2227\nCall Trace:\n    iomap_writeback_folio+0x1526/0x2490 fs/iomap/buffered-io.c:2022\n    fuse_launder_folio+0x17b/0x240 fs/fuse/file.c:2331\n    folio_unmap_invalidate+0x4cd/0x830 mm/truncate.c:634\n    invalidate_inode_pages2_range+0x629/0xb30 mm/truncate.c:726\n    fuse_open+0x5a6/0x770 fs/fuse/file.c:297\n\nThis can be hit on a writeback cache mount:\n1) a writeable file is open and a buffered write dirties some pages\n2) another thread opens the same file read-only. fuse_open() passes the\n   bad inode check and sends OPEN to the server.\n3) a SETATTR reply with the wrong file type marks the inode bad\n4) the writeable file is closed. Flush and release skip writeback\n   because the inode is bad. The pages stay dirty but the file gets\n   removed from write_files.\n5) server replies to the OPEN. The reply has no FOPEN_KEEP_CACHE, so\n   fuse_open() calls invalidate_inode_pages2().\n6) the invalidation finds the dirty pages and calls\n   fuse_launder_folio(), which finds no wriable file and hits the\n   WARN_ON in fuse_write_file_get().\n\nInstead of trying to write back dirty data for the bad inode,\nfuse_launder_folio() should return -EIO.",
   "datePublished": "Nov 30, 2026, 1:23:23 PM",
-  "dateUpdated": "Nov 30, 2026, 1:23:23 PM",
+  "dateUpdated": "Dec 21, 2026, 8:11:28 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/d845e4306bcb56cecf47006e12d4a9c2424b76dc\nhttps://git.kernel.org/stable/c/c469b5b6ed441f39073e1a0c5761e85380ca51f1\nhttps://git.kernel.org/stable/c/e5aa194300693af04753fadef575cc78581c051f\nhttps://git.kernel.org/stable/c/ae29ed93288e8aa0e92fb849a52e68abbe9fcf30\nhttps://git.kernel.org/stable/c/386a2e9de329e1590152f6f4628ced700af7e73c\nhttps://git.kernel.org/stable/c/d75a44d360b6410eb89d0029b3eb1eea0571e2f9\nhttps://git.kernel.org/stable/c/5f8b531d751ca2998df4fbabf70855408cee5d01\nhttps://git.kernel.org/stable/c/01d0f3d294af126f517d92c11e100525537f8be4\n",
   "aliases": "CVE-2026-100047\nGHSA-x4jv-hhpc-97rq\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "1c50e6d7-93cd-349c-9b27-23615cc4b0ee",
@@ -111,16 +111,6 @@
       "product_version": "4.19.226 <4.20"
     },
     {
-      "id": "5a225dd7-d021-3de2-886f-97312509a06b",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "5aba5380-e68b-387f-baf6-0e81de43be79",
       "product": {
         "name": "Linux",
@@ -189,6 +179,16 @@
         }
       },
       "product_version": "2cd45139c0f28ebfa7604866faee00c99231a62b"
+    },
+    {
+      "id": "a9c3f242-32aa-3fc4-98ec-6ab422c7f5fe",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "ace54560-7e30-302b-8b75-13a3a2a670d7",

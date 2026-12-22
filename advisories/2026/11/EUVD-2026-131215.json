@@ -3,14 +3,14 @@
   "enisaUuid": "73621f8b-b91a-3e3f-b27b-d6aed34b78b3",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nio_uring: defer foreign io-wq enqueues to task_work\n\nAn IOPOLL ring without DEFER_TASKRUN can be reaped by a task other than\nthe one that submitted the I/O. If a polled request is marked\nREQ_F_REISSUE, io_free_batch_list() calls io_queue_iowq() with the\noriginal tctx. Ordinary task exit can tear down tctx->io_wq after\ndraining only the tracked requests. The live request pins the task, but\nnot its io-wq, so the foreign task can race io_wq_put_and_exit() and\nenqueue through a freed or NULL queue.\n\nForward foreign userspace enqueues to the owning task before accessing\ntctx->io_wq. Use a dedicated task_work callback so reissues still go\nstraight to io-wq, and fail them if task_work is running in cancellation\nmode. Preserve the existing PF_KTHREAD cancellation path. This also\ncovers the other callers of io_queue_iowq() without changing the\nworker-owned enqueue path.",
   "datePublished": "Nov 20, 2026, 7:02:21 AM",
-  "dateUpdated": "Nov 22, 2026, 11:10:11 AM",
+  "dateUpdated": "Dec 21, 2026, 8:58:51 AM",
   "baseScore": 7.8,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
   "references": "https://git.kernel.org/stable/c/0ac8f069a8bd7a507df59c505182065ae720e946\nhttps://git.kernel.org/stable/c/5f7e7afd5418c63473f6ac3a05219e9e6e8a59d9\nhttps://git.kernel.org/stable/c/3de16279b43dc285ed2222aba06cebdc82fdb28b\n",
   "aliases": "GHSA-3hm9-7h53-mr7g\nCVE-2026-99798\n",
   "assigner": "Linux",
-  "epss": 0.3,
+  "epss": 0.29,
   "enisaIdProduct": [
     {
       "id": "24b048c9-c8f5-3343-ac5a-54b41ba3ac13",
@@ -31,6 +31,16 @@
         }
       },
       "product_version": "d803d123948feffbd992213e144df224097f82b0 <3de16279b43dc285ed2222aba06cebdc82fdb28b"
+    },
+    {
+      "id": "327554de-4267-38b4-8fb0-6b543c3caa35",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "6b1207c6-b819-3678-9338-097d7ab42210",
@@ -61,16 +71,6 @@
         }
       },
       "product_version": "patch: 6.18.61"
-    },
-    {
-      "id": "a914f473-e604-398e-b541-95ae04eb62c1",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "b28a6252-1d48-3a3f-b2bc-6d65cafe8867",

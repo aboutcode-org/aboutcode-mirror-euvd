@@ -3,12 +3,12 @@
   "enisaUuid": "cb4f1e8a-b8ee-32c4-acf2-e1f878b4c529",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvmet-tcp: stop listening when a port is removed\n\nnvmet_tcp_accept_work() accepts until there's nothing left. A\nconnection that is already dead when accepted is torn down right there,\nwhich takes a few ms, and more can arrive meanwhile.\nnvmet_tcp_remove_port() waits for the work with cancel_work_sync(), so\nsomeone opening and closing connections in a loop keeps the removal from\nfinishing. It holds nvmet_config_sem for writing, so nothing can be\nconfigured and no port answers a Connect until the flood stops. No\nsecret needed, just an admin removing the port at the wrong time.\n\nShut the listening socket down first. Pending connections are dropped,\nas they were on release, and the next kernel_accept() fails and ends the\nwork.",
   "datePublished": "Nov 30, 2026, 1:32:04 PM",
-  "dateUpdated": "Nov 30, 2026, 1:32:04 PM",
+  "dateUpdated": "Dec 21, 2026, 8:17:41 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/c9d4fb77cf994e416670789ba3776ff00ef8b8ad\nhttps://git.kernel.org/stable/c/f1fc1b2f8aaf6cd0df892eaf6c24ac70ad247e3e\nhttps://git.kernel.org/stable/c/077878974f50037f3ed77dc08a5bd1f4eb109e67\nhttps://git.kernel.org/stable/c/3898c1e40a37d564ef2bdf0cb400bab6174e5666\nhttps://git.kernel.org/stable/c/8f808bfb097c718e274b8940ba1bd7c87f0797e2\nhttps://git.kernel.org/stable/c/556dc6a588baf718b68f3693c1c80612b2cb2590\nhttps://git.kernel.org/stable/c/ef3dc45850555cf0b00e019372d0ceab29c9ed5d\nhttps://git.kernel.org/stable/c/ece0f4e67f08792c8572080fb0fcc231554f08ca\n",
   "aliases": "CVE-2026-139153\nGHSA-pm49-m6gw-wm52\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "114b92f8-eb10-3046-b979-d7fc373b6c68",
@@ -29,16 +29,6 @@
         }
       },
       "product_version": "patch: 6.12.119"
-    },
-    {
-      "id": "19f4892a-4b87-31a3-b9cc-ea94dbdc06ac",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "27c4ac09-8809-352c-bec1-d18dfa419a6a",
@@ -69,6 +59,16 @@
         }
       },
       "product_version": "patch: 5.15.226"
+    },
+    {
+      "id": "589cd2e7-6fb3-3729-8685-9fd820065758",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "623d42c8-a4f6-326c-91e9-d305c29c33ab",

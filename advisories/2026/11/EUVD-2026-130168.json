@@ -3,12 +3,12 @@
   "enisaUuid": "d53c7ec5-491c-30b9-b386-b0a7a2580e66",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ns390/zcrypt: Guard domain index uses against speculative bypass\n\nThe previous array_index_nospec() placement only covered the admin\npermission check, leaving ap_test_config_usage_domain() and\nap_test_config_ctrl_domain() in the CCA path exposed to speculative\nexecution.\n\nMove the sanitization to before all permission and config checks in\nboth the CCA and EP11 paths. Hold the sanitized domain value in\nanother variable so that the later use can choose to use either the\noriginal value (subject to speculative execution) or the sanitized\nvalue (which may in case of AUTOSEL_DOM reflect the wrong\nvalue). Before that, check the domain value to be either AUTOSEL_DOM\nor in range 0...AP_DOMAINS-1 and return with -EINVAL in case this check\ndoes not pass.",
   "datePublished": "Nov 19, 2026, 2:43:35 PM",
-  "dateUpdated": "Nov 30, 2026, 12:08:48 PM",
+  "dateUpdated": "Dec 21, 2026, 8:53:48 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/0f2ca04812f4797d009ccd62910d4a4ecd4c0a80\nhttps://git.kernel.org/stable/c/47597992e6c20a298cec03016ebba669f0e17484\nhttps://git.kernel.org/stable/c/7b88e8b6d714cd1b2b6185e2963c8ec4d98542d0\n",
   "aliases": "GHSA-83mv-34jc-2rpm\nCVE-2026-99493\n",
   "assigner": "Linux",
-  "epss": 0.23,
+  "epss": 0.19,
   "enisaIdProduct": [
     {
       "id": "03bcd221-6524-3881-9156-f34c6fe78d56",
@@ -121,6 +121,16 @@
       "product_version": "55ac533c568a5dcaa41cd26d6e089f9dff2a7c22"
     },
     {
+      "id": "90c14f56-868d-36ae-b027-c40865a205ac",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "9d3d338b-65f3-3eb3-8d3e-4304f15a9094",
       "product": {
         "name": "Linux",
@@ -149,16 +159,6 @@
         }
       },
       "product_version": "patch: 0"
-    },
-    {
-      "id": "becf5dfa-3e5e-3083-990f-22a5dcc5e149",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "c56cca5f-0496-3ba4-92a9-25c0124679ad",

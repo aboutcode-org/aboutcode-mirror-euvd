@@ -3,12 +3,12 @@
   "enisaUuid": "b0fcd0ff-fad3-37c8-93ca-18ffaa780894",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nstaging: rtl8723bs: fix RX buffer OOB write from device-reported length\n\nsd_recv_rxfifo() trusts the device-reported RX0_REQ_LEN value\n(hal->SdioRxFIFOSize, a u16 read from the card via CMD52) as the\nsize of the next RX packet and passes it to sdio_read_port(), which\ncopies that many bytes into the recvbuf skb whose data area is only\nMAX_RECVBUF_SZ (10240) bytes. A bogus device on SDIO can report up to\n65535 bytes, causing a heap overflow of up to ~55KB past the skb\nbuffer.\n\nBail out when the RX0_REQ_LEN exceeds MAX_RECVBUF_SZ. This is expected\nto keep behavior unchanged on normal devices.\n\nDiscovered by Atuin - Automated Vulnerability Discovery Engine.",
   "datePublished": "Nov 30, 2026, 1:26:19 PM",
-  "dateUpdated": "Nov 30, 2026, 1:26:19 PM",
+  "dateUpdated": "Dec 21, 2026, 8:14:06 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/9350d13427d0a4474eaccfb210e410579f8e5813\nhttps://git.kernel.org/stable/c/47d002350caf3fcfb12e4555782fd78ccfcc5105\nhttps://git.kernel.org/stable/c/61d254aebdd5971b32a94bbd08388112615f7e86\nhttps://git.kernel.org/stable/c/a57be7f9545d68fba5f1958692a7a8356e7d67c3\nhttps://git.kernel.org/stable/c/5ce411b4b92ff923fbb956f63052665cf1b3d7ef\nhttps://git.kernel.org/stable/c/07a1b080c5a514449406f4c5842e6dd0d7b8b0df\nhttps://git.kernel.org/stable/c/ced1565397ddc42cb324d4d616698f494049eafc\nhttps://git.kernel.org/stable/c/c52929073fccbc149267a2fd7458626a7e9abcfc\n",
   "aliases": "CVE-2026-138932\nGHSA-88pm-5j7q-6qfj\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.23,
   "enisaIdProduct": [
     {
       "id": "01ca4b1b-a713-33d1-b2a9-c14b19f3c3e8",
@@ -31,16 +31,6 @@
       "product_version": "patch: 7.3.4"
     },
     {
-      "id": "4ac3fb79-d946-3c21-b338-50638f4940c2",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "4addfb9e-97d9-3a08-a76e-d16cd7dc6b8e",
       "product": {
         "name": "Linux",
@@ -59,6 +49,16 @@
         }
       },
       "product_version": "554c0a3abf216c991c5ebddcdb2c08689ecd290b <9350d13427d0a4474eaccfb210e410579f8e5813"
+    },
+    {
+      "id": "55be59de-f52f-305c-bc37-379fcf0fd599",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "5cb637b1-4560-3c69-9063-d0492579d88f",

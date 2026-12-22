@@ -3,12 +3,12 @@
   "enisaUuid": "9d6f5351-2b08-3214-9d6f-2eda31baddb2",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Adjust bpf_func to account for CFI offset in bpf_jit_free on riscv\n\nWhen CFI is enabled, the actual BPF program entry point is shifted\nforward by a CFI preamble. During bpf_jit_free(), this shifted pointer\ncauses the wrong ro_header to be fetched, leading to a potential invalid\nmemory free.\n\nFix this by subtracting cfi_get_offset() from prog->bpf_func to\ncorrectly restore the original JITed allocation address before freeing.",
   "datePublished": "Nov 30, 2026, 1:36:30 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:30 PM",
+  "dateUpdated": "Dec 21, 2026, 8:25:18 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/bc6c4dc3d16d64bd51fa9e8629e0db199bf857be\nhttps://git.kernel.org/stable/c/6d256cd19d8c9fe49ece8a398ff78e55719626ee\nhttps://git.kernel.org/stable/c/b31fef1d42ddcce4670e172eb9a381fcddbd051c\nhttps://git.kernel.org/stable/c/93df8ae3267f19bf0c1135d26a0e21145dd0ea1c\n",
   "aliases": "GHSA-96gv-6jc7-8hx7\nCVE-2026-139628\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "18fa320d-07a5-3803-93c0-93b85c631cd7",
@@ -81,6 +81,16 @@
       "product_version": "e63985ecd22681c7f5975f2e8637187a326b6791 <6d256cd19d8c9fe49ece8a398ff78e55719626ee"
     },
     {
+      "id": "c7789893-0ecc-3240-97f3-807c6a33f805",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "ce4b1874-3150-3de5-b6b3-11d71f8858e3",
       "product": {
         "name": "Linux",
@@ -99,16 +109,6 @@
         }
       },
       "product_version": "e63985ecd22681c7f5975f2e8637187a326b6791 <b31fef1d42ddcce4670e172eb9a381fcddbd051c"
-    },
-    {
-      "id": "ec733f47-19f8-3b6c-84b9-94455d499a0a",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     }
   ],
   "enisaIdVendor": [

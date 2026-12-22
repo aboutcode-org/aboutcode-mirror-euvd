@@ -3,12 +3,12 @@
   "enisaUuid": "a25b3382-a975-356f-a34e-ee0e6af8658e",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nBluetooth: L2CAP: Keep recvmsg from resuming a closed channel\n\nReading buffered ERTM data after ACL link loss can clear local busy and\nsend a supervisory frame after l2cap_conn_del() has destroyed the HCI\nchannel, which oopses on a NULL pointer in hci_send_acl(). The socket still\nowns its L2CAP channel, so its lifetime does not protect the underlying HCI\nchannel.\n\nRequire BT_CONNECTED before clearing local busy in recvmsg. The socket lock\nalready held here serializes this check and send with teardown, which\ncloses the socket before the HCI channel is destroyed. Continue to allow\nbuffered data to be read after disconnection.\n\nAI assistance was used.",
   "datePublished": "Dec 3, 2026, 9:19:30 AM",
-  "dateUpdated": "Dec 6, 2026, 12:37:07 AM",
+  "dateUpdated": "Dec 21, 2026, 8:33:33 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/8c302db00da9fe315d64b0c4a21a79870284351b\nhttps://git.kernel.org/stable/c/5778b8493082321b841da968c190274559dfb2fe\nhttps://git.kernel.org/stable/c/a9711cd9090b88b0309b825a7e1a8a414b1f841d\nhttps://git.kernel.org/stable/c/87cc3e632eb9665d5257e9c9fbf2327639d8908d\nhttps://git.kernel.org/stable/c/08f9605b6b896be80bba555d32df54786c80d44d\nhttps://git.kernel.org/stable/c/1f2ac56137c51be0601e18a163d817e02a15913f\n",
   "aliases": "GHSA-7xq6-hc77-gfwq\nCVE-2026-143118\n",
   "assigner": "Linux",
-  "epss": 0.2,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "0c70c62c-5924-3298-8309-2525a01d1650",
@@ -81,6 +81,16 @@
       "product_version": "61aa4f5b9f43b21668aec51da2df3e9ed5f4226d <a9711cd9090b88b0309b825a7e1a8a414b1f841d"
     },
     {
+      "id": "4489dae1-123e-31ae-a42f-fdbd87df1da5",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "44e32296-d226-3793-8241-ab895b163f51",
       "product": {
         "name": "Linux",
@@ -89,16 +99,6 @@
         }
       },
       "product_version": "61aa4f5b9f43b21668aec51da2df3e9ed5f4226d <8c302db00da9fe315d64b0c4a21a79870284351b"
-    },
-    {
-      "id": "581da147-b7a0-3210-8430-563771211669",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
     },
     {
       "id": "77b9efaf-970f-388d-8443-2f82253c02db",

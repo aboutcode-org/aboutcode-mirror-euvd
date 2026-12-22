@@ -3,12 +3,12 @@
   "enisaUuid": "4587396b-d9dd-32cd-ab4f-3a5465226f6d",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/amd/pm: bound SCLK FCW range entries to the table size\n\natomctrl_get_smc_sclk_range_table() copies ucSclkEntryNum entries from\nthe VBIOS SMU_Info table into pp_atom_ctrl_sclk_range_table. Both the\nsource (asSclkFcwRangeEntry[]) and destination (table->entry[]) arrays\nare fixed at MAX_SCLK_RANGE (8) entries, but ucSclkEntryNum is an\nunchecked u8 read straight from the VBIOS, so it can be up to 255. The\ndestination is stack-allocated in both callers\n(polaris10_get_sclk_range_table(), vegam_get_sclk_range_table()), so a\ncount above 8 overflows a stack buffer, not just a heap read.\n\nReject counts above MAX_SCLK_RANGE rather than clamping to it. Only\none version of this VBIOS struct (ATOM_SMU_INFO_V2_1) has ever\nexisted, so a count above 8 corresponds to no legitimate table format\nand means either a corrupted or a tampered VBIOS.",
   "datePublished": "Nov 30, 2026, 1:36:56 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:56 PM",
+  "dateUpdated": "Dec 21, 2026, 8:26:02 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/4fc26611a8c65039f569dd7b15a1bcfac234d2be\nhttps://git.kernel.org/stable/c/126909d75548ffca71edbacf108c1b6b0c5b5bdb\nhttps://git.kernel.org/stable/c/65d9be4bd9587c3d6bcfda749c61dbfd792f793c\nhttps://git.kernel.org/stable/c/a73e358809d769cf3c9711931d78859c9c748872\nhttps://git.kernel.org/stable/c/737b47703046e440be4aad75c8ab256bbe8f9500\nhttps://git.kernel.org/stable/c/5ad40ed9d6888cc4828808cf49bdf58ec5f48290\nhttps://git.kernel.org/stable/c/21bf975597a11788cd324982181122945de44656\nhttps://git.kernel.org/stable/c/f35aa5c77f5fca20fc269d6221df19c7b96704a5\n",
   "aliases": "CVE-2026-139674\nGHSA-mwf7-vcx7-8x3q\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.18,
   "enisaIdProduct": [
     {
       "id": "062a426b-4b7a-3f48-b869-6a8e386947e6",
@@ -151,14 +151,14 @@
       "product_version": "patch: 6.1.193"
     },
     {
-      "id": "afc5c6a2-6f77-3a0d-bfef-572fdaf5d509",
+      "id": "b12055ca-9367-30c0-9fc7-0f3bb278ef7e",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "d96d4f73-a9ec-3d07-878c-31b354d4727f",

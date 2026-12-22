@@ -3,23 +3,13 @@
   "enisaUuid": "7d4eb39d-c4a8-33b5-929f-3e29ef0f3bd4",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nlib/842: reject output overflows from index and short data\n\nThe output length passed to sw842_decompress() is the caller's buffer\ncapacity. Indexed copies write 2, 4 or 8 bytes and short-data templates\nwrite up to 7, but neither checks that capacity before writing and\ndecrementing p->olen.\n\nOverwriting an undersized destination then underflows p->olen, which is\nunsigned, so every later bounds check in the stream passes. Subsequent\noperations keep writing past the destination, and a matching CRC lets\nsw842_decompress() return success with an output length larger than the\ncapacity the caller supplied.\n\nThis is reachable through zram's compressed writeback path. With 842\nselected, targeted corruption of the compressed data on its backing device\nmade a KASAN kernel report vmalloc-out-of-bounds writes in __do_index() and\nsw842_decompress() when zram read the page back.\n\nCheck the remaining output before both operations and return -ENOSPC,\nmatching the other output-producing templates.",
   "datePublished": "Nov 30, 2026, 1:27:08 PM",
-  "dateUpdated": "Nov 30, 2026, 1:27:08 PM",
+  "dateUpdated": "Dec 21, 2026, 8:15:34 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/5f1cc5c7c2ac4f431519f06c9fe539846f0537e7\nhttps://git.kernel.org/stable/c/19645460d0e23da2aad0bc78556cd2906d5e5338\nhttps://git.kernel.org/stable/c/e353f26dd53453919c3796c29f18d51118785208\nhttps://git.kernel.org/stable/c/c269cdad3c9c8d7b23bcaccb85d45d8ed4d17928\nhttps://git.kernel.org/stable/c/bf2fa75552d5962db8538278d282b454bd88dfff\nhttps://git.kernel.org/stable/c/a7c9d73df0489afb3b92a23ea326189237d5df67\nhttps://git.kernel.org/stable/c/b9652248b8d7142293edad46799dc80b56d29c04\nhttps://git.kernel.org/stable/c/38ed7182f3491ec1449ff246551e11ad82adba45\n",
   "aliases": "CVE-2026-139022\nGHSA-26f4-fqjm-v747\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
-    {
-      "id": "0817cbe6-f072-3789-b2b6-07907054460d",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
     {
       "id": "1fd46175-1559-3e52-818d-3ca6ecc322b1",
       "product": {
@@ -159,6 +149,16 @@
         }
       },
       "product_version": "patch: 6.18.63"
+    },
+    {
+      "id": "d6c80f63-bbed-36b0-9b5f-285b7ca8251f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "ed60b6da-bb83-3e95-acdc-07572553227f",

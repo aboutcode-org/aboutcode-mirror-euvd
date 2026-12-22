@@ -3,12 +3,12 @@
   "enisaUuid": "81454782-24bc-32b7-9577-6db36aeb06c2",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: marvell: manage the MMP camera clock provider\n\nmmpcam_probe() registers an OF clock provider before requesting the IRQ.\nNeither a later probe failure nor driver removal unregisters that provider,\nalthough the underlying clock is registered with devm_clk_register().\nThis leaves the provider referring to a clock whose lifetime has ended.\n\nUse devm_of_clk_add_hw_provider() with the existing mclk_hw so the provider\nis unregistered before the managed clock and camera storage are released.\n\nThis issue was identified during our ongoing static-analysis research while\nreviewing kernel code.",
   "datePublished": "Nov 30, 2026, 1:26:50 PM",
-  "dateUpdated": "Nov 30, 2026, 1:26:50 PM",
+  "dateUpdated": "Dec 21, 2026, 8:15:00 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/c8e8b1779dd1d37168eaa8531ffe7c1662715719\nhttps://git.kernel.org/stable/c/29c85a5ffcb32b2c65ab42d7dba02f4d0ff2ab1b\nhttps://git.kernel.org/stable/c/32dad0e3df7a9e6132fbd3f10bc72066597e8328\nhttps://git.kernel.org/stable/c/c6378bef647eb4c62ec4eb559890562a60c03399\nhttps://git.kernel.org/stable/c/105c30dcee65b11f447ae7da7086b5d85876cbe6\nhttps://git.kernel.org/stable/c/d7a14af8ba0f538ba1e4d7fe42e75b7685036494\nhttps://git.kernel.org/stable/c/660a415b17e2cd8ab51701627daf09ff5f1b03c1\nhttps://git.kernel.org/stable/c/9887716132d6c3c58cc67841dfb441c5a4a0d209\n",
   "aliases": "CVE-2026-138988\nGHSA-xjw8-j4x6-9r2v\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "17d76064-e391-3582-9d6c-edc966a4473b",
@@ -29,6 +29,16 @@
         }
       },
       "product_version": "5.3"
+    },
+    {
+      "id": "288214df-6e4b-39f0-a759-df12c66c192c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "525e94f8-13fb-3089-9f69-8bc61cb64139",
@@ -129,16 +139,6 @@
         }
       },
       "product_version": "patch: 6.1.193"
-    },
-    {
-      "id": "bbdfcf46-8a4d-30b4-9428-b6a436c5fc3f",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "c9255976-37ba-390c-96aa-3925c6315446",

@@ -3,12 +3,12 @@
   "enisaUuid": "7a5d05ff-eceb-3539-9135-206b62899d60",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nksmbd: ignore network devices of other namespaces\n\nWith no interface list configured, ksmbd binds every interface that\ncomes up. ksmbd_netdev_event() does not look at the device's namespace,\nand create_socket() opens the listener in the namespace of the task\nraising NETDEV_UP. A container with its own address on a bridge brings\nup its interface and finds port 445 in its namespace already taken by\nksmbd, so an SMB server running inside the container fails with\n\"Address already in use\".\n\nInterfaces are also matched by name only, so a container's eth0 going\ndown would stop the listener on the host's eth0.\n\nOnly handle netdev events for devices in init_net.",
   "datePublished": "Nov 19, 2026, 2:44:52 PM",
-  "dateUpdated": "Nov 23, 2026, 8:04:01 AM",
+  "dateUpdated": "Dec 21, 2026, 8:54:32 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/a842094b4a3ac6116ccd002b1c73768051de9835\nhttps://git.kernel.org/stable/c/f909dfc54facd84906e0293047618aa18ae5b938\nhttps://git.kernel.org/stable/c/86798325d2c4594565c2a9349173a69d08056540\nhttps://git.kernel.org/stable/c/cd27b2436d7fd04aaa8166ff3ce0da74cb12fe49\nhttps://git.kernel.org/stable/c/9582dc3a31784ac930293b15edaa36c897d74e27\nhttps://git.kernel.org/stable/c/ddbcb0fe1b4ae5fd2c85fba5be61af1a554fce3b\nhttps://git.kernel.org/stable/c/1f5ce2b8b9164b3fcb93a18fe1e7b451c2fc6eea\n",
   "aliases": "GHSA-2rx8-xg2r-35x6\nCVE-2026-99538\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "26a884b7-f602-33bc-b05a-c2f306515a5d",
@@ -29,6 +29,16 @@
         }
       },
       "product_version": "0626e6641f6b467447c81dd7678a69c66f7746cf <86798325d2c4594565c2a9349173a69d08056540"
+    },
+    {
+      "id": "4e811f8e-e469-3cb2-b565-c5b25553395d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "5f5112c4-6ed7-3512-9bcf-3394a817d7d1",
@@ -89,16 +99,6 @@
         }
       },
       "product_version": "0626e6641f6b467447c81dd7678a69c66f7746cf <1f5ce2b8b9164b3fcb93a18fe1e7b451c2fc6eea"
-    },
-    {
-      "id": "9f8ad4bf-69fa-35fc-ac48-0847b2596c82",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "a17f1299-39f6-3a23-9652-416a5302032e",

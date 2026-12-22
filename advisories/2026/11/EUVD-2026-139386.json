@@ -3,12 +3,12 @@
   "enisaUuid": "8cf839d0-ca37-3cf5-bfa6-8d469af2d34d",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmd/raid5: setup_conf: Fix null-ptr-def in error handling path\n\nFor raid5 setup_conf, if an error(eg. bioset_init fails) happens before\n'conf->mddev = mddev', following error handling path could trigger a\nnull-ptr-def problem:\n\n free_conf\n  log_exit\n   raid5_has_ppl\n    test_bit(MD_HAS_PPL, &conf->mddev->flags) // conf->mddev is NULL !\n\nFix it by initializing conf->mddev in advance.",
   "datePublished": "Nov 30, 2026, 1:36:59 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:59 PM",
+  "dateUpdated": "Dec 21, 2026, 8:26:08 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/241748f206c38042dc289944bfa5527a2a714f6d\nhttps://git.kernel.org/stable/c/6786c076ef4ff85b0ec9e9a9558153599b8316cd\nhttps://git.kernel.org/stable/c/c9fcd1bd5dc42f1cb2af5c08ea42261f383fd8ff\nhttps://git.kernel.org/stable/c/a11f75a0b24b761d50cf5d422e6b0776a3ce9006\nhttps://git.kernel.org/stable/c/0588354036c98f8d293f15462bbf0631b60bb9bb\nhttps://git.kernel.org/stable/c/1acc56bd8896fe2bb1974fdc61398a4a40037a3e\nhttps://git.kernel.org/stable/c/e12457f33c3a5bd1270db85b05bf97a75c273680\nhttps://git.kernel.org/stable/c/eba5f518701b1c7f2d883504f89c41611bd2de46\n",
   "aliases": "GHSA-f2f4-f92c-f4r3\nCVE-2026-139680\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.18,
   "enisaIdProduct": [
     {
       "id": "05fa07c9-7e47-367b-b899-849a969250ad",
@@ -71,14 +71,14 @@
       "product_version": "4.12"
     },
     {
-      "id": "1ec03a1f-dcdb-3ad4-8f1a-4ee5214290f4",
+      "id": "190cc13d-6288-3631-b755-97f7a8be2e3f",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "2ff0b590-187a-38e7-b672-0a0ce76c3fa0",

@@ -3,12 +3,12 @@
   "enisaUuid": "1d3ea1f4-c496-3213-af3d-d74d3ff05d3e",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nfbnic: Wait for the outbound flush to complete on mailbox teardown\n\nThe fbnic_mbx_reset_desc_ring function drops bus mastering and arms the\noutbound flush for its ring: the write flush for the Rx ring and the\nread flush for the Tx ring. Nothing waits for that flush to finish.\nThe fbnic_mbx_clean_desc_ring function goes straight on to unmap and\nfree the ring's buffers, so a device read of a Tx buffer, or a write to\nan Rx buffer, can still be outstanding after the buffer is gone. With\nan IOMMU it can also target an IOVA that has been unmapped or reused.\n\nThe PUL link reset status register reports when each direction's flush\nhas drained. Poll the done bit for the ring's direction after arming\nthe flush and before freeing its buffers. The flush only has to retire\nwhat the outbound path already holds; the 1ms cap keeps a wedged device\nfrom spinning.\n\nEvery caller of the fbnic_mbx_clean function runs with the datapath\nalready down, which matters because the read flush covers all\noutstanding reads, not just the mailbox ones. A device that has lost\nits link reads back as all ones, so the done bit appears set and the\npoll ends on the first pass.",
   "datePublished": "Dec 3, 2026, 9:20:34 AM",
-  "dateUpdated": "Dec 3, 2026, 9:20:34 AM",
+  "dateUpdated": "Dec 21, 2026, 8:35:05 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/b0e2898fedb0c693eed6cdd1b07e797564138028\nhttps://git.kernel.org/stable/c/503b7430030ac1d73d52b44f60a168ded4becfc0\nhttps://git.kernel.org/stable/c/6afaa0a688d5af3497dcee6096472bf095f405a5\nhttps://git.kernel.org/stable/c/c5820a8cf59b03d59f2f5f9b3754ad27a6014a41\n",
   "aliases": "GHSA-c7q4-96px-629r\nCVE-2026-143213\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "335422bc-9d77-36c7-bba5-6a29d8488b00",
@@ -19,6 +19,16 @@
         }
       },
       "product_version": "6.15"
+    },
+    {
+      "id": "466cfd4e-06d0-3804-b988-0e1653bf37c1",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "6869d39d-0b87-355e-bb19-6431c8330995",
@@ -99,16 +109,6 @@
         }
       },
       "product_version": "patch: 0"
-    },
-    {
-      "id": "b69ad8b2-1cdc-3405-ba74-716f3ef67d5c",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
     },
     {
       "id": "c29dfcb9-48a1-3f24-be6e-3161981b578e",

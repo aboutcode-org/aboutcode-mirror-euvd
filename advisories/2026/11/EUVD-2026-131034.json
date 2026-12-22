@@ -3,12 +3,12 @@
   "enisaUuid": "c1e8c6ea-dc2f-38e6-8d3d-5e3fcb4f3f5c",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nf2fs: fix to avoid folio->mapping dereference in is_{meta, node}_folio()\n\nOtherwise, it may cause NULL pointer dereference in race condition:\n\nThread A\t\t\tThread B\n\t\t\t\t- f2fs_setattr\n\t\t\t\t - f2fs_truncate\n\t\t\t\t  - f2fs_truncate_blocks\n\t\t\t    \t   - f2fs_do_truncate_blocks\n\t\t\t\t    - f2fs_truncate_inode_blocks\n\t\t\t\t     - truncate_dnode\n\t\t\t\t      - truncate_node\n\t\t\t\t       - invalidate_mapping_pages\n\t\t\t\t        - folio->mapping = NULL\n- folio_lock\n- is_node_folio\n - F2FS_F_SB(folio): dereference on folio->mapping",
   "datePublished": "Nov 20, 2026, 5:49:14 AM",
-  "dateUpdated": "Nov 20, 2026, 5:49:14 AM",
+  "dateUpdated": "Dec 21, 2026, 8:55:16 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/ecf2796547582f1518f36bba370904934e659a46\nhttps://git.kernel.org/stable/c/f56399666631be3d755a16fa9658e088d81c99b7\nhttps://git.kernel.org/stable/c/b5a71253c5c7e1139eab2f3e1e13e0bf2cbcaac7\n",
   "aliases": "CVE-2026-99584\nGHSA-399f-vvr4-24rp\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "00405391-0282-3fc5-8b79-6f7f4fec68a6",
@@ -61,16 +61,6 @@
       "product_version": "019a8912425e231511042a4eae48b7a9e459453c <b5a71253c5c7e1139eab2f3e1e13e0bf2cbcaac7"
     },
     {
-      "id": "558f9a7f-922d-3e58-9fe7-22a24df8c134",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "5c80793c-8999-3442-b154-a235e2a640bc",
       "product": {
         "name": "Linux",
@@ -79,6 +69,16 @@
         }
       },
       "product_version": "patch: 7.3.5"
+    },
+    {
+      "id": "75cabceb-b674-3e1a-ba96-c476804fb1bf",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "d9099239-bfbe-345d-9bdf-a0b0ab54b9c3",

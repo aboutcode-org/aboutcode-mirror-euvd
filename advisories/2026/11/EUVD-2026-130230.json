@@ -3,12 +3,12 @@
   "enisaUuid": "6abb201b-1362-357f-9916-07355ece18d5",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nHID: core: Fix out-of-bounds left shift by 32 in s32ton()\n\nSyzbot reported an out-of-bounds shift (32-bit integer shifted left by\n32) in the s32ton() routine in the HID core.  This routine converts a\nsigned 32-bit integer to a signed n-bit integer, and it caps the value\nof n at 32.  But when n == 32 there's no need to do anything; it can\nsimply return the input value.  This will avoid calculating (1 << n)\nwhen n is 32, which was the cause of the invalid shift.",
   "datePublished": "Nov 19, 2026, 2:21:38 PM",
-  "dateUpdated": "Nov 23, 2026, 8:01:32 AM",
+  "dateUpdated": "Dec 21, 2026, 8:51:11 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/982413b709dd105cdf34bdfa9c4a8063ce574dea\nhttps://git.kernel.org/stable/c/4a9540176af7f784ba3660a8da45bf66defc9960\nhttps://git.kernel.org/stable/c/a34e4bd9c4ef339cb99dd533bf24a077b84dd099\nhttps://git.kernel.org/stable/c/e0581a828c8cab80f13f70a4371bf5fc101f68c8\nhttps://git.kernel.org/stable/c/8bc6279634b03222d79788481810562a7d3564fe\nhttps://git.kernel.org/stable/c/076bea989f998f4d5a62d74de2f04f6f5b94b3f3\nhttps://git.kernel.org/stable/c/20518a118bf185e72f769eb07aeed5848c095d31\nhttps://git.kernel.org/stable/c/5fe63b415c636c7f4f6848a8e53bdd4bbf0c300d\n",
   "aliases": "GHSA-g7rm-782r-2jfg\nCVE-2026-99332\n",
   "assigner": "Linux",
-  "epss": 0.22,
+  "epss": 0.23,
   "enisaIdProduct": [
     {
       "id": "066eb3d6-8ab9-36e0-8c90-31ca77e36705",
@@ -171,6 +171,16 @@
       "product_version": "76ad02854a30c394e0c076e6e6bed0a388573a94 <982413b709dd105cdf34bdfa9c4a8063ce574dea"
     },
     {
+      "id": "7a3f5152-8767-3143-9366-6499bdf4c650",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "7dd69218-340a-3bdc-91a1-bedeac1b0661",
       "product": {
         "name": "Linux",
@@ -179,16 +189,6 @@
         }
       },
       "product_version": "6.18.24 <6.18.61"
-    },
-    {
-      "id": "89d8e670-de26-3aba-9467-aba8dcf4d136",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "8b4a2208-304b-3ac5-a431-80cdedc9c345",

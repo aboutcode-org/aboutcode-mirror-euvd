@@ -3,12 +3,12 @@
   "enisaUuid": "159fcb55-3d42-3b1f-b901-a8c460464e08",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nxfrm4: use a full socket for local errors\n\nxfrm4_local_error() passes skb->sk to inet_sk() and ip_local_error()\nwithout ensuring it points to a full socket. TCP SYN-ACK skbs can be owned\nby TCP_NEW_SYN_RECV request sockets.\n\nxfrm4_tunnel_check_size() already checks sk_fullsock() since commit\n1620c88887b1 (\"xfrm: Fix the usage of skb->sk\"), so iptfs_is_too_big() is\nthe only remaining IPv4 caller passing a request socket here: the sk it\ntests is the listener, while skb->sk is the request socket.\n\nWhen IP-TFS rejects such an skb because it exceeds its payload MTU, the\nlocal error path treats the request socket as a struct inet_sock. KASAN\nreports a slab-out-of-bounds read in ip_local_error() beyond the\nrequest_sock_TCP allocation.\n\nResolve the skb owner with skb_to_full_sk() before accessing inet_sock\nstate or reporting the error. This maps a request socket to its listener\nand rejects sockets that cannot be used as full sockets, matching what\ncommit 6973a21ee73c (\"ipv6: xfrm: use full sockets in local error paths\")\ndid for xfrm6_local_error().",
   "datePublished": "Nov 20, 2026, 5:51:33 AM",
-  "dateUpdated": "Nov 20, 2026, 5:51:33 AM",
+  "dateUpdated": "Dec 21, 2026, 8:58:19 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/21ba931b2eec642b1c440e0b6eccc2d80f945060\nhttps://git.kernel.org/stable/c/e465b8f50337d0fb3b9753be6cb9fcac79800046\nhttps://git.kernel.org/stable/c/5def91015ba7b59de62a81384572da7281b8a033\n",
   "aliases": "CVE-2026-99767\nGHSA-54vh-976r-r6pr\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.16,
   "enisaIdProduct": [
     {
       "id": "0f59a3f5-da94-3d2c-bd17-81ab6305faf1",
@@ -31,14 +31,14 @@
       "product_version": "0e4fbf013fa566f274ce9b4ce698c75b1f998c52 <e465b8f50337d0fb3b9753be6cb9fcac79800046"
     },
     {
-      "id": "2bc93b84-2624-381e-b68a-3df5dc3d5488",
+      "id": "7abfdd14-ef15-33e3-9b2f-ead17a4d4b9c",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc2"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "a54b9e98-8af4-349b-927a-32bfb3ea068a",

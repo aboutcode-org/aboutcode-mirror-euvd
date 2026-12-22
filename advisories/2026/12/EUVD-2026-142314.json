@@ -3,12 +3,12 @@
   "enisaUuid": "6a54fd05-9a09-319f-9827-636a6842ed49",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: stmmac: selftests: use skb_share_check() in the loopback receive hook\n\nThe loopback hook gets a shared skb when another ETH_P_IP handler is\nbound to the device. skb_unshare() does not unshare it, so\nskb_linearize() on a non-linear frame hits BUG_ON(skb_shared()).\n\nUse skb_share_check() instead.",
   "datePublished": "Dec 3, 2026, 3:25:51 AM",
-  "dateUpdated": "Dec 3, 2026, 3:25:51 AM",
+  "dateUpdated": "Dec 21, 2026, 8:30:07 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/a58140f9a24414b31b403d6d9b4ad331accdf503\nhttps://git.kernel.org/stable/c/8c2b21ac00a4bac9f5268f90dc6dbf9a9c8e81c1\nhttps://git.kernel.org/stable/c/8bfd56bb83534c7766d4caac38ddd08436d55906\nhttps://git.kernel.org/stable/c/2afdf145d40fdf3ebbfab2ffbecbd2d78ec2fde0\nhttps://git.kernel.org/stable/c/a3a128b207508945d0dd35d744f242170884a543\nhttps://git.kernel.org/stable/c/9555a385062aa63a7add19e105c4fbcde5758c01\nhttps://git.kernel.org/stable/c/19efa2f9a92d7a690f9e66d607e0603da1850284\nhttps://git.kernel.org/stable/c/a7a89019bac0e8810bde7f1419f4adf9adc23d41\n",
   "aliases": "GHSA-rxg8-7wvr-h888\nCVE-2026-142905\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
     {
       "id": "21ff6359-c98f-3cea-a836-3deab7a7175f",
@@ -101,6 +101,16 @@
       "product_version": "patch: 0"
     },
     {
+      "id": "8e4da222-ab5c-37bf-a49c-2adc616ab3da",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "a02111f4-101c-380b-91bd-273421a3ff9a",
       "product": {
         "name": "Linux",
@@ -139,16 +149,6 @@
         }
       },
       "product_version": "091810dbded96c2af81f645e386e4262553e3493 <a3a128b207508945d0dd35d744f242170884a543"
-    },
-    {
-      "id": "c587adb9-0417-32fe-83e3-88c9d86ca430",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "c59d40fe-f5f8-39c0-8928-4d0dccaf0644",

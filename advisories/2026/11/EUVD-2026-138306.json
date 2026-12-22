@@ -3,12 +3,12 @@
   "enisaUuid": "cd90b539-65a5-3055-b21e-41b20a1c8e75",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nrtc: pcf8563: pass the driver data to the alarm interrupt handler\n\npcf8563_irq() takes its dev_id as struct pcf8563, but probe still\nregisters the interrupt with the i2c client. The handler then takes the\nregmap pointer from the wrong structure: the first alarm oopses, the\nlevel-low INT is never acknowledged, and the interrupt gets disabled as\nspurious.\n\nOnly an RTC that has an interrupt (client->irq > 0) reaches this path.",
   "datePublished": "Nov 30, 2026, 1:23:09 PM",
-  "dateUpdated": "Nov 30, 2026, 1:23:09 PM",
+  "dateUpdated": "Dec 21, 2026, 8:11:03 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/5cc7fddfce17f86c9267eda1109efba234a156e5\nhttps://git.kernel.org/stable/c/f711f8f5af0bede8881c85220cacde601774af4e\nhttps://git.kernel.org/stable/c/5831f5fef10030c175e585d51b0e793dc6fef6ab\n",
   "aliases": "CVE-2026-100022\nGHSA-6hm9-xjjc-m83f\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "0e2be8fd-0618-3916-adeb-df1e40baf5b5",
@@ -41,16 +41,6 @@
       "product_version": "patch: 0"
     },
     {
-      "id": "6898a996-324f-31cd-807f-66ca38c0f982",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "8329ea8f-53d4-3cc4-8a66-42b3ab9a553f",
       "product": {
         "name": "Linux",
@@ -69,6 +59,16 @@
         }
       },
       "product_version": "00f1bb9b8486bc963211e6c8eae34a1e759efbd1 <5cc7fddfce17f86c9267eda1109efba234a156e5"
+    },
+    {
+      "id": "c2fe0362-1c77-385b-9182-f963afd27933",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "e16fad81-5c83-318a-a2f6-aab5dfdbf78d",

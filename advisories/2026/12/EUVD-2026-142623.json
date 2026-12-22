@@ -3,12 +3,12 @@
   "enisaUuid": "ae8823f8-1ede-37eb-b581-49526baaa1e4",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncomedi: ni_660x: don't poll without a DMA channel\n\nA counter command owns a MITE DMA channel from ni_660x_cmd() to\nni_660x_cancel(). A command does not only end by COMEDI_CANCEL: when the\nreader is too slow mite_sync_input_dma() sets COMEDI_CB_OVERFLOW, and\ncounter errors set COMEDI_CB_ERROR, and comedi_handle_events() then calls\n->cancel() from the interrupt handler. That releases the channel and\nclears counter->mite_chan, but s->busy stays set until the owner has read\nthe rest of the data and seen the end of the acquisition.\n\ndo_poll_ioctl() only looks at s->busy, so a COMEDI_POLL in that state\nends in mite_sync_dma(NULL, s), which dereferences the channel.\n\nTest the channel like ni_pcidio_poll() and ni_sync_ai_dma() do. The\npointer only changes under dev->mutex, which the ioctl holds, or in the\ninterrupt handler under interrupt_lock, which is taken here.",
   "datePublished": "Dec 3, 2026, 9:17:40 AM",
-  "dateUpdated": "Dec 6, 2026, 12:34:48 AM",
+  "dateUpdated": "Dec 21, 2026, 8:31:46 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/0d09e99196a311db5e3ae75903bf554f74430de5\nhttps://git.kernel.org/stable/c/a3d5c554fe1b9fea809afd8f259983879a90bf10\nhttps://git.kernel.org/stable/c/0fbc3e505923a4d6b77b153edd53933b5136931d\nhttps://git.kernel.org/stable/c/e12810354c0955ea94ac2b6ad579a0768fe38d7a\nhttps://git.kernel.org/stable/c/49b5388cc8b63c095f7a49c10a679368112f945c\nhttps://git.kernel.org/stable/c/caeb4970abc8f67aed5b64e8e71ce2d582301a95\nhttps://git.kernel.org/stable/c/5a0c88567a5ebbe24ecb7828e200f63ed972718f\n",
   "aliases": "GHSA-x78x-w4p4-g9gq\nCVE-2026-143007\n",
   "assigner": "Linux",
-  "epss": 0.2,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "1f171495-99e2-34a7-8e96-f45b26e628e7",
@@ -61,6 +61,16 @@
       "product_version": "894db119734772c3694233bf2c9f7440a70d7736 <49b5388cc8b63c095f7a49c10a679368112f945c"
     },
     {
+      "id": "86de2f78-8091-306c-9b7d-159cff9c0f3a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "8844f4ab-abf5-3a94-8909-8f56af44eb6d",
       "product": {
         "name": "Linux",
@@ -109,16 +119,6 @@
         }
       },
       "product_version": "894db119734772c3694233bf2c9f7440a70d7736 <caeb4970abc8f67aed5b64e8e71ce2d582301a95"
-    },
-    {
-      "id": "bc46978b-cabc-3eb2-96e2-a77b407df890",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
     },
     {
       "id": "be111a8f-5dff-3332-b966-46c548ffa2c0",

@@ -3,12 +3,12 @@
   "enisaUuid": "189480bc-dd31-3c05-8cd0-1df465780c5d",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbtrfs: drop the extent maps of the written part of a failed ordered extent\n\nIf a truncated ordered extent fails to complete, the extent maps for the\npart that was written are kept while the extent itself is freed below.\nA later read can follow them to blocks that have been reallocated.\nDrop the maps for the whole range on error.",
   "datePublished": "Nov 30, 2026, 1:33:48 PM",
-  "dateUpdated": "Dec 6, 2026, 12:31:06 AM",
+  "dateUpdated": "Dec 21, 2026, 8:20:35 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/9aaac3e6ddfaac197a98957bf79652ef2717ac3e\nhttps://git.kernel.org/stable/c/810c45c62f93c047758b4867b14223a217891e91\nhttps://git.kernel.org/stable/c/08c2be9ee68948d270d09d13bb213643cff71ab4\nhttps://git.kernel.org/stable/c/0bc898a1266f636aba1dff812cdc6173e7fb0967\nhttps://git.kernel.org/stable/c/a7dbe28d630cc912bc3a4029d03568010b9a0b58\nhttps://git.kernel.org/stable/c/bca2cf55a7331e6b0ff95ad47fc2a7e8ecc7dc74\n",
   "aliases": "CVE-2026-139334\nGHSA-wc6w-89m2-phj5\n",
   "assigner": "Linux",
-  "epss": 0.21,
+  "epss": 0.23,
   "enisaIdProduct": [
     {
       "id": "0ce92d58-6014-3817-af5f-66661118edc3",
@@ -41,16 +41,6 @@
       "product_version": "3.12"
     },
     {
-      "id": "3d25e4ca-d509-310c-9421-20a2ef60483f",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "5d9653a0-2532-36f0-a5d0-51360c498618",
       "product": {
         "name": "Linux",
@@ -59,6 +49,16 @@
         }
       },
       "product_version": "77cef2ec5484564eca6bd12a2b4a1e88fd766fbc <810c45c62f93c047758b4867b14223a217891e91"
+    },
+    {
+      "id": "6f4ae154-36fd-3dda-ae5a-275dbe1e6b4e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "8030d976-7787-324c-a11a-9cd153068c5a",

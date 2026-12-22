@@ -3,15 +3,25 @@
   "enisaUuid": "8dfd6d9a-4802-3104-9ca7-376f13105b44",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nntfs: fix runlist marker allocation and count\n\nThe marker path can append an unmapped element and an ENOENT\nterminator after the merge helpers have already computed the resulting\nrunlist count. In that case, allocating ds + 2 elements leaves no room\nfor the terminator at ds + 2. The path also increments new_rl_count even\nthough the merge helper already accounted for the final runlist size,\ncausing a later merge to start past the terminator.\n\nAllocate space through ds + 2, and derive new_rl_count from the final\nterminator index instead of incrementing the count a second time.\n\nA crafted NTFS image can reach this path through a normal read after the\nimage has been mounted and trigger out-of-bounds kernel heap accesses.",
   "datePublished": "Nov 30, 2026, 1:33:08 PM",
-  "dateUpdated": "Dec 1, 2026, 5:42:04 AM",
+  "dateUpdated": "Dec 21, 2026, 8:19:28 AM",
   "baseScore": 7.8,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
   "references": "https://git.kernel.org/stable/c/8d20b7a996ff57c998c7093a0d5b203a477fd0a4\nhttps://git.kernel.org/stable/c/c1bd2f1c22c2fa8c5f0f51f82afad23f2dd1bcf1\n",
   "aliases": "GHSA-g38x-6mhw-9xpg\nCVE-2026-139265\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.19,
   "enisaIdProduct": [
+    {
+      "id": "207c1da3-9a1a-3099-a0d2-908b1937934b",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "43c6ba02-96c8-3646-a20d-4513d8df6aaf",
       "product": {
@@ -21,16 +31,6 @@
         }
       },
       "product_version": "7.1"
-    },
-    {
-      "id": "9540a743-de13-3e73-bc99-80576580504b",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "abcb482a-ed8d-3e1b-b1d5-04aee9898279",

@@ -3,12 +3,12 @@
   "enisaUuid": "5a6800e2-b560-3d69-a0b3-a57337c3dd45",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: vidtv: fix uaf in vidtv_bridge_on_new_pkts_avail\n\nAttempting to unbind a dvbdevice that is in the process of feeding\ndata causes a UAF as we free the underlying device without\nstopping the feed first. Fix this by stopping the stream first using\nvidtv_stop_streaming(). However, our codepath in the reproducer\n(mentioned in the below reply) does not decrement our users\n(dmxdev->dvr_dvbdev->users) to 1 after it has been incremented to 2\nby our read() in the reproducer, that is only possible on .release.\nThis can cause a task hang as dvb_dmxdev_release() uses wait_event()\nin the wait_queue unless we use a close(fd)(in the reproducer).\nIs this a problem? Please advise.",
   "datePublished": "Dec 3, 2026, 3:21:02 AM",
-  "dateUpdated": "Dec 3, 2026, 3:21:02 AM",
+  "dateUpdated": "Dec 21, 2026, 8:29:24 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/9601c5a20316f69dfe24c95c0d3a1dd2e6272764\nhttps://git.kernel.org/stable/c/66d35905ddc37dc30fabdeca8b84fc5af25882d3\nhttps://git.kernel.org/stable/c/9c264306365f1def8eb6a127f8ced65a8b43af5e\nhttps://git.kernel.org/stable/c/f25bd546304c2b40e580450054400f957343ccf3\nhttps://git.kernel.org/stable/c/476a2d3c0e4fb456aa3581842e4397c44cfe2ad0\nhttps://git.kernel.org/stable/c/b60a01c63970755090eeac0ba4f8246efad77995\nhttps://git.kernel.org/stable/c/7368f8cc360057f1ca10119eaa7c5ffac79045e3\nhttps://git.kernel.org/stable/c/2af02ccd048b77713695d7817cf645ca50bf349e\n",
   "aliases": "CVE-2026-142859\nGHSA-69wq-48f6-c4r9\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.37,
   "enisaIdProduct": [
     {
       "id": "00406a46-73db-3a38-ba28-3ceffd7ad750",
@@ -141,6 +141,16 @@
       "product_version": "patch: 5.10.275"
     },
     {
+      "id": "ace93cde-6a64-3a20-9bad-f4afd5bbe8c8",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "b7cfefb8-cc12-3813-8cdd-7858fa3f57cb",
       "product": {
         "name": "Linux",
@@ -179,16 +189,6 @@
         }
       },
       "product_version": "5.10"
-    },
-    {
-      "id": "f330c906-a33b-3d3a-98f9-ffccc2ebbeb7",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     }
   ],
   "enisaIdVendor": [

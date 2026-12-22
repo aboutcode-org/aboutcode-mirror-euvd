@@ -3,23 +3,13 @@
   "enisaUuid": "8971ca52-be16-305c-adfb-0b2490302415",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nphonet: fix use-after-free in can_respond()\n\nIn can_respond(), ph is cached before pskb_may_pull(skb, 5). When\nph->pn_res == PN_PREFIX and pskb_may_pull() reallocates skb->head,\nthe check `if (ph->pn_res == PN_COMMGR)` dereferences the dangling ph\npointer before the code re-acquires ph = pn_hdr(skb).\n\nCheck for PN_COMMGR before calling pskb_may_pull() to avoid accessing\nthe potentially invalidated header pointer.\n\nThis issue was found while trying out new Clang static analysis checks for\nkernel bug classes. The finding was triaged and fixed, and this commit\ndescription was drafted with the help of AI, then verified by code\ninspection and compile-tested against linux-next (not reproduced and not\nruntime-tested on hardware).",
   "datePublished": "Dec 16, 2026, 4:03:40 PM",
-  "dateUpdated": "Dec 16, 2026, 4:03:40 PM",
+  "dateUpdated": "Dec 21, 2026, 8:49:25 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/5b3739a77f8828dd685c47fc7ac2ff6da3c84112\nhttps://git.kernel.org/stable/c/c0c54ccedfbcb3c07c1705207bc7b8330fc0b445\nhttps://git.kernel.org/stable/c/cd6af1b4fd3447e2d38bdcb208fdeb2d4292d2dc\nhttps://git.kernel.org/stable/c/d308824f6c90b46ce7333b146c1dac3884c317d6\nhttps://git.kernel.org/stable/c/02fe79ae7d70a657412a15dd3f293b87015f4938\nhttps://git.kernel.org/stable/c/250b42eb17b7986e9a2cf7f1de6142aced72b64f\n",
   "aliases": "GHSA-667f-jjr7-4693\nCVE-2026-146216\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
-    {
-      "id": "16c418a9-1514-324d-8465-f5109c3a00a9",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
-    },
     {
       "id": "222c1030-ce58-3a42-9529-1a686724ce90",
       "product": {
@@ -139,6 +129,16 @@
         }
       },
       "product_version": "2.6.28"
+    },
+    {
+      "id": "d76c9e0c-c9fb-325e-b852-9d94fc6d4855",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "e636f7fb-8eff-3b3f-9862-be4e318358d8",

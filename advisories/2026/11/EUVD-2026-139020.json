@@ -3,12 +3,12 @@
   "enisaUuid": "b4111fdd-1887-3ca7-8002-7c6331900716",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Pull the inner header for End.DT6 in End.BPF\n\nbpf_lwt_seg6_action(SEG6_LOCAL_ACTION_END_DT6) pulls the outer headers off\nthe packet and hands it to seg6_lookup_nexthop(), which reads the inner\nIPv6 header at skb->data. Nothing says that this header is in the head of\nthe skb, or that there is one. If the head ends with the outer headers,\nthe route is looked up for whatever lies behind the head, and the packet\nis dropped or leaves by the wrong route. If the program then pushes an SRH\nwith SEG6_LOCAL_ACTION_END_B6, seg6_do_srh_inline() pulls an IPv6 header\noff a head which has none, and __skb_pull() hits its BUG(): the kernel\npanics on a packet from the network.\n\nGRO pulls the inner header of a plain IPv6 in IPv6 packet into the head. It\ntakes a packet which GRO does not look into that far, one with a fragment\nheader in front of the inner header for example, or a device without GRO,\nand a driver which leaves the inner header in a fragment.\n\nMake sure of the inner header together with the outer ones. The program\ngoes on behind an error of the helper, so do it before the packet is\nchanged. A pull which fails can still have moved the head, so look for the\nSRH again.",
   "datePublished": "Nov 30, 2026, 1:33:37 PM",
-  "dateUpdated": "Nov 30, 2026, 1:33:37 PM",
+  "dateUpdated": "Dec 21, 2026, 8:20:16 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/a0b726af093206af59928852d835d4372f04f7b7\nhttps://git.kernel.org/stable/c/03650a3f8e684cea776cd06987d3cd12ce601358\nhttps://git.kernel.org/stable/c/8befa1caf9e362f7b76db99d393176cbce8e6afe\nhttps://git.kernel.org/stable/c/486f97dfcb31fb8ebc3e590c5063b85a7784a451\nhttps://git.kernel.org/stable/c/f10499d76b49ec8e489c82379a89ec1277320660\nhttps://git.kernel.org/stable/c/3a9550b27e6bf4f07902e4fcea9c76f0eecf098c\nhttps://git.kernel.org/stable/c/434324c611a98bc76dc850d45d67756dae5622cf\n",
   "aliases": "GHSA-p59v-xqp5-fpjf\nCVE-2026-139315\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "06d1056a-301a-3b83-9bf9-93d4f278e07c",
@@ -51,16 +51,6 @@
       "product_version": "486cdf21583e5b1fad488a3e4f0a5242a31c0ffa <486f97dfcb31fb8ebc3e590c5063b85a7784a451"
     },
     {
-      "id": "35aec4c0-1c90-3dcf-a95d-e0ef5cc2883c",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "405e443c-2808-3328-bf00-9a080815fb09",
       "product": {
         "name": "Linux",
@@ -89,6 +79,16 @@
         }
       },
       "product_version": "patch: 6.6.163"
+    },
+    {
+      "id": "7aab7177-4373-3712-98d5-1e81df5675e4",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "8340ceec-1c70-394f-bb58-742901ae007e",

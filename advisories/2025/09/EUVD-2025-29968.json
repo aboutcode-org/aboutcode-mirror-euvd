@@ -3,14 +3,14 @@
   "enisaUuid": "af7cc1f8-0477-3e5f-b8f2-98b499147d52",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncrypto: seqiv - Handle EBUSY correctly\n\nAs it is seqiv only handles the special return value of EINPROGERSS,\nwhich means that in all other cases it will free data related to the\nrequest.\n\nHowever, as the caller of seqiv may specify MAY_BACKLOG, we also need\nto expect EBUSY and treat it in the same way.  Otherwise backlogged\nrequests will trigger a use-after-free.",
   "datePublished": "Sep 18, 2025, 1:33:20 PM",
-  "dateUpdated": "Aug 5, 2026, 9:13:41 AM",
+  "dateUpdated": "Dec 21, 2026, 10:58:27 PM",
   "baseScore": 7.8,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
   "references": "https://git.kernel.org/stable/c/cc4d0d4251748a8a68026938f4055d2ac47c5719\nhttps://git.kernel.org/stable/c/1effbddaff60eeef8017c6dea1ee0ed970164d14\nhttps://git.kernel.org/stable/c/63551e4b7cbcd9914258827699eb2cb6ed6e4a16\nhttps://git.kernel.org/stable/c/ae849d2f48019ff9c104e32bf588ccbfb200e971\nhttps://git.kernel.org/stable/c/36ec108b7bd7e280edb22de028467bd09d644620\nhttps://git.kernel.org/stable/c/4d497e8b200a175094e0ac252ed878add39b8771\nhttps://git.kernel.org/stable/c/9477db935eb690f697d9bcc4f608927841bc8b36\nhttps://git.kernel.org/stable/c/32e62025e5e52fbe4812ef044759de7010b15dbc\n",
   "aliases": "CVE-2023-53373\nGHSA-gxr7-4mfg-37c7\n",
   "assigner": "Linux",
-  "epss": 0.15,
+  "epss": 0.19,
   "enisaIdProduct": [
     {
       "id": "0d5b641b-2083-3d37-bd92-caf4fb8fd37c",

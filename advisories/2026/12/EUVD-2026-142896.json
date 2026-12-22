@@ -3,12 +3,12 @@
   "enisaUuid": "816955e1-11c6-3b09-b484-bf6af4e2cec3",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ngpiolib: fix GPIO descriptor leak in gpiod_get_array()\n\nIn gpiod_get_array(), descs->ndescs is used as the loop induction\nvariable and is only incremented at the end of each iteration. When\nkrealloc() fails on the first iteration (when index is 0),\ndescs->desc[0] has already been acquired via gpiod_get_index(), but\ndescs->ndescs is still 0. Consequently, gpiod_put_array() frees descs\nwithout releasing descs->desc[0], leaking the descriptor.\n\nFix this by using a dedicated loop induction variable and incrementing\ndescs->ndescs immediately upon storing the retrieved descriptor.\nAdditionally, since the fast-path array_info setup only executes for the\nfirst element (index 0), simplify the bitmap_set() calls to start at bit\n0 for count bits instead of calculating offsets from the loop index.",
   "datePublished": "Dec 3, 2026, 9:20:56 AM",
-  "dateUpdated": "Dec 14, 2026, 10:23:21 AM",
+  "dateUpdated": "Dec 21, 2026, 8:35:37 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/510f248e29632bd78e19a6390e92ed40c781bb36\nhttps://git.kernel.org/stable/c/2eb6727fa39121e916163c4f80ecdb0d22490f9c\nhttps://git.kernel.org/stable/c/4959c450e7daa9c4585c6791867fe298df675c06\nhttps://git.kernel.org/stable/c/5e22a760a23ee3298b525b1bc6b0647272d6bf4b\nhttps://git.kernel.org/stable/c/233b889db63c316ec558db34ae15dcb4784dc39f\nhttps://git.kernel.org/stable/c/b2a161687acdc297aa91fec7fa0966b5aecf0d16\n",
   "aliases": "GHSA-999m-w9jw-h2j8\nCVE-2026-143246\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "0e00c4c4-b70b-3772-a819-ab61a8350257",
@@ -41,6 +41,16 @@
       "product_version": "bf9346f5d47b4506aafbc384dfb5796b0adc3f8d <233b889db63c316ec558db34ae15dcb4784dc39f"
     },
     {
+      "id": "49ea1d49-5d18-3ca9-9d1b-4c65bb13aeb9",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "6c89162f-3bfa-3b34-87a4-78bc922d1dd7",
       "product": {
         "name": "Linux",
@@ -69,16 +79,6 @@
         }
       },
       "product_version": "bf9346f5d47b4506aafbc384dfb5796b0adc3f8d <4959c450e7daa9c4585c6791867fe298df675c06"
-    },
-    {
-      "id": "8fcbffa8-8a1f-32cf-9af5-4f6b3e25d767",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
     },
     {
       "id": "ba554e7d-8b9d-39db-a769-f4d69ef1b2ca",

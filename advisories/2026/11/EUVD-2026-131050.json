@@ -3,12 +3,12 @@
   "enisaUuid": "7c1a177a-1376-3992-b4fa-60d6321c0754",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nudf: fix preallocation discarding before an empty allocation extent\n\nudf_discard_prealloc() finds the last extent of a file by peeking at\nthe next one with udf_next_aext() and stopping when that returns 0.\nThe peek reads into eloc and elen, and the code then uses them as the\nlast extent.  But when udf_next_aext() returns 0 they hold no defined\nvalue: if the extent list ends in a continuation descriptor that leads\nto an empty allocation extent, they describe that continuation, i.e.\nthe block of the empty allocation extent, one block long.\n\nThe kernel creates such lists itself: when udf_delete_aext() removes\nthe only descriptor of the last allocation extent in a list, it leaves\nthat allocation extent empty and the continuation to it in place.\n\nIf the last extent is a preallocation, udf_discard_prealloc() deletes\nit with udf_delete_aext(), which finds the following allocation extent\nempty, so it also removes the continuation and frees that allocation\nextent's block.  udf_discard_prealloc() then frees eloc and elen: that\nblock a second time, instead of the preallocated blocks.  On a space\nbitmap the preallocated blocks leak and the free block count drifts.\nOn an unallocated space table the second free adds a second free\nextent for the same block, which is later handed out twice: fsx as run\nby generic/091 and generic/263 ends up with two parts of its test file\nin one block and reads back bad data.\n\nPeek into separate variables, so that eloc and elen keep the last\nextent that udf_next_aext() returned with 1.",
   "datePublished": "Nov 20, 2026, 5:49:26 AM",
-  "dateUpdated": "Nov 23, 2026, 8:04:53 AM",
+  "dateUpdated": "Dec 21, 2026, 8:55:31 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/77dd881dfc2ecd3da59c2bede6cca4a92ec975c5\nhttps://git.kernel.org/stable/c/a88467d6d07fdc78cdc0ab7d67605dac65aab73c\nhttps://git.kernel.org/stable/c/246ac240c758f3c3144d65d6bb27265f0ec30a48\nhttps://git.kernel.org/stable/c/8321a492323588f0875ed8ac92bafffc5fd3ec34\nhttps://git.kernel.org/stable/c/4ef0ffc5da8d2966d8f4bd0b6dc88a6fab2e891c\nhttps://git.kernel.org/stable/c/f7d6f3fed104ca7e48a9ed081c2047300d3f96fc\nhttps://git.kernel.org/stable/c/0efa27a0d8b8f4b75eed80728d2c331c6104c308\nhttps://git.kernel.org/stable/c/0c52750caaaccee8b0e929450fe6538ec4985722\n",
   "aliases": "GHSA-3cx6-ppmp-63c8\nCVE-2026-99600\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "02df7135-7e7e-3dcb-b475-7e31aef878d6",
@@ -151,16 +151,6 @@
       "product_version": "patch: 5.10.275"
     },
     {
-      "id": "619dbfce-c5ac-30cc-bbf2-6934cf54df5f",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
-    },
-    {
       "id": "65087964-82a2-38dd-b883-430c1d556ccb",
       "product": {
         "name": "Linux",
@@ -169,6 +159,16 @@
         }
       },
       "product_version": "patch: 5.15.226"
+    },
+    {
+      "id": "7984bc28-7de9-36d9-8885-1f71d2c3933a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "7e809e3a-f96a-31fb-b78b-fc8ecb6c9cc0",

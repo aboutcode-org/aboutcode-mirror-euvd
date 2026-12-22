@@ -3,12 +3,12 @@
   "enisaUuid": "536d2e3b-0de9-3401-8894-5d7fc6bf614f",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ngpio: avoid undersized array bitmap in get fastpath\n\nThe array get fast path passes the caller's value bitmap directly to\nget_multiple(). The bitmap is sized for the requested array, but\nproviders such as gpio-sim process it for the entire chip. With a\n128-line chip and a one-line array on a 64-bit kernel, gpio-sim's\nbitmap_replace() reads and writes two words when the caller has\nallocated only one. The second word is accessed even though its mask\nis zero.\n\nUse the existing per-chip path when the chip needs more bitmap words\nthan the caller provides. That path uses a chip-sized temporary bitmap\nand copies only the requested values back.",
   "datePublished": "Dec 16, 2026, 4:02:20 PM",
-  "dateUpdated": "Dec 19, 2026, 12:58:10 PM",
+  "dateUpdated": "Dec 21, 2026, 8:47:06 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/f28313ebf6d2e1fcdcb74899ffc901df807ee756\nhttps://git.kernel.org/stable/c/eb3628d4991733c17cb19870fd64576450ce2913\nhttps://git.kernel.org/stable/c/4f8e4828e3c81c1da9484f7296ca52b6eb95ab51\nhttps://git.kernel.org/stable/c/08bf680c62b3c6e59ec8504ae184acb0f9d32f72\nhttps://git.kernel.org/stable/c/e2750092e35038930cd2f8f9ecdc00339426a7be\nhttps://git.kernel.org/stable/c/539b7b053a247ccc6cd2eec6978d794730cd6d64\n",
   "aliases": "GHSA-j7j7-hvqc-vpj8\nCVE-2026-146072\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "2365041f-5578-3605-a573-296ac3b67c12",
@@ -101,16 +101,6 @@
       "product_version": "b17566a6b08be18ded5472a2e4bbc066593b3662 <4f8e4828e3c81c1da9484f7296ca52b6eb95ab51"
     },
     {
-      "id": "b596416b-2a54-3715-a230-dfbce1fa1fd9",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
-    },
-    {
       "id": "b84103fe-a0b0-37c8-976c-23b3af1b1dd5",
       "product": {
         "name": "Linux",
@@ -129,6 +119,16 @@
         }
       },
       "product_version": "b17566a6b08be18ded5472a2e4bbc066593b3662 <539b7b053a247ccc6cd2eec6978d794730cd6d64"
+    },
+    {
+      "id": "ea07ad55-6f18-3b5e-aa67-c1feff247ef5",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "f4bcc84b-a4bd-34e7-bfb4-c73ca7b4811b",

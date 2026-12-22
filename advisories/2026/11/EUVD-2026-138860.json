@@ -3,12 +3,12 @@
   "enisaUuid": "1662222d-5e2e-395c-8f4c-71e5f13d454d",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\niio: adc: max11205: reject devices without match data\n\nSPI driver_override allows a device to bind to this driver without\nmatching either the OF or SPI device ID table. In that case,\nspi_get_device_match_data() returns NULL.\n\nmax11205_probe() immediately dereferences the returned chip information\nto set the IIO device name, causing a NULL pointer dereference.\n\nCommit 572a00852635 (\"iio: dac: ad5686: missing NULL check on match\ndata\") fixed the same driver_override issue in another SPI driver.\nReject devices without match data before using the chip information.",
   "datePublished": "Nov 30, 2026, 1:26:33 PM",
-  "dateUpdated": "Nov 30, 2026, 1:26:33 PM",
+  "dateUpdated": "Dec 21, 2026, 8:14:30 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/fc83dadf1677ea6d85d6aec5f8dd19c285590e7a\nhttps://git.kernel.org/stable/c/3c35aa8d9ead9906b8f4a04d15416e36f3302743\nhttps://git.kernel.org/stable/c/fac39c779d144cfcf7977b115f6f67492232d877\nhttps://git.kernel.org/stable/c/a07b5db685b2a3084240f9b4a9ee44f3b478c6e3\n",
   "aliases": "GHSA-8h8m-g25q-7rp4\nCVE-2026-138957\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "1047b1ad-4ed2-3a8f-8c68-c48e8d6c498b",
@@ -71,14 +71,14 @@
       "product_version": "bf3c855be8017fb339755fcb2fee80dac4071f41 <a07b5db685b2a3084240f9b4a9ee44f3b478c6e3"
     },
     {
-      "id": "890ba26b-aaa6-321e-8e8e-211eed61aec5",
+      "id": "6fe01c57-ee53-3ebe-9305-6ab744d41d6a",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "9a2ca43c-fcdb-39b1-993e-7897f4548056",

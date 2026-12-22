@@ -3,13 +3,23 @@
   "enisaUuid": "d34c1ef2-f6f5-3764-9631-19b8c20b2423",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwriteback: clear old wb dirty state after inode switches\n\nSwitching an inode to another wb updates the target wb's dirty-I/O state,\nbut no longer checks whether the source wb's dirty-I/O lists became empty.\nThe check was lost when inode_io_list_del_locked(inode, old_wb) was\nremoved to support tracking clean attached inodes.\n\nIf the last dirty inode is moved, WB_has_dirty_io remains set on the old\nwb and its bandwidth contribution remains in bdi->tot_write_bandwidth.\nThis can keep an empty wb scheduled for periodic writeback and overstate\nthe total bandwidth used to distribute writeback work.\n\nCall wb_io_lists_depopulated() on the old wb after the batch of inode\nswitches, while its list_lock is still held. This clears the flag and\nremoves the bandwidth contribution if its dirty-I/O lists are empty.",
   "datePublished": "Nov 30, 2026, 1:18:40 PM",
-  "dateUpdated": "Nov 30, 2026, 1:18:40 PM",
+  "dateUpdated": "Dec 21, 2026, 9:01:43 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/67324910000e8e45ccb605647b14402b8ffd940b\nhttps://git.kernel.org/stable/c/354ae3b6eea3a56f270640d2548b08cca6e93758\nhttps://git.kernel.org/stable/c/ec53f2a4561fdfd97c5ad99314c75b6d9f47b25e\nhttps://git.kernel.org/stable/c/bda6505703a3c197d19415de93ddc2efe0a493e6\nhttps://git.kernel.org/stable/c/0a4c515925cc1130821e14de528b8c2792ada94f\nhttps://git.kernel.org/stable/c/7d9c3b7098ed6d7564ccbeae7fa98f759d6ef24c\nhttps://git.kernel.org/stable/c/a396fe9f74ea367ae3fab2dcb70b24e83db9f0cb\n",
   "aliases": "GHSA-rm48-5f9c-2jjx\nCVE-2026-99962\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.32,
   "enisaIdProduct": [
+    {
+      "id": "10246b51-4ec8-348b-a493-61a238a4086f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "22c335fb-315b-3d7e-b358-a0b076534a32",
       "product": {
@@ -29,16 +39,6 @@
         }
       },
       "product_version": "f3b6a6df38aa514d97e8c6fcc748be1d4142bec9 <7d9c3b7098ed6d7564ccbeae7fa98f759d6ef24c"
-    },
-    {
-      "id": "339081b7-4603-30aa-af52-a44dc7014681",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "3a53ec80-0d1d-3277-a977-ba691c4164f7",

@@ -3,12 +3,12 @@
   "enisaUuid": "8833bd9c-cc53-397e-ad1d-331918126ac7",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nscsi: target: Validate REGISTER AND MOVE TransportID length\n\nREGISTER AND MOVE has a 24-byte parameter-list header followed by a\nTransportID.  A 24-byte parameter list with a zero TransportID length\npasses the existing tid_len + 24 check, then the handler reads buf[24] for\nthe TransportID protocol identifier, one byte past the received parameter\nlist.\n\nA TransportID is at least 24 bytes.  Reject shorter TransportIDs and\ncompare the declared length with the bytes following the header before\nreading buf[24].\n\nA malformed PR OUT sent through vhost-scsi triggered this read on a KASAN\nkernel.  The command is now rejected with INVALID PARAMETER LIST before\nbuf[24] is accessed.",
   "datePublished": "Dec 3, 2026, 9:22:22 AM",
-  "dateUpdated": "Dec 6, 2026, 12:41:42 AM",
+  "dateUpdated": "Dec 21, 2026, 8:37:38 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/f26ea421f5a301e6b29a9ea944ab8e52c138e82c\nhttps://git.kernel.org/stable/c/bccdf773fd5fc548c07545a7e594d7316fb52b0d\nhttps://git.kernel.org/stable/c/54b8a321aa0ee2e7704bc06f741aede401b00f71\nhttps://git.kernel.org/stable/c/6d399bf4ba1b8809b6351b9947b541ffad3e7aa5\nhttps://git.kernel.org/stable/c/db25547cfbea4b67b416a3e6d84370e8075d7036\nhttps://git.kernel.org/stable/c/e56e50ad4f0043fe10c7ee1d6a5fe84950a3ce74\nhttps://git.kernel.org/stable/c/f8534ae433ab76c94a13b15467f0b36f8b27a81c\nhttps://git.kernel.org/stable/c/5d5913710c81eed6fa275b6a24773059d9dbfdfa\n",
   "aliases": "CVE-2026-143373\nGHSA-2x65-3cjx-jm8x\n",
   "assigner": "Linux",
-  "epss": 0.33,
+  "epss": 0.4,
   "enisaIdProduct": [
     {
       "id": "0128defc-e380-3537-bc85-a44bd0802d8f",
@@ -49,16 +49,6 @@
         }
       },
       "product_version": "c66ac9db8d4ad9994a02b3e933ea2ccc643e1fe5 <6d399bf4ba1b8809b6351b9947b541ffad3e7aa5"
-    },
-    {
-      "id": "5e8364ab-5685-38c6-8ec0-abdd2fa04064",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
     },
     {
       "id": "633cafa9-fc54-3966-90e2-cea275725e92",
@@ -129,6 +119,16 @@
         }
       },
       "product_version": "c66ac9db8d4ad9994a02b3e933ea2ccc643e1fe5 <f26ea421f5a301e6b29a9ea944ab8e52c138e82c"
+    },
+    {
+      "id": "9f6f1eae-b672-391f-b3d5-23cd52e1636d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "a1ec785a-101f-33f8-b2d0-7a9b8c4f4f84",

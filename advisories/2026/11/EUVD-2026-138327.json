@@ -3,23 +3,13 @@
   "enisaUuid": "96860b03-7506-3d36-ab4f-c7188b5c4e0a",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nipc, msg: Account msg_msg allocations with GFP_KERNEL_ACCOUNT again\n\nSince commit 734bbc1c97ea7 (\"ipc, msg: Use dedicated slab buckets for\nalloc_msg()\"), alloc_msg() allocates with GFP_KERNEL, and a msg_msg is\naccounted only through SLAB_ACCOUNT on its bucket caches. With\nCONFIG_SLAB_BUCKETS=n, kmem_buckets_create() creates no caches and\nkmem_buckets_alloc() is a GFP_KERNEL kmalloc() from the general caches,\nwhich do not account it; the same happens when kmem_buckets_create()\nfails. Either way, the allocation is not charged to the sender's memory\ncgroup.\n\nAllocate with GFP_KERNEL_ACCOUNT again, as before that commit, so the\nallocation is charged whichever cache serves it.\n\nBuild tested ARCH=x86_64 defconfig with GCC 16.2.0, with\nCONFIG_SLAB_BUCKETS as y and n.",
   "datePublished": "Nov 30, 2026, 1:23:21 PM",
-  "dateUpdated": "Nov 30, 2026, 1:23:21 PM",
+  "dateUpdated": "Dec 21, 2026, 8:11:24 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/9635007b7231d656f5e0b5a047a5575b64307864\nhttps://git.kernel.org/stable/c/ab36779bedcf1d0fcd309976e16f6c203f43bd8f\nhttps://git.kernel.org/stable/c/9aa68be2b1981a7645872bbab6ef6c9e1e0c213e\nhttps://git.kernel.org/stable/c/c57fbbe42e907fa26c5ffada52d913d4ca5fa66e\n",
   "aliases": "CVE-2026-100043\nGHSA-h79w-hh35-rxxc\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.18,
   "enisaIdProduct": [
-    {
-      "id": "2aef0a54-d9b6-3764-b63b-35311c4831de",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
     {
       "id": "3544f8b5-0872-397f-8aa9-97c40f0a43b3",
       "product": {
@@ -59,6 +49,16 @@
         }
       },
       "product_version": "734bbc1c97ea7e46e0e53b087de16c87c03bd65f <ab36779bedcf1d0fcd309976e16f6c203f43bd8f"
+    },
+    {
+      "id": "7ca51e60-ca81-3b8a-938c-fe35a3da7cde",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "872d70f0-e6b7-3c65-97f7-4986648da760",

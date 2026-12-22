@@ -3,13 +3,23 @@
   "enisaUuid": "87be6736-c231-39c6-ae70-7e54c6067213",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: wfx: fix use-after-free of the cooling work on device removal\n\nWhen the device reports that it is too hot, wfx_suspend_hot_dev() blocks\nthe Tx queues and arms cooling_timeout_work with a 10s delay. If the\ndevice recovers a normal temperature before the delay expires, the work\nis canceled. Else, the work declares the chip frozen and unblocks the Tx\nqueues.\n\nHowever, this work is never canceled when the device is removed.\ncooling_timeout_work is queued on the system workqueue, while struct\nwfx_dev is released by wfx_free_common() (through ieee80211_free_hw()).\nSo, if the device is unbound during this 10s window, the work fires\nafter struct wfx_dev has been freed and dereferences it.\n\nCancel the work during the teardown. It has to be done after\nwfx_bh_unregister(): the \"device too hot\" indication is processed by the\nbh, so canceling the work earlier would allow the bh to rearm it. On the\nother hand, the work calls wfx_tx_unlock(), which may in turn call\nwfx_bh_request_tx(). So it has to be canceled before bh_wq is destroyed.\n\nNote that the Tx queues are intentionally left blocked: the device is\ngoing away, so there is nothing to unblock.\n\nThe issue was reported by the Sashiko review bot and the fix has been\nwritten by Copilot (including the commit log). The use-case is difficult\nto reproduce, so this code has not been tested. However, I don't believe\nthis patch could cause any regression.",
   "datePublished": "Nov 30, 2026, 1:37:07 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:07 PM",
+  "dateUpdated": "Dec 21, 2026, 8:26:22 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/e7ed604396e274f0e88576cf570bb9428b25e002\nhttps://git.kernel.org/stable/c/d7b2899be9b8d0205f32d4982dcc862bf1a25c43\nhttps://git.kernel.org/stable/c/7f707686e6c33085727efa3d06b1d032ced70c16\nhttps://git.kernel.org/stable/c/2685883657ae157ceb6ef961da6075e8e21e9f8f\nhttps://git.kernel.org/stable/c/5435c507d45de6930e9754ce7b66a51b242741e7\nhttps://git.kernel.org/stable/c/17402a869778f6c17b88fd360d7a96378779f97c\n",
   "aliases": "GHSA-w3hj-xvg2-3rm4\nCVE-2026-139695\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
+    {
+      "id": "0142a5ca-04ec-3e9e-bec2-ea0dad30db33",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "0458b96f-2de0-34cc-8003-221088f84a2b",
       "product": {
@@ -49,16 +59,6 @@
         }
       },
       "product_version": "patch: 7.3.6"
-    },
-    {
-      "id": "32f7f2d2-22cf-3941-adad-49faf5ab4e66",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "342f4c1c-caf6-3c60-969f-1bbdfa2d1185",

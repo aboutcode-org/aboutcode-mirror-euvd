@@ -3,13 +3,23 @@
   "enisaUuid": "3c62cae3-b064-3bc9-99e7-330fc383b737",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/panthor: Fix iova_mapped_as_huge_page() for imported BOs\n\nImported BOs have no backing.pages array allocated, leading to a NULL\nderef when iova_mapped_as_huge_page() gets called on them.\n\nImplement this check through and sgt walk to reach the position of the\nsgt targeted by a VA, and check that the DMA address is properly aligned\nand the size remaining in the SG entry is bigger than a huge page.\nThis is basically matching the logic in vm_map_pages(), with get_pgsize()\nbeing replaced by a simpler test, because we don't care about the pgcount\ninfo.",
   "datePublished": "Dec 16, 2026, 4:02:21 PM",
-  "dateUpdated": "Dec 16, 2026, 4:02:21 PM",
+  "dateUpdated": "Dec 21, 2026, 8:47:07 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/84962df92c1de1a6a97c16470d5277126cfd2d20\nhttps://git.kernel.org/stable/c/b90f0094937e58a8dc46fac574eb85ac8da9b6cc\n",
   "aliases": "GHSA-8x7q-j76r-x4pm\nCVE-2026-146073\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
+    {
+      "id": "53add060-b167-3abc-a565-94f331ed323d",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "74ffbb3a-e82d-345b-b4ff-18974f1a384c",
       "product": {
@@ -49,16 +59,6 @@
         }
       },
       "product_version": "7.0"
-    },
-    {
-      "id": "aa425433-c6d9-386a-b487-b0e3caa2b3f6",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
     },
     {
       "id": "fcf5143c-5eb9-31b9-893a-09523e19ed03",

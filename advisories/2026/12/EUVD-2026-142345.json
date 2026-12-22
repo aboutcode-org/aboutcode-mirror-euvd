@@ -3,12 +3,12 @@
   "enisaUuid": "2b58b9ef-7f7b-371e-82aa-dfeb703949b1",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nquota: initialize dquot cache before mounting rootfs\n\nOn some systems, a tmpfs backed rootfs is extensively used throughout\nsystem's lifecycle. tmpfs quotas are needed to limit per user rootfs\nusage. However, booting with CONFIG_TMPFS_QUOTA=y, an initramfs, no root=\nand \"initramfs_options=usrquota\" panics at boot:\n\n  BUG: kernel NULL pointer dereference, address: 0000000000000000\n  RIP: 0010:dqget+0x1ac/0x490\n  Call Trace:\n   __dquot_initialize\n   dquot_initialize\n   shmem_get_inode\n   shmem_fill_super\n   ...\n   mnt_init\n   vfs_caches_init\n   start_kernel\n\nThe rootfs is mounted from mnt_init(), but the dquot hash table and\ncache are only set up later by dquot_init(), an fs_initcall. Creating\nthe root inode of a quota enabled rootfs thus dereferences the NULL\ndquot_hash in dqget().\n\nRename dquot_init() to dquot_cache_init() and call it from\nvfs_caches_init() before mnt_init(). The slab, percpu and early\nworkqueue code it relies on is available there, and the workqueue\nrescuer and shrinker debugfs entries are set up later by their own\nsubsystems. Keep the sysctl registration in an fs_initcall, as done\nfor the dcache, inode and mount sysctls. This only moves existing\nallocations earlier in boot.",
   "datePublished": "Dec 3, 2026, 3:26:08 AM",
-  "dateUpdated": "Dec 3, 2026, 3:26:08 AM",
+  "dateUpdated": "Dec 21, 2026, 8:30:37 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/53d92abd2be74e5475b853591044f2b97226fcad\nhttps://git.kernel.org/stable/c/3ebb52ce6aaf8b14fd301c84a0fdfd1919041c11\nhttps://git.kernel.org/stable/c/fbf982faa11289cf258a5f786a4eadcb6c74159c\nhttps://git.kernel.org/stable/c/a62cd0e3741535b650ace9f96f82992d4e447956\nhttps://git.kernel.org/stable/c/e21a6f39aa6d0336ffbf5f34e5fa20ff8de36773\n",
   "aliases": "GHSA-ggwh-7mv6-q9mh\nCVE-2026-142936\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.28,
   "enisaIdProduct": [
     {
       "id": "1a512936-6f4a-34ae-9c86-d1a27fb4c651",
@@ -231,14 +231,14 @@
       "product_version": "5c64e8be2a7ef47203ac5aded4baabbc5b64e5e5"
     },
     {
-      "id": "e687bea5-ec7b-3ae1-9384-739383b4a576",
+      "id": "edbc67d2-52a3-33e5-b285-29fde0d73331",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc2"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "fe6d58af-836d-34c0-a3f8-ab9a3e55f5a3",

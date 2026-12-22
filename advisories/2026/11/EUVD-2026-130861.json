@@ -3,12 +3,12 @@
   "enisaUuid": "2e731a63-66b7-356d-adf4-ffa957328e8d",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nx86/bugs: Select the BHI mitigation based on the attack vector properly\n\nThe BHI mitigation selection is inconsistent with the documentation\n(attack_vector_controls.rst), which lists BHI under both the\nuser->kernel and guest->host attack vectors. bhi_select_mitigation()\nonly enables it when CPU_MITIGATE_GUEST_HOST is set; otherwise it\nselects BHI_MITIGATION_OFF, even if CPU_MITIGATE_USER_KERNEL is set.\n\nAs a result, a kernel compiled with KVM disabled gets BHI automatically\ndisabled, since CPU_MITIGATE_GUEST_HOST defaults to off without KVM.\nThis is a bug, given that CPU_MITIGATE_USER_KERNEL still needs it: on\naffected Intel CPUs these kernels lose BHI_DIS_S or the BHB clearing\nloop by default. Booting with mitigations=auto,no_guest_host has the\nsame effect.\n\nSelect BHI_MITIGATION_ON whenever user->kernel is mitigated, and keep\nBHI_MITIGATION_VMEXIT_ONLY for the guest->host-only case.\n\n  [ bp: Clarify commit title. ]",
   "datePublished": "Nov 20, 2026, 5:51:16 AM",
-  "dateUpdated": "Nov 20, 2026, 5:51:16 AM",
+  "dateUpdated": "Dec 21, 2026, 8:57:54 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/f9f2a155078cf7b10dd8b1ffdacf0a3aeb8baeb5\nhttps://git.kernel.org/stable/c/5bc572befb2990cb2ad83ca447f64e6654a9889f\nhttps://git.kernel.org/stable/c/3457b3bcd344005af894876cab4e634cabdcbb62\n",
   "aliases": "CVE-2026-99745\nGHSA-x7q5-8hv5-rv8m\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "5200d898-1bec-30bf-ba75-fefb2eafa000",
@@ -61,14 +61,14 @@
       "product_version": "ddcd4d3cb37c8ad60cdbaaffe93f85e15e2babb5 <f9f2a155078cf7b10dd8b1ffdacf0a3aeb8baeb5"
     },
     {
-      "id": "a81b6639-4674-37b8-9ec7-3037b1a2ed2d",
+      "id": "7c8064e8-bfcf-376b-86f6-10d2b813644a",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc2"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "d29b52c2-548d-3901-ab7b-f1bee1421fd4",

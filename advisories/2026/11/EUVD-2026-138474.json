@@ -3,23 +3,13 @@
   "enisaUuid": "05ec7121-7e8f-3600-a457-f092fef1f756",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nblk-iocost: abort weight transfer on invalid donation weights\n\ntransfer_surpluses() warns and then keeps going when the donation\ncalculation produced invalid weights.  The following propagation can then\ndivide by a zero hweight_inuse, so the warning is immediately followed by a\ndivide error.\n\nWhen the check trips, abandon this period's donation transfer and release\nthe walk lists.  This trades one period without donation for not crashing;\nthe invalid state is not expected on the normal path.\n\nDeveloped with assistance from Claude Code (Anthropic): the assistant\nanalysed the failure path, drafted the change and ran the checks listed\nbelow.  The author reviewed the result and remains responsible for it.",
   "datePublished": "Nov 30, 2026, 1:17:33 PM",
-  "dateUpdated": "Nov 30, 2026, 1:17:33 PM",
+  "dateUpdated": "Dec 21, 2026, 8:59:37 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/735bacfe7238f465e602c73cc3c0acf08bb65b1b\nhttps://git.kernel.org/stable/c/a3db8d7c21e432764c5fd6fd0d52c688258f1b90\nhttps://git.kernel.org/stable/c/5eaf8d58dfc08274e0bf62b04e25c418ce624113\nhttps://git.kernel.org/stable/c/4cb4db33ccea29a9fc5fffff7d2cc9497266c72c\nhttps://git.kernel.org/stable/c/eaf8b5f9cd5222f9ae02b43fd968e331aa8195cb\nhttps://git.kernel.org/stable/c/bf04f8bdd6f0065afe6997a4a2affeece2090d57\nhttps://git.kernel.org/stable/c/4c24ed7a2653db137297fe8120daab7a84854290\nhttps://git.kernel.org/stable/c/c810ee88cdab27f443c32270dc7c0eaad2cca3f8\n",
   "aliases": "CVE-2026-99842\nGHSA-2v9m-p84c-9f9c\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
-    {
-      "id": "0781f99c-44ba-318f-b909-7c0b624b3d90",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
     {
       "id": "0bc48bdb-e07d-3399-8e2f-0e3f5be5659b",
       "product": {
@@ -109,6 +99,16 @@
         }
       },
       "product_version": "e08d02aa5fc9978ed42240bd80d3fb5dd28ecac0 <5eaf8d58dfc08274e0bf62b04e25c418ce624113"
+    },
+    {
+      "id": "7d33bae6-b7b8-3260-a28f-411ede55c576",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "96f635f2-30eb-3e8e-a1ca-8586cbc723f8",

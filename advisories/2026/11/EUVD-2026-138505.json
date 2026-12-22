@@ -3,12 +3,12 @@
   "enisaUuid": "c8f0eda3-b3ea-3ea3-80f5-136d43f02cc1",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nlib: decompress_bunzip2: fix integer overflow in run-length decoding\n\nThe RUNA/RUNB decoder in get_next_block() accumulates a run length into\nthe signed int t with no bound.  runPos doubles per symbol, so t grows as\nat least 2^n-1 and reaches INT_MAX after 31 RUNA symbols.  The guard that\nfollows, dbufCount+t >= dbufSize, is itself a signed addition, and as the\nkernel builds with -fno-strict-overflow it wraps negative once dbufCount\nis nonzero, so the guard is skipped.  while (t--) dbuf[dbufCount++] = uc\nthen writes INT_MAX entries into a buffer holding at most 900000.  One\nliteral symbol ahead of the run is enough to make dbufCount nonzero.\n\nBound t to the block size as it is accumulated.  t only grows within a\nrun, so the value tested never exceeds the final run length; any stream\nthat decodes today satisfies dbufCount+t < dbufSize at the flush, hence t\n< dbufSize throughout, and no such stream is rejected.  Because t grows as\nat least 2^n-1 the bound trips by the 20th symbol, leaving runPos at most\n2^19, so the following runPos <<= 1 cannot overflow either.",
   "datePublished": "Nov 30, 2026, 1:23:41 PM",
-  "dateUpdated": "Nov 30, 2026, 1:23:41 PM",
+  "dateUpdated": "Dec 21, 2026, 8:12:00 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/66198c387fde00497da3eaadae8468d7c087d709\nhttps://git.kernel.org/stable/c/ee4e149f40a3fc34cf48d2d6eea066ee6d8c59bc\nhttps://git.kernel.org/stable/c/33ed98d877186d6380db6c043e6c4c1faf84443f\nhttps://git.kernel.org/stable/c/527c459eb4c20cfee7062b19f5cb39bc5ff0545d\nhttps://git.kernel.org/stable/c/62d46d12a632f354c829da8b1f6718d662597ae0\nhttps://git.kernel.org/stable/c/664ef42230020ddb24cf6e4e791de9e70119ca17\nhttps://git.kernel.org/stable/c/f79c63b27cb657f990b29c02b7c0ae67392d1663\nhttps://git.kernel.org/stable/c/b822ad8d702df0be9fe3f24f71caeb0522d72319\n",
   "aliases": "CVE-2026-100090\nGHSA-2g62-4hc6-rfq6\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "02461dad-08a5-3375-b535-2b83c9c2efbe",
@@ -29,6 +29,16 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "1c893b5a-88b9-32cd-87fa-a65b4d7f998a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "30065944-0477-34d7-b9e1-58284c4086fd",
@@ -109,16 +119,6 @@
         }
       },
       "product_version": "patch: 7.3.4"
-    },
-    {
-      "id": "9bcfd107-cbdd-3ad9-9dbf-ad3228fc96c0",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "9f02e070-7bab-3628-a062-02faaeb6dea4",

@@ -3,12 +3,12 @@
   "enisaUuid": "655d1c7e-5113-3e41-b5a6-b587c05a061e",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nRDMA/uverbs: Make CQ handle mandatory for WQ creation\n\nUVERBS_ATTR_CREATE_WQ_CQ_HANDLE is declared UA_OPTIONAL in the ioctl\nmethod definition, so the mandatory attribute bitmap does not enforce\nits presence.  When userspace omits it, uverbs_attr_get_obj() returns\nERR_PTR(-ENOENT) and the handler stores that error pointer into\nwq_init_attr.cq without validation.\n\nThe bogus cq pointer is then passed to the driver's create_wq callback.\nIn the mlx5 case, create_rq() calls to_mcq(init_attr->cq) which applies\ncontainer_of to the ERR_PTR value, producing a near-NULL pointer.  The\nsubsequent access in get_rq_ts_format() triggers a kernel NULL pointer\ndereference:\n\n  BUG: kernel NULL pointer dereference, address: 0000000000000296\n  RIP: 0010:create_rq+0x32/0x550 [mlx5_ib]\n  Call Trace:\n   mlx5_ib_create_wq+0x14a/0x210 [mlx5_ib]\n   ib_uverbs_handler_UVERBS_METHOD_WQ_CREATE+0x1f0/0x320 [ib_uverbs]\n   ib_uverbs_run_method+0x296/0x320 [ib_uverbs]\n   ib_uverbs_cmd_verbs+0x1a0/0x260 [ib_uverbs]\n   ib_uverbs_ioctl+0xa8/0x120 [ib_uverbs]\n\nA WQ without a CQ was never valid; the legacy write path always required\none via uobj_get_obj_read() in ib_uverbs_ex_create_wq().  Declare the\nattribute UA_MANDATORY so the uverbs framework rejects the ioctl early\nwhen the CQ handle is missing, before the handler ever runs.",
   "datePublished": "Nov 30, 2026, 1:37:04 PM",
-  "dateUpdated": "Nov 30, 2026, 1:37:04 PM",
+  "dateUpdated": "Dec 21, 2026, 8:26:18 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/9868640051c658177940cfc84b03fe240b923faa\nhttps://git.kernel.org/stable/c/bc05ef79e49b3769166cf7c5b060a13f0ac131fd\nhttps://git.kernel.org/stable/c/07ae50277ceeba69a2b455f6ae49794c20bdcb79\nhttps://git.kernel.org/stable/c/c7a4a6dd570945e4bb5df31c9daf80a7d7996c06\nhttps://git.kernel.org/stable/c/70196f924d426c6e629df6060324a7cc278142c5\nhttps://git.kernel.org/stable/c/502a0c757980a46ad14bb6c4c0f8f1acf3ed3510\nhttps://git.kernel.org/stable/c/8ea9ed46b383781c8a4a8c4f7a94006a037556ce\nhttps://git.kernel.org/stable/c/f7d28791433d373ecdab7b00f60ddb504e858e0a\n",
   "aliases": "CVE-2026-139690\nGHSA-chcm-xx7w-f836\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.18,
   "enisaIdProduct": [
     {
       "id": "08e56fb1-e8de-3c81-8794-6861a3d606e4",
@@ -71,14 +71,14 @@
       "product_version": "patch: 6.12.119"
     },
     {
-      "id": "4b199527-1348-3179-85b4-ec4ffe9d2136",
+      "id": "469c6df5-3910-3945-8f9b-96aad38c70b1",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "4d46c14c-3828-3dad-9a22-d5f344c580c0",

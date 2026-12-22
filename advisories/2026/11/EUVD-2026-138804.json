@@ -3,12 +3,12 @@
   "enisaUuid": "039ed8e5-e2ff-3c54-98d1-2b698ac15a10",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmtd: spi-nor: sfdp: check the length of the SCCR map\n\nThe spi_nor_parse_sccr() sizes its buffer from the table length the\nflash reports in the SFDP parameter header. But it then reads DWORD1\nand DWORD22 without ever checking the table is that long.\n\nSo if a flash reports a length of one, the buffer is only four bytes\nwhile DWORD22 sits at byte offset 84. With a length of zero kmalloc()\nreturns ZERO_SIZE_PTR rather than an error, so the NULL check doesn't\ncatch it and the first read dereferences it.\n\nTo fix this, reject a table that's too short for the highest DWORD the\nparser reads, the way spi_nor_parse_4bait() already does. The table is\noptional, so this isn't fatal. The spi_nor_parse_sfdp() warns and\ncarries on.\n\nThe spi_nor_parse_sccr_mc() doesn't need the same check. It works out\nthe number of dice from the length it allocated with, so its highest\nindex stays inside the buffer.",
   "datePublished": "Nov 30, 2026, 1:27:25 PM",
-  "dateUpdated": "Nov 30, 2026, 1:27:25 PM",
+  "dateUpdated": "Dec 21, 2026, 8:16:04 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/b833b44e8b8c2f8e999eef2158982344e3cfcf30\nhttps://git.kernel.org/stable/c/2d03759ef4ad9c7294bb6f0b49eff71d6958e833\nhttps://git.kernel.org/stable/c/7317c31a54bb84decb5b25d1bc03b11e0f63af6a\nhttps://git.kernel.org/stable/c/db4a2da55ca42156acc2f53a5055f7282f2775d4\nhttps://git.kernel.org/stable/c/1413f38f37194673502e61cd3749e091c031370b\n",
   "aliases": "GHSA-7w5c-76j6-x3j9\nCVE-2026-139052\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
     {
       "id": "0296528d-c12f-3c0b-8e65-6c36c0e9bdcc",
@@ -29,6 +29,16 @@
         }
       },
       "product_version": "7ab8b810757a32b083c75a61b5638bca82e17a4c <7317c31a54bb84decb5b25d1bc03b11e0f63af6a"
+    },
+    {
+      "id": "288d32ac-a9c3-3308-9c91-ad244a179c0a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "365a3d75-3963-3661-93c5-6aea5511972c",
@@ -69,16 +79,6 @@
         }
       },
       "product_version": "patch: 6.12.117"
-    },
-    {
-      "id": "639285fe-3641-3029-8bfc-650642e16d8b",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "73a2c3a6-bad9-3a23-bf58-39e0f2489f33",

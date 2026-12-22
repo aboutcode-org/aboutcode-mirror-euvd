@@ -3,12 +3,12 @@
   "enisaUuid": "76300d1f-8efd-3cb0-8145-16116f4087cf",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nrxrpc: Fix update of call->tx_pending without holding lock\n\nCurrently, rxrpc_send_data() updates call->tx_pending just before it\nreturns - but it won't be holding the call->user_mutex when it does this if\na wait was interrupted by a signal.  This would allow a parallel sendmsg()\nto race.\n\nFurther, both the callers of rxrpc_send_data() call it with the lock held,\nand then it returns an indication through the parameter list to say whether\nit has dropped the lock or not - after which the callers both just drop the\nlock if it's still held.\n\nFix this by:\n\n (1) Moving the release of call->user_mutex down into rxrpc_send_data() and\n     get rid of the indicator parameter.  This makes it easier to see where\n     the lock is held.\n\n (2) After waiting, if the attempt to reacquire the mutex is interrupted,\n     just return directly there rather than going to out_unlock\n\n (3) Restricting the txb variable to inside the buffering loop and leaving\n     ->tx_pending set until we've queued the buffer.\n\nNote that there's a slight change in behaviour in that wait_for_space\nfailure now doesn't check for completion because it doesn't hold the call\nuser_mutex.  The caller, however, should re-issue the send and pick up any\nerror at a second attempt.",
   "datePublished": "Nov 19, 2026, 2:22:10 PM",
-  "dateUpdated": "Nov 23, 2026, 8:01:45 AM",
+  "dateUpdated": "Dec 21, 2026, 8:51:28 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/43ba0d1e2e2aaef662eeebb30b7065e54a92f153\nhttps://git.kernel.org/stable/c/d625b62be703e03d8ebe1caf578029d699009dcd\nhttps://git.kernel.org/stable/c/a1610975f8766ac492de56336086e7a895881947\nhttps://git.kernel.org/stable/c/b878e2b7445a220746eaa3db0e448d6b4a122d2d\nhttps://git.kernel.org/stable/c/35f7a69391ca0819d04ca6db3c2355848d633e16\nhttps://git.kernel.org/stable/c/965456110cf6952cc4eec80761171503e6e424df\nhttps://git.kernel.org/stable/c/ec98e8bdbde85e2dd2d43570e25b52bdfac1735b\nhttps://git.kernel.org/stable/c/7801c42c3bb737cfb06194a383873fcad8daacf5\n",
   "aliases": "CVE-2026-99350\nGHSA-8xfh-wr24-pc99\n",
   "assigner": "Linux",
-  "epss": 0.2,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "019623ed-8bbc-3658-8468-41e861e084a7",
@@ -71,6 +71,16 @@
       "product_version": "79e2ca7aa96e80961828ab6312264633b66183cc <43ba0d1e2e2aaef662eeebb30b7065e54a92f153"
     },
     {
+      "id": "3bcd78a0-ce96-3745-8e63-793be350397a",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "5415e92d-b2ef-3601-b9e5-85346d2ee43d",
       "product": {
         "name": "Linux",
@@ -119,16 +129,6 @@
         }
       },
       "product_version": "patch: 6.6.163"
-    },
-    {
-      "id": "6647a0c5-3699-399f-91ca-7d152706cc3e",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "809925f6-0791-3917-b7bb-611df9dd6721",

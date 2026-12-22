@@ -3,12 +3,12 @@
   "enisaUuid": "1fe0f40a-f983-33e4-8c81-f3a4694a9f33",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/amd/display: Reset DET of HUBPs without a plane before outstanding updates\n\n[WHY]\nDC asserts with:\nWARNING: dc/hubbub/dcn401/dcn401_hubbub.c at dcn401_program_compbuf_segments\nCall Trace:\n<TASK>\ndcn401_program_outstanding_updates+0x36/0x60 [amdgpu]\nhwss_process_outstanding_hw_updates+0x33/0x40 [amdgpu]\ncommit_planes_for_stream+0x171f/0x1ff0 [amdgpu]\ndc_update_state_execute+0xaa/0x170 [amdgpu]\ndc_update_planes_and_stream+0x42/0x70 [amdgpu]\namdgpu_dm_atomic_commit_tail+0x16a9/0x4020 [amdgpu]\ncommit_tail+0xc3/0x1b0 [drm_kms_helper]\n\nThe DET left by the VBIOS on a HUBP without a plane can be larger than\nthe DET planned for the new state. The compbuf is sized for the planned\nDET, so DET + compbuf can exceed the CRB size. Programming the compbuf\nthen triggers the ASSERT and sets CONFIG_ERROR in hardware.\n\n[HOW]\nRelease the DET of HUBPs without a plane before the compbuf is\nprogrammed.\n\nAdd hwss_reset_unused_det() and call it in the commit and flip paths,\nto cover both seamless and non-seamless boots.\n\n(cherry picked from commit c93f6fc7175b445ba3b7c85a1fc31e4e4951bbc9)",
   "datePublished": "Dec 3, 2026, 3:23:33 AM",
-  "dateUpdated": "Dec 3, 2026, 3:23:33 AM",
+  "dateUpdated": "Dec 21, 2026, 8:29:38 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/4cfe68b2248cee0353579139fbb044967da81464\nhttps://git.kernel.org/stable/c/f7426011a30947397fd49cf6ac482efc782640aa\nhttps://git.kernel.org/stable/c/782b15f2d211ef36e6741a77a2f70ce6dccd9673\nhttps://git.kernel.org/stable/c/f3afbf7d832ab138655afc96bd42226775d03ce7\n",
   "aliases": "GHSA-79jg-wxc5-g67c\nCVE-2026-142874\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.33,
   "enisaIdProduct": [
     {
       "id": "03011b8a-2631-3153-a603-aa576daf0077",
@@ -29,6 +29,16 @@
         }
       },
       "product_version": "7a1eb66809390d06b744aa13123b925b64b54c4c <4cfe68b2248cee0353579139fbb044967da81464"
+    },
+    {
+      "id": "1930e212-695e-3352-8427-457b8b77e7ba",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "3b6e8dd4-39a0-39c3-99b5-a28f577c093e",
@@ -59,16 +69,6 @@
         }
       },
       "product_version": "6.12"
-    },
-    {
-      "id": "82857afe-77f4-3eed-849d-1f8d7ef9a320",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
     },
     {
       "id": "bfbe8028-8507-320f-831a-d26644843875",

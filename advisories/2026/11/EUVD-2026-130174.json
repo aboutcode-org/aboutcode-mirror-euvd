@@ -3,12 +3,12 @@
   "enisaUuid": "13ab7b76-712b-3785-8072-2d3acbdd401c",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ns390/kprobes: Prevent kprobes on instructions with exception table entry\n\nThe mvcos exception handler ex_handler_ua_mvcos() decodes the faulting\ninstruction, assuming it is an mvcos instruction. In case the instruction\nis kprobed the decoded instruction is a breakpoint instruction instead,\nwhich leads to incorrect instruction decoding and potential register\ncorruption.\n\nFix this by simply preventing to set a kprobe on such instructions,\nsimilar like arm64 is doing it.",
   "datePublished": "Nov 19, 2026, 2:43:46 PM",
-  "dateUpdated": "Nov 19, 2026, 2:43:46 PM",
+  "dateUpdated": "Dec 21, 2026, 8:53:53 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/3a4da934737159d2ec5341fb8c8a5c9a0c6efee2\nhttps://git.kernel.org/stable/c/641040939ef86fd149e90f3cd4025607afcf160d\nhttps://git.kernel.org/stable/c/fc9bb0ecd310b53af5116415952a1fb89d4660b9\n",
   "aliases": "CVE-2026-99498\nGHSA-vv22-m7g8-26vc\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "2b0290b9-42d3-342a-8847-92cd1ac994a6",
@@ -19,6 +19,16 @@
         }
       },
       "product_version": "patch: 7.3.2"
+    },
+    {
+      "id": "3c91a6c2-2ccf-3bc7-a863-1358840eaca8",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "4538bd5d-4d73-3da5-b39f-9104c719a46b",
@@ -79,16 +89,6 @@
         }
       },
       "product_version": "c488f5187a24969b40fd08c3e9ead377c0cfb9b3 <641040939ef86fd149e90f3cd4025607afcf160d"
-    },
-    {
-      "id": "d63bb6bb-8bd5-3b25-8258-aca212eae941",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     }
   ],
   "enisaIdVendor": [

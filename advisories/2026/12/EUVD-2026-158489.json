@@ -3,12 +3,12 @@
   "enisaUuid": "c99956bd-ac4d-3e6e-8687-69f83036e52c",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbtrfs: fix anon_dev leak when snapshot creation races with a root read\n\n[BUG]\nWhen create_snapshot() fails after the new snapshot root is already\ncached (e.g. by a backref lookup), an anonymous block device ID can be\nleaked.\n\n[CAUSE]\nThe leak call chain looks like the following:\n\n create_snapshot()\n |- btrfs_commit_transaction()\n |  \\- create_pending_snapshot()\n |     \\- pending->snap = btrfs_get_new_fs_root()\n |        \\- btrfs_get_root_ref()\n |           |- free_anon_bdev(*anon_dev);\n |           |- *anon_dev = 0;\n |           |  ^^^ found the cached root, freeing the preallocated\n |           |      anon_dev and retry\n |           |\n |           |- root = btrfs_lookup_fs_root()\n |           \\- return root;\n |              ^^^ now pending->snap is the cache root.\n |\n |- btrfs_orphan_cleanup() fails\n \\- fail:\n    \\- pending_snapshot->snap->anon_dev = 0\n       ^^^ clears the cached root's ID which is not the preallocated ID.\n           Furthermore, the old ID is not released, causing a leak.\n\n[FIX]\nMake the ownership of the preallocated ID explicit: btrfs_get_root_ref()\nnow sets *anon_dev to 0 whenever it consumes the ID.\n\nThis makes pending_snapshot->anon_dev non-zero only if it has not been\nconsumed, so the \"prevent double freeing\" hack in create_snapshot() is no\nlonger needed.\n\nRemove it, along with the now redundant anon_dev resets in\ncreate_snapshot() and create_subvol().\n\nThankfully this is really hard to hit, the window is pretty small, so\nit's just to make the ID ownership more explicit and consistent.",
   "datePublished": "Dec 16, 2026, 4:02:51 PM",
-  "dateUpdated": "Dec 16, 2026, 4:02:51 PM",
+  "dateUpdated": "Dec 21, 2026, 8:48:02 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/eb867ba9f6d2f218a195e324dac0496ae7a568f3\nhttps://git.kernel.org/stable/c/2bf5bd295ed4b6df3deaa4131147f2e9fdf1c7a7\nhttps://git.kernel.org/stable/c/703d3f9ef626778e904121819e36907453ccb57e\nhttps://git.kernel.org/stable/c/6b2d722f1c2a33060e6c6f078f349ab87e61d2d0\nhttps://git.kernel.org/stable/c/01ddfb2f340eaf3308806be363a16968e5fe1ee9\nhttps://git.kernel.org/stable/c/3d636a60fcafca5fa70a5d419111708429c53d48\n",
   "aliases": "CVE-2026-146130\nGHSA-x3r9-h7h8-gvg3\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "026e70a0-108f-3c8d-b9bf-f46dc280067d",
@@ -81,6 +81,16 @@
       "product_version": "2dfb1e43f57dd3aeaa66f7cf05d068db2d4c8788 <2bf5bd295ed4b6df3deaa4131147f2e9fdf1c7a7"
     },
     {
+      "id": "85107c09-1dd0-3643-b27a-b6ba439409a8",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "8d32a54e-d906-3818-9024-50eb03035c66",
       "product": {
         "name": "Linux",
@@ -119,16 +129,6 @@
         }
       },
       "product_version": "2dfb1e43f57dd3aeaa66f7cf05d068db2d4c8788 <703d3f9ef626778e904121819e36907453ccb57e"
-    },
-    {
-      "id": "a4c56238-ecd7-3828-a6fb-0b4ccb926df0",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
     },
     {
       "id": "be776171-776c-36f3-af06-213aecadb4e2",

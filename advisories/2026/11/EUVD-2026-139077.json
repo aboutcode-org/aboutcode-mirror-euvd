@@ -3,13 +3,23 @@
   "enisaUuid": "6953deb0-c553-3e9d-91d3-fe1153b21f98",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nBluetooth: btintel: Zero version data before parsing TLVs\n\nFirmware may omit optional TLVs, leaving their corresponding fields\nunset in the caller-supplied struct intel_version_tlv. Since the\nstructure is typically stack-allocated and not cleared beforehand,\nfields for which no TLV is received retain uninitialized stack\nmemory. This stale data can be logged via btintel_version_info_tlv()\nand copied back to the caller, leaking kernel stack contents.\n\nClear the structure in btintel_read_version_tlv() before parsing so\nthat fields with no corresponding TLV are deterministically zero\ninstead of containing garbage.",
   "datePublished": "Nov 30, 2026, 1:34:08 PM",
-  "dateUpdated": "Nov 30, 2026, 1:34:08 PM",
+  "dateUpdated": "Dec 21, 2026, 8:21:12 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/af596b7c02c03d3d2e6df20aba2d600380bc19bd\nhttps://git.kernel.org/stable/c/1284813db9e1837e3de68e176c1eb0b1fdbf3030\nhttps://git.kernel.org/stable/c/d7d871eb50b86ccee1344c27ca0a29ac8e6cdfe8\nhttps://git.kernel.org/stable/c/7ee0bec9626e4caf12440ed81fda113ff5557d0d\nhttps://git.kernel.org/stable/c/6afefe79ca1e2e2a1aeeea11c8efe365fbfc0046\nhttps://git.kernel.org/stable/c/afe9605ff46ba5f5508199a93832b17cc816b94d\nhttps://git.kernel.org/stable/c/cf87709d7ff83b4de5d42b61e4a9806fe374cb9d\n",
   "aliases": "GHSA-32rm-4fg5-qcg6\nCVE-2026-139372\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
+    {
+      "id": "00aaaba9-8387-3f39-8ed1-1cd8df822fca",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "096c7a1f-8f08-3b24-94d3-9283a8d9a4e7",
       "product": {
@@ -119,16 +129,6 @@
         }
       },
       "product_version": "patch: 6.18.65"
-    },
-    {
-      "id": "a95a5721-3a75-3ed3-b6cc-10a5cbbd41a8",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "ab4ad1c0-823c-3091-b8c7-2a4bc143013f",

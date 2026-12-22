@@ -3,7 +3,7 @@
   "enisaUuid": "24ff650c-679a-38bb-a37f-bb0ec49243d8",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nfs/ntfs3: fix slab-out-of-bounds write in attr_insert_range()\n\nWhen fallocate(FALLOC_FL_INSERT_RANGE) grows a still-resident ntfs3\nattribute, attr_insert_range() shifts the inline data using the insert\nlength 'bytes' as both the destination offset and the copy size:\n\n  memmove(data + bytes, data, bytes);\n\nBoth are wrong: the shift must start at the insertion point 'vbo' and\nmove only the data past it (data_size - vbo). When bytes > data_size the\nmemmove runs off the end of the data_size + bytes buffer and overflows\nthe adjacent slab object.\n\nSince vbo < data_size is already enforced above, the reworked offsets stay\nwithin the data_size + bytes buffer and cannot under/overflow.\n\n  BUG: KASAN: slab-out-of-bounds in attr_insert_range (fs/ntfs3/attrib.c:2581)\n  Write of size 512 at addr ffff8880135e8b10 by task exploit/142\n   ...\n   __asan_memmove (mm/kasan/shadow.c:95)\n   attr_insert_range (fs/ntfs3/attrib.c:2581)\n   ntfs_fallocate (fs/ntfs3/file.c:618)\n   vfs_fallocate (fs/open.c:338)\n   __x64_sys_fallocate (fs/open.c:362)\n   ...",
   "datePublished": "Nov 30, 2026, 7:52:16 AM",
-  "dateUpdated": "Dec 1, 2026, 5:43:33 AM",
+  "dateUpdated": "Dec 21, 2026, 8:59:06 AM",
   "baseScore": 7.8,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
@@ -51,16 +51,6 @@
         }
       },
       "product_version": "patch: 7.3.6"
-    },
-    {
-      "id": "50ebd481-dd7d-3db9-8c17-e57ece25e12f",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "58bb7806-d7a8-331d-bf61-be6056d37b5e",
@@ -131,6 +121,16 @@
         }
       },
       "product_version": "9256ec35359f52c1e390cf419873cf519ee332b6 <a0663cf4bfaa8afb0f7318e9d024425dc8beed05"
+    },
+    {
+      "id": "8b547d54-6c89-3b65-b9e9-7faff1d24b9f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "935ed499-4d68-3a87-acde-568c5ec666f8",

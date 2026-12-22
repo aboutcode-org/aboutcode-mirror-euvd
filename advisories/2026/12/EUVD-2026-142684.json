@@ -3,12 +3,12 @@
   "enisaUuid": "aebf9092-d39e-3e5c-8540-4ab4862568dc",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nwifi: mac80211: recheck injected headers after removing FCS\n\nInjecting a short frame with IEEE80211_RADIOTAP_F_FCS on a monitor\ninterface can pass a truncated 802.11 header to transmit handlers.\n\nieee80211_monitor_start_xmit() validates the linear 802.11 header before\nparsing radiotap. Radiotap parsing then removes the four-byte FCS without\nrechecking the remaining header length. Software encryption can subtract\nthe larger header length and pass the resulting negative length as an\nunsigned size.\n\nRecheck the required linear header length after pulling the radiotap\nheader and before handing the frame to the transmit path. Require at\nleast addr1, which the transmit path reads even for extension frames\nwhose header is shorter.\n\nLLM assistance was used to find the bug and review.",
   "datePublished": "Dec 3, 2026, 9:18:47 AM",
-  "dateUpdated": "Dec 6, 2026, 12:36:07 AM",
+  "dateUpdated": "Dec 21, 2026, 8:32:44 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/7c47c15a3d9ef389115c39c072883c7beea28a89\nhttps://git.kernel.org/stable/c/c350207957f775e9c4c53aa9010c2b590cf13306\nhttps://git.kernel.org/stable/c/794ae634d68fa8dae32e2602698192628e94d7b1\nhttps://git.kernel.org/stable/c/b2d855fbbad4360f90a2d22bdabe7227d68d8387\nhttps://git.kernel.org/stable/c/121f67f97753e64a2653b36735917e6009725eee\nhttps://git.kernel.org/stable/c/635dcbd6c069c737428ca8b7ac2c3e627ec5c481\nhttps://git.kernel.org/stable/c/a9a914f2cdb88d81d0baf7a14e83965c1920afee\nhttps://git.kernel.org/stable/c/339564c7ac50464695dfed847f89d118f4cc1dc5\n",
   "aliases": "CVE-2026-143067\nGHSA-h6qf-rmrj-qhf5\n",
   "assigner": "Linux",
-  "epss": 0.24,
+  "epss": 0.33,
   "enisaIdProduct": [
     {
       "id": "16673ef2-4055-3a62-bd5b-38da43bd02b1",
@@ -191,16 +191,6 @@
       "product_version": "bddc0c411a45d3718ac535a070f349be8eca8d48 <a9a914f2cdb88d81d0baf7a14e83965c1920afee"
     },
     {
-      "id": "cc58367a-46f3-3469-941c-6580cd610af3",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
-    },
-    {
       "id": "d6c94e05-4b37-33d7-acec-db6f5f0fe6ee",
       "product": {
         "name": "Linux",
@@ -219,6 +209,16 @@
         }
       },
       "product_version": "5.10.46 <5.10.276"
+    },
+    {
+      "id": "f4d57af4-2931-330e-89af-b5c5d1f77c07",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "fecd8daa-1fff-3f9b-872c-886bc90925f2",

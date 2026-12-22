@@ -3,12 +3,12 @@
   "enisaUuid": "5742bf4a-1fa4-3f80-9269-c0dae3f5d443",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndrm/xe/guc: Protect timeout handling from device unplug\n\nThe GuC scheduler timeout callback accesses device and GT state while\nhandling a timed-out job. Guard the callback with drm_dev_enter() and\ndrm_dev_exit() so device unplug waits for in-flight timeout handling.\nIf unplug has already started, mark the job with -ENODEV and return it\nto the scheduler for cleanup.\n\n(cherry picked from commit 3e9a95f3df5b0f9de163c5ee4e4e287750ef9655)",
   "datePublished": "Dec 3, 2026, 9:20:59 AM",
-  "dateUpdated": "Dec 14, 2026, 10:23:22 AM",
+  "dateUpdated": "Dec 21, 2026, 8:35:41 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/9a771ec3f26b25da65d74ec56096c8f1b74e20d0\nhttps://git.kernel.org/stable/c/e2cfac3deee0217e1e168a91395fee2fc3e433ff\nhttps://git.kernel.org/stable/c/ae46556995d2c14397927e05310f9cbecdbaf9bf\nhttps://git.kernel.org/stable/c/78945c8c44bb2cfd6e5d2f762535efce0cefb086\n",
   "aliases": "CVE-2026-143250\nGHSA-c657-5mrj-g625\n",
   "assigner": "Linux",
-  "epss": 0.16,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "0ba1e489-f730-37d3-a79b-bfeed8c407c2",
@@ -29,16 +29,6 @@
         }
       },
       "product_version": "6.12"
-    },
-    {
-      "id": "30ac85c7-eaf7-3e69-a4b9-9432452ee1f7",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc3"
     },
     {
       "id": "34ae98aa-82c4-3081-b0db-a938ba676404",
@@ -69,6 +59,16 @@
         }
       },
       "product_version": "patch: 6.18.68"
+    },
+    {
+      "id": "54ba3d9a-cb3a-307c-9627-904f4b22e874",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "a9a6e7da-e859-36d6-a18d-ff0e0c88bf7a",

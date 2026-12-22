@@ -3,13 +3,23 @@
   "enisaUuid": "d997b630-505e-31f2-93ac-016c96904f8f",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Emit nospec after calls and atomics that write to the stack\n\ncheck_stack_write_fixed_off() sets nospec_result for BPF_ATOMIC insns\nand for calls of helpers and kfuncs too. do_check() ends a speculative\npath there, but bpf_convert_ctx_accesses() emits the nospec only after\nBPF_MEM stores.\n\nLater passes rewrite a call and need its aux data. Put the nospec in\nfront of the next insn.",
   "datePublished": "Dec 7, 2026, 1:37:39 AM",
-  "dateUpdated": "Dec 14, 2026, 10:25:00 AM",
+  "dateUpdated": "Dec 21, 2026, 8:42:23 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/2f8f314f3871612c361bb8ac582369cb6b77e6aa\nhttps://git.kernel.org/stable/c/cf6f0ae67972250a8776873e881b4567ad3eb034\nhttps://git.kernel.org/stable/c/1879b5e505de97e250bb2d7e6914fbdf4032e15b\n",
   "aliases": "CVE-2026-143670\nGHSA-6vmh-8jq4-vwp2\n",
   "assigner": "Linux",
-  "epss": 0.19,
+  "epss": 0.2,
   "enisaIdProduct": [
+    {
+      "id": "0220a8da-810b-3c4d-98e1-659fa7c7d482",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "032291f4-ab13-350e-a777-3506def9aaaf",
       "product": {
@@ -79,16 +89,6 @@
         }
       },
       "product_version": "patch: 7.3.8"
-    },
-    {
-      "id": "e9c2052a-8185-3497-9aaa-1160d57fcfd1",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc5"
     }
   ],
   "enisaIdVendor": [

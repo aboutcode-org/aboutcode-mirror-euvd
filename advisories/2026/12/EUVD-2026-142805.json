@@ -3,12 +3,12 @@
   "enisaUuid": "8afa17ba-9b2b-36d3-afec-01179afbee6f",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\niio: trigger: Return an error when the trigger has no free irq\n\niio_trigger_attach_poll_func() prints an error when all\nCONFIG_IIO_CONSUMERS_PER_TRIGGER irqs of the trigger are in use, but\nreturns 0. The buffer of the extra consumer is enabled without a poll\nfunction.\n\nDisabling that buffer calls clear_bit() with a negative bit number and\ndrops a module reference for the second time. On arm and arm64 the\nclear_bit() goes about 512 MB past the pool bitmap. That is an oops if\nthe address is not mapped, and a bit cleared in unrelated memory if it\nis.\n\nReturn the error from iio_trigger_get_irq().",
   "datePublished": "Dec 3, 2026, 9:16:44 AM",
-  "dateUpdated": "Dec 6, 2026, 12:33:35 AM",
+  "dateUpdated": "Dec 21, 2026, 8:30:56 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/5b3594b6b51d0438ed0ae288a805c84937957bbf\nhttps://git.kernel.org/stable/c/56ea28f8252dfb8db4c49a6f662aacf274f307af\nhttps://git.kernel.org/stable/c/59c7de12c02920778f63038cd1fc1f9145fd4d85\nhttps://git.kernel.org/stable/c/a1b22d34806309b8e36e444fb79050ce59010707\nhttps://git.kernel.org/stable/c/0ee790d688606c5afae55afd083f5264e0d489d4\nhttps://git.kernel.org/stable/c/c90eab7a4c252a0f3eafeb666dce0f4c93b9f88f\nhttps://git.kernel.org/stable/c/8622258bb57e2bbd987b4a84ec6a0efbe9585c67\nhttps://git.kernel.org/stable/c/dff701806ab6252f6a0fccba880c47cd09602625\n",
   "aliases": "CVE-2026-142956\nGHSA-c3rr-phff-p7m5\n",
   "assigner": "Linux",
-  "epss": 0.17,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "0678e43c-12d2-33d1-adf8-49e888003584",
@@ -59,6 +59,16 @@
         }
       },
       "product_version": "4521af12ec087b3ff43656ef55ba453ddb642ed9"
+    },
+    {
+      "id": "375879a1-6306-3b2f-ac62-aa5305d51c08",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "3b300201-06e1-304f-a80a-813591fe6497",
@@ -249,16 +259,6 @@
         }
       },
       "product_version": "c2b621ce19615cbf5441f4ddc30f7e29dc183ca3"
-    },
-    {
-      "id": "bff6a419-88ed-3e44-acfa-1cf890a98943",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
     },
     {
       "id": "da2b451f-97d3-3590-946b-5f2f8bf5d6da",

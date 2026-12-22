@@ -3,12 +3,12 @@
   "enisaUuid": "a9ca8fa0-5364-30a4-8eaf-c2077365ce64",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: rc: Use after free in ir_raw_event_handle()\n\nIf rc_unregister_device() is called while IR is being processed, then\nir_raw_event_handle() could call wake_up_process(dev->raw->thread)\nafter kthread_stop(dev->raw->thread). Avoid use after free by using\nget_task_struct().",
   "datePublished": "Nov 19, 2026, 2:41:14 PM",
-  "dateUpdated": "Nov 23, 2026, 8:02:50 AM",
+  "dateUpdated": "Dec 21, 2026, 8:52:54 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/6b54a7b9fb0ee2390cbff8233255a8fa7441b9e2\nhttps://git.kernel.org/stable/c/31d5d26130bf4b53684e662e3c3add03662b69d3\nhttps://git.kernel.org/stable/c/6d1be288650bb590aa3894bb060f8a5497c27bab\nhttps://git.kernel.org/stable/c/ba90c13e3347d6765d00544280cff0401027d22a\nhttps://git.kernel.org/stable/c/3ae19773168104fa57d2a2ec57731e89df54175f\n",
   "aliases": "GHSA-rr26-68rp-gg8r\nCVE-2026-99437\n",
   "assigner": "Linux",
-  "epss": 0.18,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "04b08b71-39cc-338b-88ca-d326343fba92",
@@ -39,16 +39,6 @@
         }
       },
       "product_version": "75977f5f5c4974c72bbedefbf09ad33ebbaa36f1 <31d5d26130bf4b53684e662e3c3add03662b69d3"
-    },
-    {
-      "id": "1d9d4d25-18d7-36a0-b566-7ca848eccfac",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "2b79cce1-58a6-34d0-af84-f2078100b49b",
@@ -109,6 +99,16 @@
         }
       },
       "product_version": "6.6.143 <6.6.163"
+    },
+    {
+      "id": "cb3475a9-cf6f-3859-b988-a3d1ebeaedb5",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "cdc20802-4560-3e6f-93b0-6454b81268c6",

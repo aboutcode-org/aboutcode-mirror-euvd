@@ -3,13 +3,23 @@
   "enisaUuid": "aaca51b9-a84d-3ffa-9245-95cda76fbc86",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\npseries/plpks: clear sensitive buffers in wrapping operations\n\nPLPKS wrapping key generation, object wrapping, and object unwrapping use\nauthentication buffers that contain passwords. An object unwrapping failure\nalso frees an output buffer that may contain sensitive data. Freeing these\nbuffers with kfree(), without wiping the contents, can leave sensitive data\nin memory.\n\nUse kfree_sensitive() to wipe the buffers when freeing them.",
   "datePublished": "Nov 30, 2026, 1:26:23 PM",
-  "dateUpdated": "Nov 30, 2026, 1:26:23 PM",
+  "dateUpdated": "Dec 21, 2026, 8:14:12 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/d4d9c131624d4204b4e9faf5df01af18ace14a7d\nhttps://git.kernel.org/stable/c/203695c109e37d8fe3531844218f75b98eef8e1f\n",
   "aliases": "GHSA-6p9r-8crq-39xm\nCVE-2026-138939\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.23,
   "enisaIdProduct": [
+    {
+      "id": "0970f7e9-a8b5-30d3-a7d5-62f66f0ddb6e",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
     {
       "id": "30822eef-325d-3b9f-9627-53b0c2cf480a",
       "product": {
@@ -29,16 +39,6 @@
         }
       },
       "product_version": "133aa79e211d2572c5c9b9671461a55d50bebda8 <d4d9c131624d4204b4e9faf5df01af18ace14a7d"
-    },
-    {
-      "id": "4fd2a1ee-acfa-3c95-b3a4-d61b2f52e5e6",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "57b348e9-c95b-3840-9dfe-4c89eacdb415",

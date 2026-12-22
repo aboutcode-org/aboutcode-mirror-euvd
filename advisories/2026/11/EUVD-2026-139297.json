@@ -3,12 +3,12 @@
   "enisaUuid": "83eee158-c442-3b80-87e7-00bcc00daf3c",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nRDMA/mlx5: Restore mr->pi_mr after temporary stack-local assignment\n\nIn handle_reg_mr_integrity, when mr->pi_mr is NULL (physical-address\noptimization path), the code points mr->pi_mr at a stack-local pa_pi_mr\nso set_pi_umr_wr can read it during this call. The pointer is never\nrestored, so after the function returns mr->pi_mr dangles at a freed stack\nframe. A second IB_WR_REG_MR_INTEGRITY posted on the same MR without\nremapping reads the stale pointer and dereferences it.\n\nSave the original pi_mr (captured at function entry) and restore it on\nthe out path.",
   "datePublished": "Nov 30, 2026, 1:36:10 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:10 PM",
+  "dateUpdated": "Dec 21, 2026, 8:24:42 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/0fabd08ceacbc1368a1e6459a438a49884145320\nhttps://git.kernel.org/stable/c/0f2dc4ec62d86316d01bf509788463c5c35f0160\nhttps://git.kernel.org/stable/c/54f3563103e3bb988a6d57d655568ad0aed9576b\nhttps://git.kernel.org/stable/c/5130c610180ad57c7a8ce35868b5b49f24de4a84\nhttps://git.kernel.org/stable/c/76d6f0e04e567db3ebe28e695bbdb3cc4e007d82\nhttps://git.kernel.org/stable/c/91264cb942b762b6b86fc2cb10c38bfdc31c36fb\nhttps://git.kernel.org/stable/c/46f20f6e193f20892d2a5e2af7c4143d2a27562c\nhttps://git.kernel.org/stable/c/9728effe43d8fc4d58e12b697d0d6127355abdd5\n",
   "aliases": "CVE-2026-139591\nGHSA-3g4v-v77w-p8h5\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.18,
   "enisaIdProduct": [
     {
       "id": "05365f47-6bb4-37c0-8173-7c2c7e12e5d6",
@@ -19,6 +19,16 @@
         }
       },
       "product_version": "2563e2f30acb4c914fc475331e476fa920eb4245 <54f3563103e3bb988a6d57d655568ad0aed9576b"
+    },
+    {
+      "id": "10f7aaf1-78b2-3cf9-966b-117b2b0b8f8c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "14911508-636e-38a4-94b3-eabf70d67277",
@@ -129,16 +139,6 @@
         }
       },
       "product_version": "2563e2f30acb4c914fc475331e476fa920eb4245 <76d6f0e04e567db3ebe28e695bbdb3cc4e007d82"
-    },
-    {
-      "id": "b8230667-1a0a-3024-8fca-8b97470430ae",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "d24c9d8d-d5e8-3bb1-9aa5-7e6b7e23e66d",

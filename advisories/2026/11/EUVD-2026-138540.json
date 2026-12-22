@@ -3,7 +3,7 @@
   "enisaUuid": "76a85b8c-a49d-3b84-92ba-10e9f1d2e6c6",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ndm-snapshot: fix crash if dm_io_client_create fails\n\nIf dm_io_client_create() fails, it stores error into the ps->io_client\nvariable. The code would try to free it later with\ndm_io_client_destroy(ps->io_client), causing an invalid pointer\ndereference. Fix this by setting ps->io_client = NULL.",
   "datePublished": "Nov 30, 2026, 1:25:26 PM",
-  "dateUpdated": "Dec 2, 2026, 9:21:26 AM",
+  "dateUpdated": "Dec 21, 2026, 8:12:34 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/d1941a047ab477ace3ae3b22c4e552cff86d6661\nhttps://git.kernel.org/stable/c/5598210206d061f1c4c5a220f0f73ada7821a388\nhttps://git.kernel.org/stable/c/0b2a42b46f9341f1750179440cacaaf41cbd4500\nhttps://git.kernel.org/stable/c/e233fc4f76029af00004f7a37d11627bbfa1de6d\nhttps://git.kernel.org/stable/c/202187569441cf41663f5352288bc338839c8307\nhttps://git.kernel.org/stable/c/6b84be6acf4a1e0bc33bbe13faa36ac768e7e1e2\nhttps://git.kernel.org/stable/c/e7729f8e7f7773604b8b3003101f9fa392109a71\nhttps://git.kernel.org/stable/c/829c4d21148a205eca864429e06530319e1f92d5\n",
   "aliases": "CVE-2026-138837\nGHSA-7ghx-cwjv-f4g3\n",
@@ -151,6 +151,16 @@
       "product_version": "patch: 7.3.4"
     },
     {
+      "id": "b704a443-4d8c-3f6a-9670-a7d876d88e3f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "c7ca6fa2-0679-38fc-b049-b75e3602fff3",
       "product": {
         "name": "Linux",
@@ -169,16 +179,6 @@
         }
       },
       "product_version": "patch: 6.1.193"
-    },
-    {
-      "id": "f08a0cc6-29bf-3731-8f3d-a769877a0ac0",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "f3c2ee79-cf81-3a50-95e8-864f5f805a56",

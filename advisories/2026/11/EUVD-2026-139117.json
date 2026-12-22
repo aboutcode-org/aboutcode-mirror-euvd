@@ -3,12 +3,12 @@
   "enisaUuid": "36ffe372-aa52-354d-9c33-e38e791e40d8",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: alacritech: fix dma_free_coherent() in error path\n\nIn slic_init_stat_queue(), a series of coherent buffers is allocated\nwith the length size. The size is then stored in stq->mem_size for\nnormal deallocation. However, in the error path, stq->mem_size is also\nused but is not initialized. This error may leave the freed buffers\nmapped, leaking a resource and allowing the device to access freed\nmemory.\n\nChange the length in error path to size.",
   "datePublished": "Nov 30, 2026, 1:34:30 PM",
-  "dateUpdated": "Nov 30, 2026, 1:34:30 PM",
+  "dateUpdated": "Dec 21, 2026, 8:21:50 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/e06d57a4ec6b4400c674b927c201866f94727f7d\nhttps://git.kernel.org/stable/c/2c640d15a6bf2948afaf2cf6d6afc2c924c74d21\nhttps://git.kernel.org/stable/c/65a1fce39ee5f9108fc1207afb3589c8e706251f\nhttps://git.kernel.org/stable/c/d4f1a8c57374a35e265d422d342d67f102a251c7\nhttps://git.kernel.org/stable/c/8653a8ab2c66b143e67f5d1f9f1aa6a585477f99\nhttps://git.kernel.org/stable/c/a05ca3ecf125d08e384be58538fd9d7ae492abcc\nhttps://git.kernel.org/stable/c/6edf7316de02659d5689b0d8e3e882f955484874\nhttps://git.kernel.org/stable/c/05b5019b01fb9443b09ae4ed34af1135a80a84c8\n",
   "aliases": "CVE-2026-139412\nGHSA-h44f-qp6r-mg34\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "0c49b236-3c6f-3fac-a3c8-56e718266087",
@@ -121,6 +121,16 @@
       "product_version": "4.10"
     },
     {
+      "id": "8f6d171d-a25b-34b9-9cd7-060288179345",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "9e7ae016-4331-3800-9642-369a83dcc71b",
       "product": {
         "name": "Linux",
@@ -159,16 +169,6 @@
         }
       },
       "product_version": "60c140df15dbc34e2aabe210f82c37b978185b40 <2c640d15a6bf2948afaf2cf6d6afc2c924c74d21"
-    },
-    {
-      "id": "cb258b92-c6af-3cc7-91c5-33486c4a3f72",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "fcadcc70-2d48-3305-b3dc-6c18dff8c693",

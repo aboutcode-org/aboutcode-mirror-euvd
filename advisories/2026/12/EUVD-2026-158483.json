@@ -3,12 +3,12 @@
   "enisaUuid": "37ba26f1-62ba-3732-9ca4-2049493d33d1",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nsignal: fix lockup in complete_signal() racing with mt exec\n\nNickolai Zeldovich says:\n\n    kill(2) of a process while a non-leader thread of it is in execve()\n    can lock up the machine: complete_signal() loops forever with siglock\n    held and interrupts off, and de_thread() then spins on siglock in\n    release_task() with tasklist_lock held.\n\n    The curr_target walk uses next_thread(), which wraps from the last\n    thread to ->group_leader on the assumption that the leader is first\n    on signal->thread_head. de_thread() makes the exec'ing thread, the\n    last one, the leader before release_task() unlinks the old leader,\n    so a walk that starts at the old leader stays on the new one if\n    that thread blocks the signal, and never gets back to curr_target.\n\nChange complete_signal() to use list_next_entry_circular() instead\nof next_thread().\n\nOther users of next_thread/while_each_thread/for_other_threads look safe,\nso this patch only changes complete_signal() to make a simple fix for\n-stable. However, in the longer term we should update next_thread()\nor add another helper, but this needs more work; next_thread() should\nwork even when signal->thread_head is empty.",
   "datePublished": "Dec 16, 2026, 4:02:48 PM",
-  "dateUpdated": "Dec 16, 2026, 4:02:48 PM",
+  "dateUpdated": "Dec 21, 2026, 8:47:56 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/482702467026002ef09606c213dd407d8bfabd45\nhttps://git.kernel.org/stable/c/7c11d004d4b33786403aeaae03b1ad51f0095a8c\nhttps://git.kernel.org/stable/c/ed5b9a1a15290889dc2bf335354300c25a3e4c97\nhttps://git.kernel.org/stable/c/bcf94025ade670a86ed9876d61fb0864a1aaa9fc\n",
   "aliases": "GHSA-vh75-7jj6-3f6r\nCVE-2026-146124\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "12ffe5d8-a138-3ede-a49e-aa5e963e99f8",
@@ -41,16 +41,6 @@
       "product_version": "patch: 7.3.9"
     },
     {
-      "id": "24ba1fbe-8010-349b-88e0-f7feed5b58a4",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc6"
-    },
-    {
       "id": "5267abf9-81a9-39ee-bc72-7a084d319bbb",
       "product": {
         "name": "Linux",
@@ -59,6 +49,16 @@
         }
       },
       "product_version": "patch: 6.12.122"
+    },
+    {
+      "id": "68af2da8-5bee-3e52-bd14-a8a578fd084c",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "962e1097-e063-3774-9f5e-14cd88778c92",

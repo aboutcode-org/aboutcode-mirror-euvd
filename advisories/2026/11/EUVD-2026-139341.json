@@ -3,7 +3,7 @@
   "enisaUuid": "1b0bd859-4c35-39d4-a3f9-f9bcfa3df615",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nbpf: Keep target extended until its last freplace link detaches\n\nThe is_extended / prog_array_member_cnt protocol introduced by commit\nd6083f040d5d (\"bpf: Prevent tailcall infinite loop caused by freplace\")\nkeeps a prog extended by a freplace program out of prog_array maps, and\nvice versa: once a tail call re-enters an extended subprogram, its\ntail_call_cnt resets on every execution and the loop never terminates.\n\nBut is_extended is a plain boolean, while one target prog can carry\nseveral freplace links at the same time, one on its entry and one on a\nglobal subprogram.  __bpf_trampoline_unlink_prog() cleared is_extended\nwhenever *any* freplace link detached, so detaching one of two links\nre-armed the unbounded loop through the remaining one.\n\nReplace the is_extended boolean with a count of the freplace links\nattached to each target prog, so the target stays extended until its\nlast link detaches.  Also rename bpf_freplace_check_tgt_prog() to\nbpf_freplace_link_tgt_prog(), as the helper has never been a pure\ncheck: it reserves the target prog on success.",
   "datePublished": "Nov 30, 2026, 1:36:34 PM",
-  "dateUpdated": "Dec 6, 2026, 12:32:24 AM",
+  "dateUpdated": "Dec 21, 2026, 8:25:25 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/7cfa9dffd250840395f88af843ff085664be3f5e\nhttps://git.kernel.org/stable/c/601a5749fe416a406afdfdcbc37eeaa70b8be284\nhttps://git.kernel.org/stable/c/49e6b0de165005abfbd167ba5e62076a4898b85e\nhttps://git.kernel.org/stable/c/0743d6510161be50143e52cb91fccd4868f7f048\nhttps://git.kernel.org/stable/c/6403c2d2503edda61c24b75b178b62b558232a59\nhttps://git.kernel.org/stable/c/c43c348a84460b003fa757dd43d8c89848ae220d\n",
   "aliases": "CVE-2026-139635\nGHSA-8fpg-9c43-f25h\n",
@@ -121,16 +121,6 @@
       "product_version": "6.12.5 <6.12.120"
     },
     {
-      "id": "9ca9cf86-5132-32ad-9608-ca88dfa8b42c",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "aaecee92-733a-3076-b14f-77ffd0db5778",
       "product": {
         "name": "Linux",
@@ -159,6 +149,16 @@
         }
       },
       "product_version": "6.13"
+    },
+    {
+      "id": "c8e510bf-bdbd-305a-9bc7-7bbddc2a9668",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "d48fb369-03b1-3513-9b84-3adc61191237",

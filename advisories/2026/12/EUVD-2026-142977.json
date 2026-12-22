@@ -3,12 +3,12 @@
   "enisaUuid": "03ae2ad4-3353-34a4-b387-7bf506c21a76",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nregulator: qcom_spmi: don't take a sleeping lock in the SAW IPI\n\nThe SAW voltage change runs on CPU 0 from an IPI, but it reaches the SAW\nregisters through the syscon regmap, which is protected by a spinlock_t.\nThat is a sleeping lock on PREEMPT_RT, and lockdep complains as soon as\nVDD_APCC actually changes voltage:\n\n  BUG: Invalid wait context\n  ...\n  regmap_lock_spinlock+0x18/0x30\n  regmap_read+0x3c/0x78\n  spmi_saw_set_vdd+0x50/0x1ac\n  __flush_smp_call_function_queue+0x1ac/0x334\n\nMap the SAW with a regmap of our own that uses a raw spinlock, and fail\nthe probe when that cannot be done instead of carrying an error pointer\naround as the SAW regmap.",
   "datePublished": "Dec 3, 2026, 9:21:52 AM",
-  "dateUpdated": "Dec 6, 2026, 12:40:53 AM",
+  "dateUpdated": "Dec 21, 2026, 8:36:54 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/776612d82a779ecbf6073543221626ecf94c146f\nhttps://git.kernel.org/stable/c/9c59f3a82ddd7a02c5f469614e4fab8b349d5326\nhttps://git.kernel.org/stable/c/6589e39724ad7918d884a6380b220972be7e7ab1\nhttps://git.kernel.org/stable/c/1d1a9ae5c8a9cb4e2cb3bcdedc919b42159ae5e5\nhttps://git.kernel.org/stable/c/4f5efee8617f190ff060bbcf9eab17c3e8ab60fb\nhttps://git.kernel.org/stable/c/0f4c94dc92957cc60d39c806bba051b52124aa86\nhttps://git.kernel.org/stable/c/7d5c860fa783c09139c47b597926b5eb165a9920\nhttps://git.kernel.org/stable/c/053c50a7052549aab0d310ad505947db3e211592\n",
   "aliases": "GHSA-93rv-6qcg-rh2h\nCVE-2026-143327\n",
   "assigner": "Linux",
-  "epss": 0.3,
+  "epss": 0.31,
   "enisaIdProduct": [
     {
       "id": "15bedfc3-2ea4-3292-90d8-6a6f13ce1143",
@@ -101,16 +101,6 @@
       "product_version": "patch: 7.3.7"
     },
     {
-      "id": "6bc0f6c3-0a37-3400-91ea-09913f3c581d",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
-    },
-    {
       "id": "6ecadd84-8e3a-3b4a-9bf9-682ed00f6e28",
       "product": {
         "name": "Linux",
@@ -139,6 +129,16 @@
         }
       },
       "product_version": "0caecaa87202b667591d57e8ca233ee1b548ba13 <776612d82a779ecbf6073543221626ecf94c146f"
+    },
+    {
+      "id": "7a1fe909-bd02-369b-b526-a329bd47ddef",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "943dff5e-4a73-3d49-a737-d6c62d469d94",

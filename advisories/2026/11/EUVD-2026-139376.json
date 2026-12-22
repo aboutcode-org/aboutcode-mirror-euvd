@@ -3,12 +3,12 @@
   "enisaUuid": "d841b207-33bf-3d36-82a5-f67104d96162",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\ncxl/port: Fix uninitialized coordinates reported for RCDs\n\ncxl_endpoint_get_perf_coordinates() returns success for a Restricted CXL\nDevice without calculating coordinates, so the caller's output array is\nleft uninitialized. Callers treat it as valid and can expose the stack\nresidue as access coordinates.\n\nInitialize the coordinates to zero before returning for an RCD. Zeroing in\nthe helper rather than at the caller keeps the @coord output contract the\nexported function documents.\n\nReported by the Sashiko review bot.",
   "datePublished": "Nov 30, 2026, 1:36:53 PM",
-  "dateUpdated": "Nov 30, 2026, 1:36:53 PM",
+  "dateUpdated": "Dec 21, 2026, 8:25:58 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/b268619830663c95e30e07f88c94682027228927\nhttps://git.kernel.org/stable/c/093417edfa79208081fdd159f5f81d543dc66022\nhttps://git.kernel.org/stable/c/3d0d0334dea6c6fe05176ebf80047f55f308cac8\nhttps://git.kernel.org/stable/c/58b2b1ef28024093063de536c05aaea792226e24\n",
   "aliases": "CVE-2026-139670\nGHSA-3p49-5726-x2gj\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.2,
   "enisaIdProduct": [
     {
       "id": "08ed9ee7-dd8e-3dfd-adba-ef5adb9e4699",
@@ -51,14 +51,14 @@
       "product_version": "5d211c7090590033581175d6405ae40917ca3a06 <3d0d0334dea6c6fe05176ebf80047f55f308cac8"
     },
     {
-      "id": "826e52d1-5a13-3b13-a650-cac0d409f3ec",
+      "id": "8e4c9d3d-8d23-3b52-8a9a-8fa4f150f07a",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "c548274b-bb0c-35d1-9b0c-54e53357caeb",

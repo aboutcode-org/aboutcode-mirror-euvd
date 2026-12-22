@@ -3,22 +3,22 @@
   "enisaUuid": "200fa25b-be92-37f2-9fdd-1fae7748736e",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nscsi: ufs: core: Fix double completion in ufshcd_clear_lu_cmds()\n\nIn SDB mode, ufshcd_clear_lu_cmds() clears the request slot in the\ncontroller and completes the request, but leaves its bit set in\nhba->outstanding_reqs. ufshcd_poll() treats a request whose bit is set in\nhba->outstanding_reqs and clear in the doorbell register as finished, so\nthe next ufshcd_poll() completes the same request again and unmaps its DMA\nbuffers twice.\n\nClear the bit with ufshcd_clear_outstanding_reqs() before completing the\nrequest, and complete it only if the bit was still set. If ufshcd_poll()\nhas already completed the request, the bit is already clear and\nufshcd_clear_lu_cmds() skips it.",
   "datePublished": "Nov 30, 2026, 1:18:24 PM",
-  "dateUpdated": "Nov 30, 2026, 1:18:24 PM",
+  "dateUpdated": "Dec 21, 2026, 9:01:12 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/e320bbd2a26fc495e54cde7c4711fe0a8dad9a5d\nhttps://git.kernel.org/stable/c/6b9c1f49971e4dfe8b8916f0527d30e97c15f234\n",
   "aliases": "GHSA-663q-5xcw-399v\nCVE-2026-99933\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.29,
   "enisaIdProduct": [
     {
-      "id": "7757d48f-dc28-3a28-bc26-75dcaed90f36",
+      "id": "43e91901-21eb-3e53-9389-243b76c1a77f",
       "product": {
         "name": "Linux",
         "vendor": {
           "name": "Linux"
         }
       },
-      "product_version": "patch: 7.4-rc1"
+      "product_version": "patch: 7.4"
     },
     {
       "id": "80044342-1bda-3697-9ddf-f92ea6e3e93f",

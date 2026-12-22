@@ -3,12 +3,12 @@
   "enisaUuid": "b73bd0fe-c5dd-314a-8854-519eb4c20081",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: stmmac: honour Rx checksum errors in the AF_XDP zero-copy path\n\nCommit ee0aace5f844 (\"net: stmmac: Correctly handle Rx checksum offload\nerrors\") taught stmmac_rx() to honour the csum_none status, but\nstmmac_dispatch_skb_zc() still ignores it and sets CHECKSUM_UNNECESSARY\nfor every IP frame whenever the checksum offload engine (CoE) is\nenabled.\n\nSince commit fe4042797651 (\"net: stmmac: dwmac4: stop hardware from\ndropping checksum-error packets\") dwmac4 delivers such frames instead of\ndropping them, so this path receives them.\n\nMark the skb CHECKSUM_NONE when csum_none is set, as stmmac_rx() does.",
   "datePublished": "Dec 7, 2026, 1:27:33 AM",
-  "dateUpdated": "Dec 7, 2026, 1:32:26 AM",
+  "dateUpdated": "Dec 21, 2026, 8:39:59 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/6b1a30f4772beb369a32ad08d96d0465aa75cd29\nhttps://git.kernel.org/stable/c/4bcdea8c56232a08a7cd316c644cb69b5840af67\nhttps://git.kernel.org/stable/c/7e8a741b8e6c5902aae0d0e27573b27e38e4eed0\nhttps://git.kernel.org/stable/c/4055feeb2bb920aff6e4eba10509bbeaf73a9d5e\nhttps://git.kernel.org/stable/c/0dd5c4d5c32ab1f3f256f56ebf6eb5c316e08a8a\nhttps://git.kernel.org/stable/c/fcfc52fcf89a3076c3a9afbbc70c0fecd2b5fc8d\n",
   "aliases": "CVE-2026-143520\nGHSA-chjv-jw43-grpc\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.39,
   "enisaIdProduct": [
     {
       "id": "0a74a335-4080-3934-91cd-0191ab012abf",
@@ -29,6 +29,16 @@
         }
       },
       "product_version": "bba2556efad66e7eaa56fece13f7708caa1187f8 <7e8a741b8e6c5902aae0d0e27573b27e38e4eed0"
+    },
+    {
+      "id": "1c5277ea-70e4-3b52-9a31-e9caee4d06b2",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "21467b23-2c6e-3c58-97db-249803d07938",
@@ -89,16 +99,6 @@
         }
       },
       "product_version": "bba2556efad66e7eaa56fece13f7708caa1187f8 <0dd5c4d5c32ab1f3f256f56ebf6eb5c316e08a8a"
-    },
-    {
-      "id": "66f023b5-b1c0-3530-a41e-b1ec3f10d99a",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
     },
     {
       "id": "7ae51b64-dbae-3e0a-a4d9-9eaec9979c34",

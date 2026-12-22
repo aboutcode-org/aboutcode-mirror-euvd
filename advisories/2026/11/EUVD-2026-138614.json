@@ -3,12 +3,12 @@
   "enisaUuid": "9d04881d-89e0-34ce-adde-398e20067ab7",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nmedia: mediatek: vpu: free IRQ before destroying watchdog workqueue\n\nmtk_vpu_remove() destroys the watchdog workqueue while the interrupt\nhandler requested with devm_request_irq() is still registered: the\ndevres core frees the interrupt only after remove() has returned. If\nthe VPU watchdog fires in that window, vpu_irq_handler() queues\nvpu->wdt.ws on the already destroyed vpu->wdt.wq.\n\nFix this by calling devm_free_irq() before destroy_workqueue(), which\nreleases the interrupt and waits for a running handler, so no new work\ncan be queued while the workqueue is drained and freed.\n\nThis issue was found by an in-house static analysis tool.",
   "datePublished": "Nov 30, 2026, 1:26:07 PM",
-  "dateUpdated": "Nov 30, 2026, 1:26:07 PM",
+  "dateUpdated": "Dec 21, 2026, 8:13:45 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/1a876c18f4831f66aa4a86b99e3adf6562d7dfdb\nhttps://git.kernel.org/stable/c/3a587dfb8c61352041d2b32da02c6e45de32c458\nhttps://git.kernel.org/stable/c/9853bb3210e781913d97691ee501324b8db5d399\nhttps://git.kernel.org/stable/c/2ac7e12a4f0d39c56e4f51dbf7838cd93dc16dc7\nhttps://git.kernel.org/stable/c/2590068009d684c3f7f3511b98a2d20ac688e730\nhttps://git.kernel.org/stable/c/bf8913279f3ea5901ca6ca7e25d24adf7ce49de5\nhttps://git.kernel.org/stable/c/df79221ab69e8a08ecc7efc9455c6df28347ef33\nhttps://git.kernel.org/stable/c/2c50b58d4105f6dbaa36d6306087954b9100e9ae\n",
   "aliases": "CVE-2026-138911\nGHSA-m5cp-cv98-j3x6\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.17,
   "enisaIdProduct": [
     {
       "id": "0003726f-caac-325e-9971-a72e0f113089",
@@ -111,16 +111,6 @@
       "product_version": "3003a180ef6b9462f3cccc2a89884ef2332d2a1c <3a587dfb8c61352041d2b32da02c6e45de32c458"
     },
     {
-      "id": "79e1494b-50dc-3216-bc43-710abef5088d",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "82983f14-eec0-3a1c-a89d-1df7fdf0c156",
       "product": {
         "name": "Linux",
@@ -169,6 +159,16 @@
         }
       },
       "product_version": "3003a180ef6b9462f3cccc2a89884ef2332d2a1c <bf8913279f3ea5901ca6ca7e25d24adf7ce49de5"
+    },
+    {
+      "id": "ca034a56-da99-3bf2-825d-0f8e1a1d0ff5",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "d524f785-cf3c-3ba8-82f6-4a3c2fb51fde",

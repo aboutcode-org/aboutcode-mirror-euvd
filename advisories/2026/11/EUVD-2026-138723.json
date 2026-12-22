@@ -3,12 +3,12 @@
   "enisaUuid": "b1449f87-d91f-3b2c-b66c-92dbf33bfdd3",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnet: lan966x: release the in-flight slot of a stale TX skb\n\nlan966x_ptp_txtstamp_request() counts every two step TX skb waiting for\nits timestamp in lan966x->ptp_skbs, and refuses new ones once\nLAN966X_MAX_PTP_ID are in flight. lan966x_ptp_txtstamp_old_release()\nfrees the skbs that have waited longer than LAN966X_PTP_TIMEOUT.\n\nBefore this patch, old_release() does not decrement ptp_skbs, so every\nskb whose timestamp never arrives, for example because the switch\ndiscarded the frame, keeps its slot forever. Once LAN966X_MAX_PTP_ID\nslots are lost, two step frames fail to transmit on every port of the\nswitch.\n\nReturn the number of released skbs from old_release() and subtract it\nfrom ptp_skbs in txtstamp_request(), under the ptp_ts_id_lock it already\ntakes.\n\nThis fixes the accounting only. A port's stale skbs are still aged out\nonly when that port sends a two step frame, so a port that stops sending\nthem keeps its stale skbs, and their slots, until it sends one again.\nThat behaviour is unchanged by this patch.\n\nFound by an AI code review agent. Reproduced on a lan9668 board.",
   "datePublished": "Nov 30, 2026, 1:32:13 PM",
-  "dateUpdated": "Nov 30, 2026, 1:32:13 PM",
+  "dateUpdated": "Dec 21, 2026, 8:17:56 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/093bb12fbb42737a60ff19b218eac43b547db211\nhttps://git.kernel.org/stable/c/766750d37800e286d40e25bbea9198bb7e132f82\nhttps://git.kernel.org/stable/c/6bd78d62d17ec243f8a98da798596f18c0c7ee23\nhttps://git.kernel.org/stable/c/33575065401d5b306df8aad6ac485c6e73789ffd\nhttps://git.kernel.org/stable/c/fe5e30618d7c609eaf5298f3d5560dd1170b05d2\nhttps://git.kernel.org/stable/c/074caa30a62726c0ee959e8b8ccb64cda0b26ae5\n",
   "aliases": "GHSA-296p-cgjm-7hr3\nCVE-2026-139169\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.21,
   "enisaIdProduct": [
     {
       "id": "0a2d74f2-ff56-31f6-8874-d8c61a596e89",
@@ -19,16 +19,6 @@
         }
       },
       "product_version": "77eecf25bd9d2f07673b3a62b86ba1b224b65d9e <33575065401d5b306df8aad6ac485c6e73789ffd"
-    },
-    {
-      "id": "106ad47e-90d0-3175-bc84-e290df66ed12",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "1155ded8-9611-32b4-bc23-e5facfcc3d25",
@@ -119,6 +109,16 @@
         }
       },
       "product_version": "patch: 6.1.193"
+    },
+    {
+      "id": "c533ecbc-1b93-310a-bf9a-a7dd5f2c4ae1",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "cc399714-a434-3256-932f-bcb67265c879",

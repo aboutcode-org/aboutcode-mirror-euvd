@@ -3,14 +3,14 @@
   "enisaUuid": "c3b7b915-7d13-32c6-ae46-94f03ec16e1a",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nblk-cgroup: keep the old blkg while reassociating a bio\n\nbio_associate_blkg_from_css() drops the bio's old blkg before it looks up\nthe new one through the css. The css is pinned by the blkg, not by the\nbio, so if the cgroup is gone the bio may hold the last reference and the\nblkcg can be freed under blkg_tryget_closest(). The rcu_read_lock()\naround the whole thing used to cover that, until commit 457d3c4f0fdd\ndropped it.\n\nPut the old blkg after the new one has been looked up.",
   "datePublished": "Nov 30, 2026, 1:32:01 PM",
-  "dateUpdated": "Dec 1, 2026, 5:41:32 AM",
+  "dateUpdated": "Dec 21, 2026, 8:17:36 AM",
   "baseScore": 7.0,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
   "references": "https://git.kernel.org/stable/c/ea58c831fa3e8af216b8a35668f8f8bc9cbedb0a\nhttps://git.kernel.org/stable/c/0e1daaf9b20df2125452846f768a68d8ea280adf\n",
   "aliases": "CVE-2026-139148\nGHSA-695p-4q8h-x7gp\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.15,
   "enisaIdProduct": [
     {
       "id": "0d987593-b1c6-3e95-8bbe-071693e32702",
@@ -43,16 +43,6 @@
       "product_version": "patch: 0"
     },
     {
-      "id": "493c2dbb-060c-39a3-ace7-81cac55d16b9",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
-    },
-    {
       "id": "80d246f3-2522-39e8-a733-3f96c0cb8a3a",
       "product": {
         "name": "Linux",
@@ -61,6 +51,16 @@
         }
       },
       "product_version": "457d3c4f0fdd6cf8a4bd8115bf470809984a9f02 <0e1daaf9b20df2125452846f768a68d8ea280adf"
+    },
+    {
+      "id": "a19cc446-1c1c-303b-b55e-5a3c601e66df",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "fb974900-ec20-31de-8639-828de76e154e",

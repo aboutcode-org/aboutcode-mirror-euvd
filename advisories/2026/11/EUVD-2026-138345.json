@@ -3,12 +3,12 @@
   "enisaUuid": "23f08d0d-6867-38e7-a662-1c34eedc6ceb",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nnvmet-fc: only send read data for successful commands\n\nWhen a read command completes with an error,\n__nvmet_fc_fcp_nvme_cmd_done() still pushes the whole data buffer to\nthe host before the response. nvmet_fc_alloc_tgt_pgs() allocates that\nbuffer with sgl_alloc() and no __GFP_ZERO, and a command rejected by\nnvmet_check_transfer_len() leaves it untouched, so the host receives\nstale target memory.\n\nThe buffer is as large as the data length in the command IU, so the\namount of stale memory returned is up to the host.\n\nThe tcp and rdma targets send data only when cqe->status is zero (see\nnvmet_tcp_need_data_out() and nvmet_rdma_need_data_out()), so no nvmet\ncommand can rely on returning data with an error status. Do the same\nfor fc. The ERSP then reports a transferred length of fod->offset,\nwhich is 0, matching what nvme_fc_fcpio_done() checks on the host.\n\nTested over nvme-fcloop: a failed read command no longer transfers\ndata and still completes with its error status, and successful reads\nare unaffected.",
   "datePublished": "Nov 30, 2026, 1:17:42 PM",
-  "dateUpdated": "Nov 30, 2026, 1:17:42 PM",
+  "dateUpdated": "Dec 21, 2026, 8:59:52 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/275ed9e20d551762ebd945decc87128ac9e63d9d\nhttps://git.kernel.org/stable/c/0d5c5a234c7ab987d6b610dc4ec50b3234b3e479\nhttps://git.kernel.org/stable/c/9425c1c7a5a24a68096a8c19f4159d52402866f7\nhttps://git.kernel.org/stable/c/d4b53489bcb74ceec8285aa831aced8dc777d3db\nhttps://git.kernel.org/stable/c/e39568fd4d9cd33cfd55deca89272f9a6506a26d\nhttps://git.kernel.org/stable/c/224aa110632eaccdafa62e106fbeb81420c0d84e\nhttps://git.kernel.org/stable/c/c32b169fb13c22a8723db2467a54b6c0079fd84b\nhttps://git.kernel.org/stable/c/94f93c61b1a5dd08d011be58172ce4392b849008\n",
   "aliases": "GHSA-v9wf-gf5q-8pff\nCVE-2026-99857\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.22,
   "enisaIdProduct": [
     {
       "id": "02c97b39-9f3f-3c27-a90f-21f07fc11bfc",
@@ -81,6 +81,16 @@
       "product_version": "patch: 7.3.4"
     },
     {
+      "id": "973fa333-ea58-3086-a37e-99f757d0deaf",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "9c5e706b-d141-3d72-8bbe-cc2484bfa9c9",
       "product": {
         "name": "Linux",
@@ -129,16 +139,6 @@
         }
       },
       "product_version": "patch: 6.12.117"
-    },
-    {
-      "id": "b7e99ef3-58f9-33a5-9aec-17f63eb65e79",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc1"
     },
     {
       "id": "ba6977ed-20eb-30bd-8358-d925a963b0eb",

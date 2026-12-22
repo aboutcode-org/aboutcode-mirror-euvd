@@ -3,12 +3,12 @@
   "enisaUuid": "159601ef-26cc-3e20-9bb0-dbe3e019a92c",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nuserfaultfd: clear uffd state in child PTEs if uffd is released during fork\n\nWith UFFD_FEATURE_EVENT_FORK the userfaultfd context is duplicated for the\nchild process, the child VMAs are registered with the new context, and\nuffd protection state from the parent PTEs is copied into the child.\n\nIf the parent's userfaultfd is released before the fork event is read,\nuserfaultfd_release_new() resets the VMA flags but keeps uffd state in the\nchild PTEs.\n\nThis leaves the child's VMAs in an inconsistent state: they are not\nregistered with userfaultfd but their mappings carry uffd protection\nstate.\n\nIf the child registers the range with userfaultfd again, the stale state\nturns into protection the child never asked for.\n\nWhen a write fault makes such a PTE writable without copying the page, the\nuffd bit remains set and page_table_check_pte_flags() warns about it.\n\nSplit resolving of the uffd PTE state out of userfaultfd_clear_vma() and\ncall it from userfaultfd_release_new() before resetting the VMA.",
   "datePublished": "Dec 7, 2026, 1:27:42 AM",
-  "dateUpdated": "Dec 14, 2026, 10:24:22 AM",
+  "dateUpdated": "Dec 21, 2026, 8:40:08 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/d6481a32b8cf3cf72f459f0cc9cd3b8f5a84c088\nhttps://git.kernel.org/stable/c/6f469768bf03fd3a730103e528dd32c3318acba5\nhttps://git.kernel.org/stable/c/74261f454198a123de5b437b82e05eced5f07da9\nhttps://git.kernel.org/stable/c/06238a31afe6543887e57ba5bb0febc89ec00538\nhttps://git.kernel.org/stable/c/3c2b6af5d0b596807fb498d11dc6ce7089e34f0b\nhttps://git.kernel.org/stable/c/111894c595a078d8481db34f3355e8531990668e\n",
   "aliases": "CVE-2026-143530\nGHSA-gfh5-643r-gwgq\n",
   "assigner": "Linux",
-  "epss": 0.37,
+  "epss": 0.4,
   "enisaIdProduct": [
     {
       "id": "0c4bbfc1-d3a0-3d36-b0e5-adcc5a427bd9",
@@ -39,6 +39,16 @@
         }
       },
       "product_version": "patch: 6.1.195"
+    },
+    {
+      "id": "23c08fb9-7633-3f50-8eff-efbe9bec53a2",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
     },
     {
       "id": "2ed47370-830c-3740-998b-8ce9b125e879",
@@ -119,16 +129,6 @@
         }
       },
       "product_version": "f369b07c861435bd812a9d14493f71b34132ed6f <6f469768bf03fd3a730103e528dd32c3318acba5"
-    },
-    {
-      "id": "a1f99d26-f0b6-303c-afda-2e3a2eb912aa",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc4"
     },
     {
       "id": "a85c7afb-c5e2-3f2c-8e8e-80570b9efb36",

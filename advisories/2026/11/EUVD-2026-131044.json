@@ -3,12 +3,12 @@
   "enisaUuid": "5b60a724-c047-3ac5-847e-09377f8529d0",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\narm64: kexec_file: Fix elf_headers memory leak in retry loop\n\nA retry allocates new elf headers and overwrites image->elf_headers,\nleaking the previous buffer.\n\nFree it before assigning.\n\n[catalin.marinas@arm.com: drop the redundant NULL check before vfree()]",
   "datePublished": "Nov 20, 2026, 5:49:21 AM",
-  "dateUpdated": "Nov 23, 2026, 8:04:47 AM",
+  "dateUpdated": "Dec 21, 2026, 8:55:26 AM",
   "baseScore": 0.0,
   "references": "https://git.kernel.org/stable/c/cda1faa5e63e721b76cab0125e6c6aec5dd4597d\nhttps://git.kernel.org/stable/c/83f4a7a6d0ed07374b80d963abc6a4e06661cb16\nhttps://git.kernel.org/stable/c/597f4f44256bdafee119e5535fbb18d0b8624bd6\nhttps://git.kernel.org/stable/c/56dddd2c024dd7f627a95c77babe8f0188ac5948\nhttps://git.kernel.org/stable/c/6bbf156e8ec4468d3b9a3caad891c9ca43a9cab7\nhttps://git.kernel.org/stable/c/b784e4391fe79e74f989e997b9a0c2a9c337dbe6\nhttps://git.kernel.org/stable/c/f118ee71df3a2d3c54d57cfbe3643a9a29b83128\nhttps://git.kernel.org/stable/c/ac302aea3d824ccc99f29b8e499c365cb9a684a9\n",
   "aliases": "CVE-2026-99594\nGHSA-78x4-q478-j9f2\n",
   "assigner": "Linux",
-  "epss": 0.2,
+  "epss": 0.23,
   "enisaIdProduct": [
     {
       "id": "00359c81-f6ea-39a2-a677-7462ed2dadc2",
@@ -151,6 +151,16 @@
       "product_version": "5.10"
     },
     {
+      "id": "b7967f22-9952-31a6-b8ce-3947dfb2a0c6",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.4"
+    },
+    {
       "id": "cd92ef04-cae1-3aca-9061-ec4fe8854733",
       "product": {
         "name": "Linux",
@@ -199,16 +209,6 @@
         }
       },
       "product_version": "108aa503657ee2fe8aa071dc620d96372c252ecd <83f4a7a6d0ed07374b80d963abc6a4e06661cb16"
-    },
-    {
-      "id": "ff0668d8-b6e4-37fd-84c5-87752a08ed94",
-      "product": {
-        "name": "Linux",
-        "vendor": {
-          "name": "Linux"
-        }
-      },
-      "product_version": "patch: 7.4-rc2"
     }
   ],
   "enisaIdVendor": [
