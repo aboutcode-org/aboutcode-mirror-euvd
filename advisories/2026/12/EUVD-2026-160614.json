@@ -3,15 +3,55 @@
   "enisaUuid": "02fc3f7c-7b7b-3bb9-9acb-ad402798ad53",
   "description": "A **numeric truncation error** has been found in the _talloc_realloc_array function in talloc.c of the array allocator in the **libtalloc** library package. The element count is stored in a 32-bit value before the library checks it against its size limit. On a 64-bit system a count above 4GB is reduced to its low 32 bits. The check sees the small value, the call succeeds, and the caller receives a much smaller buffer than it requested. A network attacker or user can cause a program to pass an element count taken from the network into this function and then write that original count. The write goes past the end of the short buffer. The calling process crashes and stays down until it is started again.",
   "datePublished": "Dec 18, 2026, 5:32:25 AM",
-  "dateUpdated": "Dec 21, 2026, 1:56:41 PM",
+  "dateUpdated": "Dec 22, 2026, 4:41:17 PM",
   "baseScore": 7.5,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-  "references": "https://access.redhat.com/security/cve/CVE-2026-151236\nhttps://bugzilla.redhat.com/show_bug.cgi?id=2600773\nhttps://bugzilla.samba.org/show_bug.cgi?id=16520\nhttps://www.samba.org/samba/security/CVE-2026-151236.html\n",
+  "references": "https://access.redhat.com/errata/RHSA-2026:121381\nhttps://access.redhat.com/errata/RHSA-2026:121481\nhttps://access.redhat.com/errata/RHSA-2026:121482\nhttps://access.redhat.com/errata/RHSA-2026:121483\nhttps://access.redhat.com/security/cve/CVE-2026-151236\nhttps://bugzilla.redhat.com/show_bug.cgi?id=2600773\nhttps://bugzilla.samba.org/show_bug.cgi?id=16520\nhttps://www.samba.org/samba/security/CVE-2026-151236.html\n",
   "aliases": "GHSA-4mhj-4rg4-wxcq\nCVE-2026-151236\n",
   "assigner": "redhat",
-  "epss": 0.78,
+  "epss": 0.85,
   "enisaIdProduct": [
+    {
+      "id": "17e85c2f-c145-3833-9aef-a2dab45e7ed0",
+      "product": {
+        "name": "Red Hat Enterprise Linux 10.0 Extended Update Support",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 0:2.4.2-106.el10_0.1"
+    },
+    {
+      "id": "19900620-7ce1-3e7a-8c6b-c8789a53f003",
+      "product": {
+        "name": "Red Hat Enterprise Linux 9.8 Extended Update Support",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 0:2.4.3-1.el9_8.1"
+    },
+    {
+      "id": "a7535479-6cd8-3417-8a58-42aea8f6bac3",
+      "product": {
+        "name": "Red Hat Enterprise Linux 10.2 Extended Update Support",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 0:2.4.3-100.el10_2.1"
+    },
+    {
+      "id": "c05ea4db-83f9-3a73-a0da-e9d2e01040ee",
+      "product": {
+        "name": "Red Hat Enterprise Linux 9",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 0:2.4.4-2.el9_9"
+    },
     {
       "id": "f9e72606-014a-39bb-a030-c218dba431ef",
       "product": {
@@ -28,6 +68,12 @@
       "id": "b4d80929-f562-3fbe-b762-f6e5c74aa224",
       "vendor": {
         "name": "Samba"
+      }
+    },
+    {
+      "id": "f56b95f2-f59b-3200-a55f-452b4856a815",
+      "vendor": {
+        "name": "Red Hat"
       }
     }
   ]

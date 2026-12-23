@@ -1,26 +1,26 @@
 {
   "id": "EUVD-2026-124325",
   "enisaUuid": "0be9b50b-4e41-3217-b2e2-490047ba3a2d",
-  "description": "Akaunting 3.3.0 contains a stored cross-site scripting vulnerability through invoice import. An authenticated user with invoice-creation permission can import HTML in an invoice status field. When another authenticated user opens that invoice's edit form, Akaunting renders the stored status in a hidden input with raw Blade output, allowing attacker-controlled markup to execute in the victim's Akaunting origin.",
+  "description": "Akaunting 3.3.0 through 3.3.2 contains a stored cross-site scripting vulnerability in the XLSX invoice-import workflow. An authenticated Manager can import an invoice whose status contains HTML. When a second user opens the invoice's edit page, Akaunting renders the stored status in a hidden input with raw Blade output, allowing attacker-controlled markup to execute in that user's authenticated browser session. Akaunting 3.3.3 constrains document status values and refuses import rows containing HTML.",
   "datePublished": "Nov 12, 2026, 7:32:18 AM",
-  "dateUpdated": "Nov 17, 2026, 4:29:31 PM",
+  "dateUpdated": "Dec 22, 2026, 9:15:30 PM",
   "baseScore": 7.0,
   "baseScoreVersion": "4.0",
   "baseScoreVector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:A/VC:H/VI:H/VA:N/SC:L/SI:L/SA:N",
-  "references": "https://fluidattacks.com/advisories/sabbath\nhttps://github.com/akaunting/akaunting\nhttps://github.com/akaunting/akaunting/blob/3.3.0/app/Http/Requests/Document/Document.php\nhttps://github.com/akaunting/akaunting/blob/3.3.0/resources/views/components/form/input/hidden.blade.php\n",
+  "references": "https://fluidattacks.com/advisories/sabbath\nhttps://github.com/akaunting/akaunting\nhttps://github.com/akaunting/akaunting/blob/3.3.0/app/Http/Requests/Document/Document.php\nhttps://github.com/akaunting/akaunting/blob/3.3.0/resources/views/components/form/input/hidden.blade.php\nhttps://github.com/akaunting/akaunting/commit/d0ef41d07\n",
   "aliases": "GHSA-9xwp-mf2p-p42r\nCVE-2026-118855\n",
   "assigner": "Fluid Attacks",
-  "epss": 0.3,
+  "epss": 0.37,
   "enisaIdProduct": [
     {
-      "id": "7c25f727-d5db-39f9-946c-c378aefb00b3",
+      "id": "df50d1a6-e30d-3cbc-8aca-ca4268d96a1f",
       "product": {
         "name": "Akaunting",
         "vendor": {
           "name": "n/a"
         }
       },
-      "product_version": "3.3.0"
+      "product_version": "3.3.0 \u22643.3.2"
     }
   ],
   "enisaIdVendor": [

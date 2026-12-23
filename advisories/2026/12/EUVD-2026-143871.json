@@ -1,26 +1,26 @@
 {
   "id": "EUVD-2026-143871",
   "enisaUuid": "785a3747-eeb0-3077-b1c7-563a5610b1e1",
-  "description": "PDM through 2.29.8 contains a code execution vulnerability that allows malicious repositories to run scripts by shipping a .pdm-python file pointing to an executable. When a user runs commands like pdm list or pdm info, PDM probes the path as an interpreter, executing the attacker's script with user privileges.",
+  "description": "PDM before 2.30.0 contains a code execution vulnerability that allows attackers to run commands by supplying a project-controlled interpreter path in .pdm-python or legacy .pdm.toml files. Attackers can publish a repository whose interpreter path points to a bundled script, which resolve_interpreter() executes when a user runs read-only commands like pdm list or pdm info.",
   "datePublished": "Dec 4, 2026, 1:09:07 AM",
-  "dateUpdated": "Dec 4, 2026, 3:12:43 PM",
+  "dateUpdated": "Dec 22, 2026, 10:19:33 PM",
   "baseScore": 8.5,
   "baseScoreVersion": "4.0",
   "baseScoreVector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
-  "references": "https://github.com/pdm-project/pdm/blob/2.29.8/src/pdm/project/core.py#L297-L311\nhttps://github.com/pdm-project/pdm/blob/2.29.8/src/pdm/project/core.py#L342-L345\nhttps://github.com/pdm-project/pdm/blob/2.29.8/src/pdm/models/python.py#L24-L32\nhttps://www.vulncheck.com/advisories/pdm-through-2.29.8-code-execution-via-project-controlled-pdm-python-file\n",
+  "references": "https://github.com/pdm-project/pdm/security/advisories/GHSA-5cwc-6mr9-96wr\nhttps://github.com/pdm-project/pdm/security/advisories/GHSA-m5f8-qvqh-fw7v\nhttps://github.com/pdm-project/pdm/commit/6a4fc0d47233d659a324cd1135c7d58288ed9fd8\nhttps://github.com/pdm-project/pdm/commit/a340882460d1f38a35a3cdf57ce279b90286e1ca\nhttps://github.com/pdm-project/pdm/releases/tag/2.30.0\nhttps://github.com/pdm-project/pdm/blob/2.29.8/src/pdm/project/core.py#L297-L311\nhttps://github.com/pdm-project/pdm/blob/2.29.8/src/pdm/project/core.py#L342-L345\nhttps://github.com/pdm-project/pdm/blob/2.29.8/src/pdm/models/python.py#L24-L32\nhttps://github.com/pdm-project/pdm/blob/2.29.8/src/pdm/project/core.py#L264-L272\nhttps://www.vulncheck.com/advisories/pdm-through-2.29.8-code-execution-via-project-controlled-pdm-python-file\n",
   "aliases": "GHSA-m6gr-936m-pr62\nCVE-2026-144576\n",
   "assigner": "VulnCheck",
-  "epss": 0.0,
+  "epss": 0.34,
   "enisaIdProduct": [
     {
-      "id": "5b3c473f-013b-34af-b126-3e3d5dbdbed4",
+      "id": "76d63c0a-936c-3ed3-9491-c37b3085a1d5",
       "product": {
         "name": "pdm",
         "vendor": {
           "name": "pdm-project"
         }
       },
-      "product_version": "0 \u22642.29.8"
+      "product_version": "0 <2.30.0"
     }
   ],
   "enisaIdVendor": [

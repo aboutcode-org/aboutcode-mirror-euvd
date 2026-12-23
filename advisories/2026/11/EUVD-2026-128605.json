@@ -3,81 +3,81 @@
   "enisaUuid": "b8a5821b-2877-39e3-9072-e1cc04801c02",
   "description": "Issue summary: Receiving crafted out-of-sequence DTLS handshake fragments may\ncause OpenSSL to allocate a full message-length reassembly buffer for each\nbuffered message, so a small amount of wire data consumes a large amount of\nmemory.\n\nImpact summary: A remote attacker can send a few small crafted DTLS handshake\nfragments to make a DTLS server or client allocate well over a megabyte of\nmemory per connection, which may lead to memory exhaustion and Denial of\nService if many connections are made.\n\nCWE: CWE-770: Allocation of Resources Without Limits or Throttling\n\nDescription: DTLS handshake messages can arrive out of order and fragmented,\nso OpenSSL buffers fragments of up to ten out-of-sequence messages until\nreassembly is possible. When the first fragment of a new message arrives,\nOpenSSL allocates a buffer sized to the full message length declared in the\nfragment header, plus a reassembly bitmap, instead of storing only the bytes\nactually received. The declared length is capped by the maximum certificate\nlist size, 128KB by default, and that cap applies to every handshake message\ntype rather than only to Certificate messages.\n\nOnly DTLS endpoints reach this code. TLS, QUIC and applications that do not\nuse DTLS are unaffected. An attacker sends fragments that declare a large\nmessage length but carry almost no data, using up to ten distinct message\nsequence numbers.\n\nA single connection can then hold roughly 1.4MB of buffers from about 156\nbytes on the wire. Because the number of buffered messages is capped, memory\nexhaustion requires many connections or many peers, which is why the severity\nis Low.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
   "datePublished": "Nov 18, 2026, 11:44:16 AM",
-  "dateUpdated": "Nov 20, 2026, 11:19:59 AM",
+  "dateUpdated": "Dec 22, 2026, 1:33:06 PM",
   "baseScore": 5.3,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-  "references": "https://github.com/openssl/openssl/pull/33620\nhttps://github.com/openssl/openssl/pull/33729\n",
+  "references": "https://openssl-library.org/news/secadv/20261222.txt\nhttps://github.com/openssl/openssl/commit/a454220a11d2deafca7acef43f529712a96e73ee\nhttps://github.com/openssl/openssl/commit/de6eb6beefb24aa4d2b61c75f48466d9de074e02\nhttps://github.com/openssl/openssl/commit/efa1372d949a1ceb61063aa4cd9fb89caeca1257\n",
   "aliases": "CVE-2026-95690\nGHSA-g3cx-p9rc-jf32\n",
   "assigner": "openssl",
-  "epss": 0.35,
+  "epss": 0.27,
   "enisaIdProduct": [
     {
-      "id": "2042c555-ce3e-3076-8135-9fbd875ad0e9",
+      "id": "2ad67f21-3a7e-3d73-8f63-6eac78fb00a3",
       "product": {
-        "name": "OpenSSL",
+        "name": "OpenSSL Library",
         "vendor": {
-          "name": "OpenSSL"
+          "name": "OpenSSL Projects"
         }
       },
-      "product_version": "3.0.0 <3.0.24"
+      "product_version": "4.1.0 <4.1.2"
     },
     {
-      "id": "262c2120-973a-3e2b-9a23-1d1815e1787b",
+      "id": "46b512f8-a2a1-395c-8963-2b6aa9423c0e",
       "product": {
-        "name": "OpenSSL",
+        "name": "OpenSSL Library",
         "vendor": {
-          "name": "OpenSSL"
+          "name": "OpenSSL Projects"
         }
       },
-      "product_version": "4.0.0 <4.0.4"
+      "product_version": "1.1.1 <1.1.1zl"
     },
     {
-      "id": "59e8ce1f-b0f6-32a4-8072-ddb7a45a3545",
+      "id": "47ff84cc-a70c-3519-8761-2a81142190b7",
       "product": {
-        "name": "OpenSSL",
+        "name": "OpenSSL Library",
         "vendor": {
-          "name": "OpenSSL"
+          "name": "OpenSSL Projects"
         }
       },
-      "product_version": "1.1.1 <1.1.1zk"
+      "product_version": "3.5.0 <3.5.11"
     },
     {
-      "id": "5ad86017-f7a7-359f-99aa-77e7d7fe30da",
+      "id": "7c9fec7e-c3cc-350a-bdcc-75aab6f28647",
       "product": {
-        "name": "OpenSSL",
+        "name": "OpenSSL Library",
         "vendor": {
-          "name": "OpenSSL"
+          "name": "OpenSSL Projects"
         }
       },
-      "product_version": "3.5.0 <3.5.10"
+      "product_version": "4.0.0 <4.0.5"
     },
     {
-      "id": "b4168955-9bd1-3d71-bfd3-4b84ef50b229",
+      "id": "b81aa1dc-7861-3b6b-81bd-b82ce92eaac1",
       "product": {
-        "name": "OpenSSL",
+        "name": "OpenSSL Library",
         "vendor": {
-          "name": "OpenSSL"
+          "name": "OpenSSL Projects"
         }
       },
-      "product_version": "1.0.2 <1.0.2zt"
+      "product_version": "3.0.0 <3.0.25"
     },
     {
-      "id": "b583e099-f040-3b14-bb3f-ef0a29bbc8cd",
+      "id": "fb8f2e44-ce64-3e33-b70c-fd6ac277263d",
       "product": {
-        "name": "OpenSSL",
+        "name": "OpenSSL Library",
         "vendor": {
-          "name": "OpenSSL"
+          "name": "OpenSSL Projects"
         }
       },
-      "product_version": "4.1.0 <4.1.1"
+      "product_version": "1.0.2 <1.0.2zu"
     }
   ],
   "enisaIdVendor": [
     {
-      "id": "49b5c7dc-83e9-3720-a743-99f3ef20f234",
+      "id": "a10844b8-a462-369c-a4dc-4f24f479f10b",
       "vendor": {
-        "name": "OpenSSL"
+        "name": "OpenSSL Projects"
       }
     }
   ]
