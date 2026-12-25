@@ -3,15 +3,25 @@
   "enisaUuid": "4c05b03d-62a9-37ee-a923-457f4d253ca3",
   "description": "A flaw was found in the OpenShift Serverless Logic Operator's SonataFlow controller. A user with namespace-scoped edit access can create or modify a SonataFlow or SonataFlowPlatform resource that references a Knative Broker in another namespace. The controller checks only that the Broker exists and is ready, then uses its own cluster-wide permissions to create a Trigger in the Broker's namespace that sends events to a service in the user's namespace. It does not check whether the user may access that namespace. As a result, the user can receive events from Brokers in namespaces they cannot otherwise read, and the Trigger stays in the other namespace under the operator's identity.",
   "datePublished": "Dec 15, 2026, 4:05:41 PM",
-  "dateUpdated": "Dec 23, 2026, 9:19:25 PM",
+  "dateUpdated": "Dec 24, 2026, 7:34:35 PM",
   "baseScore": 8.5,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:L/A:N",
-  "references": "https://access.redhat.com/errata/RHSA-2026:122503\nhttps://access.redhat.com/security/cve/CVE-2026-133354\nhttps://access.redhat.com/security/cve/CVE-2026-152213\nhttps://access.redhat.com/security/vulnerabilities/RHSB-2026-022\nhttps://bugzilla.redhat.com/show_bug.cgi?id=2596807\n",
+  "references": "https://access.redhat.com/errata/RHSA-2026:122503\nhttps://access.redhat.com/errata/RHSA-2026:122505\nhttps://access.redhat.com/errata/RHSA-2026:122538\nhttps://access.redhat.com/security/cve/CVE-2026-133354\nhttps://access.redhat.com/security/cve/CVE-2026-152213\nhttps://access.redhat.com/security/vulnerabilities/RHSB-2026-022\nhttps://bugzilla.redhat.com/show_bug.cgi?id=2596807\n",
   "aliases": "GHSA-4c4f-4gr6-45rj\nCVE-2026-152213\n",
   "assigner": "redhat",
   "epss": 0.58,
   "enisaIdProduct": [
+    {
+      "id": "2bf531d5-04c3-3053-9d6c-aa1c25916458",
+      "product": {
+        "name": "RHOSS-1.39-RHEL-9",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1.39-16"
+    },
     {
       "id": "83107933-3179-3835-83e3-2e6f1026e829",
       "product": {
@@ -23,6 +33,16 @@
       "product_version": "patch: 1.37.3-14"
     },
     {
+      "id": "c6f4b32c-a5ae-32e6-b00e-e932cbf0ee14",
+      "product": {
+        "name": "RHOSS-1.38-RHEL-9",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1.38-11"
+    },
+    {
       "id": "c8fb7dd2-3931-3e02-b6fc-9e642afa36a0",
       "product": {
         "name": "RHOSS-1.37-RHEL-9",
@@ -31,6 +51,26 @@
         }
       },
       "product_version": "patch: 1.37.3-7"
+    },
+    {
+      "id": "d7438284-2586-38e0-8252-2c7fc697df0a",
+      "product": {
+        "name": "RHOSS-1.38-RHEL-9",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1.38.1-9"
+    },
+    {
+      "id": "f3d0b24e-c7f2-37c4-886e-35ce46b12f2a",
+      "product": {
+        "name": "RHOSS-1.39-RHEL-9",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1.39.1-3"
     }
   ],
   "enisaIdVendor": [

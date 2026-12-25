@@ -3,11 +3,11 @@
   "enisaUuid": "d3d210a9-8d21-3d29-962d-3d8c116296ea",
   "description": "A flaw was found in the cert-manager Operator's IstioCSR reconciler. The controller watches IstioCSR resources cluster-wide and, on reconcile, creates a ServiceAccount in the resource namespace and binds it with a ClusterRoleBinding to a ClusterRole that grants cluster-wide ConfigMap create, list, and watch, plus TokenReview create, without checking that the requesting user is authorized for those privileges. Tenant-supplied IstioCSR fields can also influence generated RBAC aggregation labels and can direct Role creation and Secret reads to namespaces other than the resource namespace.",
   "datePublished": "Dec 12, 2026, 7:03:01 PM",
-  "dateUpdated": "Dec 23, 2026, 4:55:12 PM",
+  "dateUpdated": "Dec 24, 2026, 5:47:21 AM",
   "baseScore": 9.9,
   "baseScoreVersion": "3.1",
   "baseScoreVector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-  "references": "https://access.redhat.com/errata/RHSA-2026:119800\nhttps://access.redhat.com/errata/RHSA-2026:119802\nhttps://access.redhat.com/errata/RHSA-2026:119937\nhttps://access.redhat.com/errata/RHSA-2026:119940\nhttps://access.redhat.com/errata/RHSA-2026:120199\nhttps://access.redhat.com/errata/RHSA-2026:120201\nhttps://access.redhat.com/errata/RHSA-2026:120202\nhttps://access.redhat.com/errata/RHSA-2026:120204\nhttps://access.redhat.com/security/cve/CVE-2026-128884\nhttps://access.redhat.com/security/cve/CVE-2026-133354\nhttps://access.redhat.com/security/vulnerabilities/RHSB-2026-022\nhttps://bugzilla.redhat.com/show_bug.cgi?id=2596801\n",
+  "references": "https://access.redhat.com/errata/RHSA-2026:119800\nhttps://access.redhat.com/errata/RHSA-2026:119802\nhttps://access.redhat.com/errata/RHSA-2026:119937\nhttps://access.redhat.com/errata/RHSA-2026:119940\nhttps://access.redhat.com/errata/RHSA-2026:120199\nhttps://access.redhat.com/errata/RHSA-2026:120201\nhttps://access.redhat.com/errata/RHSA-2026:120202\nhttps://access.redhat.com/errata/RHSA-2026:120204\nhttps://access.redhat.com/errata/RHSA-2026:122500\nhttps://access.redhat.com/security/cve/CVE-2026-128884\nhttps://access.redhat.com/security/cve/CVE-2026-133354\nhttps://access.redhat.com/security/vulnerabilities/RHSB-2026-022\nhttps://bugzilla.redhat.com/show_bug.cgi?id=2596801\n",
   "aliases": "GHSA-g7jg-9cpq-p3qr\nCVE-2026-128884\n",
   "assigner": "redhat",
   "epss": 0.58,
@@ -81,6 +81,16 @@
         }
       },
       "product_version": "patch: 1797826807"
+    },
+    {
+      "id": "a86cf514-1c23-33fc-932d-21192b35947c",
+      "product": {
+        "name": "Cert Manager support for Red Hat OpenShift release 1.17",
+        "vendor": {
+          "name": "Red Hat"
+        }
+      },
+      "product_version": "patch: 1798052939"
     },
     {
       "id": "d6190b6d-0b98-3ed6-a4eb-bc3cf0a07bd8",
