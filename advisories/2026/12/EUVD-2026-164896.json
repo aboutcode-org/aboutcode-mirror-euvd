@@ -3,14 +3,14 @@
   "enisaUuid": "cb6a1f82-e9c7-30b8-a3d2-d4f786b7c680",
   "description": "Camunda 8.9.0 before 8.9.18 and 8.10.0-alpha4 through 8.10.0-alpha5 contain an insecure deserialization vulnerability in the Zeebe cluster transport, where Namespaces.BASIC registers Kryo's JavaSerializer for the map entry type returned by Guava's Maps.immutableEntry. JavaSerializer delegates to java.io.ObjectInputStream, which ignores Kryo's registration allowlist, so any object graph nested in a map entry key or value is reconstructed despite setRegistrationRequired(true) on the SWIM gossip, cluster event, unicast and Raft paths. Attackers able to reach the unauthenticated cluster ports can send a crafted message that deserializes arbitrary classes and, combined with a gadget chain such as the bundled Commons Collections 3.1-RC1 library, can lead to code execution as the broker service account.",
   "datePublished": "Dec 22, 2026, 7:39:33 PM",
-  "dateUpdated": "Dec 23, 2026, 1:49:38 PM",
+  "dateUpdated": "Dec 25, 2026, 11:41:58 AM",
   "baseScore": 9.2,
   "baseScoreVersion": "4.0",
   "baseScoreVector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
   "references": "https://github.com/camunda/camunda/commit/ddff64a6a5c52ebffe2333ab359363fac6034f57\nhttps://github.com/camunda/camunda/pull/61280\nhttps://github.com/camunda/camunda/pull/61312\nhttps://github.com/camunda/camunda/pull/61313\nhttps://github.com/camunda/camunda/releases/tag/8.9.18\nhttps://github.com/camunda/camunda/releases/tag/8.10.0\nhttps://codeant.ai/security-research/cve-2026-77229-camunda-zeebe-kryo-deserialization\nhttps://www.vulncheck.com/advisories/camunda-8-insecure-deserialization-via-cluster-transport-kryo-javaserializer\n",
   "aliases": "GHSA-3349-vj7c-fq78\nCVE-2026-77229\n",
   "assigner": "VulnCheck",
-  "epss": 0.0,
+  "epss": 0.92,
   "enisaIdProduct": [
     {
       "id": "55346a8d-cd71-3fb5-a0cd-59aa07c9509a",
