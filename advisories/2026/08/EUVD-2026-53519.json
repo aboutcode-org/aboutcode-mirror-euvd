@@ -1,26 +1,26 @@
 {
   "id": "EUVD-2026-53519",
   "enisaUuid": "1cccebca-152e-3844-a6ce-d1051430b30e",
-  "description": "Directus contains an authenticated SQL injection vulnerability in the collection creation flow when the instance uses PostgreSQL with PostGIS enabled. An administrator can create a collection with a geometry field whose fields[].type value starts with geometry but contains attacker-controlled SQL syntax after the geometry subtype.This issue affects Directus: before 12.1.0.",
+  "description": "Directus 11.17.4 contains an authenticated SQL injection vulnerability in collection creation when PostgreSQL with PostGIS is enabled. An administrator can supply a geometry fields[].type value containing SQL after the subtype. Directus interpolates the derived subtype into a raw geometry DDL fragment passed to Knex specificType(), allowing appended SQL to execute with the configured database role. Directus 12.1.0 restricts geometry subtypes to known values.",
   "datePublished": "Aug 5, 2026, 4:50:49 PM",
-  "dateUpdated": "Aug 5, 2026, 5:45:11 PM",
+  "dateUpdated": "Dec 28, 2026, 4:29:09 PM",
   "baseScore": 7.5,
   "baseScoreVersion": "4.0",
   "baseScoreVector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:H/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
   "references": "https://fluidattacks.com/es/advisories/metallica\nhttps://github.com/directus/directus\nhttps://github.com/directus/directus/security/advisories/GHSA-chfm-g7r3-vv42\nhttps://github.com/directus/directus/releases#release-v12.1.0\n",
   "aliases": "GHSA-c4h6-c3hj-2qc3\nCVE-2026-10716\n",
   "assigner": "Fluid Attacks",
-  "epss": 0.0,
+  "epss": 0.31,
   "enisaIdProduct": [
     {
-      "id": "4ea97154-6e51-32f4-99b9-cdefe5ddfc71",
+      "id": "6543c355-9836-303d-8fb7-229efdc0c191",
       "product": {
         "name": "directus",
         "vendor": {
           "name": "directus"
         }
       },
-      "product_version": "0 <12.1.0"
+      "product_version": "11.17.4 <12.1.0"
     }
   ],
   "enisaIdVendor": [

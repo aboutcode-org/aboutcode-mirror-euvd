@@ -1,16 +1,16 @@
 {
   "id": "EUVD-2026-81024",
   "enisaUuid": "95f94b01-1a86-3aa6-93d3-a29f68caedf5",
-  "description": "metasfresh DocumentAttachmentsRestController and CommentsRestController endpoints check only that callers are logged in without enforcing record-level permissions. Attackers can enumerate sequential document identifiers to read, replace, and delete attachments and comments on records their role cannot access.",
+  "description": "In metasfresh through 5.175, the DocumentAttachmentsRestController and CommentsRestController endpoints check only that callers are logged in without enforcing record-level permissions. Attackers can enumerate sequential document identifiers to read and add attachments and comments on records their role cannot access, and to delete attachments when their role permits attachment deletion.",
   "datePublished": "Sep 16, 2026, 8:32:24 PM",
-  "dateUpdated": "Sep 21, 2026, 3:47:51 PM",
+  "dateUpdated": "Dec 28, 2026, 4:05:16 PM",
   "baseScore": 8.7,
   "baseScoreVersion": "4.0",
   "baseScoreVector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:L/SC:N/SI:N/SA:N",
-  "references": "https://github.com/metasfresh/metasfresh/issues/24665\nhttps://github.com/metasfresh/metasfresh\nhttps://github.com/metasfresh/metasfresh/blob/c4c7766ef403eb470c9130031cf24cc33625ceed/backend/de.metas.ui.web.base/src/main/java/de/metas/ui/web/attachments/DocumentAttachmentsRestController.java#L63-L225\nhttps://github.com/metasfresh/metasfresh/blob/c4c7766ef403eb470c9130031cf24cc33625ceed/backend/de.metas.ui.web.base/src/main/java/de/metas/ui/web/upload/ImageRestController.java#L100-L107\nhttps://www.vulncheck.com/advisories/metasfresh-unauthorized-access-via-document-attachments-and-comments-endpoints\n",
+  "references": "https://github.com/metasfresh/metasfresh/issues/24665\nhttps://github.com/metasfresh/metasfresh\nhttps://github.com/metasfresh/metasfresh/blob/c4c7766ef403eb470c9130031cf24cc33625ceed/backend/de.metas.ui.web.base/src/main/java/de/metas/ui/web/attachments/DocumentAttachmentsRestController.java#L63-L225\nhttps://github.com/metasfresh/metasfresh/blob/c4c7766ef403eb470c9130031cf24cc33625ceed/backend/de.metas.ui.web.base/src/main/java/de/metas/ui/web/upload/ImageRestController.java#L100-L107\nhttps://github.com/metasfresh/metasfresh/security/advisories/GHSA-668p-4v87-j2v4\nhttps://github.com/metasfresh/metasfresh/commit/25be6506f8f48f9d087eb115943bbab2511fcada\nhttps://github.com/metasfresh/metasfresh/commit/a1611fab93f6676b5f736b1df56694996f3ffe00\nhttps://www.vulncheck.com/advisories/metasfresh-unauthorized-access-via-document-attachments-and-comments-endpoints\n",
   "aliases": "GHSA-9hmf-cxg8-mqx6\nCVE-2026-92752\n",
   "assigner": "VulnCheck",
-  "epss": 0.26,
+  "epss": 0.32,
   "enisaIdProduct": [
     {
       "id": "53e474f7-2231-3e2d-bb00-66f0b158b392",
@@ -21,6 +21,16 @@
         }
       },
       "product_version": "c4c7766ef403eb470c9130031cf24cc33625ceed"
+    },
+    {
+      "id": "f10ccd99-c04b-3eb1-bc8d-34b0f74850ed",
+      "product": {
+        "name": "metasfresh",
+        "vendor": {
+          "name": "metasfresh"
+        }
+      },
+      "product_version": "0 \u22645.175"
     }
   ],
   "enisaIdVendor": [
