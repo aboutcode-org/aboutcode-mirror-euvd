@@ -3,12 +3,14 @@
   "enisaUuid": "8df44921-fd83-324f-945a-3e870bb7f0ea",
   "description": "The STOMP frame decoder is subject to denial-of-service attacks from an unauthenticated remote attacker. Attacks can take several forms after opening a TCP connection to the broker:\n\n\u00a0- Send a single STOMP or CONNECT frame that never terminates. When delivered in small segments this forces the broker to re-copy the entire accumulated buffer on each segment which yields O(n\u00b2) CPU consumption. Also, regardless of the segment size, this will consume memory, eventually leading to an OutOfMemoryError.\n\u00a0-\u00a0Send a single STOMP or CONNECT frame with a very large content-length header value to trigger an integer overflow and consume large amounts of memory, potentially leading to an OutOfMemoryError.\n\nThis issue affects Apache Artemis: from 2.50.0 through 2.57.0; Apache ActiveMQ Artemis: from 1.0.0 through 2.44.0.\n\nUsers are recommended to upgrade to version 2.58.0, which fixes the issue.",
   "datePublished": "Dec 23, 2026, 8:40:22 PM",
-  "dateUpdated": "Dec 23, 2026, 8:40:22 PM",
-  "baseScore": 0.0,
+  "dateUpdated": "Dec 29, 2026, 6:41:30 PM",
+  "baseScore": 7.5,
+  "baseScoreVersion": "3.1",
+  "baseScoreVector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
   "references": "https://lists.apache.org/thread.html/sknfqz7n05lvjkq5rrz8csspsfj1qj8o\n",
   "aliases": "CVE-2026-97153\nGHSA-vq34-3222-6qc3\n",
   "assigner": "apache",
-  "epss": 0.0,
+  "epss": 0.44,
   "enisaIdProduct": [
     {
       "id": "2ca015b2-6823-348f-bb70-8b487ea42779",

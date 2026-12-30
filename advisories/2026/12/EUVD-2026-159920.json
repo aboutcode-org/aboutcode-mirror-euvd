@@ -1,16 +1,16 @@
 {
   "id": "EUVD-2026-159920",
   "enisaUuid": "77a317ed-d436-34cc-9702-5c35e26bfbf2",
-  "description": "@agent-infra/mcp-server-filesystem through 1.2.29, an MCP filesystem server in the archived ByteDance UI-TARS-desktop project, contains a path traversal vulnerability in validatePath() that allows MCP clients, including AI agents acting on a chat prompt, to read files outside the configured allowed directories through the read_file tool. The allowed-directory check compares the normalized requested path with String.prototype.startsWith() against each allowed directory without enforcing a path separator boundary, so a sibling directory whose name begins with an allowed directory's name passes validation. For example, with --allowed-directories /home/ubuntu/folder, a read_file request for /home/ubuntu/folder_backup/test_backup.txt, or the relative path folder_backup/test_backup.txt, returns the file contents, while paths outside the shared prefix such as /home/ubuntu/another_folder are correctly denied.",
+  "description": "ByteDance @agent-infra/mcp-server-filesystem through 1.2.29 contains a path traversal vulnerability in validatePath() that allows MCP clients to bypass allowed-directory checks via colliding directory prefixes. Attackers or prompted AI agents can use read_file, write_file, edit_file, and create_directory on existing sibling directories sharing an allowed path prefix to read and modify files outside allowed directories.",
   "datePublished": "Dec 17, 2026, 3:56:09 PM",
-  "dateUpdated": "Dec 17, 2026, 4:39:36 PM",
-  "baseScore": 5.9,
+  "dateUpdated": "Dec 29, 2026, 1:45:23 PM",
+  "baseScore": 7.4,
   "baseScoreVersion": "4.0",
-  "baseScoreVector": "CVSS:4.0/AV:L/AC:L/AT:P/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N",
+  "baseScoreVector": "CVSS:4.0/AV:L/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N",
   "references": "https://gist.github.com/dellalibera/7f83e62bca2f217a3a318ad4877a0db7\nhttps://www.npmjs.com/package/@agent-infra/mcp-server-filesystem\nhttps://github.com/bytedance/UI-TARS-desktop/tree/main/packages/agent-infra/mcp-servers/filesystem\nhttps://github.com/bytedance/UI-TARS-desktop/blob/f479be81a2b197b12450413cbff4778013542f49/packages/agent-infra/mcp-servers/filesystem/src/server.ts#L75-L77\nhttps://www.vulncheck.com/advisories/agent-infra-mcp-server-filesystem-through-1.2.29-path-validation-bypass-via-colliding-directory-prefix\n",
   "aliases": "GHSA-gfx5-pwxj-c2j7\nCVE-2026-150238\n",
   "assigner": "VulnCheck",
-  "epss": 0.0,
+  "epss": 0.37,
   "enisaIdProduct": [
     {
       "id": "4143afbf-e375-3e82-94a9-ba2fb90fe3af",
