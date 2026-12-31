@@ -3,12 +3,12 @@
   "enisaUuid": "f0525544-1375-3b97-ba97-1f314de04b50",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\novl: check ownership before changing system.* xattrs\n\nA missing permission check for system.* xattrs can let a task copy up\nfiles that it doesn't own, and change xattrs that the upper fs reserves\nfor the owner.\n\noverlayfs works on the layers with the mounter's creds, so it has to\ncheck the caller on the overlay inode first. But xattr_permission()\nleaves system.* names to the filesystem, and only the POSIX ACLs get a\ncheck, in ovl_set_acl(). ovl_other_xattr_set() passes the rest on:\n\n    vfs_setxattr()\n      xattr_permission()                  0 for system.*\n      ovl_other_xattr_set()\n        ovl_xattr_set()\n          ovl_copy_up()                   as the mounter\n          ovl_do_setxattr()               as the mounter\n            f2fs_xattr_advise_set()\n              inode_owner_or_capable()    tests the mounter\n\nThe copy up stays even if the upper fs doesn't support the name.\n\nThe fix used here is to require the owner or CAP_FOWNER on the overlay\ninode first, as ovl_set_acl() does.\n\nOther tasks can no longer set or remove these xattrs on a fuse or NTFS\nupper fs. Where their calls failed with EOPNOTSUPP, ENODATA or\nEOVERFLOW, they now fail with EPERM.",
   "datePublished": "Dec 23, 2026, 10:00:04 AM",
-  "dateUpdated": "Dec 23, 2026, 10:01:30 AM",
+  "dateUpdated": "Dec 30, 2026, 1:06:20 PM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/87e63daadb0bad5d34443e2389a6ac9c12f4d3e4\nhttps://git.kernel.org/stable/c/bfe325fdcd6bbff9db3358425306025ed1685b8d\nhttps://git.kernel.org/stable/c/355f76d45b4bddf95e15aab6f2ea9a036450386c\nhttps://www.pruva.dev/api/v1/reproductions/REPRO-2026-00452/artifacts/bundle/repro/reproduction_steps.sh\n",
+  "references": "https://git.kernel.org/stable/c/7514842751aad9440b847b31aee0c747fb048b59\nhttps://git.kernel.org/stable/c/92f9a5c3873ed842f04fe839125911529822aef2\nhttps://git.kernel.org/stable/c/970599bf948329131a10edaf968d9b2dd786fa03\nhttps://git.kernel.org/stable/c/87e63daadb0bad5d34443e2389a6ac9c12f4d3e4\nhttps://git.kernel.org/stable/c/bfe325fdcd6bbff9db3358425306025ed1685b8d\nhttps://git.kernel.org/stable/c/355f76d45b4bddf95e15aab6f2ea9a036450386c\nhttps://www.pruva.dev/api/v1/reproductions/REPRO-2026-00452/artifacts/bundle/repro/reproduction_steps.sh\n",
   "aliases": "CVE-2026-157697\nGHSA-jpc6-5q66-qffj\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.32,
   "enisaIdProduct": [
     {
       "id": "0ee6b2d2-816e-34d9-9c84-53dfb4ad9b11",
@@ -31,6 +31,26 @@
       "product_version": "4.8"
     },
     {
+      "id": "3228d74a-acff-3f74-bb88-2ba5bd4d8770",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "1175b6b8d96331676f1d436b089b965807f23b4a <92f9a5c3873ed842f04fe839125911529822aef2"
+    },
+    {
+      "id": "4e8f4046-a3e4-3d5c-b3a7-353ceffd8b97",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.12.124"
+    },
+    {
       "id": "68990753-8864-3d12-9c32-fc6e84dbc58e",
       "product": {
         "name": "Linux",
@@ -39,6 +59,36 @@
         }
       },
       "product_version": "patch: 0"
+    },
+    {
+      "id": "7eddabf8-779f-3032-9567-3c2209b4b53f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.6.167"
+    },
+    {
+      "id": "9946a91c-8814-365a-b229-4da8363795c5",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "1175b6b8d96331676f1d436b089b965807f23b4a <7514842751aad9440b847b31aee0c747fb048b59"
+    },
+    {
+      "id": "a237c727-7e14-3ba7-8d39-41fa3308f506",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "1175b6b8d96331676f1d436b089b965807f23b4a <970599bf948329131a10edaf968d9b2dd786fa03"
     },
     {
       "id": "cc798d49-7b0d-374e-9dca-3758c82a48b1",
@@ -89,6 +139,16 @@
         }
       },
       "product_version": "patch: 6.18.71"
+    },
+    {
+      "id": "ea90a0f3-71ff-31bb-880b-f3aa5781a003",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 6.1.197"
     }
   ],
   "enisaIdVendor": [

@@ -1,17 +1,37 @@
 {
   "id": "EUVD-2026-132963",
   "enisaUuid": "8e3fac15-b9c3-33a6-9f23-99a1ac3691e3",
-  "description": "An SQL injection vulnerability in OTRS versions 2024.3.1 through 2026.8.1 allows unauthenticated remote attackers to inject arbitrary SQL expressions through the Survey\u00a0endpoint.\n\nThe vulnerability exists in the Kernel::System::Survey::Request::RequestGet() method, which directly incorporates an attacker-controlled survey key into a SQL query without using parameterized statements.\u00a0Successful exploitation allows attackers to retrieve ticket information and perform boolean-based or time-based blind SQL injection to extract potentially sensitive data accessible to the OTRS database account.\u00a0Exploitation does not require authentication, a valid survey key, or an existing survey request. The external frontend must be accessible.",
+  "description": "An SQL injection vulnerability in OTRS versions 2024.3.1 through 2026.8.1 allows unauthenticated remote attackers to execute malicious SQL expressions through the PublicSurveyKey parameter of the /api/frontend/external/survey/{key} endpoint. The vulnerability also affects OTRS instances using OTRS 8.0.x or 2024.1.x - 2024.2.x\u00a0 with Survey module installed\n\nThe vulnerability exists in the Kernel::System::Survey::Request::RequestGet() method, which directly incorporates an attacker-controlled survey key into a SQL query without using parameterized statements.\n\nSuccessful exploitation allows attackers to read and modify data within the permissions of the OTRS database account. This may lead to the unauthorized disclosure of sensitive information, including ticket contents, customer and user records, and configuration data, as well as unauthorized modification of database records, compromising the confidentiality and integrity of the affected OTRS installation.\n\nThe vulnerability can be exploited without authentication, a valid survey key, or an existing survey request. The only prerequisite is network access to the external frontend.",
   "datePublished": "Nov 23, 2026, 8:17:17 AM",
-  "dateUpdated": "Dec 8, 2026, 11:22:56 AM",
-  "baseScore": 8.7,
+  "dateUpdated": "Dec 30, 2026, 3:04:19 PM",
+  "baseScore": 9.9,
   "baseScoreVersion": "4.0",
-  "baseScoreVector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/RE:M/U:Red",
+  "baseScoreVector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:H/SI:L/SA:N/E:A/AU:Y/R:U/RE:M/U:Red",
   "references": "https://otrs.com/release-notes/otrs-security-advisory-2026-19/\n",
   "aliases": "GHSA-f586-4fpx-57j5\nCVE-2026-93584\n",
   "assigner": "OTRS",
-  "epss": 0.81,
+  "epss": 0.83,
   "enisaIdProduct": [
+    {
+      "id": "15801f3d-bad5-3911-bb7f-bb6406a0ac17",
+      "product": {
+        "name": "OTRS",
+        "vendor": {
+          "name": "OTRS AG"
+        }
+      },
+      "product_version": "8.0.x"
+    },
+    {
+      "id": "7adf06ad-bba1-3964-83a0-b6a73861dcca",
+      "product": {
+        "name": "OTRS",
+        "vendor": {
+          "name": "OTRS AG"
+        }
+      },
+      "product_version": "2024.x \u22642024.2.1"
+    },
     {
       "id": "9143b25b-e9f0-3b75-af88-ac2d92161d50",
       "product": {
