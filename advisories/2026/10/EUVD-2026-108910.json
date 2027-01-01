@@ -3,12 +3,12 @@
   "enisaUuid": "053b6f0e-9632-35bf-9fcc-5d3e1c84bc81",
   "description": "In the Linux kernel, the following vulnerability has been resolved:\n\nrust: irq: pass RegistrationInner as cookie to request_irq\n\nWith commit ba268514ea14 (\"rust: devres: fix race condition due to\nnesting\"), Devres::new() returns Result<Self> by value instead of\ninitializing in-place via PinInit. Because request_irq() is called\ninside Devres::new(), registration.inner is still uninitialized when the\nIRQ is enabled, so accessing registration.inner.device() in the IRQ\ncallback can read uninitialized memory.\n\nFix this by storing the Device and handler pointer in RegistrationInner\nand passing RegistrationInner as the IRQ cookie after its fields are\ninitialized.\n\nThis is not needed in mainline because commit 98c63ce4d760 (\"rust: irq:\nmake Registration compatible with lifetime-bound drivers\") removed\nDevres from irq::Registration and moved request_irq() after all fields\nare initialized.",
   "datePublished": "Oct 23, 2026, 12:11:59 PM",
-  "dateUpdated": "Oct 23, 2026, 12:11:59 PM",
+  "dateUpdated": "Dec 31, 2026, 8:48:58 AM",
   "baseScore": 0.0,
-  "references": "https://git.kernel.org/stable/c/9a7931e847f338a687e96cde9f37e0cff83ddd84\n",
+  "references": "https://git.kernel.org/stable/c/9a7931e847f338a687e96cde9f37e0cff83ddd84\nhttps://git.kernel.org/stable/c/98c63ce4d7606b2362d8702f159b07f77f75547e\n",
   "aliases": "CVE-2026-98938\nGHSA-4546-wrv4-93xw\n",
   "assigner": "Linux",
-  "epss": 0.0,
+  "epss": 0.16,
   "enisaIdProduct": [
     {
       "id": "118bee51-4efd-3073-be1c-25bd933782b5",
@@ -19,6 +19,16 @@
         }
       },
       "product_version": "6.18"
+    },
+    {
+      "id": "345d3e6d-24c7-38ca-8951-8e6d370e2cc2",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "29e16fcd67ee5b1d0417a657294cf96fdf2f8df9 <98c63ce4d7606b2362d8702f159b07f77f75547e"
     },
     {
       "id": "4d398106-802a-3601-b223-851b6622d88d",
@@ -49,6 +59,16 @@
         }
       },
       "product_version": "29e16fcd67ee5b1d0417a657294cf96fdf2f8df9 <9a7931e847f338a687e96cde9f37e0cff83ddd84"
+    },
+    {
+      "id": "d9b9e762-8afd-386c-bf06-5b5a65e8772f",
+      "product": {
+        "name": "Linux",
+        "vendor": {
+          "name": "Linux"
+        }
+      },
+      "product_version": "patch: 7.3"
     }
   ],
   "enisaIdVendor": [
